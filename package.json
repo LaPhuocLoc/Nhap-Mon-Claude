@@ -10,6 +10,7 @@
   "scripts": {
     "build": "tsx tools/src/build/cli.ts",
     "lint": "tsx tools/src/lint/cli.ts",
+    "write": "tsx tools/src/write/cli.ts",
     "test": "pnpm -C tools test"
   },
   "devDependencies": {
