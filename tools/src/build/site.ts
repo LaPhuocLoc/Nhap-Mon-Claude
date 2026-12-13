@@ -1,10 +1,11 @@
 import { existsSync, readdirSync, statSync } from 'node:fs';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { cp, mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { relPath } from '../paths.js';
 import { copyAssets } from './assets.js';
 import { loadCourse, type Course } from './course.js';
 import { SITE_TITLE, escapeHtml, renderPage } from './layout.js';
+import { exportMarkdown } from './export-md.js';
 import { renderMarkdownWithToc, type RenderContext } from './markdown.js';
 
 export type BuildOptions = { siteDir: string; outDir: string };
@@ -115,10 +116,21 @@ export async function buildSite(opts: BuildOptions): Promise<BuildResult> {
       }),
     );
 
+    const diagrams = join(course.dir, 'diagrams');
+    if (existsSync(diagrams)) await cp(diagrams, join(outDir, course.slug, 'md', 'diagrams'), { recursive: true });
+
     for (const [i, lesson] of course.lessons.entries()) {
       const pageFile = join(outDir, course.slug, `${lesson.slug}.html`);
       const ctx: RenderContext = { course, pageFile, outDir, widgets: new Set(), mdExport: false };
       const { html, toc } = await renderMarkdownWithToc(lesson.body, ctx);
+      // GitHub-friendly copy of the same source: khoa-hoc/<course>/md/<lesson>.md
+      const mdFile = join(outDir, course.slug, 'md', `${lesson.slug}.md`);
+      await mkdir(dirname(mdFile), { recursive: true });
+      await writeFile(
+        mdFile,
+        `# ${lesson.title}\n\n${exportMarkdown(lesson.body.trim(), { ...ctx, widgets: new Set(), mdExport: true })}\n`,
+        'utf8',
+      );
       const link = (l: (typeof course.lessons)[number]) => ({
         href: relPath(pageFile, join(outDir, course.slug, `${l.slug}.html`)),
         title: l.title,

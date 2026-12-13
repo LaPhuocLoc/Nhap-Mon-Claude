@@ -1,6 +1,7 @@
 import MarkdownIt, { type MarkdownIt as Md, type StateCore, type Token } from 'markdown-it';
 import anchor from 'markdown-it-anchor';
 import { createHighlighter, type Highlighter } from 'shiki';
+import { installComponents } from './components.js';
 import type { Course } from './course.js';
 
 export type RenderContext = {
@@ -76,6 +77,9 @@ export function createMarkdown(highlighter: Highlighter): Md {
       (token.meta ??= {}).title = info.title;
     },
   });
+
+  // `:::` containers (callout, figure, widget; Task 5 registers quickcheck).
+  installComponents(md);
 
   // Tables scroll inside their own frame (see .table-wrap in base.css).
   md.renderer.rules.table_open = () =>
