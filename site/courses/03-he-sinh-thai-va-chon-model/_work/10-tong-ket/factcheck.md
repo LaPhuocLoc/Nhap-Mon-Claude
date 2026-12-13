@@ -1,0 +1,13 @@
+# Factcheck 10-tong-ket (tra 2026-12-13)
+
+| Fact | Verdict | Evidence (URL + trích ngắn) | Suggested correction |
+|---|---|---|---|
+| F1 Nguyên tắc 1: Chat/Project/Artifact/Research; Research gói trả phí, cần web search | CẦN SỬA CÁCH NÓI | https://support.claude.com/en/articles/11088861: "You must have web search turned on for research to function"; https://support.claude.com/en/articles/16761823: giao diện mới "There's no web search toggle" | Đổi "cần bật tìm kiếm web" thành "cần web search (giao diện mới tự xử lý, không có công tắc)". Phần còn lại ĐÚNG |
+| F2 Nguyên tắc 2: code execution mọi gói kể cả Free, 30 MB/file; Skill; Memory | ĐÚNG | https://support.claude.com/en/articles/12111783: "available to all Claude users (Free, Pro, Max, Ultra, Team, and Enterprise)"; "30MB per file" | Không cần |
+| F3 Nguyên tắc 3: bốn model, bắt đầu theo gói/mặc định, effort trước model; "Tuning effort is often a better lever than switching models" | ĐÚNG | https://platform.claude.com/docs/en/about-claude/models/choosing-a-model (câu trích trùng); https://academy.claude.com/tutorials/choosing-the-right-claude-model | Không cần |
+| F4 Nguyên tắc 4: context 1M ở bốn model (claude.ai gói trả phí); tự tóm tắt khi gần đầy cần code execution; chat dài tốn hạn mức | ĐÚNG | https://support.claude.com/en/articles/8606394: "1M tokens: Claude Fable 5.2 ... Haiku 5.5"; "Claude summarizes earlier messages to make room" | Giữ "gói trả phí" như đã ghi; trang không nói về Free |
+| F5 Nguyên tắc 5: "cấu hình sẵn thu hẹp khác biệt nhưng không xóa" dựa trên vài lần chạy | CẦN SỬA CÁCH NÓI | Bằng chứng nội bộ: bài 02 (3 lần, 1 prompt), bài 07 (Haiku sai 1/3), bài 06 (1 lần mỗi cấu hình) | Facts đã ghi "không khái quát", nhưng nguyên tắc vẫn viết như quy luật. Dùng "trong các lần chạy của khóa này..." hoặc dựa vào nguồn chính thức: temperature 0 vẫn không xác định hoàn toàn (https://platform.claude.com/docs/en/about-claude/glossary, nhưng đó là API, không phải claude.ai) |
+| F8 Claude Code cần gói trả phí (Pro/Max/Ultra cá nhân; Team/Enterprise bài riêng); Free "No"; dùng chung hạn mức với claude.ai | ĐÚNG | https://support.claude.com/en/articles/11145838: "applies to individual consumers using Pro, Max, or Ultra plan subscriptions"; "shared across Claude and Claude Code"; https://claude.com/pricing: "Claude Code | No | Yes | Yes | Yes" | Không cần |
+| F9 Người học Free học hết khóa 3; từ khóa 4 cần Pro trở lên | ĐÚNG | https://code.claude.com/docs/en/overview: Code tab trên Desktop "need a paid subscription"; pricing: Free "Claude Code: No" | Giữ nhãn ngày tra 13/12/2026 |
+
+Bỏ qua: F6 (ghi chú sửa bản cũ), F7 (lộ trình/pocket-ledger là nội bộ dự án, không phải sản phẩm Anthropic).

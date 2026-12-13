@@ -1,0 +1,109 @@
+title: "Bài kiểm tra cuối khóa: Hệ sinh thái Claude và chọn model"
+passPercent: 70
+questions:
+  - id: q01
+    prompt: "Bạn đang dùng gói Free và hỏi: 'Mình học được đến đâu trong lộ trình 9 khóa mà chưa phải nâng gói?' Câu trả lời nào đúng với những gì khóa này đã nêu?"
+    options:
+      - { text: "Khóa 1 đến 3 chỉ cần tài khoản claude.ai (gói Free học được, tính năng có thể khác tùy gói). Từ khóa 4 (Claude Code) bạn cần gói trả phí Pro trở lên, vì theo trang giá tra ngày 13/12/2026, gói Free không có Claude Code.", correct: true, explain: "Đây là ranh giới của lộ trình: hết khóa 3 vẫn học được trên Free, còn Claude Code thì cần gói trả phí (xem bài 01 và bài 10)." }
+      - { text: "Bạn phải có API key ngay từ khóa 1, vì mọi khóa đều dùng Claude API.", correct: false, explain: "Claude API không có gói miễn phí tự phục vụ, và khóa 1 đến 3 không đòi API key; bạn chỉ cần tài khoản claude.ai (xem bài 01)." }
+      - { text: "Gói Free chỉ đủ cho khóa 1; từ khóa 2 bạn phải trả phí.", correct: false, explain: "Khóa 1 đến 3 đều học được trên gói Free. Điểm cần gói trả phí là khóa 4 (xem bài 10)." }
+      - { text: "Mọi khóa đều học được trên Free, vì claude.ai và Claude Code dùng chung một hạn mức.", correct: false, explain: "Dùng chung hạn mức không có nghĩa là gói Free dùng được Claude Code. Trang giá ghi Free không có Claude Code (xem bài 01 và bài 10)." }
+  - id: q02
+    prompt: "Bạn đã cài hướng dẫn và kiến thức sẵn cho việc soạn báo cáo tuần, rồi gửi cùng một tin nhắn ba lần. Cả ba lần đều đúng ba mục theo yêu cầu, nhưng câu chữ mỗi lần một khác, và nhãn mức rủi ro của một việc chỉ xuất hiện ở một lần. Kỳ vọng nào hợp lý nhất?"
+    options:
+      - { text: "Cấu hình sẵn có thể đưa kết quả về đúng khung nhưng không bảo đảm giống hệt từng chữ; bạn vẫn nên đọc lại kết quả, nhất là những chi tiết như nhãn rủi ro.", correct: true, explain: "Ví dụ chạy thật ở bài 02 (mô phỏng bằng system prompt) cho thấy đúng hiện tượng này, nhưng chỉ trong ba lần chạy, không phải quy luật. Kiểm tra vẫn là một phần của quy trình (xem bài 02 và bài 10)." }
+      - { text: "Hướng dẫn đã đủ chặt thì kết quả phải giống hệt từng chữ; khác nghĩa là Project bị hỏng.", correct: false, explain: "Sinh văn bản luôn có biến thiên; ngay cả temperature bằng 0 kết quả qua API vẫn không hoàn toàn xác định (xem bài 02)." }
+      - { text: "Cứ chạy lại đến khi hai bản giống nhau thì có thể yên tâm là đúng.", correct: false, explain: "Hai bản giống nhau không chứng minh bản đó đúng; bạn vẫn cần tự kiểm các chi tiết quan trọng (xem bài 02)." }
+      - { text: "Vì kết quả đã đúng định dạng, bạn khỏi cần đọc lại nội dung.", correct: false, explain: "Định dạng đúng không có nghĩa là mọi chi tiết đều đủ và chính xác; nhãn rủi ro của một việc đã vắng mặt ở hai trong ba lần (xem bài 02)." }
+  - id: q03
+    prompt: "Mỗi tuần bạn soạn báo cáo tiến độ cho cùng một nhóm: cùng bố cục, cùng quy ước đánh giá rủi ro, và lần nào cũng phải dán lại hướng dẫn vào chat mới. Điểm bắt đầu nào hợp lý nhất?"
+    options:
+      - { text: "Artifact, vì Artifact là điểm bắt đầu riêng cho báo cáo.", correct: false, explain: "Artifact là dạng đầu ra (tài liệu, bảng, công cụ nhỏ) tạo ngay trong chat, không phải nơi lưu hướng dẫn dùng lại (xem bài 03)." }
+      - { text: "Research, vì báo cáo cần nhiều bước.", correct: false, explain: "Research dành cho câu hỏi cần thông tin mới từ nhiều nguồn trên web. Báo cáo tuần của bạn dựa trên bối cảnh nội bộ ổn định (xem bài 04)." }
+      - { text: "Project: đặt bố cục và quy ước vào project instructions, tài liệu nền vào project knowledge, rồi mở chat mới trong Project mỗi tuần.", correct: true, explain: "Việc lặp lại, bối cảnh nền ổn định và định dạng đầu ra nhất quán là cả ba dấu hiệu của quy tắc 'ít nhất 2 trên 3' mà khóa dùng để quyết định có nên tạo Project (xem bài 03). Đây là quy tắc ngón tay cái của khóa, không phải quy định của Anthropic." }
+      - { text: "Dùng mãi một chat duy nhất cho mọi tuần, vì Claude sẽ tự nhớ.", correct: false, explain: "Context không tự mang qua các chat, và một chat quá dài làm tốn hạn mức, dễ lẫn chồng chéo (xem bài 03 và bài 08)." }
+  - id: q04
+    prompt: "Bạn tạo một Project mới, gõ quy ước 'luôn trả lời đúng ba mục' vào ô mô tả của Project. Mấy chat sau Claude không theo quy ước đó. Vì sao và bạn nên làm gì?"
+    options:
+      - { text: "Gói Free không có project instructions nên phải nâng gói.", correct: false, explain: "Projects có trên mọi gói, kể cả Free (tối đa 5 project). Vấn đề là bạn đặt quy ước sai chỗ (xem bài 03)." }
+      - { text: "Claude không đọc tên và mô tả của Project; quy ước phải nằm ở phần project instructions (nút 'Set project instructions', rồi lưu; tên mục có thể khác).", correct: true, explain: "Tên và mô tả chỉ giúp bạn phân biệt Project. Cách bạn muốn Claude trả lời thuộc về project instructions, áp dụng cho mọi chat trong Project (xem bài 03)." }
+      - { text: "Chỉ Project được chia sẻ cho nhóm mới áp dụng quy ước cho mọi chat.", correct: false, explain: "Chia sẻ Project là chuyện khác (chỉ có ở Team và Enterprise). Instructions áp dụng cho mọi chat trong Project dù bạn có chia sẻ hay không (xem bài 03)." }
+      - { text: "Quy ước chỉ có tác dụng nếu bạn tải nó lên thành file trong project knowledge.", correct: false, explain: "Project knowledge là nơi để tài liệu và dữ liệu nền; hướng dẫn cách trả lời có chỗ riêng là project instructions (xem bài 03)." }
+  - id: q05
+    prompt: "Bạn dùng gói Free, nhờ Claude làm một bảng theo dõi chi tiêu dạng công cụ nhỏ nhưng không thấy artifact mở ra bên cạnh cuộc trò chuyện. Bước kiểm tra hợp lý đầu tiên là gì?"
+    options:
+      - { text: "Nâng lên gói Max, vì Artifacts chỉ có ở gói trả phí.", correct: false, explain: "Artifacts có trên mọi gói, kể cả Free (xem bài 03)." }
+      - { text: "Tạo một Project trước, vì artifact chỉ tạo được bên trong Project.", correct: false, explain: "Artifact là dạng đầu ra tạo ngay trong chat, kể cả chat ngoài Project (xem bài 03)." }
+      - { text: "Chuyển sang chế độ Research để Claude tìm cách tạo.", correct: false, explain: "Research dành cho việc tìm và tổng hợp thông tin từ web, không liên quan đến việc mở artifact (xem bài 04)." }
+      - { text: "Xem tính năng 'Create and edit files' (tên cũ là 'Cloud code execution and file creation') đã bật trong Settings > Capabilities chưa (tên mục có thể khác).", correct: true, explain: "Theo Help Center, muốn tạo hoặc sửa artifact trong chat thì cần bật tính năng này (xem bài 03 và bài 06)." }
+  - id: q06
+    prompt: "Bạn dùng gói Pro và cần một báo cáo dài tổng hợp từ nhiều nguồn web về một chủ đề mới, có trích dẫn để bạn kiểm tra. Lựa chọn nào hợp nhất?"
+    options:
+      - { text: "Một lần web search thường, vì tìm kiếm nào cũng như nhau.", correct: false, explain: "Web search hợp câu hỏi thực tế đơn giản, trả lời được bằng một hai lần gọi tool. Việc cần thu thập rộng nhiều bước thì nên dùng Research (xem bài 04)." }
+      - { text: "Extended thinking, vì nó mạnh nhất cho mọi việc.", correct: false, explain: "Extended thinking hợp việc suy luận phức tạp không cần thông tin mới từ web, chứ không thay cho việc thu thập nguồn (xem bài 04)." }
+      - { text: "Chọn Research: bấm '+' ở góc dưới bên trái khung chat và chọn 'Research', hoặc gõ /deep-research ở trải nghiệm mới (tên mục có thể khác; ở giao diện cũ cần bật web search trước).", correct: true, explain: "Research chạy nhiều lượt tìm kiếm nối tiếp và dùng được trên gói trả phí. Ở giao diện cũ cần bật web search; ở trải nghiệm mới không có công tắc đó. Bạn vẫn nên mở các nguồn để kiểm tra (xem bài 04)." }
+      - { text: "Tạo Project và tải lên vài file, vì Project tự tìm thêm thông tin trên web.", correct: false, explain: "Project giữ tài liệu và hướng dẫn của bạn; nó không tự đi tìm thông tin mới trên web (xem bài 03)." }
+  - id: q07
+    prompt: "Bạn dùng gói Free và hỏi Claude 'hiện nay Anthropic bán những model nào, giá bao nhiêu' mà không tìm kiếm. Câu trả lời lưu ý rằng kiến thức của nó chỉ đến khoảng tháng 6/2026. Bạn nên làm gì?"
+    options:
+      - { text: "Dùng web search (gói Free có web search; tùy giao diện bạn bật hoặc để Claude tự tìm), yêu cầu ghi nguồn, rồi tự mở nguồn để đối chiếu.", correct: true, explain: "Thông tin sau mốc kiến thức cần tra cứu, và trích dẫn giúp bạn kiểm tra chứ không bảo đảm đúng (xem bài 04)." }
+      - { text: "Bấm Research cho chắc, vì Research có ở mọi gói.", correct: false, explain: "Research chỉ có trên gói trả phí; gói Free có web search nhưng không có Research (xem bài 04)." }
+      - { text: "Tin luôn câu trả lời, vì model mới thì cập nhật đến tận hôm nay.", correct: false, explain: "Mốc kiến thức đáng tin của bốn model hiện hành là tháng 6/2026; điều xảy ra sau đó model không biết nếu không tra cứu (xem bài 02 và bài 04)." }
+      - { text: "Bật web search nhưng không cần mở link, vì có trích dẫn nghĩa là chắc chắn đúng.", correct: false, explain: "Trích dẫn tồn tại để bạn kiểm chứng, không phải bảo đảm về độ đúng (xem bài 04)." }
+  - id: q08
+    prompt: "Bạn có hai Project cho hai khách hàng khác nhau và tin rằng bối cảnh của khách này không bao giờ lẫn sang khách kia, kể cả với memory. Nhận định nào đúng hơn?"
+    options:
+      - { text: "Đúng hoàn toàn: mặc định mọi memory đều bị cô lập theo Project.", correct: false, explain: "Quá lời. Trong Project, Claude dùng memory của Project đó cùng memory tài khoản (xem bài 05)." }
+      - { text: "Hai Project không dùng memory của nhau, nhưng mặc định mỗi Project vẫn dùng cả memory tài khoản. Muốn tách hẳn, bạn tắt 'Use account memory' ở mục Memory trên trang Project (tên mục có thể khác).", correct: true, explain: "Tách hoàn toàn không phải mặc định, và bạn cần tự tắt công tắc nếu muốn (xem bài 05)." }
+      - { text: "Memory tài khoản không bao giờ vào Project, chỉ memory của Project khác mới vào.", correct: false, explain: "Ngược lại. Claude không dùng memory của Project khác, còn memory tài khoản thì mặc định vẫn được dùng (xem bài 05)." }
+      - { text: "Project không có memory riêng nên không có gì để lẫn.", correct: false, explain: "Mỗi Project có memory riêng (xem bài 05)." }
+  - id: q09
+    multi: true
+    prompt: "Bạn vừa trò chuyện về một việc riêng tư và muốn kiểm soát những gì Claude lưu lại. Chọn HAI phát biểu đúng."
+    options:
+      - { text: "Muốn một chat không dùng memory, bạn tạo chat mới, bấm '+' và tắt Memory trước khi gửi tin đầu tiên; khi chat đã bắt đầu thì cài đặt này bị khóa.", correct: true, explain: "Thời điểm là điều dễ nhầm: phải tắt trước tin nhắn đầu tiên (xem bài 05)." }
+      - { text: "Xóa cuộc trò chuyện cũng xóa luôn các mục memory sinh ra từ nó.", correct: false, explain: "Xóa chat không xóa các mục memory sinh ra từ chat đó (xem bài 05)." }
+      - { text: "Muốn gỡ một điều đã lưu, bạn vào Settings > Your Claude, bấm 'Manage' cạnh 'Your memory' để xem, sửa, xóa (tên mục có thể khác), hoặc nhờ Claude quên điều đó ngay trong chat.", correct: true, explain: "Memory lưu thành từng topic mà bạn đọc, sửa, xóa được (xem bài 05)." }
+      - { text: "'Pause memory' sẽ xóa toàn bộ memory đang có.", correct: false, explain: "Pause giữ memory sẵn có nhưng Claude ngừng dùng và ngừng tạo mục mới. Thao tác xóa vĩnh viễn toàn bộ là 'Reset memory', không hoàn tác được (xem bài 05)." }
+  - id: q10
+    prompt: "Bạn có một file CSV chi tiêu và cần một bản Excel tải về để gửi sếp. Đồng nghiệp nói: 'Phải bật code execution, vì Claude tự cộng nhẩm thì chắc chắn sai.' Bạn nên nghĩ thế nào?"
+    options:
+      - { text: "Đồng nghiệp nói đúng: không có code execution thì phép cộng của Claude luôn sai.", correct: false, explain: "Không đúng. Trong ví dụ chạy thật ở bài 06, với file 40 dòng model cộng đúng cả khi không có tool (xem bài 06)." }
+      - { text: "Code execution chỉ có ở gói trả phí, nên Free không làm được việc này.", correct: false, explain: "Code execution và tạo file có cho mọi người dùng claude.ai, kể cả gói Free (xem bài 06)." }
+      - { text: "Lý do đúng không phải 'Claude cộng sai', mà là bạn cần một file .xlsx thật để tải về, file có thể lớn (tối đa 30 MB mỗi file), và kết quả kiểm lại được vì có đoạn code đã chạy.", correct: true, explain: "Code execution có giá trị ở file thật, dữ liệu lớn hơn và khả năng kiểm lại. Bạn vẫn nên tự kiểm tay một vài số (xem bài 06)." }
+      - { text: "Bạn phải tự cài Python trên máy thì Claude mới tạo được file Excel.", correct: false, explain: "Việc chạy code và tạo file diễn ra trong môi trường của claude.ai, bạn chỉ cần bật tính năng và tải kết quả về (xem bài 06)." }
+  - id: q11
+    prompt: "Một đồng nghiệp gửi bạn một skill tùy chỉnh (file ZIP) 'rất tiện', đã được truyền tay qua nhiều người và không rõ nguồn gốc ban đầu. Bạn nên làm gì trước khi bật nó?"
+    options:
+      - { text: "Bật luôn, vì skill chỉ là vài dòng văn bản hướng dẫn nên không có rủi ro.", correct: false, explain: "Skill có thể kèm script và file khác, và có thể giấu chỉ dẫn lừa Claude làm việc ngoài ý muốn (xem bài 06)." }
+      - { text: "Bật thử, thấy lạ thì tắt, vì tắt thì mọi thứ trở lại như cũ.", correct: false, explain: "Rủi ro như prompt injection hay rò rỉ dữ liệu có thể xảy ra ngay trong lúc skill chạy, nên cần xem lại trước khi bật (xem bài 06)." }
+      - { text: "Chỉ dùng skill từ nguồn bạn tin cậy; với skill nguồn kém tin cậy, đọc các file đi kèm (hướng dẫn, script, thư viện phụ thuộc) và cảnh giác với chỉ dẫn kết nối ra mạng trước khi bật.", correct: true, explain: "Đây là khuyến cáo của Help Center: rủi ro chính là prompt injection và rò rỉ dữ liệu (xem bài 06)." }
+      - { text: "Gửi tiếp cho cả nhóm để mọi người cùng thử.", correct: false, explain: "Chia sẻ một skill chưa kiểm là lan rộng rủi ro, không phải cách kiểm tra (xem bài 06)." }
+  - id: q12
+    prompt: "Bạn dùng gói Pro, model mặc định là Opus 5.5. Một việc khó cho kết quả sơ sài và bỏ sót vài yêu cầu bạn đã nêu. Bước nào hợp với hướng dẫn hiện hành nhất?"
+    options:
+      - { text: "Chuyển ngay sang Haiku 5.5 vì nhanh và rẻ.", correct: false, explain: "Haiku dành cho việc khối lượng lớn, đơn giản. Với việc khó và kết quả bỏ sót yêu cầu, đổi sang model nhỏ hơn là đi ngược hướng (xem bài 07)." }
+      - { text: "Chuyển ngay sang Fable 5.2 cho mọi việc khó, vì đó là model mạnh nhất.", correct: false, explain: "Fable để dành cho việc Opus ở effort cao vẫn chưa đạt. Ở gói Pro, Fable tính bằng usage credits (xem bài 07)." }
+      - { text: "Chỉnh effort lên (bấm tên model cạnh nút gửi, chọn Effort; tên mục có thể khác), thử lại đúng việc đó; nếu Opus ở effort cao vẫn chưa đạt thì mới cân nhắc Fable 5.2 nếu gói cho phép.", correct: true, explain: "Thứ tự là effort trước, model sau, và mỗi lần chỉ đổi một thiết lập. Effort quá thấp có dấu hiệu là chỉ dẫn bị bỏ sót (xem bài 07)." }
+      - { text: "Mở nhiều chat mới gửi lại cùng prompt cho đến khi có bản vừa ý.", correct: false, explain: "Cách này không xử lý nguyên nhân (effort hoặc model) và tốn hạn mức (xem bài 07)." }
+  - id: q13
+    prompt: "Bạn dùng gói Free và cần phân loại hàng loạt email vào ba nhóm cố định; trong đó có vài email nhập nhằng giữa hai nhóm. Cách tiếp cận nào hợp lý nhất?"
+    options:
+      - { text: "Dùng Fable 5.2 vì mạnh nhất.", correct: false, explain: "Theo trang giá tra ngày 13/12/2026, gói Free chỉ có Sonnet và Haiku, không có Opus và Fable (xem bài 07)." }
+      - { text: "Dùng Haiku 5.5 (hoặc Sonnet 5.5), nhưng kiểm tra một mẫu kết quả, nhất là các email nhập nhằng.", correct: true, explain: "Haiku 5.5 hợp việc phân loại khối lượng lớn. Trong vài lần thử của khóa, Haiku 5.5 từng xếp lệch một email mơ hồ ở một trong ba lần, nên kiểm mẫu là cần thiết (xem bài 07 và bài 09)." }
+      - { text: "Dùng Haiku 5.5 và tin toàn bộ kết quả vì việc phân loại luôn dễ.", correct: false, explain: "Việc đơn giản vẫn có ca nhập nhằng, và kết quả có thể khác giữa các lần chạy (xem bài 07 và bài 10)." }
+      - { text: "Dùng Opus 5.5 vì đó là mặc định của mọi tài khoản.", correct: false, explain: "Opus chỉ là mặc định ở một số gói trả phí; gói Free không có Opus (xem bài 07)." }
+  - id: q14
+    prompt: "Bạn đã trò chuyện nhiều giờ trong một chat, qua nhiều lần sửa chồng chéo. Claude bắt đầu lặp lại ý cũ và quên quy ước bạn nêu từ đầu, và bạn sắp chạm giới hạn sử dụng. Cách xử lý nào hợp lý?"
+    options:
+      - { text: "Tiếp tục chat này, vì context window 1 triệu token nên Claude không thể quên gì.", correct: false, explain: "Cuộc trò chuyện dài dùng nhiều hạn mức hơn, và ở gói trả phí (có bật code execution) Claude còn tự tóm tắt phần cũ khi gần chạm giới hạn (xem bài 08)." }
+      - { text: "Bật thêm mọi connector và tải thêm file vào Project để Claude 'nhớ nhiều hơn'.", correct: false, explain: "Help Center cảnh báo các tính năng và connector đang bật tốn token; nên bỏ file Project không dùng và tắt thứ không cần (xem bài 08)." }
+      - { text: "Nhờ Claude viết một bản bàn giao ngắn (cách làm ở khóa 1, bài 06), mở chat mới và dán vào; quy ước ổn định thì đặt vào project instructions ngắn gọn.", correct: true, explain: "Mở chat mới khi đổi việc hoặc gần chạm giới hạn là gợi ý của Help Center và của khóa. Dấu hiệu cụ thể (lặp lại, quên quy ước) là đề xuất của khóa, không phải ngưỡng chính thức (xem bài 08)." }
+      - { text: "Tắt Memory, vì Memory là nguyên nhân khiến chat dài bị rối.", correct: false, explain: "Không có cơ sở. Memory lưu theo topic và không phải thủ phạm của chat dài; vấn đề nằm ở độ dài và độ phức tạp của chính cuộc trò chuyện (xem bài 08)." }
+  - id: q15
+    prompt: "Mỗi tuần bạn nhận một file số liệu ngân sách, cần tính chênh lệch so với tháng trước và xuất ra một file Excel theo cùng một mẫu gửi sếp. Cấu hình nào hợp lý nhất?"
+    options:
+      - { text: "Research với Fable 5.2, vì việc quan trọng thì dùng model mạnh nhất.", correct: false, explain: "Research tìm thông tin trên web, còn việc này dựa trên file của bạn. Fable chỉ dành cho việc Opus ở effort cao vẫn chưa đạt (xem bài 04, 07 và 09)." }
+      - { text: "Chat thường, mỗi tuần dán lại mô tả mẫu và không bật thêm tính năng nào.", correct: false, explain: "Việc lặp lại có mẫu cố định nên Project phù hợp hơn, và tính toán trên file cùng xuất Excel cần tạo file/code execution (xem bài 09)." }
+      - { text: "Project để giữ mẫu và quy tắc tính, cùng code execution và tạo file để tính trên file tải lên và xuất Excel; Sonnet 5.5 là điểm bắt đầu hợp lý (gợi ý của khóa).", correct: true, explain: "Project giữ phần lặp lại, code execution lo tính toán và file thật; đầu ra rõ ràng nên chưa cần model mạnh nhất. Bạn vẫn nên kiểm tay một vài số (xem bài 06, 07 và 09)." }
+      - { text: "Chỉ dùng Memory để Claude nhớ mẫu, vì Memory lưu mọi thứ về công việc của bạn.", correct: false, explain: "Memory dành cho thông tin chung về bạn; quy tắc và mẫu theo việc nên đặt ở Project instructions hoặc knowledge (xem bài 05 và bài 08)." }

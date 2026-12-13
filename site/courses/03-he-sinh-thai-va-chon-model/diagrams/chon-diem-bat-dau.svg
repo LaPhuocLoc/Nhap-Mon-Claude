@@ -1,0 +1,39 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t3">
+  <title id="t3">Chọn nơi bắt đầu: Chat cho việc làm một lần, Project cho việc lặp lại cùng bối cảnh, Artifact khi cần sản phẩm mở ra dùng ngay</title>
+  <g font-family="var(--font-sans, sans-serif)" fill="var(--text, #1f1d1a)">
+    <rect x="200" y="14" width="320" height="44" rx="22" fill="var(--accent, #2f6f6a)" stroke="var(--accent, #2f6f6a)"/>
+    <text x="360" y="42" font-size="17" font-weight="700" text-anchor="middle" fill="#ffffff">Việc bạn sắp giao cho Claude</text>
+    <g stroke="var(--accent, #2f6f6a)" stroke-width="2" fill="none">
+      <path d="M360 58 L360 76"/>
+      <path d="M130 76 L590 76"/>
+      <path d="M130 76 L130 96"/>
+      <path d="M360 76 L360 96"/>
+      <path d="M590 76 L590 96"/>
+    </g>
+
+    <rect x="20" y="96" width="220" height="190" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="36" y="124" font-size="14" opacity="0.8">Hỏi nhanh hoặc làm</text>
+    <text x="36" y="144" font-size="14" opacity="0.8">một lần, không dùng lại</text>
+    <text x="36" y="182" font-size="20" font-weight="700">Chat</text>
+    <text x="36" y="212" font-size="14" opacity="0.8">Mở cuộc trò chuyện</text>
+    <text x="36" y="232" font-size="14" opacity="0.8">mới và hỏi luôn</text>
+
+    <rect x="250" y="96" width="220" height="190" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="266" y="124" font-size="14" opacity="0.8">Lặp lại, cùng bối cảnh,</text>
+    <text x="266" y="144" font-size="14" opacity="0.8">cùng định dạng đầu ra</text>
+    <text x="266" y="182" font-size="20" font-weight="700">Project</text>
+    <text x="266" y="212" font-size="14" opacity="0.8">Instructions + knowledge</text>
+    <text x="266" y="232" font-size="14" opacity="0.8">thiết lập một lần</text>
+    <text x="266" y="262" font-size="14" opacity="0.8">Khi đúng từ 2 trong 3 điều trên</text>
+
+    <rect x="480" y="96" width="220" height="190" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="496" y="124" font-size="14" opacity="0.8">Cần một sản phẩm mở</text>
+    <text x="496" y="144" font-size="14" opacity="0.8">ra dùng được ngay</text>
+    <text x="496" y="182" font-size="20" font-weight="700">Artifact</text>
+    <text x="496" y="212" font-size="14" opacity="0.8">Hiện cạnh khung chat,</text>
+    <text x="496" y="232" font-size="14" opacity="0.8">chỉnh sửa tại chỗ</text>
+
+    <rect x="20" y="304" width="680" height="40" rx="10" fill="none" stroke="var(--accent, #2f6f6a)" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="360" y="329" font-size="14" text-anchor="middle">Artifact được tạo ngay trong một chat, kể cả chat nằm trong Project</text>
+  </g>
+</svg>

@@ -1,0 +1,42 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t1">
+  <title id="t1">Bốn model Claude hiện hành: Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5, với vai trò, độ trễ tương đối và gói có model đó</title>
+  <g font-family="var(--font-sans, sans-serif)" fill="var(--text, #1f1d1a)">
+    <text x="20" y="28" font-size="16" font-weight="700">Bốn model hiện hành (tra ngày 13/12/2026)</text>
+
+    <rect x="20" y="44" width="162" height="250" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="36" y="72" font-size="18" font-weight="700">Fable 5.2</text>
+    <text x="36" y="100" font-size="14">Việc hóc búa,</text>
+    <text x="36" y="118" font-size="14">suy luận sâu, dài</text>
+    <text x="36" y="154" font-size="14" opacity="0.75">Độ trễ: vừa</text>
+    <text x="36" y="190" font-size="14">Có từ gói Pro</text>
+    <text x="36" y="208" font-size="14">(Pro: usage credits)</text>
+    <text x="36" y="244" font-size="14" opacity="0.75">Không có ở Free</text>
+
+    <rect x="192" y="44" width="162" height="250" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="208" y="72" font-size="18" font-weight="700">Opus 5.5</text>
+    <text x="208" y="100" font-size="14">Việc phức tạp,</text>
+    <text x="208" y="118" font-size="14">công việc tri thức</text>
+    <text x="208" y="154" font-size="14" opacity="0.75">Độ trễ: vừa</text>
+    <text x="208" y="190" font-size="14">Có từ gói Pro</text>
+    <text x="208" y="244" font-size="14" opacity="0.75">Không có ở Free</text>
+
+    <rect x="364" y="44" width="162" height="250" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--accent, #2f6f6a)" stroke-width="2.5"/>
+    <text x="380" y="72" font-size="18" font-weight="700">Sonnet 5.5</text>
+    <text x="380" y="100" font-size="14">Cân bằng tốc độ</text>
+    <text x="380" y="118" font-size="14">và năng lực</text>
+    <text x="380" y="154" font-size="14" opacity="0.75">Độ trễ: nhanh</text>
+    <text x="380" y="190" font-size="14">Có ở mọi gói,</text>
+    <text x="380" y="208" font-size="14">kể cả Free</text>
+
+    <rect x="536" y="44" width="162" height="250" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--accent, #2f6f6a)" stroke-width="2.5"/>
+    <text x="552" y="72" font-size="18" font-weight="700">Haiku 5.5</text>
+    <text x="552" y="100" font-size="14">Việc lượng lớn,</text>
+    <text x="552" y="118" font-size="14">cần nhanh, rẻ</text>
+    <text x="552" y="154" font-size="14" opacity="0.75">Độ trễ: nhanh nhất</text>
+    <text x="552" y="190" font-size="14">Có ở mọi gói,</text>
+    <text x="552" y="208" font-size="14">kể cả Free</text>
+
+    <text x="20" y="326" font-size="14" opacity="0.85">Viền xanh: model có trên gói Free. Cả bốn có context window 1 triệu token.</text>
+    <text x="20" y="346" font-size="14" opacity="0.85">Mức "có từ gói Pro" dựa trên trang giá; xem menu trên tài khoản của bạn.</text>
+  </g>
+</svg>

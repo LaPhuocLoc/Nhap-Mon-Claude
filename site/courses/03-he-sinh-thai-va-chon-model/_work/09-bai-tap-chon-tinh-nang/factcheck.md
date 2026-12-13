@@ -1,0 +1,15 @@
+# Factcheck 09-bai-tap-chon-tinh-nang (tra 2026-12-13)
+
+| Fact | Verdict | Evidence (URL + trích ngắn) | Suggested correction |
+|---|---|---|---|
+| F1 Research: nhiều lượt tìm nối tiếp; chỉ gói trả phí; cần bật web search; "+" > Research; tiêu hạn mức nhanh hơn; Free "No" | CẦN SỬA CÁCH NÓI | https://support.claude.com/en/articles/11088861: "With research, Claude investigates your question in depth"; https://support.claude.com/en/articles/16761823: trải nghiệm mới không có công tắc web search | Nội dung ĐÚNG, nhưng "cần bật web search" chỉ đúng với giao diện cũ; thêm "(giao diện mới không có công tắc, Claude tự tìm)". Đồng bộ với bài 04 |
+| F2 Cutoff Jun 2026; "90 ngày qua" bắt đầu ~14/9/2026 | ĐÚNG | https://platform.claude.com/docs/en/models/overview: "Reliable knowledge cutoff | Jun 2026"; phép trừ 13/12/2026 trừ 90 ngày = 14/9/2026 | Không cần |
+| F3 Projects: workspaces riêng; mọi gói, Free tối đa 5; instructions; RAG gói trả phí; hướng dẫn ngắn | ĐÚNG | https://support.claude.com/en/articles/9517075: "Projects are available to all users, including those with free Claude accounts" | Không cần |
+| F4 Artifacts: định nghĩa, sửa/chia sẻ, mọi gói kể cả Free, cần "Create and edit files", "start private to you", claude.ai/artifacts | ĐÚNG | https://support.claude.com/en/articles/9487310: "anything Claude makes for you that you'd put in front of someone"; "Artifacts start private to you" | Danh sách loại nội dung (tài liệu, code, trang web, ảnh, sơ đồ, dashboard) chưa đối chiếu từng mục; chỉ dùng như ví dụ |
+| F5 Code execution + tạo file mọi gói; 30 MB mỗi file; Skill mọi gói theo Help Center | ĐÚNG | https://support.claude.com/en/articles/12111783: "30MB per file for both uploads and downloads"; https://support.claude.com/en/articles/12512176: Skills "Free, Pro, Max, Ultra, Team, and Enterprise" | Xem bài 06 F9: Help Center còn nói Free upload skill riêng được; tài liệu nhà phát triển nói Pro+ |
+| F6 Chọn model theo gói: Opus nếu có và mặc định; Sonnet nếu Free/mặc định Sonnet; Haiku cho việc đơn giản; Fable khi Opus effort cao chưa đạt; Free không Opus/Fable; Pro Fable bằng credit | ĐÚNG | https://claude.com/pricing; https://academy.claude.com/tutorials/choosing-the-right-claude-model; https://platform.claude.com/docs/en/about-claude/models/choosing-a-model | Không cần |
+| F7 Ví dụ Haiku xếp sai 1/3 lần; Sonnet/Opus 1 lần đúng | ĐÚNG | Evidence nội bộ (bài 07), cách nói đã đóng khung "Không khái quát" | Giữ nguyên |
+| F8 Ví dụ file chi tiêu: Haiku/Sonnet cộng đúng | ĐÚNG | Evidence nội bộ (bài 06), đóng khung đúng | Giữ nguyên |
+| F10 Research chạy bằng Opus 5.5 (dự phòng Opus 4.8) bất kể model chọn; Free có web search nhưng không Research | ĐÚNG | https://support.claude.com/en/articles/11088861: "runs on Claude Opus 5.5 and falls back to Claude Opus 4.8 when needed" (đã đọc trực tiếp, không phải chỉ qua bài 04); https://claude.com/pricing Free "Search the web" + "Research: No" | Có thể bỏ ghi chú "dựa trên bài 04" vì đã xác minh trực tiếp |
+
+Bỏ qua: F9 (ghi chú sửa thẻ của bản cũ, nội bộ).
