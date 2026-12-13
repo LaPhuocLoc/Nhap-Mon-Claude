@@ -3,6 +3,8 @@
 // ready, find every root by selector, read config from its child <script type="application/json">,
 // then set `data-mounted` on the root. Without JS the server-rendered markup stays readable.
 import type { Quiz, QuizQuestion } from '../../../tools/src/build/quiz.js';
+import { explainParts } from '../../../tools/src/build/quiz-format.js';
+import { fail } from './lib/dom.js';
 
 export type Graded = { correct: boolean; explanations: string[] };
 
@@ -30,6 +32,23 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: 
   if (cls) e.className = cls;
   if (text !== undefined) e.textContent = text;
   return e;
+}
+
+/**
+ * Explanation under option `k`: a copy of the build's own `<dd data-option="k">` (verdict label
+ * and explanation, inline Markdown already rendered), so the JS view says exactly what the no-JS
+ * view says. Falls back to plain text when that markup is missing.
+ */
+function explainBox(block: HTMLElement, k: number, correct: boolean, explain: string): HTMLElement {
+  const box = el('div', 'quiz-explain');
+  const dd = block.querySelector(`.quiz-answers dd[data-option="${k}"]`);
+  if (dd) {
+    box.append(...[...dd.childNodes].map((n) => n.cloneNode(true)));
+    return box;
+  }
+  const { verdict, text } = explainParts({ correct, explain });
+  box.append(el('span', `quiz-verdict ${correct ? 'is-correct' : 'is-incorrect'}`, verdict), text ? ` ${text}` : '');
+  return box;
 }
 
 export function mountQuiz(root: HTMLElement): void {
@@ -62,12 +81,11 @@ export function mountQuiz(root: HTMLElement): void {
     if (showScore) {
       const r = scoreQuiz(data, blocks.map((_, i) => picked(i)));
       score = el('div', `quiz-score ${r.passed ? 'is-passed' : 'is-failed'}`);
-      score.tabIndex = -1;
       const pct = Math.round((r.score / Math.max(r.total, 1)) * 100);
       score.textContent = `Điểm của bạn: ${r.score}/${r.total} (${pct}%). ${
         r.passed ? 'Đạt' : 'Chưa đạt — xem lại các bài liên quan'
       }`;
-      result!.append(score);
+      result!.append(score); // announced by the live region; focus stays on the question
     }
     retry = el('button', 'btn', 'Làm lại');
     retry.type = 'button';
@@ -76,7 +94,6 @@ export function mountQuiz(root: HTMLElement): void {
     bar.append(retry);
     root.append(bar);
     root.dataset.done = '';
-    score?.focus();
   };
 
   function reset(): void {
@@ -117,7 +134,9 @@ export function mountQuiz(root: HTMLElement): void {
       feedback.setAttribute('aria-live', 'polite');
       block.append(feedback);
     }
-    feedback.tabIndex = -1;
+    // Focus target once the inputs are disabled: the question itself, not its live region
+    // (focusing a live region makes screen readers read the feedback twice).
+    block.tabIndex = -1;
 
     const btn = el('button', 'btn btn-primary', 'Kiểm tra');
     btn.type = 'button';
@@ -145,15 +164,12 @@ export function mountQuiz(root: HTMLElement): void {
         label.classList.remove('is-selected');
         if (opt.correct) label.classList.add('is-correct');
         else if (sel.includes(k)) label.classList.add('is-incorrect');
-        const box = el('div', 'quiz-explain');
-        const verdict = el('span', `quiz-verdict ${opt.correct ? 'is-correct' : 'is-incorrect'}`, opt.correct ? 'Đúng' : 'Chưa đúng');
-        box.append(verdict, ' ', g.explanations[k] ?? '');
-        label.parentElement?.append(box);
+        label.parentElement?.append(explainBox(block, k, opt.correct, g.explanations[k] ?? ''));
       });
       feedback!.textContent = g.correct
         ? 'Đúng. Giải thích nằm dưới từng lựa chọn.'
         : 'Chưa đúng. Giải thích nằm dưới từng lựa chọn.';
-      feedback!.focus(); // the button and inputs just became disabled; keep focus on something readable
+      block.focus(); // the button and inputs just became disabled; keep focus inside the question
       finish();
     });
   });
@@ -161,8 +177,15 @@ export function mountQuiz(root: HTMLElement): void {
   root.setAttribute('data-mounted', '');
 }
 
-function mountAll(): void {
-  document.querySelectorAll<HTMLElement>('.quiz[data-quiz]').forEach(mountQuiz);
+/** Each quiz mounts on its own: one that throws keeps its no-JS view and the others still mount. */
+export function mountAll(): void {
+  document.querySelectorAll<HTMLElement>('.quiz[data-quiz]').forEach((root) => {
+    try {
+      mountQuiz(root);
+    } catch (err) {
+      fail('quiz', (err as Error).message);
+    }
+  });
 }
 
 if (typeof document !== 'undefined') {

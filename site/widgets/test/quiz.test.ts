@@ -1,6 +1,9 @@
 // @vitest-environment jsdom
-import { describe, expect, it } from 'vitest';
-import { gradeQuestion, mountQuiz, scoreQuiz } from '../src/quiz.js';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { parseQuiz, renderQuizBlock } from '../../../tools/src/build/quiz.js';
+import { gradeQuestion, mountAll, mountQuiz, scoreQuiz } from '../src/quiz.js';
+
+afterEach(() => vi.restoreAllMocks());
 
 type Q = Parameters<typeof gradeQuestion>[0];
 const single: Q = {
@@ -83,16 +86,62 @@ describe('mountQuiz focus and live regions', () => {
     click(qs[0]!.querySelectorAll('input')[0]!);
     click(qs[0]!.querySelector('.quiz-actions .btn')!);
     expect(fb.textContent).toContain('Đúng');
-    expect(document.activeElement).toBe(fb);
+    // focus goes to the question, never into a live region (screen readers would read it twice)
+    expect(document.activeElement).toBe(qs[0]);
+    expect(document.activeElement!.closest('[aria-live]')).toBeNull();
     click(qs[1]!.querySelectorAll('input')[0]!);
     click(qs[1]!.querySelector('.quiz-actions .btn')!);
     const score = r.querySelector('.quiz-score')!;
     expect(result.contains(score)).toBe(true);
-    expect(document.activeElement).toBe(score);
+    expect(document.activeElement).toBe(qs[1]);
+    expect(document.activeElement!.closest('[aria-live]')).toBeNull();
     click([...r.querySelectorAll('button')].find((b) => b.textContent === 'Làm lại')!);
     expect(document.activeElement).toBe(qs[0]!.querySelector('input'));
     expect(result.textContent).toBe('');
     expect(fb.textContent).toBe('');
+  });
+});
+
+describe('mountQuiz with the build markup', () => {
+  const yaml = [
+    'questions:',
+    '  - id: q1',
+    '    prompt: "Lệnh nào?"',
+    '    options:',
+    '      - { text: "`pnpm check`", correct: true, explain: "Đúng. `pnpm check` chạy hết." }',
+    '      - { text: "pnpm x?", explain: "Sai. Không có lệnh này." }',
+    '      - { text: "pnpm y", explain: "Không có lệnh này." }',
+  ].join('\n');
+
+  it('shows each option\'s explanation once, with one verdict and the rendered Markdown', () => {
+    document.body.innerHTML = renderQuizBlock(parseQuiz(yaml), 'b', 'quickcheck');
+    const r = document.querySelector<HTMLElement>('.quiz')!;
+    mountQuiz(r);
+    click(r.querySelectorAll('input')[1]!);
+    click(r.querySelector('.quiz-actions .btn')!);
+    const boxes = [...r.querySelectorAll<HTMLElement>('.quiz-explain')];
+    expect(boxes.map((b) => b.textContent)).toEqual([
+      'Đúng. pnpm check chạy hết.',
+      'Sai. Không có lệnh này.',
+      'Sai. Không có lệnh này.',
+    ]);
+    expect(boxes[0]!.querySelector('code')!.textContent).toBe('pnpm check');
+    expect(boxes[0]!.querySelector('.quiz-verdict.is-correct')).not.toBeNull();
+    expect(boxes[1]!.querySelector('.quiz-verdict.is-incorrect')).not.toBeNull();
+    for (const b of boxes) expect(b.textContent).not.toMatch(/Chưa đúng|Sai\.?\s*Sai|Đúng\.?\s*Đúng|\.\.|\?\./);
+  });
+
+  it('a quiz that throws while mounting keeps its no-JS view; the others still mount', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const good = renderQuizBlock(parseQuiz(yaml), 'g');
+    const broken = good.replace(/<script type="application\/json">[\s\S]*?<\/script>/, '<script type="application/json">{"questions": null}</script>');
+    document.body.innerHTML = broken + good.replace(/name="g-/g, 'name="h-');
+    mountAll();
+    const [a, b] = [...document.querySelectorAll<HTMLElement>('.quiz')];
+    expect(a!.hasAttribute('data-mounted')).toBe(false);
+    expect(a!.querySelector('details')!.hidden).toBe(false);
+    expect(b!.hasAttribute('data-mounted')).toBe(true);
+    expect(warn).toHaveBeenCalledTimes(1);
   });
 });
 
