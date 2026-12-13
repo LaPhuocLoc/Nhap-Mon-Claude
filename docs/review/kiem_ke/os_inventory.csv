@@ -1,0 +1,130 @@
+file,dong_xap_xi,trich_lenh,loai,ghi_chu_windows_can_them
+05_Lap_trinh_ung_dung_voi_Claude_API/lessons/01_what_is_the_claude_platform.md,27,curl https://api.anthropic.com/v1/messages \ ... $ANTHROPIC…,MAC_ONLY,"Cần biến đã export, khác .env.local ở bài 02. macOS: export ANTHROPIC_API_KEY=...; PowerShell: curl.exe, dấu ` thay \, $env:."
+05_Lap_trinh_ung_dung_voi_Claude_API/lessons/02_your_first_api_call.md,23,tạo .env.local chứa ANTHROPIC_API_KEY=...,TRUNG_LAP,Windows: Notepad dễ thêm đuôi .txt; nên tạo bằng VS Code hoặc New-Item.
+05_Lap_trinh_ung_dung_voi_Claude_API/lessons/02_your_first_api_call.md,27,npm install @anthropic-ai/sdk,TRUNG_LAP,Chưa có hướng dẫn cài Node.js. Thêm: macOS brew install node; Windows winget install OpenJS.NodeJS.
+05_Lap_trinh_ung_dung_voi_Claude_API/lessons/02_your_first_api_call.md,106,Node.js 24+ ... node --env-file=.env.local review.mts,TRUNG_LAP,Thiếu hướng dẫn cài/nâng Node 24. Windows: winget hoặc nvm-windows; macOS: brew hoặc nvm.
+05_Lap_trinh_ung_dung_voi_Claude_API/lessons/02_your_first_api_call.md,110,npx tsx src/lesson-02-first-call.ts,TRUNG_LAP,Giống nhau mọi hệ điều hành.
+05_Lap_trinh_ung_dung_voi_Claude_API/lessons/03_choosing_the_right_model.md,77,node --env-file=.env.local compare.mts,TRUNG_LAP,Giống nhau; nhắc lại yêu cầu Node 24+.
+05_Lap_trinh_ung_dung_voi_Claude_API/lessons/04_the_agent_loop_explained.md,200,Python 3.10 trở lên (không có lệnh cài),TRUNG_LAP,Thêm: macOS brew install python; Windows winget install Python.Python.3.12 (tick Add to PATH).
+05_Lap_trinh_ung_dung_voi_Claude_API/lessons/04_the_agent_loop_explained.md,203,python3 -m venv .venv && source .venv/bin/activate,DA_CO_CA_HAI,Đã có PowerShell (dòng 208). Thiếu CMD .venv\Scripts\activate.bat và lệnh Set-ExecutionPolicy RemoteSigned cho Activate.ps1.
+05_Lap_trinh_ung_dung_voi_Claude_API/lessons/04_the_agent_loop_explained.md,208,py -m venv .venv ; .venv\Scripts\Activate.ps1,DA_CO_CA_HAI,Bản Windows đã có. Bổ sung lỗi 'running scripts is disabled' và cách khắc phục.
+05_Lap_trinh_ung_dung_voi_Claude_API/lessons/04_the_agent_loop_explained.md,204,pip install anthropic python-dotenv,TRUNG_LAP,Giống nhau trong venv đã kích hoạt.
+05_Lap_trinh_ung_dung_voi_Claude_API/lessons/04_the_agent_loop_explained.md,205,python agent.py,TRUNG_LAP,Trong venv chạy được cả hai OS; ngoài venv macOS chỉ có python3.
+05_Lap_trinh_ung_dung_voi_Claude_API/lessons/04_the_agent_loop_explained.md,217,npx tsx src/lesson-04-agent-loop.ts,TRUNG_LAP,Giống nhau mọi hệ điều hành.
+05_Lap_trinh_ung_dung_voi_Claude_API/lessons/05_what_is_tool_use.md,155,$ npx tsx src/lesson-05-tool-use.ts,TRUNG_LAP,Giống nhau; dấu $ chỉ là prompt minh họa.
+05_Lap_trinh_ung_dung_voi_Claude_API/lessons/05_what_is_tool_use.md,190,npm install zod,TRUNG_LAP,Giống nhau.
+05_Lap_trinh_ung_dung_voi_Claude_API/lessons/06_what_is_thinking.md,151,python road_trip.py (trong venv bài 04),TRUNG_LAP,Giống nhau trong venv; nhắc kích hoạt lại venv ở terminal mới.
+05_Lap_trinh_ung_dung_voi_Claude_API/lessons/06_what_is_thinking.md,219,> npx tsx src/lesson-06-thinking.ts,TRUNG_LAP,Giống nhau.
+05_Lap_trinh_ung_dung_voi_Claude_API/lessons/07_built_in_tools.md,135,> npx tsx src/lesson-07-builtin-tools.ts,TRUNG_LAP,Giống nhau.
+05_Lap_trinh_ung_dung_voi_Claude_API/lessons/07_built_in_tools.md,222,> npx tsx src/lesson-07b-client-tools.ts,TRUNG_LAP,Giống nhau.
+05_Lap_trinh_ung_dung_voi_Claude_API/lessons/08_skills.md,81,tạo thư mục status-report-skill cạnh .env.local,TRUNG_LAP,Giống nhau; không có lệnh cụ thể.
+05_Lap_trinh_ung_dung_voi_Claude_API/lessons/08_skills.md,181,python status_report.py (trong venv),TRUNG_LAP,Giống nhau trong venv.
+05_Lap_trinh_ung_dung_voi_Claude_API/lessons/09_mcp.md,35,.env.local thêm LINEAR_MCP_TOKEN=...,TRUNG_LAP,Giống nhau; Windows lưu ý đuôi .txt khi tạo file.
+05_Lap_trinh_ung_dung_voi_Claude_API/lessons/09_mcp.md,118,npx tsx src/lesson-09-mcp.ts,TRUNG_LAP,Giống nhau.
+05_Lap_trinh_ung_dung_voi_Claude_API/lessons/10_context_management.md,76,"npx tsx src/lesson-10/just-in-time.ts (cũng 170, 224, 230)",TRUNG_LAP,Giống nhau.
+05_Lap_trinh_ung_dung_voi_Claude_API/lessons/12_building_your_first_managed_agent.md,193,Create /tmp/sample.txt ... (đường dẫn trong sandbox),LINUX_ONLY,"Chạy trong sandbox Linux của Anthropic, không phải máy học viên; giải thích để Windows không bối rối."
+05_Lap_trinh_ung_dung_voi_Claude_API/lessons/12_building_your_first_managed_agent.md,214,npx tsx src/lesson-12-managed-agent.ts,TRUNG_LAP,Giống nhau.
+05_Lap_trinh_ung_dung_voi_Claude_API/lessons/13_building_with_claude_code.md,46,/plugin marketplace add anthropics/skills,TRUNG_LAP,"Lệnh slash trong Claude Code, giống nhau."
+05_Lap_trinh_ung_dung_voi_Claude_API/lessons/13_building_with_claude_code.md,50,cd sample-project ; claude,TRUNG_LAP,"Giống nhau; sample-project không có sẵn, cần mô tả cách tạo."
+05_Lap_trinh_ung_dung_voi_Claude_API/lessons/13_building_with_claude_code.md,58,"ctrl+g ; shift+tab ; ctrl+e ; ctrl+b (dòng 58, 75, 76)",TRUNG_LAP,Phím Ctrl dùng cho cả macOS lẫn Windows trong terminal; không dùng Cmd.
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/01_what_is_claude_code.md,15,curl -fsSL https://claude.ai/install.sh | bash,MAC_ONLY,Chỉ macOS/Linux. Thêm Windows: irm https://claude.ai/install.ps1 | iex (kèm Git for Windows); xem bài 03.
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/01_what_is_claude_code.md,53,npx tsc --noEmit 2&1 | head -30,MAC_ONLY,Lỗi gõ 2&1 (đúng 2>&1). PowerShell không có head: dùng Select-Object -First 30.
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/01_what_is_claude_code.md,56,"Shift+Enter, Ctrl+O, Ctrl+B, Esc, ?",TRUNG_LAP,Giống nhau; Shift+Enter cần /terminal-setup; macOS có thể dùng Option+Enter.
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/01_what_is_claude_code.md,78,Shift+Tab đổi chế độ quyền,TRUNG_LAP,Giống nhau mọi hệ điều hành.
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/02_how_claude_code_works.md,29,"Ctrl + O, Ctrl + B, Esc (esc to interrupt)",TRUNG_LAP,Giống nhau.
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/02_how_claude_code_works.md,73,npm init -y ; npx tsc --noEmit,TRUNG_LAP,Giống nhau.
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/02_how_claude_code_works.md,79,"Esc, Tab, Ctrl + E trong hộp thoại duyệt lệnh",TRUNG_LAP,Giống nhau.
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/03_installing_claude_code.md,19,install.sh | bash ; brew install --cask ; irm install.ps1 |…,DA_CO_CA_HAI,"Đã có cả hai: macOS/Linux/WSL (curl, brew) và Windows (PowerShell, CMD, winget). Git for Windows đã nhắc; thêm xử lý PATH."
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/03_installing_claude_code.md,35,~/.local/bin/claude (native build macOS/Linux),MAC_ONLY,Windows: %USERPROFILE%\.local\bin\claude.exe.
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/03_installing_claude_code.md,37,terminal chưa nhận lệnh claude -> mở terminal mới,TRUNG_LAP,"Thiếu cách thêm PATH: macOS export PATH=""$HOME/.local/bin:$PATH"" trong ~/.zshrc; Windows sửa PATH người dùng."
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/03_installing_claude_code.md,43,ctrl+t bật/tắt syntax theme,TRUNG_LAP,Giống nhau.
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/03_installing_claude_code.md,54,Ctrl/Cmd + Shift + P (VS Code command palette),DA_CO_CA_HAI,Đã có cả hai.
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/03_installing_claude_code.md,60,"Cmd+Shift+I, Cmd+Shift+P, Ctrl+` , Esc (VS Code)",MAC_ONLY,Windows/Linux: thay Cmd bằng Ctrl; kiểm tra lại từng tổ hợp trong VS Code.
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/03_installing_claude_code.md,70,Cmd+Esc (macOS) mở nhanh Claude Code (JetBrains),MAC_ONLY,Windows/Linux: Ctrl+Esc.
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/03_installing_claude_code.md,71,Cmd+Option+K (macOS) / Alt+Ctrl+K (Linux/Windows),DA_CO_CA_HAI,Đã có cả hai.
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/03_installing_claude_code.md,76,"Claude Desktop cho macOS, Windows, Linux (beta)",DA_CO_CA_HAI,Đã nêu đủ nền tảng.
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/04_your_first_prompt.md,18,"Accept edits tự duyệt mkdir, mv, rm",MAC_ONLY,Windows PowerShell dùng New-Item/Move-Item/Remove-Item; nêu rõ có được tự duyệt tương tự không.
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/04_your_first_prompt.md,31,"Esc, Tab, Ctrl + E, Shift + Enter, Ctrl + O, esc to interru…",TRUNG_LAP,Giống nhau.
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/04_your_first_prompt.md,56,Ctrl + G mở kế hoạch trong VS Code,TRUNG_LAP,Giống nhau; cần VS Code và lệnh code trong PATH.
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/04_your_first_prompt.md,75,npm run dev,TRUNG_LAP,Giống nhau.
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/05_the_explore_plan_code_commit_workflow.md,36,~/.claude/plans/ ; Ctrl + G,MAC_ONLY,Windows: %USERPROFILE%\.claude\plans\.
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/06_context_management.md,76,npm start / npm run seed / npm run dev / npm run lint,TRUNG_LAP,Giống nhau (nội dung CLAUDE.md mẫu).
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/08_the_claude_md_file.md,17,~/friend-database (dự án mẫu),MAC_ONLY,Windows: C:\Users\<tên>\friend-database; hoặc dùng dự án của người học.
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/08_the_claude_md_file.md,28,npm start ; pnpm dev ; pnpm test ; pnpm lint,TRUNG_LAP,Giống nhau; pnpm cần cài (npm i -g pnpm).
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/08_the_claude_md_file.md,72,~/.CLAUDE.md (user-level),MAC_ONLY,Đường dẫn sai: đúng ~/.claude/CLAUDE.md. Windows: %USERPROFILE%\.claude\CLAUDE.md. Project-level cũng ghi .CLAUDE.md.
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/09_subagents.md,70,~/.claude/agents/,MAC_ONLY,Windows: %USERPROFILE%\.claude\agents\.
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/10_skills.md,64,~/.claude/skills (macOS/Linux) ; C:/Users/<your-user>/.clau…,DA_CO_CA_HAI,Đã có cả hai; nên ghi %USERPROFILE%\.claude\skills thay vì C:/Users/...
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/10_skills.md,70,cd .claude/skills ; ls ; cat SKILL.md,TRUNG_LAP,PowerShell chạy được nhờ alias; CMD dùng dir/type. Nên ghi rõ cd ~/.claude/skills.
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/11_mcp.md,38,claude mcp add --transport http linear-server https://...,TRUNG_LAP,Giống nhau.
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/11_mcp.md,41,claude mcp add --transport stdio ... -- python C:/Users/lew…,WINDOWS_ONLY,Ví dụ chỉ Windows và tên giảng viên. macOS: python3 /Users/<tên>/mcp-server/server.py.
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/11_mcp.md,54,~/.claude.json (scope Local/User),MAC_ONLY,Windows: %USERPROFILE%\.claude.json.
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/12_hooks.md,47,Prettier hook 'cần cài sẵn jq',MAC_ONLY,Không có lệnh cài jq. macOS: brew install jq; Windows: winget install jqlang.jq (hook còn cần bash).
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/12_hooks.md,58,file=$(jq -r '.tool_input.file_path') && npx prettier ...,MAC_ONLY,Cú pháp bash/zsh. Windows cần Git Bash/WSL hoặc viết hook bằng Node.js/PowerShell.
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/12_hooks.md,80,"""$CLAUDE_PROJECT_DIR""/.claude/hooks/auto-format.sh",MAC_ONLY,File .sh cần chmod +x (chưa nhắc). Windows: Git Bash/WSL hoặc script Node/Python.
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/12_hooks.md,114,#!/bin/bash ... COMMAND=$(jq -r '.tool_input.command'),MAC_ONLY,"Script bash cần jq, chmod +x. Windows: WSL/Git Bash hoặc bản PowerShell tương đương."
+06_Nhap_mon_lap_trinh_cung_Claude_Code/lessons/12_hooks.md,137,grep -qiE 'DROP\s+TABLE' + jq -n hookSpecificOutput,MAC_ONLY,Cú pháp bash + jq. Windows tương tự dòng 114.
+07_Claude_Code_thuc_chien/lessons/01_steering_long_sessions.md,15,Shift+Tab chuyển chế độ plan,TRUNG_LAP,Giống nhau.
+07_Claude_Code_thuc_chien/lessons/01_steering_long_sessions.md,26,Ctrl+G mở file kế hoạch trong ~/.claude/plans/,MAC_ONLY,Windows: %USERPROFILE%\.claude\plans\; phím Ctrl+G giống nhau.
+07_Claude_Code_thuc_chien/lessons/01_steering_long_sessions.md,44,Ctrl+O (mở rộng tóm tắt nén),TRUNG_LAP,Giống nhau.
+07_Claude_Code_thuc_chien/lessons/01_steering_long_sessions.md,104,.env.local trong .worktreeinclude,TRUNG_LAP,Giống nhau.
+07_Claude_Code_thuc_chien/lessons/02_a_claude_md_that_follows.md,30,~/.claude/CLAUDE.md (User),MAC_ONLY,Windows: %USERPROFILE%\.claude\CLAUDE.md.
+07_Claude_Code_thuc_chien/lessons/02_a_claude_md_that_follows.md,89,npm run typecheck ; npx vitest run ...,TRUNG_LAP,Giống nhau.
+07_Claude_Code_thuc_chien/lessons/02_a_claude_md_that_follows.md,93,"ANTHROPIC_API_KEY, .env, process.env (chỉ nhắc tên)",TRUNG_LAP,"Không có lệnh đặt biến; nếu thêm: macOS export, Windows setx/$env:."
+07_Claude_Code_thuc_chien/lessons/03_verification_skills.md,122,bash .claude/skills/svg-verify/check.sh,MAC_ONLY,Cần bash. Windows: Git Bash/WSL hoặc viết check bằng node; chmod +x không áp dụng.
+07_Claude_Code_thuc_chien/lessons/03_verification_skills.md,127,eslint src ; npm test ; node build.js,TRUNG_LAP,Giống nhau.
+07_Claude_Code_thuc_chien/lessons/04_permission_modes.md,62,claude --permission-mode dontAsk,TRUNG_LAP,Giống nhau.
+07_Claude_Code_thuc_chien/lessons/04_permission_modes.md,66,"claude --permission-mode dontAsk --allowedTools ""Read,Glob,…",TRUNG_LAP,Giống nhau; PowerShell chấp nhận dấu nháy kép.
+07_Claude_Code_thuc_chien/lessons/05_hooks.md,30,${CLAUDE_PROJECT_DIR}/.claude/hooks/redact-secrets.sh,MAC_ONLY,Phụ thuộc bash. Windows ngoài WSL không chạy được (dòng 264).
+07_Claude_Code_thuc_chien/lessons/05_hooks.md,64,"""$CLAUDE_PROJECT_DIR""/.claude/hooks/log-commands.sh",MAC_ONLY,Như trên; cần script tương đương cho Windows.
+07_Claude_Code_thuc_chien/lessons/05_hooks.md,197,chmod +x .claude/hooks/redact-secrets.sh ; #!/bin/bash ; jq,MAC_ONLY,chmod/jq/bash: Windows dùng WSL hoặc hook bằng Node/Python; Windows không có chmod.
+07_Claude_Code_thuc_chien/lessons/05_hooks.md,216,redact_guardrail.py (hook Python),TRUNG_LAP,"Python chạy cả hai OS; command ghi python3, Windows dùng python/py."
+07_Claude_Code_thuc_chien/lessons/05_hooks.md,264,"Trên Windows ngoài WSL, script bash không chạy; PowerShell …",WINDOWS_ONLY,"Chỉ cảnh báo, chưa có giải pháp: thêm hướng dẫn WSL hoặc matcher PowerShell và hook Node."
+07_Claude_Code_thuc_chien/lessons/05_hooks.md,278,git status --short (hook SessionStart),TRUNG_LAP,Giống nhau.
+07_Claude_Code_thuc_chien/lessons/06_scheduled_tasks_and_headless.md,35,/schedule daily dependency audit at 9am,TRUNG_LAP,Giống nhau (chạy trên cloud).
+07_Claude_Code_thuc_chien/lessons/06_scheduled_tasks_and_headless.md,40,Routine created ... (cron 0 9 * * *),TRUNG_LAP,Giống nhau (cloud cron).
+07_Claude_Code_thuc_chien/lessons/06_scheduled_tasks_and_headless.md,59,"git diff | claude -p ""summarize ...""",TRUNG_LAP,Chạy được ở PowerShell và macOS.
+07_Claude_Code_thuc_chien/lessons/06_scheduled_tasks_and_headless.md,70,claude -p ... \ --json-schema '{...}' | jq '.structured_out…,MAC_ONLY,"PowerShell: ` thay \, escape JSON trong dấu nháy khác; cần cài jq (winget install jqlang.jq)."
+07_Claude_Code_thuc_chien/lessons/06_scheduled_tasks_and_headless.md,93,"> /tmp/plan.json ; --resume ""$(jq -r .session_id /tmp/plan.…",MAC_ONLY,Windows không có /tmp: dùng $env:TEMP\plan.json; cú pháp $(...) khác nhau trên CMD.
+07_Claude_Code_thuc_chien/lessons/06_scheduled_tasks_and_headless.md,104,| tee /tmp/lcut-plan.json | jq -r .result,MAC_ONLY,Windows: Tee-Object; đường dẫn /tmp -> $env:TEMP.
+07_Claude_Code_thuc_chien/lessons/06_scheduled_tasks_and_headless.md,156,npm run start (tsx --env-file=.env review-file.ts),TRUNG_LAP,Giống nhau.
+07_Claude_Code_thuc_chien/lessons/07_github_actions_and_code_review.md,39,/code-review [low|medium|high|xhigh|max] [--fix],TRUNG_LAP,Giống nhau.
+07_Claude_Code_thuc_chien/lessons/07_github_actions_and_code_review.md,69,runs-on: ubuntu-latest (GitHub Actions),LINUX_ONLY,"Chạy trên máy chủ GitHub, học viên không cần đổi theo hệ điều hành."
+07_Claude_Code_thuc_chien/lessons/07_github_actions_and_code_review.md,82,anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }},TRUNG_LAP,Giống nhau (cú pháp YAML).
+07_Claude_Code_thuc_chien/lessons/07_github_actions_and_code_review.md,123,gh issue list ; gh issue create,TRUNG_LAP,"Giống nhau; cài gh: macOS brew install gh, Windows winget install GitHub.cli."
+07_Claude_Code_thuc_chien/lessons/08_trust_it_verifying_unsupervised_runs.md,19,Shift+Tab xoay vòng permission mode,TRUNG_LAP,Giống nhau.
+07_Claude_Code_thuc_chien/lessons/08_trust_it_verifying_unsupervised_runs.md,53,"python3 ""$CLAUDE_PROJECT_DIR/.claude/hooks/stop.py""",MAC_ONLY,Windows thường không có python3: dùng python hoặc py; quoting $CLAUDE_PROJECT_DIR khác trên CMD.
+07_Claude_Code_thuc_chien/lessons/09_plugins.md,32,claude plugin marketplace add ./lcut-marketplace,TRUNG_LAP,Giống nhau; PowerShell chấp nhận ./.
+07_Claude_Code_thuc_chien/lessons/09_plugins.md,107,claude --plugin-dir ./svg-splitter-review,TRUNG_LAP,Giống nhau.
+08_Ket_noi_AI_voi_he_thong_qua_MCP/lessons/01_welcome_to_the_course.md,34,Cài uv CLI: chỉ có link docs.astral.sh/uv,TRUNG_LAP,Thiếu lệnh. macOS: brew install uv; Windows: winget install astral-sh.uv hoặc irm https://astral.sh/uv/install.ps1 | iex.
+08_Ket_noi_AI_voi_he_thong_qua_MCP/lessons/04_project_setup.md,81,Python 3.10+ (không có lệnh cài),TRUNG_LAP,Thêm brew install python / winget install Python.Python.3.12.
+08_Ket_noi_AI_voi_he_thong_qua_MCP/lessons/04_project_setup.md,85,".env: ANTHROPIC_API_KEY=""""",TRUNG_LAP,Giống nhau; Windows coi chừng đuôi .txt.
+08_Ket_noi_AI_voi_he_thong_qua_MCP/lessons/04_project_setup.md,87,pip install uv ; tạo và kích hoạt venv theo README,TRUNG_LAP,README trong zip cần có cả source .venv/bin/activate và .venv\Scripts\activate; chưa kiểm tra file zip.
+08_Ket_noi_AI_voi_he_thong_qua_MCP/lessons/04_project_setup.md,89,uv run main.py / python main.py,TRUNG_LAP,Giống nhau.
+08_Ket_noi_AI_voi_he_thong_qua_MCP/lessons/06_the_server_inspector.md,20,mcp dev mcp_server.py,TRUNG_LAP,Giống nhau.
+08_Ket_noi_AI_voi_he_thong_qua_MCP/lessons/06_the_server_inspector.md,26,npx @modelcontextprotocol/inspector mcp run mcp_server.py,TRUNG_LAP,Cần Node 22.19+; Windows cài Node bằng winget/nvm-windows (chưa có hướng dẫn).
+08_Ket_noi_AI_voi_he_thong_qua_MCP/lessons/06_the_server_inspector.md,39,Stdio transport: command=/opt/homebrew/bin/uv,MAC_ONLY,Đường dẫn Homebrew Apple Silicon. Windows: %USERPROFILE%\.local\bin\uv.exe; nên giải thích log khác nhau.
+08_Ket_noi_AI_voi_he_thong_qua_MCP/lessons/08_implementing_a_client.md,77,"if sys.platform == ""win32"": WindowsProactorEventLoopPolicy",DA_CO_CA_HAI,Mã mẫu đã xử lý cả hai hệ điều hành.
+08_Ket_noi_AI_voi_he_thong_qua_MCP/lessons/08_implementing_a_client.md,92,uv run mcp_client.py ; uv run main.py (108) ; python mcp_cl…,TRUNG_LAP,Giống nhau.
+08_Ket_noi_AI_voi_he_thong_qua_MCP/lessons/09_defining_resources.md,112,uv run mcp dev mcp_server.py ; npx @modelcontextprotocol/in…,TRUNG_LAP,Giống nhau.
+08_Ket_noi_AI_voi_he_thong_qua_MCP/lessons/10_accessing_resources.md,75,"uv run main.py (cũng 08/11:55,122 và 08/12:64)",TRUNG_LAP,Giống nhau.
+09_Dong_goi_ky_nang_cho_AI_Agent/lessons/01_what_are_skills.md,45,~/.claude/skills ; Windows C:/Users/<your-user>/.claude/ski…,DA_CO_CA_HAI,Đã có cả hai; nên dùng %USERPROFILE% thay C:/Users.
+09_Dong_goi_ky_nang_cho_AI_Agent/lessons/01_what_are_skills.md,51,~/.claude/skills/ (cây thư mục),MAC_ONLY,Windows: %USERPROFILE%\.claude\skills\ (nhắc một lần là đủ).
+09_Dong_goi_ky_nang_cho_AI_Agent/lessons/02_creating_your_first_skill.md,40,mkdir -p ~/.claude/skills/pr-description,MAC_ONLY,"PowerShell: New-Item -ItemType Directory -Force ""$HOME\.claude\skills\pr-description""."
+09_Dong_goi_ky_nang_cho_AI_Agent/lessons/02_creating_your_first_skill.md,139,~/.claude/skills ; project/.claude/skills (thứ tự quét),MAC_ONLY,Windows: %USERPROFILE%\.claude\skills.
+09_Dong_goi_ky_nang_cho_AI_Agent/lessons/03_configuration_and_multi_file_skills.md,198,python .claude/skills/codebase-onboarding/scripts/check-set…,TRUNG_LAP,macOS thường chỉ có python3; Windows có thể dùng py. Ghi chú trong skill.
+09_Dong_goi_ky_nang_cho_AI_Agent/lessons/05_sharing_skills.md,77,"/etc/claude-code/.claude/skills/ (managed settings, Linux)",LINUX_ONLY,macOS: /Library/Application Support/ClaudeCode/; Windows: C:\Program Files\ClaudeCode\ (kiểm tra lại docs).
+09_Dong_goi_ky_nang_cho_AI_Agent/lessons/05_sharing_skills.md,131,"Ctrl+B, Ctrl+O, Ctrl+E",TRUNG_LAP,Giống nhau.
+09_Dong_goi_ky_nang_cho_AI_Agent/lessons/06_troubleshooting_skills.md,30,quyền thực thi file (chmod +x),MAC_ONLY,Windows không có chmod; dùng script Python/Node hoặc gọi python script.py trực tiếp.
+09_Dong_goi_ky_nang_cho_AI_Agent/lessons/06_troubleshooting_skills.md,34,claude plugin validate ~/.claude/skills,MAC_ONLY,"PowerShell: claude plugin validate ""$HOME\.claude\skills""."
+09_Dong_goi_ky_nang_cho_AI_Agent/lessons/06_troubleshooting_skills.md,42,python -m venv .venv ; source .venv/bin/activate ; pip inst…,MAC_ONLY,"macOS dùng python3; Windows: py -m venv, .venv\Scripts\Activate.ps1."
+09_Dong_goi_ky_nang_cho_AI_Agent/lessons/06_troubleshooting_skills.md,47,uv sync ; source .venv/bin/activate,MAC_ONLY,Windows: .venv\Scripts\Activate.ps1 (uv sync giống nhau).
+09_Dong_goi_ky_nang_cho_AI_Agent/lessons/06_troubleshooting_skills.md,54,skills-ref validate C:\Users\lewis\fastapi-project\.claude\…,WINDOWS_ONLY,Ví dụ chỉ Windows và tên giảng viên. macOS: skills-ref validate ~/fastapi-project/.claude/skills/...
+09_Dong_goi_ky_nang_cho_AI_Agent/lessons/06_troubleshooting_skills.md,106,Logging to: C:\Users\lewis\.claude\debug\...txt ; ~/.claude…,WINDOWS_ONLY,Log mẫu là Windows. macOS: ~/.claude/debug/<id>.txt; thêm lệnh xem log (tail -f / Get-Content -Wait).
+09_Dong_goi_ky_nang_cho_AI_Agent/lessons/06_troubleshooting_skills.md,129,Personal (~/.claude/skills) trong thứ tự ưu tiên,MAC_ONLY,Windows: %USERPROFILE%\.claude\skills.
+09_Dong_goi_ky_nang_cho_AI_Agent/lessons/06_troubleshooting_skills.md,141,rm ~/.claude/plugins/cache,SAI_OS,Khối code ghi hành vi PowerShell; macOS/Linux cần rm -rf (chỉ có trong chú thích). Chuyển rm -rf lên khối chính.
+09_Dong_goi_ky_nang_cho_AI_Agent/lessons/06_troubleshooting_skills.md,153,chmod +x ./check-setup.py ; 'Windows PowerShell là chmod +x…,SAI_OS,"PowerShell không có chmod. Xóa dòng này; Windows không cần quyền thực thi, chạy python check-setup.py."
+09_Dong_goi_ky_nang_cho_AI_Agent/lessons/06_troubleshooting_skills.md,154,forward slash / ở mọi nơi kể cả Windows,TRUNG_LAP,Giống nhau.
+10_Lo_trinh_trien_khai_thu_nghiem_AI/lessons/06_preempting_common_failure_modes.md,73,"cài Claude Code, đăng nhập, proxy công ty (Tuần 1)",TRUNG_LAP,Nên link sang bài 06/03 có cả lệnh macOS và Windows; thêm lưu ý proxy/chứng chỉ trên Windows.
+10_Lo_trinh_trien_khai_thu_nghiem_AI/lessons/07_30_day_claude_code_activation.md,29,Tất cả thành viên cài đặt Claude Code,TRUNG_LAP,Nên link sang lệnh cài macOS/Windows ở khóa 06 bài 03.
+11_Ung_dung_Claude_toan_doanh_nghiep/lessons/04_provisioning_claude.md,132,bản ghi DNS TXT _acme-challenge.subdomain...,TRUNG_LAP,Không phụ thuộc hệ điều hành (cấu hình DNS).
+11_Ung_dung_Claude_toan_doanh_nghiep/lessons/14_wrap_up_and_thank_you.md,177,Tải Desktop apps / App Store / Google Play,TRUNG_LAP,Nên nêu rõ bản macOS và Windows; không có lệnh.
