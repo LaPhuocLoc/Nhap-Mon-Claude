@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { join } from 'node:path';
 import { relPath, ROOT, SITE_DIR, OUT_DIR } from '../src/paths.js';
 
 describe('relPath', () => {
@@ -19,7 +20,7 @@ describe('relPath', () => {
 
 describe('path constants', () => {
   it('derives SITE_DIR and OUT_DIR from ROOT', () => {
-    expect(SITE_DIR).toBe(`${ROOT}/site`);
-    expect(OUT_DIR).toBe(`${ROOT}/khoa-hoc`);
+    expect(SITE_DIR).toBe(join(ROOT, 'site'));
+    expect(OUT_DIR).toBe(join(ROOT, 'khoa-hoc'));
   });
 });
