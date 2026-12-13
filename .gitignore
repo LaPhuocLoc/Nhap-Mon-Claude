@@ -3,3 +3,5 @@ node_modules/
 tools/test/.tmp/
 .khoa-hoc.dang-build-*
 tools/test/.tmp-*
+.impeccable/
+.DS_Store
