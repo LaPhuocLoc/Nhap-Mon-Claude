@@ -1,0 +1,12 @@
+title: Kiểm tra
+questions:
+  - id: q1
+    prompt: Chọn model?
+    options:
+      - text: claude-opus-5-5
+        correct: true
+        explain: Đúng.
+      - text: b
+        explain: Sai.
+      - text: c
+        explain: Sai.

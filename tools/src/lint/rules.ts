@@ -1,0 +1,271 @@
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { dirname, join, relative, resolve, sep } from 'node:path';
+import matter from 'gray-matter';
+import YAML from 'yaml';
+import { loadLesson } from '../build/course.js';
+
+export type LintIssue = { file: string; line: number; rule: string; message: string };
+
+export const BANNED = [
+  'CONFIDENTIAL',
+  'sjwc',
+  'csrfmiddlewaretoken',
+  'lewis',
+  'Meridian',
+  'Minh Việt',
+  'An Phát',
+  '#d97757',
+  '#c6613f',
+];
+const MODEL_RE = /claude-[a-z]+-[\w.-]+/g;
+const COURSE_DIR = /^\d+-[a-z0-9-]+$/;
+const LESSON_FILE = /^\d+-[a-z0-9-]+\.md$/;
+const SVG_FILE = /^[a-z0-9-]+\.svg$/;
+
+const escapeRe = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const posix = (p: string): string => p.split(sep).join('/');
+const cleanModelId = (s: string): string => s.replace(/[.-]+$/, '');
+const readText = (f: string): string => readFileSync(f, 'utf8').replace(/^﻿/, '').normalize('NFC');
+
+/** Whole-word (Unicode-aware, Vietnamese letters count as letters) matcher. */
+export function wordRegex(term: string): RegExp {
+  return new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(term.normalize('NFC'))}(?![\\p{L}\\p{N}])`, 'giu');
+}
+
+export type GlossaryEntry = { bad: string; good: string };
+
+export function parseGlossary(text: string): GlossaryEntry[] {
+  const out: GlossaryEntry[] = [];
+  for (const raw of text.split('\n')) {
+    const line = raw.trim();
+    if (!line.startsWith('|')) continue;
+    const cells = line.replace(/^\||\|$/g, '').split('|').map((c) => c.trim().replace(/^[`"“]+|[`"”]+$/g, ''));
+    if (cells.length < 2) continue;
+    const [bad, good] = cells as [string, string];
+    if (/^[-: ]+$/.test(bad) || bad.toLowerCase() === 'không dùng' || bad === '' || /^[—–-]$/.test(bad)) continue;
+    out.push({ bad, good });
+  }
+  return out;
+}
+
+export function parseModels(text: string): Set<string> {
+  return new Set((text.match(MODEL_RE) ?? []).map(cleanModelId));
+}
+
+/** Per line: true when the whole line sits inside a fenced code block (fence lines included). */
+function fencedLines(lines: string[]): boolean[] {
+  let fence: string | null = null;
+  return lines.map((l) => {
+    const m = /^ {0,3}(`{3,}|~{3,})/.exec(l);
+    if (fence) {
+      if (m && m[1]![0] === fence[0] && m[1]!.length >= fence.length && /^ {0,3}[`~]+\s*$/.test(l)) fence = null;
+      return true;
+    }
+    if (m) {
+      fence = m[1]!;
+      return true;
+    }
+    return false;
+  });
+}
+
+const blankInlineCode = (l: string): string => l.replace(/(`+)[\s\S]*?\1/g, (s) => ' '.repeat(s.length));
+
+type Ctx = { models: Set<string>; glossary: GlossaryEntry[]; glossaryRes: RegExp[] };
+
+function lintText(rel: string, text: string, ctx: Ctx, opts: { glossary: boolean; placeholder: boolean }): LintIssue[] {
+  const issues: LintIssue[] = [];
+  const lines = text.split('\n');
+  const fenced = fencedLines(lines);
+  const bannedRes = BANNED.map((b) => ({ b, re: new RegExp(escapeRe(b), 'i') }));
+  lines.forEach((line, i) => {
+    const n = i + 1;
+    for (const { b, re } of bannedRes) {
+      if (re.test(line)) issues.push({ file: rel, line: n, rule: 'banned', message: `chứa chuỗi cấm "${b}"` });
+    }
+    for (const m of line.match(MODEL_RE) ?? []) {
+      const id = cleanModelId(m);
+      if (!ctx.models.has(id)) {
+        issues.push({ file: rel, line: n, rule: 'model-id', message: `ID model "${id}" không có trong shared/models.md` });
+      }
+    }
+    if (opts.placeholder && line.includes('{{BLOCK:')) {
+      issues.push({ file: rel, line: n, rule: 'placeholder', message: 'còn sót placeholder {{BLOCK:…}}' });
+    }
+    if (opts.glossary && !fenced[i]) {
+      const prose = blankInlineCode(line);
+      ctx.glossary.forEach((g, gi) => {
+        const m = prose.match(ctx.glossaryRes[gi]!);
+        if (m) {
+          issues.push({
+            file: rel,
+            line: n,
+            rule: 'glossary',
+            message: `dùng "${m[0]}"; thuật ngữ chuẩn là "${g.good}"`,
+          });
+        }
+      });
+    }
+  });
+  return issues;
+}
+
+/** `::: widget` blocks whose first paragraph is JSON (or empty): no fallback text. */
+function lintWidgets(rel: string, lines: string[], fenced: boolean[]): LintIssue[] {
+  const issues: LintIssue[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    if (fenced[i]) continue;
+    const open = /^(:{3,})\s*widget(\s|$)/.exec(lines[i]!);
+    if (!open) continue;
+    const body: string[] = [];
+    for (let j = i + 1; j < lines.length && !/^:{3,}\s*$/.test(lines[j]!); j++) body.push(lines[j]!);
+    const first = body.find((l) => l.trim() !== '');
+    if (first === undefined || /^\s*[{[]/.test(first)) {
+      issues.push({ file: rel, line: i + 1, rule: 'widget-fallback', message: 'widget không có đoạn fallback (văn bản thay thế khi tắt JS)' });
+    }
+  }
+  return issues;
+}
+
+function lintLinks(rel: string, absFile: string, lines: string[], fenced: boolean[], courseDir: string): LintIssue[] {
+  const issues: LintIssue[] = [];
+  const exists = (target: string): boolean => {
+    if (existsSync(target)) return true;
+    return target.endsWith('.html') && existsSync(target.slice(0, -5) + '.md');
+  };
+  lines.forEach((l, i) => {
+    if (fenced[i]) return;
+    const prose = blankInlineCode(l);
+    for (const m of prose.matchAll(/!?\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g)) {
+      const href = m[1]!;
+      if (/^([a-z][a-z0-9+.-]*:|#|\/\/)/i.test(href)) continue;
+      let p = href.split('#')[0]!.split('?')[0]!;
+      if (p === '') continue;
+      try {
+        p = decodeURIComponent(p);
+      } catch {
+        /* keep raw */
+      }
+      if (!exists(resolve(dirname(absFile), p))) {
+        issues.push({ file: rel, line: i + 1, rule: 'links', message: `link trỏ tới file không tồn tại: ${href}` });
+      }
+    }
+    const fig = /^:{3,}\s*figure\s+(\S+)/.exec(l);
+    if (fig && !existsSync(resolve(courseDir, fig[1]!))) {
+      issues.push({ file: rel, line: i + 1, rule: 'links', message: `figure trỏ tới SVG không tồn tại: ${fig[1]}` });
+    }
+  });
+  return issues;
+}
+
+function lintSvgIds(rel: string, lines: string[], fenced: boolean[], courseDir: string): LintIssue[] {
+  const issues: LintIssue[] = [];
+  const seen = new Map<string, string>();
+  lines.forEach((l, i) => {
+    const fig = fenced[i] ? null : /^:{3,}\s*figure\s+(\S+)/.exec(l);
+    if (!fig) return;
+    const abs = resolve(courseDir, fig[1]!);
+    if (!existsSync(abs)) return;
+    const ids = new Set([...readText(abs).matchAll(/\sid\s*=\s*["']([^"']+)["']/g)].map((m) => m[1]!));
+    for (const id of ids) {
+      const prev = seen.get(id);
+      if (prev !== undefined) {
+        issues.push({
+          file: rel,
+          line: i + 1,
+          rule: 'svg-ids',
+          message: `id="${id}" trùng giữa ${prev} và ${fig[1]} (SVG inline dùng chung một không gian id)`,
+        });
+      } else {
+        seen.set(id, fig[1]!);
+      }
+    }
+  });
+  return issues;
+}
+
+function checkCourseFrontmatter(file: string): string | null {
+  try {
+    const { data } = matter(readText(file), { engines: { yaml: (s: string) => YAML.parse(s, { schema: 'core' }) ?? {} } });
+    for (const k of ['title', 'description']) {
+      if (typeof data[k] !== 'string' || data[k].trim() === '') return `thiếu hoặc sai frontmatter "${k}"`;
+    }
+    if (typeof data.order !== 'number') return 'thiếu hoặc sai frontmatter "order"';
+    return null;
+  } catch (err) {
+    return `frontmatter không đọc được: ${(err as Error).message}`;
+  }
+}
+
+const isDir = (p: string): boolean => existsSync(p) && statSync(p).isDirectory();
+const visible = (names: string[]): string[] => names.filter((n) => !n.startsWith('_')).sort();
+
+export function lintSite(siteDir: string): LintIssue[] {
+  const coursesDir = join(siteDir, 'courses');
+  if (!isDir(coursesDir)) return [];
+  const sharedRead = (n: string): string => (existsSync(join(siteDir, 'shared', n)) ? readText(join(siteDir, 'shared', n)) : '');
+  const glossary = parseGlossary(sharedRead('glossary.md'));
+  const ctx: Ctx = {
+    models: parseModels(sharedRead('models.md')),
+    glossary,
+    glossaryRes: glossary.map((g) => wordRegex(g.bad)),
+  };
+  const issues: LintIssue[] = [];
+  const relOf = (abs: string): string => posix(relative(siteDir, abs));
+
+  for (const cname of visible(readdirSync(coursesDir))) {
+    const cdir = join(coursesDir, cname);
+    if (!isDir(cdir)) continue;
+    const add = (abs: string, line: number, rule: string, message: string): void => {
+      issues.push({ file: relOf(abs), line, rule, message });
+    };
+    if (!COURSE_DIR.test(cname)) add(cdir, 1, 'ascii-slug', `tên thư mục khóa "${cname}" phải khớp ${COURSE_DIR}`);
+
+    const courseFile = join(cdir, 'course.md');
+    if (existsSync(courseFile)) {
+      const err = checkCourseFrontmatter(courseFile);
+      if (err) add(courseFile, 1, 'frontmatter', err);
+      issues.push(...lintText(relOf(courseFile), readText(courseFile), ctx, { glossary: false, placeholder: false }));
+    } else {
+      add(courseFile, 1, 'frontmatter', 'không có course.md');
+    }
+
+    const lessonsDir = join(cdir, 'lessons');
+    if (isDir(lessonsDir)) {
+      for (const n of visible(readdirSync(lessonsDir))) {
+        if (!n.endsWith('.md')) continue;
+        const abs = join(lessonsDir, n);
+        const rel = relOf(abs);
+        if (!LESSON_FILE.test(n)) add(abs, 1, 'ascii-slug', `tên file bài "${n}" phải khớp ${LESSON_FILE} (build sẽ bỏ qua file này)`);
+        try {
+          loadLesson(abs);
+        } catch (err) {
+          add(abs, 1, 'frontmatter', (err as Error).message.replace(abs + ': ', ''));
+        }
+        const text = readText(abs);
+        const lines = text.split('\n');
+        const fenced = fencedLines(lines);
+        issues.push(...lintText(rel, text, ctx, { glossary: true, placeholder: true }));
+        issues.push(...lintWidgets(rel, lines, fenced));
+        issues.push(...lintLinks(rel, abs, lines, fenced, cdir));
+        issues.push(...lintSvgIds(rel, lines, fenced, cdir));
+      }
+    }
+
+    const diagDir = join(cdir, 'diagrams');
+    if (isDir(diagDir)) {
+      for (const n of visible(readdirSync(diagDir))) {
+        if (!n.endsWith('.svg')) continue;
+        const abs = join(diagDir, n);
+        if (!SVG_FILE.test(n)) add(abs, 1, 'ascii-slug', `tên file SVG "${n}" phải khớp ${SVG_FILE}`);
+        issues.push(...lintText(relOf(abs), readText(abs), ctx, { glossary: false, placeholder: false }));
+      }
+    }
+
+    const quiz = join(cdir, 'quiz.yaml');
+    if (existsSync(quiz)) {
+      issues.push(...lintText(relOf(quiz), readText(quiz), ctx, { glossary: false, placeholder: false }));
+    }
+  }
+  return issues;
+}

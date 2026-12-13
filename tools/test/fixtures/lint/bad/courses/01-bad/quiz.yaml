@@ -1,0 +1,4 @@
+title: Q
+questions:
+  - id: q1
+    prompt: Dùng claude-haiku-3-5?
