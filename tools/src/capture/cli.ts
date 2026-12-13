@@ -12,6 +12,7 @@ export { redact, type RedactOptions } from './redact.js';
 
 const USAGE = `Cách dùng: pnpm capture <khóa> <tên> [--cwd <thư mục>] [--shell] [--force] [--tool <tên>] [--timeout <giây>] [--site <thư mục>] -- <lệnh…>
   Chạy lệnh, ghi stdout + stderr (đã che thông tin cá nhân) vào site/courses/<khóa>/captures/<tên>.txt.
+  Với trang hướng dẫn dùng chung, đặt <khóa> là "guides": ghi vào site/guides/captures/<tên>.txt.
   --shell    chạy qua shell (cần cho pipeline: pnpm capture k t --shell -- "ls | wc -l")
   --force    ghi đè transcript đã có
   --cwd      thư mục chạy lệnh (mặc định: thư mục hiện tại)`;
@@ -19,6 +20,8 @@ const USAGE = `Cách dùng: pnpm capture <khóa> <tên> [--cwd <thư mục>] [--
 const DEFAULT_TIMEOUT_SEC = 300;
 const COURSE_RE = /^[a-z0-9][a-z0-9-]*$/;
 const NAME_RE = /^[a-z0-9][a-z0-9-]*$/;
+/** `<khóa>` value that targets the shared guides instead of a course. */
+export const GUIDES_COURSE = 'guides';
 
 export type CaptureArgs = {
   course: string;
@@ -107,9 +110,12 @@ export async function capture(o: CaptureOptions): Promise<CaptureResult> {
   if (!NAME_RE.test(o.name)) {
     throw new Error(`tên transcript "${o.name}" không hợp lệ (chỉ a-z, 0-9, dấu gạch ngang; không dấu, không dấu cách)`);
   }
-  const courseDir = join(siteDir, 'courses', o.course);
+  // `guides` is not a course: it stands for site/guides/, whose pages keep their captures beside them.
+  const courseDir = o.course === GUIDES_COURSE ? join(siteDir, 'guides') : join(siteDir, 'courses', o.course);
   if (!existsSync(courseDir) || !statSync(courseDir).isDirectory()) {
-    throw new Error(`không có khóa "${o.course}" (${courseDir})`);
+    throw new Error(
+      o.course === GUIDES_COURSE ? `không có thư mục hướng dẫn (${courseDir})` : `không có khóa "${o.course}" (${courseDir})`,
+    );
   }
   const file = join(courseDir, 'captures', `${o.name}.txt`);
   if (existsSync(file) && !o.force) {

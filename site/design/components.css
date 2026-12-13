@@ -2,7 +2,7 @@
  * Components: bố cục trang và các khối trong bài. Phụ thuộc tokens.css, base.css.
  *
  * Hợp đồng class (build ở Task 3–5, widget ở Task 8 dùng đúng các tên này):
- *   Bố cục   .skip-link, .site-header > .site-header-inner > .site-title + .breadcrumb,
+ *   Bố cục   .skip-link, .site-header > .site-header-inner > .site-title + .breadcrumb + .site-nav (> a),
  *            .page(.page-with-sidebar) > (main.main + .sidebar), .lesson-list > li > a
  *            (> .lesson-list-title + .meta; a[aria-current="page"] là bài đang mở),
  *            .toc, .prose, .page-nav > a.page-nav-prev / a.page-nav-next
@@ -99,6 +99,20 @@
 }
 
 .breadcrumb a:hover {
+  color: var(--accent);
+}
+
+.site-nav {
+  margin-left: auto;
+  font-size: var(--fs-sm);
+}
+
+.site-nav a {
+  color: var(--muted);
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
   color: var(--accent);
 }
 
@@ -756,6 +770,21 @@ legend.quiz-prompt + * {
 }
 
 /* ---------- Danh sách khóa ở trang chủ ---------- */
+
+.start-here {
+  padding: var(--space-4) var(--space-5);
+  border: var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.start-here h2 {
+  margin-top: 0;
+}
+
+.start-here p:last-child {
+  margin-bottom: 0;
+}
 
 .course-cards {
   list-style: none;

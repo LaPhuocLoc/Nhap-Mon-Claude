@@ -149,6 +149,62 @@ describe('buildSite', () => {
   });
 });
 
+describe('setup guide links (header and home)', () => {
+  let site: string;
+  let out: string;
+  const get = (rel: string): string => readFileSync(join(out, rel), 'utf8');
+  const link = (html: string): string | undefined =>
+    /<nav class="site-nav"[^>]*><a href="([^"]+)"/.exec(html)?.[1];
+
+  beforeAll(async () => {
+    mkdirSync(TMP_ROOT, { recursive: true });
+    site = mkdtempSync(join(TMP_ROOT, 'site cài đặt-'));
+    cpSync(FIXTURE_SITE, site, { recursive: true });
+    mkdirSync(join(site, 'guides'));
+    writeFileSync(join(site, 'guides', 'cai-dat.md'), '---\ntitle: Hướng dẫn cài đặt\nminutes: 10\nverified: 2026-12-13\n---\n\nNội dung.\n');
+    out = join(site, '..', `${site.split(/[\\/]/).pop()}-out`);
+    await buildSite({ siteDir: site, outDir: out });
+  });
+
+  it('puts a "Hướng dẫn cài đặt" link in the header of every page, relative from every depth', () => {
+    expect(link(get('index.html'))).toBe('huong-dan/cai-dat.html');
+    expect(link(get('99-demo/index.html'))).toBe('../huong-dan/cai-dat.html');
+    expect(link(get('99-demo/01-a.html'))).toBe('../huong-dan/cai-dat.html');
+    expect(link(get('huong-dan/cai-dat.html'))).toBe('cai-dat.html');
+    expect(get('index.html')).toMatch(/<nav class="site-nav"[^>]*><a href="[^"]+">Hướng dẫn cài đặt<\/a><\/nav>/);
+    // the header sits inside .site-header, before the page body
+    expect(get('99-demo/01-a.html').indexOf('class="site-nav"')).toBeLessThan(get('99-demo/01-a.html').indexOf('<main'));
+  });
+
+  it('marks the link as current on the guide itself only', () => {
+    expect(get('huong-dan/cai-dat.html')).toMatch(/<a href="cai-dat\.html" aria-current="page">Hướng dẫn cài đặt<\/a>/);
+    expect(get('index.html')).not.toMatch(/site-nav[^]*?aria-current="page">Hướng dẫn/);
+  });
+
+  it('adds a "Bắt đầu" block on the home page, above the course list, linking to the guide', () => {
+    const home = get('index.html');
+    expect(home).toMatch(/<h2 id="bat-dau">Bắt đầu<\/h2>/);
+    expect(home).toMatch(/class="start-here"[^]*<a class="btn btn-primary" href="huong-dan\/cai-dat\.html">Hướng dẫn cài đặt<\/a>/);
+    expect(home.indexOf('class="start-here"')).toBeLessThan(home.indexOf('class="course-cards"'));
+    expect(get('99-demo/index.html')).not.toContain('start-here');
+  });
+
+  it('adds neither link when the site has no setup guide', () => {
+    for (const p of ['index.html', '99-demo/index.html', '99-demo/01-a.html']) {
+      expect(read(p), p).not.toContain('site-nav');
+      expect(read(p), p).not.toContain('start-here');
+    }
+  });
+
+  it('keeps the links when the site also has a quiz page', async () => {
+    const q = join(site, 'courses', '99-demo');
+    writeFileSync(join(q, 'quiz.yaml'), readFileSync(join(here, 'fixtures', 'site-quiz', 'courses', readdirSync(join(here, 'fixtures', 'site-quiz', 'courses'))[0]!, 'quiz.yaml'), 'utf8'));
+    const out2 = `${out}-quiz`;
+    await buildSite({ siteDir: site, outDir: out2 });
+    expect(readFileSync(join(out2, '99-demo', 'quiz.html'), 'utf8')).toContain('<a href="../huong-dan/cai-dat.html">Hướng dẫn cài đặt</a>');
+  });
+});
+
 describe('stale output', () => {
   it('a removed lesson disappears from the output (html and md)', async () => {
     const site = mkdtempSync(join(TMP_ROOT, 'site-'));

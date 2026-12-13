@@ -1,0 +1,2 @@
+<!-- {"cmd":"claude \u002d\u002dversion","cwd":"~","date":"2026-12-13","tool":"claude"} -->
+2.1.339 (Claude Code)

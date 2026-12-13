@@ -1,13 +1,19 @@
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { relPath } from '../paths.js';
 import { STYLESHEETS } from './assets.js';
 import type { Course, Lesson } from './course.js';
+import { GUIDES_OUT } from './links.js';
 
 export const SITE_TITLE = 'Làm chủ Claude thực chiến';
 export const FOOTER_TEXT =
   'Nội dung tham khảo từ Anthropic Academy, viết lại bằng tiếng Việt. Không phải tài liệu chính thức của Anthropic.';
 
 const QUIZ_LABEL = 'Bài kiểm tra cuối khóa';
+
+/** The shared setup guide (`site/guides/cai-dat.md`): linked from the header of every page and from the home page. */
+export const SETUP_GUIDE_SLUG = 'cai-dat';
+export const SETUP_GUIDE_LABEL = 'Hướng dẫn cài đặt';
+const SETUP_GUIDE_FILE = `${GUIDES_OUT}/${SETUP_GUIDE_SLUG}.html`;
 
 export type NavLink = { href: string; title: string };
 
@@ -26,6 +32,8 @@ export type PageOptions = {
   hasQuiz?: boolean;
   /** This page is the quiz page (current item in sidebar and breadcrumb). */
   isQuiz?: boolean;
+  /** The site has the setup guide: the header links to it. */
+  hasSetupGuide?: boolean;
 };
 
 /** `2026-12-13` → `13/12/2026`: how dates read in Vietnamese. Frontmatter stays ISO. */
@@ -81,6 +89,15 @@ function breadcrumb(o: PageOptions): string {
   return `<nav class="breadcrumb" aria-label="Đường dẫn"><ol>${crumbs.join('')}</ol></nav>`;
 }
 
+/** Header link to the setup guide, relative to this page; the guide's own page marks it as current. */
+function setupNav(o: PageOptions): string {
+  if (!o.hasSetupGuide) return '';
+  const target = join(o.outDir, SETUP_GUIDE_FILE);
+  const href = escapeHtml(relPath(o.pageFile, target));
+  const current = resolve(o.pageFile) === resolve(target) ? ' aria-current="page"' : '';
+  return `<nav class="site-nav" aria-label="Hướng dẫn chung"><a href="${href}"${current}>${SETUP_GUIDE_LABEL}</a></nav>`;
+}
+
 function toc(entries: PageOptions['toc']): string {
   if (entries.length === 0) return '';
   const items = entries
@@ -131,6 +148,7 @@ ${css}
 <div class="site-header-inner">
 <a class="site-title" href="${at('index.html')}">${SITE_TITLE}</a>
 ${breadcrumb(o)}
+${setupNav(o)}
 </div>
 </header>
 <div class="${side ? 'page page-with-sidebar' : 'page'}">

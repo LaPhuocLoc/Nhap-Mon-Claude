@@ -283,6 +283,20 @@ describe('capture', () => {
     expect(output.indexOf('ba')).toBeGreaterThan(output.indexOf('một'));
   });
 
+  it('"guides" writes into site/guides/captures, where a guide page reads them', async () => {
+    mkdirSync(join(site, 'guides'), { recursive: true });
+    const res = await run({ course: 'guides', name: 'cai-dat-mau', command: node("console.log('ok')") });
+    expect(res.file).toBe(join(site, 'guides', 'captures', 'cai-dat-mau.txt'));
+    expect(parseTranscript(readFileSync(res.file, 'utf8'), 'x').output).toBe('ok');
+  });
+
+  it('"guides" without a site/guides folder is refused with a clear message', async () => {
+    const other = mkdtempSync(join(TMP_ROOT, 'khong-guides '));
+    await expect(
+      capture({ siteDir: other, course: 'guides', name: 'x', command: node('1'), cwd: TMP_ROOT }),
+    ).rejects.toThrow(/hướng dẫn/);
+  });
+
   it('records a relative cwd and never an absolute personal path', async () => {
     const res = await run({ name: 'cwd', cwd: TMP_ROOT });
     expect(res.meta.cwd).toBe('tools/test/.tmp-capture');

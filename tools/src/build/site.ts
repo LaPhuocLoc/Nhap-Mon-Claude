@@ -9,7 +9,7 @@ import { bundleWidgets } from './bundle.js';
 import type { WidgetUse } from './components/index.js';
 import { loadCourse, parseFile, type Course } from './course.js';
 import { exportMarkdown } from './export-md.js';
-import { SITE_TITLE, escapeHtml, renderPage } from './layout.js';
+import { SETUP_GUIDE_LABEL, SETUP_GUIDE_SLUG, SITE_TITLE, escapeHtml, renderPage } from './layout.js';
 import { GUIDES_OUT, outputOf } from './links.js';
 import { createInlineRenderer, createRenderContext, renderMarkdownWithToc, type RenderContext } from './markdown.js';
 import { QUIZ_LINK_TEXT, parseQuiz, renderQuizPage } from './quiz.js';
@@ -42,7 +42,7 @@ function discoverCourses(siteDir: string): Course[] {
 
 type Guide = { slug: string; file: string; title: string; body: string; bodyLine: number };
 
-/** Shared guides: `site/guides/<slug>.md` → `huong-dan/<slug>.html` (GĐ2 adds header and home links). */
+/** Shared guides: `site/guides/<slug>.md` → `huong-dan/<slug>.html` (`cai-dat` is also linked from the header and the home page). */
 function discoverGuides(siteDir: string): Guide[] {
   const dir = join(siteDir, 'guides');
   if (!existsSync(dir)) return [];
@@ -59,8 +59,19 @@ function discoverGuides(siteDir: string): Guide[] {
     });
 }
 
-function homeBody(courses: Course[], pageFile: string, outDir: string): string {
-  if (courses.length === 0) return '<p>Chưa có khóa học nào.</p>';
+/** "Bắt đầu" block on the home page: points at the setup guide (only when the guide exists). */
+function startBlock(pageFile: string, outDir: string): string {
+  const href = relPath(pageFile, join(outDir, GUIDES_OUT, `${SETUP_GUIDE_SLUG}.html`));
+  return `<section class="start-here" aria-labelledby="bat-dau">
+<h2 id="bat-dau">Bắt đầu</h2>
+<p>Khóa 1 đến khóa 3 chỉ cần tài khoản claude.ai. Từ khóa 4, bạn cài thêm vài công cụ trên máy và dùng gói Claude Pro trở lên.</p>
+<p><a class="btn btn-primary" href="${escapeHtml(href)}">${SETUP_GUIDE_LABEL}</a></p>
+</section>`;
+}
+
+function homeBody(courses: Course[], pageFile: string, outDir: string, hasSetupGuide: boolean): string {
+  const start = hasSetupGuide ? `${startBlock(pageFile, outDir)}\n` : '';
+  if (courses.length === 0) return `${start}<p>Chưa có khóa học nào.</p>`;
   const cards = courses
     .map((c) => {
       const href = relPath(pageFile, join(outDir, c.slug, 'index.html'));
@@ -71,7 +82,7 @@ function homeBody(courses: Course[], pageFile: string, outDir: string): string {
 </li>`;
     })
     .join('\n');
-  return `<ul class="course-cards">\n${cards}\n</ul>`;
+  return `${start}<ul class="course-cards">\n${cards}\n</ul>`;
 }
 
 function courseBody(
@@ -184,6 +195,7 @@ async function buildInto(siteDir: string, outDir: string): Promise<BuildResult> 
   const courses = discoverCourses(siteDir);
   const guides = discoverGuides(siteDir);
   const widgetsDir = join(siteDir, 'widgets', 'src');
+  const hasSetupGuide = guides.some((g) => g.slug === SETUP_GUIDE_SLUG);
 
   await mkdir(outDir, { recursive: true });
   await writeFile(join(outDir, BUILD_MARKER), MARKER_TEXT, 'utf8');
@@ -219,11 +231,12 @@ async function buildInto(siteDir: string, outDir: string): Promise<BuildResult> 
     homeFile,
     renderPage({
       title: SITE_TITLE,
-      bodyHtml: homeBody(courses, homeFile, outDir),
+      bodyHtml: homeBody(courses, homeFile, outDir, hasSetupGuide),
       pageFile: homeFile,
       outDir,
       toc: [],
       widgets: [],
+      hasSetupGuide,
     }),
   );
 
@@ -261,12 +274,13 @@ async function buildInto(siteDir: string, outDir: string): Promise<BuildResult> 
         toc: [],
         widgets: [...intro.ctx.widgets],
         hasQuiz: quiz !== undefined,
+        hasSetupGuide,
       }),
     );
     if (quiz) {
       // quiz.yaml text is Markdown: its relative links are resolved from the course folder, like lesson links.
       const quizCtx = createRenderContext({ sourceFile: quizSrc, siteDir, outDir, course, pageFile: quizFile });
-      await write(quizFile, renderQuizPage(course, quiz, quizFile, outDir, await createInlineRenderer(quizCtx)));
+      await write(quizFile, renderQuizPage(course, quiz, quizFile, outDir, await createInlineRenderer(quizCtx), hasSetupGuide));
     }
 
     const diagrams = join(course.dir, 'diagrams');
@@ -304,6 +318,7 @@ async function buildInto(siteDir: string, outDir: string): Promise<BuildResult> 
                 ? { href: relPath(pageFile, quizFile), title: QUIZ_LINK_TEXT }
                 : undefined,
           hasQuiz: quiz !== undefined,
+          hasSetupGuide,
           toc,
           widgets: [...ctx.widgets],
         }),
@@ -320,7 +335,10 @@ async function buildInto(siteDir: string, outDir: string): Promise<BuildResult> 
       mdFile: join(outDir, GUIDES_OUT, 'md', `${guide.slug}.md`),
     });
     await writeMd(guide.title, guide.body, ctx);
-    await write(pageFile, renderPage({ title: guide.title, bodyHtml: html, pageFile, outDir, toc, widgets: [...ctx.widgets] }));
+    await write(
+      pageFile,
+      renderPage({ title: guide.title, bodyHtml: html, pageFile, outDir, toc, widgets: [...ctx.widgets], hasSetupGuide }),
+    );
   }
 
   return { pages, warnings };

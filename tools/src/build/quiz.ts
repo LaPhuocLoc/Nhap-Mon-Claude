@@ -197,6 +197,7 @@ export function renderQuizPage(
   pageFile: string,
   outDir: string,
   inline: InlineRenderer = plainInline,
+  hasSetupGuide = false,
 ): string {
   const last = course.lessons[course.lessons.length - 1];
   return renderPage({
@@ -211,5 +212,6 @@ export function renderQuizPage(
       : undefined,
     toc: [],
     widgets: ['quiz'],
+    hasSetupGuide,
   });
 }

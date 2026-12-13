@@ -1,0 +1,2 @@
+<!-- {"cmd":"git \u002d\u002dversion","cwd":"~","date":"2026-12-13","tool":"git"} -->
+git version 2.54.0 (Apple Git-157)
