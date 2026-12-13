@@ -66,7 +66,7 @@ Output thật, lần chạy 1 (nguyên văn):
 Nên nhờ luật sư rà soát trước khi ra mắt, vì văn bản hướng dẫn đang thay đổi nhanh.
 ```
 
-Lần chạy 2 nêu cùng các văn bản chính (Luật 91/2025/QH15, Nghị định 356/2025/NĐ-CP thay Nghị định 13/2023/NĐ-CP, Luật An ninh mạng 116/2025/QH15) và cùng các con số 72 giờ, 60 ngày; lần 2 còn nêu thêm Luật Dữ liệu số 60/2024/QH15 và các luật khác. Toàn văn lần 2 có trong facts.
+Lần chạy 2 nêu cùng các văn bản chính (Luật 91/2025/QH15, Nghị định 356/2025/NĐ-CP thay Nghị định 13/2023/NĐ-CP, Luật An ninh mạng 116/2025/QH15) và cùng các con số 72 giờ, 60 ngày; lần 2 còn nêu thêm Luật Dữ liệu số 60/2024/QH15 và các luật khác.
 <!-- /BLOCK -->
 <!-- BLOCK:callout-doi-chieu -->
 ::: callout verify Đối chiếu câu trả lời của Claude với điều khoản

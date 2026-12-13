@@ -62,7 +62,7 @@ Hãy nhận xét thẳng: chữ D nào mình làm yếu nhất, bằng chứng n
 - id: q1
   prompt: "Bạn nhờ Claude viết phần cảnh báo ngân sách và nhận về một đoạn mô tả nhìn rất chỉn chu. Bạn sao chép dùng luôn mà chưa kiểm lại. Theo 4D, bạn đã bỏ qua chữ D nào?"
   options:
-    - { text: "Discernment (thẩm định): bạn chưa đánh giá kết quả và cách Claude làm ra nó trước khi dùng.", correct: true, explain: "Đây cũng là bước ít xuất hiện nhất trong dữ liệu của Anthropic: kiểm chứng sự kiện quan trọng chỉ có ở 8,7% cuộc trò chuyện được phân tích." }
+    - { text: "Discernment (thẩm định): bạn chưa đánh giá kết quả và cách Claude làm ra nó trước khi dùng.", correct: true, explain: "Việc kiểm chứng cũng hiếm trong dữ liệu của Anthropic: kiểm chứng sự kiện quan trọng chỉ có ở 8,7% cuộc trò chuyện được phân tích." }
     - { text: "Description (mô tả): vì Claude luôn cần prompt dài hơn.", correct: false, explain: "Vấn đề ở đây không phải độ dài prompt mà là việc dùng kết quả mà chưa đánh giá." }
     - { text: "Delegation (giao việc): vì không nên nhờ AI viết mô tả.", correct: false, explain: "Nhờ AI nháp là việc giao được; vấn đề là bạn không kiểm lại phần nó viết." }
 - id: q2

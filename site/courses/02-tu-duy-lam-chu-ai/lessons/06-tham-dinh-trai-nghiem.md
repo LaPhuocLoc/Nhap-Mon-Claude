@@ -6,7 +6,7 @@ verified: 2026-12-13
 
 ## Học xong bài này bạn làm được gì
 
-Khi bạn nhờ Claude tạo một màn hình hay một công cụ nhỏ, giao diện mở lên thường nhìn khá gọn ngay từ lần đầu. Nhưng "nhìn gọn" chưa chắc đã dễ dùng. Học xong bài này, bạn sẽ biết cách tự dùng thử một giao diện do AI viết, chỉ ra đúng chỗ gây vướng bằng những chi tiết cụ thể (thay vì nói chung chung là "nhìn hơi rối"), rồi chuyển nhận xét đó thành yêu cầu để Claude sửa lại được.
+Khi bạn nhờ Claude tạo một màn hình hay một công cụ nhỏ, giao diện mở lên có thể nhìn khá gọn ngay từ lần đầu. Nhưng "nhìn gọn" chưa chắc đã dễ dùng. Học xong bài này, bạn sẽ biết cách tự dùng thử một giao diện do AI viết, chỉ ra đúng chỗ gây vướng bằng những chi tiết cụ thể (thay vì nói chung chung là "nhìn hơi rối"), rồi chuyển nhận xét đó thành yêu cầu để Claude sửa lại được.
 
 Để việc kiểm tra không bị cảm tính, bài học dùng khung bốn nguyên tắc gồm: **rõ ràng**, **thứ bậc thông tin**, **tiếp cận** và **phản hồi**. Đây là khung sư phạm riêng của khóa học để bạn dễ nhớ và áp dụng từng bước, không phải một chuẩn ngành bắt buộc.
 
@@ -45,7 +45,7 @@ Dưới đây là những gì hiện ra từ 4 màn hình chạy thật và các
 **1. Rõ ràng — màn hình danh sách chi tiêu**
 - **Chỗ làm tốt:** định dạng tiền tệ đúng kiểu Việt Nam (`vi-VN`, kèm ký hiệu `₫`). Ở 2 trong 3 lần chạy, Claude tự thêm dòng báo danh sách rỗng (*"Chưa có khoản chi nào"*), còn 1 lần bỏ sót.
 - **Chỗ vướng:** ở cả **3/3 lần**, bấm nút **Xóa** là xóa thẳng, không hề hỏi xác nhận lại. Ở 1/3 lần, việc thêm khoản mới bật liên tiếp 2 hộp thoại `prompt()` thay vì có form rõ ràng. Đặc biệt, khi thử nhập `"1.500.000"` theo thói quen gõ dấu chấm ngăn hàng nghìn của người Việt, hàm `parseInt("1.500.000", 10)` chạy trên Node v22 trả về kết quả bằng **`1`** vì gặp dấu chấm là dừng đọc.
-- **Một bước sửa:** chỉ ra đúng ba điểm này. Claude bổ sung hộp thoại xác nhận trước khi xóa, hiển thị câu nhắc khi danh sách rỗng, và lọc bỏ dấu chấm, dấu phẩy, khoảng trắng cùng ký hiệu tiền trước khi đổi thành số để `"1.500.000"` đọc đúng thành `1500000`.
+- **Một bước sửa:** chỉ ra đúng ba điểm này. Claude bổ sung hộp thoại xác nhận trước khi xóa, hiển thị câu nhắc khi danh sách rỗng, và lọc bỏ dấu chấm, dấu phẩy, khoảng trắng cùng ký hiệu tiền trước khi đổi thành số; theo bản sửa thì `"1.500.000"` sẽ đọc thành `1500000` (mình mới đọc lại đoạn sửa, chưa dựng lại trang để bấm thử).
 
 **2. Thứ bậc thông tin — màn hình tổng quan tháng**
 - **Chỗ làm tốt:** bố cục chia thẻ gọn gàng, hiển thị tiền `vi-VN` chính xác.
@@ -53,15 +53,15 @@ Dưới đây là những gì hiện ra từ 4 màn hình chạy thật và các
 - **Một bước sửa:** yêu cầu đưa ô "Còn lại" lên trước với cỡ chữ `36px` có viền nổi bật và thu nhỏ "Đã chi" xuống `16px`; tăng độ đậm màu chữ phụ lên `#4b5563` (`7.56:1` trên nền trắng, `6.86:1` trên nền xám nhạt `#f2f4f8`), đổi xanh lá sang `#15803d` (`5.02:1`) và đỏ sang `#b91c1c` (`6.47:1`); đồng thời thêm ký hiệu `✓` và `−` đi kèm chữ để người dùng không phải dựa mỗi vào màu sắc để phân biệt.
 
 **3. Tiếp cận — form thêm khoản chi (với lời dặn “Làm cho đẹp”)**
-- **Chỗ vướng:** khi dùng `grep` quét cả **3/3 lần**, bản nào cũng có đủ 4 thẻ `<label>` hiện trên màn hình, nhưng số thẻ có thuộc tính `for=` gắn với ô nhập là **0/3**, và số thuộc tính `aria-` hay `role=` cũng là **0/3**. Nghĩa là mắt thường nhìn thấy chữ nhãn, nhưng trình đọc màn hình không biết nhãn đó thuộc về ô nào, và bấm vào chữ nhãn cũng không đưa con trỏ vào ô nhập. Màu thông báo thành công cũng khá nhạt (`#16a34a` đạt `3.30:1` ở hai lần và `#27ae60` đạt `2.87:1` ở một lần), còn chữ trắng trên nền nút `#6366f1` ở lần đầu đạt `4.47:1`. Thêm nữa, ở lần chạy đầu, nếu nhập số tiền bằng `0`, đoạn mã kiểm tra im lặng bỏ qua mà không báo lỗi gì cho người dùng biết.
+- **Chỗ vướng:** khi dùng `grep` quét cả **3/3 lần**, bản nào cũng có đủ 4 thẻ `<label>` hiện trên màn hình, nhưng số thẻ có thuộc tính `for=` gắn với ô nhập là **0/3**, và số thuộc tính `aria-` hay `role=` cũng là **0/3**. Nghĩa là mắt thường nhìn thấy chữ nhãn, nhưng trình đọc màn hình không biết nhãn đó thuộc về ô nào, và bấm vào chữ nhãn cũng không đưa con trỏ vào ô nhập. Màu thông báo thành công cũng khá nhạt (`#16a34a` đạt `3.30:1` ở hai lần và `#27ae60` đạt `2.87:1` ở một lần), còn chữ trắng trên nền nút `#6366f1` ở lần đầu chỉ đạt `4.47:1`, thiếu một chút so với mức `4.5:1` của chữ thường. Thêm nữa, ở lần chạy đầu, nếu nhập số tiền bằng `0`, đoạn mã kiểm tra im lặng bỏ qua mà không báo lỗi gì cho người dùng biết.
 - **Một bước sửa:** yêu cầu gắn `for=` khớp với `id` cho cả 4 nhãn, thêm `role="alert"` cho thông báo lỗi (báo rõ khi số tiền bằng `0` và đưa con trỏ quay lại ô nhập), thêm `role="status"` và `aria-live="polite"` cho thông báo thành công, đồng thời kéo màu chữ thông báo sang `#15803d` (`5.02:1`) và màu lỗi sang `#be123c` (`6.29:1` trên nền trắng).
 
 **4. Phản hồi — màn hình tải danh sách chi tiêu**
 - **Chỗ làm tốt:** ở cả **3/3 lần**, dù đề bài không hề nhắc, Claude vẫn tự viết đủ ba trạng thái cơ bản: *"Đang tải..."*, *"Chưa có khoản chi nào"* (hoặc câu tương đương), và khối `try/catch` để bắt lỗi.
-- **Chỗ vướng:** ở cả **3/3 lần**, ô tổng chi tiêu được điền sẵn **`0 ₫`** ngay từ đầu và không đổi khi danh sách rỗng hoặc tải lỗi — người dùng rất dễ hiểu nhầm là mình chưa tiêu đồng nào trong khi thực ra mạng đang lỗi. Khi có sự cố, giao diện chỉ nối thẳng `"Không tải được dữ liệu: " + err.message` (khi thử bằng Node v22 gọi tới cổng đóng, `err.message` trả ra đúng chuỗi kỹ thuật tiếng Anh `"fetch failed"`), hoàn toàn không có nút **Thử lại** (**0/3**), và không có `aria-live` hay `role="status"`/`role="alert"`.
+- **Chỗ vướng:** ở cả **3/3 lần**, ô tổng chi tiêu được điền sẵn **`0 ₫`** ngay từ đầu và không đổi khi danh sách rỗng hoặc tải lỗi — người dùng rất dễ hiểu nhầm là mình chưa tiêu đồng nào trong khi thực ra mạng đang lỗi. Khi có sự cố, giao diện chỉ nối thẳng `"Không tải được dữ liệu: " + err.message` (khi thử bằng Node v22 gọi tới cổng đóng, `err.message` trả ra đúng chuỗi kỹ thuật tiếng Anh `"fetch failed"`; mình chưa đo trên trình duyệt), hoàn toàn không có nút **Thử lại** (**0/3**), và không có `aria-live` hay `role="status"`/`role="alert"`.
 - **Một bước sửa:** hiển thị dấu `"—"` trên nền xám ở ô tổng khi đang tải, rỗng hoặc lỗi, chỉ hiện số tiền thật khi tải xong dữ liệu; giữ lỗi kỹ thuật lại cho phần ghi log kỹ thuật và hiện câu báo tiếng Việt dễ hiểu kèm nút **Thử lại** tự nhận tiêu điểm; bổ sung `role="status"`, `aria-live="polite"` và `aria-busy` để trình đọc màn hình theo dõi được trạng thái.
 
-Nhìn lại cả bốn màn hình một cách chọn lọc: Claude tự làm tốt nhiều phần nền tảng như định dạng tiền `vi-VN` hay tạo sẵn ba trạng thái tải/rỗng/lỗi. Nhưng những lỗi ảnh hưởng trực tiếp tới người dùng thật lại lặp lại ở cả **3/3 lần**: nút Xóa không hỏi lại, hai số chính cùng cỡ chữ, nhãn không gắn vào ô nhập, và ô tổng hiện `"0 ₫"` khi đang lỗi.
+Nhìn lại cả bốn màn hình một cách chọn lọc: Claude tự làm tốt một số phần nền tảng như định dạng tiền `vi-VN` hay tạo sẵn ba trạng thái tải/rỗng/lỗi. Nhưng những lỗi ảnh hưởng trực tiếp tới người dùng thật lại lặp lại ở cả **3/3 lần**: nút Xóa không hỏi lại, hai số chính cùng cỡ chữ, nhãn không gắn vào ô nhập, và ô tổng hiện `"0 ₫"` khi đang lỗi.
 
 Để có thước đo rõ ràng khi kiểm tra phần tiếp cận, bạn nên biết ngưỡng của **WCAG 2.1 mức AA** — đây là chuẩn quốc tế về khả năng tiếp cận (không phải luật Việt Nam, và bài học này không nói tới nghĩa vụ pháp lý nào):
 
@@ -187,7 +187,7 @@ Code chạy đúng và màu sắc đạt chuẩn vẫn chưa đủ nếu câu ch
 - Trạng thái rỗng **"Không có dữ liệu"** nghe khô và giống lỗi hệ thống hơn là báo chưa có khoản chi nào.
 - Nhãn **"Nhập số lượng tiền"** dùng sai loại từ, vì "số lượng" dùng để đếm đồ vật chứ không dùng cho tiền.
 
-Khi mình đưa 6 câu chữ tự soạn trên cho Claude và nhờ đọc lại như một người dùng Việt Nam bình thường, trong cả 2 lần chạy thử, Claude đều bắt đúng các lỗi này: đề nghị sửa **"Nộp"** thành **"Lưu"**, sửa **"số lượng tiền"** thành **"số tiền"**, và không dùng **"Hủy"** cho nút xóa mà đổi thành **"Xóa"**. Tuy vậy, đây chỉ là kết quả quan sát qua 2 lần chạy thử; bạn không nên mặc định lúc nào model cũng tự sửa hết mọi lỗi diễn đạt.
+Khi mình đưa 6 câu chữ tự soạn trên cho Claude và nhờ đọc lại như một người dùng Việt Nam bình thường, trong cả 2 lần chạy thử, Claude đều bắt được các lỗi này và đề xuất bản sửa (hai output nằm bên dưới). Tuy vậy, đây chỉ là kết quả quan sát qua 2 lần chạy thử; bạn không nên mặc định lúc nào model cũng tự sửa hết mọi lỗi diễn đạt.
 
 Giới hạn lớn nhất của AI là model không biết người dùng thật của bạn là ai, quen cách xưng hô nào và hiểu những từ gì trong bối cảnh của họ. Vì thế, bước kiểm tra cuối cùng vẫn là bạn tự đọc to từng câu chữ trên màn hình bằng giọng của chính người sẽ dùng nó.
 
@@ -245,15 +245,7 @@ Output thật, lần chạy 2:
 
 Bây giờ tới lượt bạn tự đóng vai người thẩm định. Bạn hãy mở Claude và nhờ viết một màn hình gồm form thêm khoản chi kèm danh sách chi tiêu trong một file HTML duy nhất. Sau đó, bạn lưu đoạn code đó thành một file `.html` trên máy và nháy đúp để mở thẳng bằng trình duyệt.
 
-Trên trang vừa mở, bạn làm thử đúng năm việc sau:
-
-1. **Nhấn phím Tab liên tục:** kiểm tra xem khung chọn có đi lần lượt qua từng ô nhập và nút bấm không, hay bị kẹt và biến mất không rõ đang đứng ở đâu.
-2. **Bấm chuột vào chữ nhãn** (ví dụ chữ "Số tiền"): xem con trỏ nhập liệu có tự nhảy vào đúng ô bên dưới không. Nếu không nhảy vào, nhãn chưa được gắn bằng mã với ô nhập.
-3. **Phóng to trình duyệt lên 200%:** xem chữ có bị cắt mất, đè lên nhau hay nút bấm có bị đẩy ra khỏi màn hình không.
-4. **Xóa hết để danh sách rỗng:** xem giao diện có hiện câu báo rỗng rõ ràng và nút xóa có hỏi xác nhận trước khi xóa không.
-5. **Nhập sai kiểu dữ liệu**, ví dụ gõ `"1,5"` hoặc `"50k"` vào ô số tiền: xem giao diện có im lặng bỏ qua, hiểu nhầm số tiền hay hiện thông báo hướng dẫn rõ ràng bằng tiếng Việt không.
-
-Làm xong năm việc, bạn quay lại cuộc trò chuyện với Claude, kể đúng những gì bạn vừa quan sát được (không nói chung chung), và dặn Claude **chỉ trả về các đoạn cần thay đổi** để bạn dễ theo dõi và cập nhật.
+Prompt nhờ Claude viết trang và năm việc kiểm bạn làm trên trang đó nằm ngay bên dưới. Ở việc thứ hai, nếu con trỏ không nhảy vào ô khi bạn bấm chữ nhãn, nghĩa là nhãn chưa được gắn bằng mã với ô nhập, đúng loại lỗi bạn đã gặp ở màn hình 3 phía trên (trang của bạn có mắc lại hay không thì phải tự thử mới biết).
 
 ```text
 Viết cho mình một file HTML (có CSS và JS gọn, dưới 70 dòng) cho form thêm khoản chi của app chi tiêu cá nhân bằng VND, kèm danh sách khoản chi bên dưới. Chỉ trả code.

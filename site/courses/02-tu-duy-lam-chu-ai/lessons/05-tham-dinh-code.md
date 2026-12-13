@@ -18,7 +18,7 @@ Code do AI viết thường chạy rất mượt với vài ví dụ mẫu đẹ
 
 Đây chính là lý do phần thẩm định không thể giao khoán cho model. Máy có thể sinh code rất nhanh, nhưng chỉ bạn mới biết sản phẩm của mình dùng trong hoàn cảnh nào và người dùng thật sẽ làm gì với nó.
 
-Nhiều người mới hay lo AI sẽ làm sai phép tính làm tròn tiền VND. Nhưng khi mình thử yêu cầu Claude viết hàm chia hóa đơn bằng VND, ở cả ba lần chạy độc lập, model đều xử lý rất chuẩn: chia phần dư từng đồng cho những người đầu tiên để tổng không lệch một xu nào. Lỗi lại nằm ở chỗ khác hẳn. Vì vậy, bài này không dạy bạn học thuộc một danh sách lỗi có sẵn, mà dạy bạn cách tự tay tìm ra lỗi.
+Nhiều người mới hay lo AI sẽ làm sai phép tính làm tròn tiền VND. Nhưng khi mình thử yêu cầu Claude viết hàm chia hóa đơn bằng VND, ở cả ba lần chạy độc lập, model đều xử lý rất chuẩn: chia phần dư từng đồng cho những người đầu tiên để tổng không lệch một đồng nào. Lỗi lại nằm ở chỗ khác hẳn. Vì vậy, bài này không dạy bạn học thuộc một danh sách lỗi có sẵn, mà dạy bạn cách tự tay tìm ra lỗi.
 
 ::: figure diagrams/nam-lang-kinh.svg
 Năm lăng kính thẩm định kết quả AI: tính đúng, chịu được đời thực, đúng bài toán, trải nghiệm người dùng và trách nhiệm. Hai lăng kính đầu kiểm được phần lớn bằng cách chạy; càng sang phải càng cần phán đoán của bạn.
@@ -28,10 +28,10 @@ Năm lăng kính thẩm định kết quả AI: tính đúng, chịu được đ
 
 Bạn không cần biết lập trình sâu mới kiểm được code AI viết. Chỉ cần nắm năm thao tác sau:
 
-- **Chạy thật, đừng chỉ đọc bằng mắt:** Một đoạn code nhìn có vẻ xuôi tai vẫn có thể sai ngầm. Nếu không phải lập trình viên, bạn có thể chạy code trực tiếp ngay trong sandbox của **claude.ai** (tính năng thực thi code và tạo file, bật mặc định cho các gói Free, Pro, Max, Ultra; chủ yếu chạy Python), hoặc mở **Console của trình duyệt** để thử nhanh các đoạn JavaScript ngắn.
+- **Chạy thật, đừng chỉ đọc bằng mắt:** Một đoạn code nhìn có vẻ xuôi tai vẫn có thể sai ngầm. Nếu không phải lập trình viên, bạn có thể chạy code trực tiếp ngay trong sandbox của **claude.ai** (tính năng thực thi code và tạo file, bật mặc định cho các gói Free, Pro, Max, Ultra; chạy được Python hoặc JavaScript), hoặc mở **Console của trình duyệt** để thử nhanh các đoạn JavaScript ngắn.
 - **Thử các giá trị rìa:** Thay vì nhập những con số đẹp, hãy cố tình thử số `0`, số âm, ô bỏ trống, số lẻ thập phân, số rất lớn, chữ có dấu tiếng Việt, hoặc nhớ đặc thù của tiền VND là không có đồng lẻ.
 - **Nhờ Claude chỉ trả phần thay đổi khi sửa:** Thay vì bắt AI viết lại toàn bộ file dài khiến bạn hoa mắt, hãy dặn nó chỉ xuất phần thay đổi (dạng "diff" nhỏ) hoặc phần hàm vừa sửa để bạn dễ đối chiếu.
-- **Hỏi "hàm này đang ngầm giả định gì?":** Khi chưa biết nên thử ca nào, hãy hỏi thẳng Claude xem đoạn code nó vừa viết đang ngầm mặc định điều gì về dữ liệu và môi trường chạy. Nó thường tự bóc trần được rất nhiều điểm mù.
+- **Hỏi "hàm này đang ngầm giả định gì?":** Khi chưa biết nên thử ca nào, hãy hỏi thẳng Claude xem đoạn code nó vừa viết đang ngầm mặc định điều gì về dữ liệu và môi trường chạy. Câu trả lời không thay được việc tự thử, nhưng giúp bạn chọn ca nào đáng thử trước.
 - **Nhờ viết test rồi bắt chạy test thật:** Bạn có thể nhờ AI viết sẵn các ca kiểm tra, nhưng phải chắc chắn rằng các ca đó đã được chạy thật (ví dụ yêu cầu Claude tự chạy ngay trong sandbox của claude.ai), đừng chỉ nhìn đoạn test trên màn hình rồi tin ngay. Ngay cả khi sửa code, AI đôi khi vẫn nói thẳng là *"Mình chưa chạy thử đoạn code này."*
 
 Khi phát hiện lỗi và muốn nhờ AI sửa, đừng chỉ nhắn chung chung kiểu *"code bị lỗi rồi, sửa đi"*. Hãy kể lại đúng hiện tượng bạn vừa thấy: bạn đã đưa vào ca nào, và kết quả trả ra là gì. Càng nói cụ thể, bản sửa càng trúng đích.
@@ -92,7 +92,7 @@ Thay vì dừng lại ở đó, mình thử hai bài kiểm tra: ném vào dữ 
 - **Cộng luôn cả tiền lương vào chi tiêu:** Khi mình đưa dữ liệu tháng 3 gồm `+200000`, `-45000`, và một khoản dương lớn `+15000000` (giống một khoản thu nhập), cả ba lần chạy của Claude đều cộng gộp tất cả thành `{"2026-03": 15155000}`. Hàm không hề phân biệt đâu là khoản thu, đâu là khoản chi.
 - **Nhảy tháng khi đổi múi giờ:** Vì hàm dùng `getFullYear()` và `getMonth()` theo giờ của máy đang chạy, cùng một bộ dữ liệu có giao dịch lúc `23:30` ngày `31/1` (`+07:00`, `150000`) và `00:30` ngày `1/2` (`+07:00`, `70000`) sẽ cho hai đáp án khác nhau: ở múi giờ `Asia/Ho_Chi_Minh` tháng 1 là `150000`, nhưng khi chạy trên máy chủ đặt ở `UTC`, giao dịch `00:30` ngày `1/2` bị lùi thành `17:30` ngày `31/1` khiến tháng 1 nhảy lên `220000`. Tương tự, chuỗi ngày không có giờ như `"2026-12-01"` cho ra tháng `12` ở Việt Nam, nhưng ở múi giờ `America/New_York` lại bị lùi thành tháng `11`.
 
-Khi mình hỏi câu *"Hàm này đang ngầm đặt ra những giả định gì về dữ liệu và môi trường chạy?"*, Claude tự liệt kê trúng phóc: hàm đang mặc định mọi giao dịch đều là chi tiêu (tiền thu mang dấu dương cũng cộng vào), `amount` phải là kiểu số (nếu lỡ là chuỗi `"50000"` sẽ bị nối chuỗi), máy người dùng và server phải ở cùng một múi giờ, và ngày tháng sai chuẩn sẽ đẻ ra nhãn `"NaN-NaN"`.
+Khi mình hỏi câu *"Hàm này đang ngầm đặt ra những giả định gì về dữ liệu và môi trường chạy?"*, ở lần chạy này Claude tự liệt kê ra các điểm sau: hàm đang mặc định mọi giao dịch đều là chi tiêu (tiền thu mang dấu dương cũng cộng vào), `amount` phải là kiểu số (nếu lỡ là chuỗi `"50000"` sẽ bị nối chuỗi), máy người dùng và server phải ở cùng một múi giờ, và ngày tháng sai chuẩn sẽ đẻ ra nhãn `"NaN-NaN"`.
 
 **Bước sửa và kiểm lại:** Từ danh sách giả định và hai lỗi vừa chạy thấy, bước tiếp theo là phản hồi lại cho Claude đúng hai yêu cầu bài toán: quy ước rõ dấu nào là thu/chi để chỉ cộng khoản chi, và cố định múi giờ xử lý ngày tháng. Sau khi sửa, chỉ cần chạy lại đúng bộ dữ liệu ranh giới `23:30` / `00:30` ở hai múi giờ khác nhau và bộ có cả khoản thu lẫn chi để kiểm chứng.
 
@@ -268,7 +268,7 @@ Câu hỏi “đoạn code này ngầm giả định gì?” khiến Claude li�
 ## Tóm tắt và kiểm tra nhanh
 
 - **Chạy được với ví dụ mẫu là chưa đủ:** Hãy luôn thử các giá trị rìa, hỏi AI về các giả định ngầm, soi qua năm lăng kính (tính toàn vẹn chức năng, sẵn sàng production, độ khớp bài toán, chất lượng trải nghiệm, tác động có trách nhiệm), và yêu cầu sửa bằng cách mô tả lại đúng ca lỗi cùng kết quả bạn quan sát được.
-- **Đừng chủ quan khi thấy ví dụ quen thuộc chạy đúng:** Các model hiện hành hiếm khi sai ở những tình huống phổ biến như làm tròn tiền VND, nhưng vẫn rất dễ lộ lỗi ở giá trị rìa, môi trường chạy (như múi giờ, file hỏng, request đồng thời) và bảo vệ dữ liệu cá nhân trong văn bản tự do.
+- **Đừng chủ quan khi thấy ví dụ quen thuộc chạy đúng:** Trong các lần chạy của bài, model không sai ở tình huống quen thuộc như chia dư tiền VND, nhưng vẫn lộ lỗi ở giá trị rìa, môi trường chạy (như múi giờ, file hỏng, request đồng thời) và bảo vệ dữ liệu cá nhân trong văn bản tự do.
 
 ::: quickcheck
 - id: q1

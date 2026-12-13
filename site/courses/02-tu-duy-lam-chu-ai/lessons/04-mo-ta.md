@@ -10,7 +10,7 @@ Sau bài này, bạn sẽ không cần viết một dòng code nào, nhưng sẽ
 
 - Viết được bản brief một trang cho **Pocket Ledger** (app quản lý chi tiêu cá nhân bằng VND) với bốn phần chính: thêm khoản chi, danh mục, ngân sách tháng và dashboard.
 - Nhờ Claude đóng vai người phản biện brief, tự trả lời các câu hỏi nó nêu ra và sửa lại thành bản v0.2.
-- Phân biệt được ba lớp của Description (sản phẩm, quy trình, cách AI cư xử) và viết được tiêu chí "thế nào là xong" ở dạng kiểm tra được.
+- Phân biệt được ba lớp của Description (mô tả: sản phẩm, quy trình, cách AI cư xử) và viết được tiêu chí "thế nào là xong" ở dạng kiểm tra được.
 
 Bạn nhớ giữ lại bản brief này sau khi học xong: sang khóa 4, chúng mình sẽ dùng chính nó để bắt đầu dựng app.
 
@@ -26,14 +26,7 @@ Nhiều người mới nghĩ Description chỉ đơn giản là gõ một câu p
 | Quy trình (process) | Cách làm: làm theo thứ tự nào, dừng ở đâu để bạn duyệt | "Đề xuất phương án trước, chờ mình chọn rồi mới viết chi tiết" |
 | Cách AI cư xử (performance) | Thái độ và hành vi của AI trong lúc làm | "Hỏi lại mình khi thiếu thông tin; nói rõ giả định; không thêm tính năng ngoài danh sách" |
 
-Trong thực tế, người dùng thường bỏ sót những mảnh ghép rất quan trọng của một bản mô tả. Theo báo cáo *The AI Fluency Index* của Anthropic (công bố ngày 23/2/2026, phân tích 9.830 cuộc trò chuyện nhiều lượt trên claude.ai trong một tuần từ 20 đến 26/1/2026):
-
-- 51,1% cuộc trò chuyện có hành vi làm rõ mục tiêu trước khi nhờ giúp.
-- 41,1% có đưa ví dụ về kết quả tốt.
-- 17,6% xác định đối tượng đọc hoặc sử dụng đầu ra.
-- Chỉ 10,1% hỏi Claude về cách tiếp cận trước khi bắt tay vào làm.
-
-Theo cách đọc của khóa, đây đều là những thứ rất nên có trong một bản mô tả đầy đủ (khóa không ghép từng hành vi này vào riêng chữ D nào vì chưa xác minh bảng ghép gốc). Bạn cũng cần lưu ý giới hạn của số liệu: mẫu khảo sát chỉ diễn ra trong một tuần trên claude.ai, nghiêng về nhóm người dùng sớm, và các con số chỉ phản ánh tương quan chứ không chứng minh quan hệ nhân quả.
+Báo cáo *The AI Fluency Index* của Anthropic (công bố ngày 23/2/2026) có đếm tần suất một số hành vi khi người dùng nhờ Claude giúp, như làm rõ mục tiêu, đưa ví dụ về kết quả tốt hay xác định đối tượng đọc đầu ra. Theo cách đọc của khóa, đây đều là những thứ nên có trong một bản mô tả đầy đủ (khóa không ghép từng hành vi này vào riêng chữ D nào vì chưa xác minh được bảng ghép gốc). Số liệu cụ thể và giới hạn của mẫu nằm ở hộp dưới đây.
 
 ::: callout verify Vài con số, đọc cho đúng mức
 Trong 9.830 cuộc trò chuyện nhiều lượt trên Claude.ai (tuần 20 đến 26/1/2026), Anthropic đếm tỷ lệ các hành vi như làm rõ mục tiêu trước khi nhờ giúp (51,1%), đưa ví dụ về kết quả tốt (41,1%), nêu định dạng và cấu trúc cần có (30%), xác định đối tượng đầu ra (17,6%), hỏi Claude về cách tiếp cận trước khi làm (10,1%). Các tác giả nêu mẫu nghiêng về người dùng sớm, chỉ một tuần, chỉ Claude.ai, và kết quả là tương quan. Khóa dùng chúng để nhắc rằng những thứ nên có trong một bản mô tả (mục tiêu, ví dụ, đối tượng) không phải ai cũng nêu, không phải để nói người khác làm sai.
@@ -63,9 +56,9 @@ Mỗi mắt xích là một lần bạn "dịch" ý định từ dạng này san
 - **Đặc tả:** "Mỗi khoản chi có số tiền (số nguyên, VND), danh mục, ngày."
 - **Chỉ dẫn cho AI:** Yêu cầu kèm ví dụ có số cụ thể để Claude biết chính xác cần tính và hiển thị thế nào.
 
-Từ góc nhìn này, có một thói quen rất đáng luyện (đây là nhận định của khóa, không dựa trên nguồn ngoài): khi thấy app chạy đúng kỹ thuật mà vẫn không dùng được, hãy nghi ngờ phần mô tả trước khi nghi lỗi kỹ thuật. Bạn chỉ cần lần ngược từ mắt xích 4 về mắt xích 1 để xem ý định đã bị rơi ở khâu dịch nào.
+Từ góc nhìn này, có một thói quen đáng luyện (đây là nhận định của khóa, không dựa trên nguồn ngoài): khi thấy app chạy đúng kỹ thuật mà vẫn không dùng được, hãy nghi ngờ phần mô tả trước khi nghi lỗi kỹ thuật. Bạn chỉ cần lần ngược từ mắt xích 4 về mắt xích 1 để xem ý định đã bị rơi ở khâu dịch nào.
 
-Trong các dạng mô tả, việc viết ra tiêu chí "xong" có thể kiểm tra được theo kiểu đạt hoặc trượt (đạt/không đạt) là dạng chính xác nhất. Bạn sẽ dùng ngay cách viết này ở phần tiếp theo.
+Trong các dạng mô tả, việc viết ra tiêu chí "xong" có thể kiểm tra được theo kiểu đạt hoặc trượt (đạt/không đạt) là dạng chính xác nhất (đây cũng là nhận định của khóa). Bạn sẽ dùng ngay cách viết này ở phần tiếp theo.
 
 ## Một bản brief tốt có gì
 
@@ -268,10 +261,10 @@ Một lần chạy thật trên brief mẫu ở trên (Claude Sonnet 5.5, 13/12/
 3. **Phạm vi chính xác của v1:** có sửa/xóa khoản chi không, ngân sách là một tổng hay theo từng danh mục, và dashboard cần những biểu đồ nào?
 ```
 
-Khi thử chạy 3 lần độc lập trên cùng bản brief mẫu đó, mình quan sát thấy một điểm rất đáng chú ý: cả 3 lần Claude đều chỉ ra đúng ba vấn đề cốt lõi giống nhau:
+Khi thử chạy 3 lần độc lập trên cùng bản brief mẫu đó, mình quan sát thấy một điểm rất đáng chú ý: cả 3 lần Claude đều chỉ ra ba vấn đề giống nhau:
 
 1. **"Không cần đăng nhập" đi cùng "dữ liệu an toàn" hoặc "dùng được trên điện thoại lẫn máy tính"** rất khó cùng đúng một lúc: lưu cục bộ trên trình duyệt thì dễ mất sạch khi xóa cache hoặc đổi máy, còn muốn đồng bộ giữa hai thiết bị thì lại cần một dạng danh tính.
-2. **Brief chỉ có "thêm" khoản chi mà thiếu sửa hoặc xóa** (chỗ này người soạn không cố ý gài vào, nhưng cả 3 lần Claude đều tự phát hiện ra — vì với tiền VND, gõ nhầm giữa 50.000 và 500.000 rất dễ làm hỏng cả ngân sách).
+2. **Brief chỉ có "thêm" khoản chi mà thiếu sửa hoặc xóa** (chỗ này người soạn không cố ý gài vào, nhưng cả 3 lần Claude đều tự phát hiện ra; riêng lần chạy phía trên còn nhắc rằng với tiền VND, gõ nhầm giữa 50.000 và 500.000 rất dễ làm hỏng cả ngân sách).
 3. **Phần "Khi nào coi là xong" không kiểm tra được** vì "chạy ổn" và "dễ dùng" đều là cảm nhận chủ quan.
 
 Còn câu chữ diễn đạt và các tình huống biên khác (như xóa danh mục đã có khoản chi, qua tháng mới, múi giờ, số âm hoặc hoàn tiền, trạng thái chưa có dữ liệu...) thì mỗi lần chạy Claude nêu một khác. Những con số cụ thể mà Claude gợi ý trong câu trả lời (như tải dưới 2 giây, điểm Lighthouse từ 90 trở lên, tối đa 3 thao tác hay dưới 10 giây) chỉ là ví dụ của Claude, không phải tiêu chuẩn bắt buộc bạn phải theo.
@@ -283,7 +276,7 @@ Từ phần phản biện Claude vừa trả về cho brief của riêng bạn, 
 Claude chỉ thấy chữ trong brief, không biết bạn nghĩ gì. Một số con số nó gợi ý (ví dụ ngưỡng tải trang 2 giây, điểm Lighthouse) là ví dụ để bạn tham khảo, không phải chuẩn bạn phải theo. Hãy chọn ngưỡng của chính bạn, và tự trả lời 3 câu hỏi nó nêu. Nếu câu trả lời cần dữ kiện về người dùng mà bạn chưa có, hãy ghi vào mục "câu hỏi còn mở" thay vì đoán.
 :::
 
-Cuối cùng, nhớ lấy tinh thần của **Discernment (thẩm định)**: Claude chỉ nhìn thấy những chữ bạn viết ra, nên nó không thể đọc được ý định còn nằm trong đầu bạn. Một lượt phản biện sắc sảo từ AI rất có ích để bịt lỗ hổng logic, nhưng nó không thay thế được việc hỏi người dùng thật — hoặc nhìn lại chính nhu cầu của bạn, vì với Pocket Ledger, chính bạn là người dùng đầu tiên.
+Cuối cùng, nhớ lấy tinh thần của **Discernment (thẩm định)**: một lượt phản biện sắc sảo từ AI rất có ích để bịt lỗ hổng logic, nhưng nó không thay thế được việc hỏi người dùng thật — hoặc nhìn lại chính nhu cầu của bạn, vì với Pocket Ledger, chính bạn là người dùng đầu tiên.
 
 ## Kiểm tra nhanh
 

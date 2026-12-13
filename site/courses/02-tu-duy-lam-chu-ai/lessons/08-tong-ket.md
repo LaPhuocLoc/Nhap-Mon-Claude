@@ -22,23 +22,23 @@ Khung AI Fluency (4D) do Rick Dakan (Ringling College of Art and Design) và Jos
 
 ## Bốn năng lực nhìn lại
 
-Khung AI Fluency (4D) do Dakan (Ringling College of Art and Design) và Feller (University College Cork) phát triển trong giai đoạn 2023–2024, sau đó hợp tác cùng Anthropic xây dựng thành khóa học *AI Fluency: Framework & Foundations*. Trong khóa học này, mình gọi bốn năng lực đó bằng bốn cái tên tiếng Việt gần gũi với thao tác hằng ngày của bạn:
+Khung AI Fluency (4D) do Dakan (Ringling College of Art and Design) và Feller (University College Cork) phát triển trong giai đoạn 2023–2024, sau đó hợp tác cùng Anthropic xây dựng thành khóa học *AI Fluency: Framework & Foundations*. Trong khóa học này, mình giữ tên tiếng Anh của bốn năng lực đó, kèm cách gọi tiếng Việt gần gũi với thao tác hằng ngày của bạn:
 
 - **Delegation (giao việc):** Bạn quyết định chiến lược xem phần nào nên giao cho AI và phần nào mình phải giữ lại. Ví dụ với app chi tiêu bằng VND xuyên suốt khóa, bạn có thể giao Claude phác thảo giao diện hay viết phần tính toán, nhưng chính bạn quyết định app cần tính năng gì và cách tính nào mới hợp thói quen tiêu dùng của mình.
 - **Description (mô tả):** Bạn nói rõ với AI về sản phẩm muốn tạo, cách làm và kết quả mong đợi. Thay vì bảo chung chung "làm giúp mình chỗ nhập chi tiêu", bạn mô tả rõ số tiền dùng VND nguyên, hiển thị theo kiểu Việt Nam và nói rõ phần nào không được tự ý sửa.
 - **Discernment (thẩm định):** Bạn đánh giá một cách có phê phán cả kết quả Claude trả ra, cách Claude làm lẫn hành vi của nó, rồi tinh chỉnh lại. Với app chi tiêu, đây là lúc bạn thử những con số bình thường lẫn những ca dễ sai, đọc lại xem kết quả có khớp không rồi mới yêu cầu sửa.
 - **Diligence (chịu trách nhiệm):** Bạn chịu trách nhiệm về công việc có AI hỗ trợ qua việc cùng tạo ra, minh bạch khi cần và chỉ đưa ra dùng khi đã kiểm tra kỹ. Nói đơn giản, Claude là người phụ, còn bạn mới là người quyết định có đưa sản phẩm đó ra sử dụng hay không.
 
-Một điểm rất quan trọng cần nhớ: bốn năng lực này không đi theo một đường thẳng từ bước 1 tới bước 4 rồi xong. Trong lúc làm việc thật, bạn sẽ quay lại bất kỳ năng lực nào khi thấy cần. Có khi đang thẩm định kết quả, bạn chợt nhận ra phần này vốn không nên giao cho AI tự quyết, thế là bạn quay lại bước Giao việc. Và phần lớn thời gian bạn làm việc với Claude sẽ nằm ở **vòng lặp giữa Mô tả và Thẩm định**: bạn mô tả yêu cầu, Claude trả kết quả, bạn soi chỗ lệch rồi mô tả lại cho rõ hơn.
+Một điểm rất quan trọng cần nhớ: bốn năng lực này không đi theo một đường thẳng từ bước 1 tới bước 4 rồi xong. Trong lúc làm việc thật, bạn sẽ quay lại bất kỳ năng lực nào khi thấy cần. Có khi đang thẩm định kết quả, bạn chợt nhận ra phần này vốn không nên giao cho AI tự quyết, thế là bạn quay lại bước Delegation. Và phần lớn thời gian bạn làm việc với Claude sẽ nằm ở **vòng lặp giữa Description và Discernment**: bạn mô tả yêu cầu, Claude trả kết quả, bạn soi chỗ lệch rồi mô tả lại cho rõ hơn.
 
 ## Những gì các lần chạy thật của khóa cho thấy
 
 Từ bài 05 đến bài 07, mình đã cho chạy thử thật với Claude trên chính bài toán app chi tiêu bằng VND. Mỗi tình huống chỉ chạy từ 1 đến 3 lần, nên đây không phải một tỷ lệ chung để kết luận Claude giỏi hay dở ở mức bao nhiêu phần trăm, mà là những gì hiện ra ngay trước mắt khi làm việc thật:
 
-- **Claude làm rất tốt ở những phần quen thuộc:** Các phép tính chia hóa đơn VND đều đúng 3/3 lần, kể cả ca chia cho 0 người thì trả về danh sách rỗng 3/3 lần. Hàm cộng lương theo tháng cũng đúng 3/3 lần. Ở phần giao diện, Claude tạo đủ ba trạng thái hiển thị ở 3/3 lần, xử lý định dạng tiền `vi-VN` quen thuộc và biết che email trong nhật ký hoạt động (log) ở 3/3 lần.
-- **Claude hay lệch ở vùng rìa, môi trường, dữ liệu cá nhân và câu chữ:** Khi gặp file dữ liệu bị hỏng, 2/3 lần chạy làm xóa mất dữ liệu cũ. Ô nhập thử với số `"1,5"` và `"1.5"` chỉ hợp lệ ở 2/3 lần. Ở phần server, khi gửi 50 request tạo bản ghi thì đủ cả 50 bản ghi, nhưng trong 3 lần chạy số lượng `id` khác nhau chỉ là 11, 11 và 14 (tức có bị trùng). Hàm lọc theo tháng bị lệch do múi giờ. Trên giao diện, dù có báo lỗi, tổng tiền vẫn hiện `"0 ₫"` ở 3/3 lần khi đọc code, và cả 4 nhãn (`label`) trên biểu mẫu đều thiếu gắn kết `for` với ô nhập ở 3/3 lần. Còn trong log, email được che kỹ nhưng phần ghi chú (`note`) cá nhân của người dùng lại bị in nguyên văn ra ở 3/3 lần.
+- **Claude làm rất tốt ở những phần quen thuộc:** Các phép chia hóa đơn VND chia dư đúng ở 3/3 lần. Ở phần giao diện, Claude tạo đủ ba trạng thái hiển thị ở 3/3 lần, xử lý định dạng tiền `vi-VN` quen thuộc và biết che email trong nhật ký hoạt động (log) ở 3/3 lần.
+- **Claude hay lệch ở vùng rìa, môi trường, dữ liệu cá nhân và câu chữ:** Với ca chia hóa đơn cho 0 người, hàm im lặng trả về danh sách rỗng thay vì báo lỗi. Hàm tính theo tháng cộng cả khoản lương vào chi tiêu ở 3/3 lần. Khi gặp file dữ liệu bị hỏng, 2/3 lần chạy làm xóa mất dữ liệu cũ. Ô nhập tiền chấp nhận `"1,5"` và `"1.5"` (hiểu thành 15 đồng) ở 2/3 lần. Ở phần server, khi gửi 50 request tạo bản ghi thì đủ cả 50 bản ghi, nhưng trong 3 lần chạy số lượng `id` khác nhau chỉ là 11, 11 và 14 (tức có bị trùng). Hàm lọc theo tháng bị lệch do múi giờ. Trên giao diện, dù có báo lỗi, tổng tiền vẫn hiện `"0 ₫"` ở 3/3 lần khi đọc code, và cả 4 nhãn (`label`) trên biểu mẫu đều thiếu gắn kết `for` với ô nhập ở 3/3 lần. Còn trong log, email được che kỹ nhưng phần ghi chú (`note`) cá nhân của người dùng lại bị in nguyên văn ra ở 3/3 lần.
 
-Điều đáng chú ý là ở bước tiếp theo: khi mình chỉ ra đúng điểm lệch vừa quan sát được, bản sửa sau đó (mỗi bản chạy kiểm tra lại một lần) đều xử lý được các lỗi này. Nói cách khác, Claude không tự hoàn hảo ngay từ lượt đầu, nhưng phản hồi rất tốt khi bạn thẩm định kỹ và mô tả trúng chỗ cần sửa.
+Điều đáng chú ý là ở bước tiếp theo: khi mình chỉ ra đúng điểm lệch vừa quan sát được, các bản sửa sau đó (mỗi bản chỉ chạy kiểm tra lại một lần) đều xử lý được các điểm đã nêu. Nói cách khác, Claude không hoàn hảo ngay từ lượt đầu, nhưng trong những lần thử này, khi mình thẩm định kỹ và mô tả trúng chỗ cần sửa thì bản sửa xử lý được.
 
 ::: callout verify Những gì các lần chạy thật của khóa này cho thấy
 Trong vài lần thử của mình ngày 13/12/2026 với Claude Sonnet 5.5 (mỗi tình huống 1 đến 3 lần, không phải tỷ lệ chung): hàm chia hóa đơn VND chia dư đúng ở 3/3 lần nhưng im lặng sai khi chia cho 0 người; server lưu file chạy 50 request cùng lúc đủ bản ghi nhưng id trùng, và ở 2/3 lần xóa mất dữ liệu cũ khi file hỏng; hàm cộng cả lương vào “chi tiêu” và lệch tháng theo múi giờ; ô nhập tiền chấp nhận “1,5” như 15 đồng ở 2/3 lần; log che email nhưng in nguyên ghi chú ở 3/3 lần; giao diện có đủ ba trạng thái tải, rỗng, lỗi ở 3/3 lần nhưng hiện tổng “0 ₫” khi lỗi, và form có nhãn không gắn với ô ở 3/3 lần. Ở các bản sửa của bài (mỗi bản một lần chạy), trong một lần chạy mỗi bản, các điểm đã nêu đều được xử lý. Bài học không phải “model hay sai” hay “model hay đúng”, mà là: lỗi nằm ở chỗ bạn chưa kiểm.
@@ -46,11 +46,11 @@ Trong vài lần thử của mình ngày 13/12/2026 với Claude Sonnet 5.5 (m�
 
 ## Checklist một trang
 
-Thay vì phải nhớ lý thuyết dài dòng, bạn có thể gói toàn bộ khung 4D lại thành một checklist ngắn gọn trên một trang. Với mỗi năng lực, chỉ có từ 1 đến 3 câu hỏi ngắn, nhưng đủ dùng cho mọi đầu việc mà AI tham gia hỗ trợ: từ viết một đoạn code nhỏ, dựng giao diện, tổng hợp số liệu cho đến soạn một bản báo cáo ở công ty.
+Thay vì phải nhớ lý thuyết dài dòng, bạn có thể gói toàn bộ khung 4D lại thành một checklist ngắn gọn trên một trang. Với mỗi năng lực, chỉ có từ 1 đến 3 câu hỏi ngắn, nhưng đủ dùng cho nhiều đầu việc mà AI tham gia hỗ trợ: từ viết một đoạn code nhỏ, dựng giao diện, tổng hợp số liệu cho đến soạn một bản báo cáo ở công ty.
 
-Cách dùng đơn giản nhất là in tờ checklist này ra bàn làm việc hoặc lưu sẵn vào ứng dụng ghi chú trên máy của bạn. Trước khi bạn tin vào một câu trả lời của Claude hay gửi kết quả đó cho người khác dùng, hãy dành một hai phút lướt qua từng câu hỏi trong bảng bên dưới.
+Cách dùng đơn giản nhất là in tờ checklist này ra bàn làm việc hoặc lưu sẵn vào ứng dụng ghi chú trên máy của bạn. Trước khi bạn tin vào một câu trả lời của Claude hay gửi kết quả đó cho người khác dùng, hãy dành một hai phút lướt qua từng câu hỏi trong khung bên dưới.
 
-::: callout tip Checklist một trang: bốn câu hỏi trước khi bạn tin hoặc tung ra một thứ AI giúp làm
+::: callout tip Checklist một trang theo 4D trước khi bạn tin hoặc tung ra một thứ AI giúp làm
 Delegation
 - Mình đã tách việc ra chưa? Phần nào giao cho AI (viết nháp, code lặp), phần nào mình giữ (quyết định gì thì đúng với người dùng, có nên phát hành không)?
 
@@ -73,7 +73,7 @@ Diligence
 
 Lý thuyết chỉ thực sự có ích khi bạn đặt nó lên một việc thật của chính mình. Trong tuần này, bạn hãy chọn một đầu việc bạn đang cần làm, mở `claude.ai`, dán prompt mẫu ở dưới vào rồi thay phần mô tả bằng việc của bạn.
 
-Trước khi tự chạy, bạn hãy xem qua một lần chạy thật của mình cho app chi tiêu bằng VND: nhờ Claude lập kế hoạch 4D ngắn gọn cho tính năng "xuất báo cáo chi tiêu tháng ra file CSV". Khi đọc câu trả lời của Claude bên dưới, bạn đừng vội gật đầu ngay mà hãy thử đặt mình vào vai người **Thẩm định**:
+Trước khi tự chạy, bạn hãy xem qua một lần chạy thật của mình cho app chi tiêu bằng VND: nhờ Claude lập kế hoạch 4D ngắn gọn cho tính năng "xuất báo cáo chi tiêu tháng ra file CSV". Khi đọc câu trả lời của Claude bên dưới, bạn đừng vội gật đầu ngay mà hãy thử đặt mình vào vai người thẩm định (**Discernment**):
 
 - Có câu nào Claude trả lời còn chung chung, hoặc đưa ra những gợi ý kỹ thuật nghe có vẻ chuyên nghiệp nhưng bạn chưa kiểm chứng lại không?
 - Trong các ca thử Claude gợi ý, ca nào thực sự là "ca ở rìa" dễ gây lỗi khi gặp tiếng Việt có dấu, số tiền VND hay dữ liệu đặc biệt?
@@ -128,16 +128,14 @@ Nếu thông tin mình đưa chưa đủ để lập kế hoạch, hãy hỏi l�
 
 ## Tiếp theo: khóa 3
 
-Sau khi hoàn thành khóa 2, chặng kế tiếp trong lộ trình 9 khóa sẽ là **Khóa 3: Hệ sinh thái Claude và chọn model** (hiện đang chuẩn bị ra mắt nên chưa có đường dẫn).
+Sau khi hoàn thành khóa 2, chặng kế tiếp trong lộ trình 9 khóa sẽ là **Khóa 3: Hệ sinh thái Claude và chọn model** ([vào xem khóa 3](../../03-he-sinh-thai-va-chon-model/course.md)).
 
-Sở dĩ lộ trình sắp xếp theo thứ tự này là để bạn vững cách giao việc, mô tả, thẩm định và chịu trách nhiệm ngay trên giao diện quen thuộc trước, rồi mới mở rộng sang việc hiểu toàn bộ hệ sinh thái Claude và cách chọn đúng model cho từng loại việc. Về tài khoản học tập, từ khóa 1 đến khóa 3 bạn chỉ cần dùng `claude.ai` và hoàn toàn học được bằng gói **Free**. Từ khóa 4 trở đi, tài khoản cá nhân sẽ cần gói **Pro** trở lên (với Claude Code thì bạn cũng có thể dùng qua Team, Enterprise hoặc Console/API).
+Sở dĩ lộ trình sắp xếp theo thứ tự này là để bạn vững Delegation, Description, Discernment và Diligence ngay trên giao diện quen thuộc trước, rồi mới mở rộng sang việc hiểu toàn bộ hệ sinh thái Claude và cách chọn đúng model cho từng loại việc. Chuyện gói tài khoản cho từng khóa mình ghi trong khung ngay bên dưới.
 
-Một lưu ý nhỏ: khóa học này không cấp chứng chỉ, và phần kiểm tra ở cuối bài chỉ để bạn tự rà lại xem mình đã nắm chắc tới đâu.
-
-Từ hôm nay, bất cứ khi nào bạn giao một việc cho Claude, hãy tập thói quen ghi chú nhanh lại hai dòng: *chỗ Claude làm đúng như bạn đoán* và *chỗ Claude đi lệch khỏi ý bạn*. Chỉ cần vài tuần giữ thói quen đó, trực giác làm việc với AI của bạn sẽ tăng lên rất rõ.
+Từ hôm nay, bất cứ khi nào bạn giao một việc cho Claude, hãy tập thói quen ghi chú nhanh lại hai dòng: *chỗ Claude làm đúng như bạn đoán* và *chỗ Claude đi lệch khỏi ý bạn*. Giữ thói quen đó một thời gian, bạn sẽ dần thấy rõ hơn Claude hay đúng ở đâu và hay lệch ở đâu.
 
 ::: callout note Bước tiếp theo: khóa 3
-Khóa kế tiếp trong lộ trình 9 khóa là Khóa 3: Hệ sinh thái Claude và chọn model (sắp ra mắt). Khóa này vẫn chỉ cần tài khoản claude.ai (gói Free học được; một số tính năng khác nhau tùy gói). Từ khóa 4 (Claude Code nhập môn), với tài khoản cá nhân, bạn mới cần gói trả phí Pro trở lên (Claude Code cũng dùng được với tài khoản Team, Enterprise hoặc Console/API). Khóa 2 này không có chứng chỉ: phần kiểm tra cuối khóa chỉ để bạn tự đánh giá.
+Khóa kế tiếp trong lộ trình 9 khóa là Khóa 3: Hệ sinh thái Claude và chọn model. Khóa này vẫn chỉ cần tài khoản claude.ai (gói Free học được; một số tính năng chỉ có ở gói trả phí, bài nào cần sẽ ghi rõ). Từ khóa 4 (Claude Code nhập môn), với tài khoản cá nhân, bạn mới cần gói trả phí Pro trở lên (Claude Code cũng dùng được với tài khoản Team, Enterprise hoặc Console/API). Khóa 2 này không có chứng chỉ: phần kiểm tra cuối khóa chỉ để bạn tự đánh giá.
 :::
 
 ## Kiểm tra nhanh
@@ -166,7 +164,7 @@ Dưới đây là bốn câu hỏi tình huống ngắn xoay quanh bốn năng l
 - id: q4
   prompt: "Câu nào đúng về khóa kế tiếp?"
   options:
-    - { text: "Khóa 3 là Hệ sinh thái Claude và chọn model (sắp ra mắt), vẫn chỉ cần claude.ai; từ khóa 4 mới cần gói trả phí.", correct: true, explain: "Theo lộ trình 9 khóa." }
+    - { text: "Khóa 3 là Hệ sinh thái Claude và chọn model, vẫn chỉ cần claude.ai; từ khóa 4 mới cần gói trả phí.", correct: true, explain: "Theo lộ trình 9 khóa." }
     - { text: "Khóa 3 cấp chứng chỉ sau khi làm xong khóa 2.", correct: false, explain: "Khóa này không hứa chứng chỉ." }
-    - { text: "Khóa 3 đã có link để vào học ngay.", correct: false, explain: "Khóa 3 còn ghi “sắp ra mắt” nên chưa có link." }
+    - { text: "Khóa 3 yêu cầu gói Pro trở lên ngay từ bài đầu.", correct: false, explain: "Theo lộ trình, khóa 1 đến 3 chỉ cần claude.ai; gói Pro bắt đầu từ khóa 4 với tài khoản cá nhân." }
 :::

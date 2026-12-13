@@ -10,7 +10,7 @@ Sau bài học này, bạn sẽ biết cách:
 
 - Chia một danh sách đầu việc thành ba nhóm rõ ràng — **giao hẳn cho AI**, **cùng làm với AI**, và **bạn tự giữ lại** — kèm lý do ngắn cho từng lựa chọn.
 - Dùng năm câu hỏi cụ thể để ra quyết định, thay vì đoán theo cảm tính xem "AI có làm được việc này hay không".
-- Nhận ra ngay khoảnh khắc mình vô tình giao luôn quyền quyết định cho AI mà không để ý.
+- Nhận ra ngay khoảnh khắc bạn vô tình giao luôn quyền quyết định cho AI mà không để ý.
 - Xác định được ranh giới cho phiên bản đầu của **Pocket Ledger**: việc nào bạn bắt buộc phải giữ (như quyết định tính năng và hiểu người dùng), và việc nào có thể giao bớt cho AI.
 
 ## Delegation là gì, và nó khác "có dùng AI hay không" ở đâu
@@ -23,7 +23,7 @@ Theo khung AI Fluency, Delegation gồm việc quyết định xem mình có nê
 - **Hiểu công cụ AI đang dùng (Platform Awareness):** biết công cụ mình cầm trong tay mạnh ở đâu, giới hạn ở chỗ nào.
 - **Chia việc cho người và AI (Task Delegation):** quyết định cụ thể phần nào đưa cho AI, phần nào hai bên cùng làm, và phần nào bạn giữ lại.
 
-Phần "hiểu công cụ" thực ra chính là những gì bạn đã đi qua ở khóa 1 với bốn đặc tính quen thuộc: dự đoán token, kiến thức, bộ nhớ làm việc và điều hướng. Mình chỉ nhắc lại tên để bạn nối mạch thôi chứ không giải thích lại nữa.
+Phần "hiểu công cụ" là chỗ bạn dùng lại những gì đã học ở khóa 1 với bốn đặc tính quen thuộc: dự đoán token, kiến thức, bộ nhớ làm việc và điều hướng. Mình chỉ nhắc lại tên để bạn nối mạch, không giải thích lại.
 
 ::: callout note Nhắc lại từ khóa 1
 Biết Claude mạnh và yếu ở đâu là nền của việc giao. Nếu bạn quên bốn đặc tính (dự đoán token, kiến thức, bộ nhớ làm việc, điều hướng), hãy xem lại khóa 1. Ở bài này mình chỉ dùng chúng như câu hỏi: việc này rơi vào vùng Claude dễ sai không, và mình có kiểm được không.
@@ -37,7 +37,7 @@ Theo khung gốc (tài liệu Ringling Framework for AI Fluency), khi phối h�
 
 - **Tự động hóa (Automation):** AI thực hiện nhiệm vụ theo chỉ dẫn trực tiếp của bạn. Kiểu này hợp với những việc lặp đi lặp lại hoặc cần xử lý nhiều dữ liệu, nhưng đòi hỏi bạn định nghĩa nhiệm vụ thật rõ và kiểm soát chất lượng đầu ra.
 - **Cùng làm (Augmentation):** bạn và AI cùng xác định vấn đề và cùng thực hiện theo từng vòng lặp; AI đóng vai trò hỗ trợ khả năng sáng tạo và suy nghĩ của bạn.
-- **Giao quyền chủ động (Agency):** bạn thiết lập để AI hành động độc lập thay mình — tức là bạn định nghĩa cách AI sẽ hành xử về sau, chứ không chỉ giao một việc đơn lẻ.
+- **Giao quyền chủ động (Agency):** bạn thiết lập để AI hành động độc lập thay bạn — tức là bạn định nghĩa cách AI sẽ hành xử về sau, chứ không chỉ giao một việc đơn lẻ.
 
 Trong đó, tên tiếng Việt *tự động hóa*, *cùng làm*, và *giao quyền chủ động* là cách dịch riêng của khóa học này để bạn dễ phân biệt.
 
@@ -71,7 +71,7 @@ Thay vì tự hỏi một câu mơ hồ là *"AI có làm được việc này k
 | 4. Có dữ liệu nhạy cảm hoặc của người khác không? | Có | Dùng dữ liệu mẫu, che thông tin nhận dạng, hoặc giữ |
 | 5. Mình có đủ hiểu để thẩm định kết quả không? | Không | Đừng giao nguyên; nhờ Claude giải thích và kiểm bằng cách khác, hoặc học thêm trước |
 
-Cách dùng rất gọn: với mỗi đầu việc, bạn tự trả lời năm câu hỏi này rồi chốt xem nên **Giao**, **Cùng làm**, hay **Giữ**. Chỉ cần vướng một câu "nặng" — chẳng hạn việc có đụng đến tiền bạc, dữ liệu của người khác, hoặc một quyết định lớn khó đảo ngược — thì bấy nhiêu đã đủ để kéo việc đó về phía **Giữ**.
+Cách dùng rất gọn: với mỗi đầu việc, bạn tự trả lời năm câu hỏi này rồi chốt xem nên **Giao**, **Cùng làm**, hay **Giữ**. Chỉ cần vướng một câu "nặng" — chẳng hạn việc có đụng đến tiền bạc, dữ liệu của người khác, hoặc một quyết định lớn khó đảo ngược — thì chừng đó đã đủ để kéo việc đó về phía **Giữ**.
 
 Bây giờ mình thử áp khung năm câu hỏi đó vào tám đầu việc quen thuộc khi làm phiên bản đầu cho **Pocket Ledger** (sản phẩm ví dụ xuyên suốt lộ trình, không phải công ty có thật):
 
@@ -86,7 +86,7 @@ Bây giờ mình thử áp khung năm câu hỏi đó vào tám đầu việc qu
 | Viết lại brief cho gọn sau khi bạn đã chốt nội dung | Giao, rồi bạn đối chiếu với bản gốc | Nội dung đã chốt; chỉ cần kiểm Claude có làm rơi ý nào không |
 | Chọn cách lưu dữ liệu (trên máy hay trên server) | Cùng làm | Có đánh đổi (đồng bộ, riêng tư, công sức); Claude nêu phương án, bạn quyết |
 
-Mình muốn nói rõ để bạn khỏi nhầm: bảng năm câu hỏi và cách phân loại **Giao / Cùng làm / Giữ** là khung thực hành do khóa học đặt ra (rút từ khung 4D và quá trình làm thật), không phải phân loại chính thức của Anthropic. Bảng ví dụ trên cũng chỉ phản ánh xu hướng ở thời điểm hiện tại chứ không phải luật cứng — một việc hôm nay cần Giữ hoặc Cùng làm hoàn toàn có thể đổi sang Giao được khi model và công cụ thay đổi.
+Mình muốn nói rõ để bạn khỏi nhầm: bảng năm câu hỏi và cách phân loại **Giao / Cùng làm / Giữ** là khung thực hành do khóa học đặt ra (rút từ khung 4D và thực hành), không phải phân loại chính thức của Anthropic. Bảng ví dụ trên cũng chỉ phản ánh xu hướng ở thời điểm hiện tại chứ không phải luật cứng — một việc hôm nay cần Giữ hoặc Cùng làm hoàn toàn có thể đổi sang Giao được khi model và công cụ thay đổi.
 
 Ngoài ra, khi động đến những thông tin thực tế hoặc thông tin cá nhân, bạn lưu ý thêm nguyên tắc dưới đây:
 
@@ -96,9 +96,9 @@ Sao kê, số tài khoản, tên người nhận là dữ liệu nhạy cảm. K
 
 ## Xem Claude làm gì khi bạn giao quyết định: hai lần chạy thật
 
-Để thấy rõ sự khác nhau giữa việc *"giao luôn quyết định"* và *"giữ quyết định, chỉ giao việc nháp"*, mình đã chạy thử hai tình huống thực tế với Pocket Ledger (cùng một tình huống xin số liệu cụ thể).
+Để thấy rõ sự khác nhau giữa việc *"giao luôn quyết định"* và *"giữ quyết định, chỉ giao việc nháp"*, mình đã chạy thử hai tình huống với Pocket Ledger.
 
-Tất cả các kết quả dưới đây đều là output chạy thật của mô hình **Claude Sonnet 5.5** vào ngày **13/12/2026** (chạy qua công cụ dòng lệnh của Claude Code, không phải trên giao diện web `claude.ai`, nên văn phong và độ dài khi bạn tự thử trên trình duyệt có thể sẽ khác).
+Tất cả các kết quả dưới đây đều là output chạy thật của model **Claude Sonnet 5.5** vào ngày **13/12/2026** (chạy qua công cụ dòng lệnh của Claude Code, không phải trên giao diện web `claude.ai`, nên văn phong và độ dài khi bạn tự thử trên trình duyệt có thể sẽ khác).
 
 ::: widget steer-scenarios
 Hai tình huống với output chạy thật của Claude Sonnet 5.5 (13/12/2026): nhờ Claude quyết hộ tính năng của Pocket Ledger so với giữ quyết định và chỉ nhờ nháp, và một câu hỏi xin số liệu mà Claude từ chối bịa.
@@ -156,7 +156,7 @@ Ngược lại, khi mình đổi sang giữ quyết định và chỉ giao việ
 Khi mình hỏi thẳng một con số cụ thể về thói quen quên ghi chi tiêu ở Việt Nam, ở cả 3 lần chạy thử, Claude đều từ chối đưa tỷ lệ phần trăm vì không có số liệu đáng tin và không muốn bịa ra con số nghe có vẻ hợp lý. Thay vào đó, Claude liệt kê các nhóm khoản chi thường dễ bị sót theo quan sát chung (như chi tiêu nhỏ bằng tiền mặt, chuyển khoản qua lại với người quen, khoản không định kỳ hoặc đăng ký tự động) và gợi ý một số nơi để tìm báo cáo, khảo sát. (Mình cũng chưa kiểm chứng xem các tổ chức được Claude gợi ý có thực sự công bố số liệu đó hay không, nên bạn vẫn cần tự tra nếu muốn dùng thật.)
 
 **3. "Ở cả 3 lần thử" chưa phải là quy luật cố định.**
-Bạn thử lại cùng những câu hỏi này trên `claude.ai` chắc chắn sẽ nhận được câu chữ khác đi. Việc ở tình huống 2 model này không bịa số liệu trong 3 lần thử cũng không đồng nghĩa với việc AI sẽ không bao giờ bịa chi tiết ở các dạng câu hỏi khác.
+Bạn thử lại cùng những câu hỏi này trên `claude.ai` nhiều khả năng sẽ nhận được câu chữ khác đi. Việc ở tình huống 2 model này không bịa số liệu trong 3 lần thử cũng không đồng nghĩa với việc AI sẽ không bao giờ bịa chi tiết ở các dạng câu hỏi khác.
 
 Một quan sát nhỏ riêng cho Pocket Ledger: người dùng đầu tiên của ứng dụng này chính là bạn. Vậy nên phần *"điều mình phải tự tìm hiểu"* không cần phải bắt đầu bằng việc gì phức tạp — bạn có thể bắt đầu ngay bằng cách nhìn lại cách chi tiêu và ghi chép thật của chính mình.
 

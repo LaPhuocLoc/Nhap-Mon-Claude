@@ -14,7 +14,7 @@ Trong vài lần thử của mình ngày 13/12/2026 với Claude Sonnet 5.5 (m�
 :::
 <!-- /BLOCK -->
 <!-- BLOCK:checklist-mot-trang -->
-::: callout tip Checklist một trang: bốn câu hỏi trước khi bạn tin hoặc tung ra một thứ AI giúp làm
+::: callout tip Checklist một trang theo 4D trước khi bạn tin hoặc tung ra một thứ AI giúp làm
 Delegation
 - Mình đã tách việc ra chưa? Phần nào giao cho AI (viết nháp, code lặp), phần nào mình giữ (quyết định gì thì đúng với người dùng, có nên phát hành không)?
 
@@ -82,7 +82,7 @@ Nếu thông tin mình đưa chưa đủ để lập kế hoạch, hãy hỏi l�
 <!-- /BLOCK -->
 <!-- BLOCK:callout-khoa-3 -->
 ::: callout note Bước tiếp theo: khóa 3
-Khóa kế tiếp trong lộ trình 9 khóa là Khóa 3: Hệ sinh thái Claude và chọn model (sắp ra mắt). Khóa này vẫn chỉ cần tài khoản claude.ai (gói Free học được; một số tính năng khác nhau tùy gói). Từ khóa 4 (Claude Code nhập môn), với tài khoản cá nhân, bạn mới cần gói trả phí Pro trở lên (Claude Code cũng dùng được với tài khoản Team, Enterprise hoặc Console/API). Khóa 2 này không có chứng chỉ: phần kiểm tra cuối khóa chỉ để bạn tự đánh giá.
+Khóa kế tiếp trong lộ trình 9 khóa là Khóa 3: Hệ sinh thái Claude và chọn model. Khóa này vẫn chỉ cần tài khoản claude.ai (gói Free học được; một số tính năng chỉ có ở gói trả phí, bài nào cần sẽ ghi rõ). Từ khóa 4 (Claude Code nhập môn), với tài khoản cá nhân, bạn mới cần gói trả phí Pro trở lên (Claude Code cũng dùng được với tài khoản Team, Enterprise hoặc Console/API). Khóa 2 này không có chứng chỉ: phần kiểm tra cuối khóa chỉ để bạn tự đánh giá.
 :::
 <!-- /BLOCK -->
 <!-- BLOCK:quickcheck -->
@@ -108,8 +108,8 @@ Khóa kế tiếp trong lộ trình 9 khóa là Khóa 3: Hệ sinh thái Claude 
 - id: q4
   prompt: "Câu nào đúng về khóa kế tiếp?"
   options:
-    - { text: "Khóa 3 là Hệ sinh thái Claude và chọn model (sắp ra mắt), vẫn chỉ cần claude.ai; từ khóa 4 mới cần gói trả phí.", correct: true, explain: "Theo lộ trình 9 khóa." }
+    - { text: "Khóa 3 là Hệ sinh thái Claude và chọn model, vẫn chỉ cần claude.ai; từ khóa 4 mới cần gói trả phí.", correct: true, explain: "Theo lộ trình 9 khóa." }
     - { text: "Khóa 3 cấp chứng chỉ sau khi làm xong khóa 2.", correct: false, explain: "Khóa này không hứa chứng chỉ." }
-    - { text: "Khóa 3 đã có link để vào học ngay.", correct: false, explain: "Khóa 3 còn ghi “sắp ra mắt” nên chưa có link." }
+    - { text: "Khóa 3 yêu cầu gói Pro trở lên ngay từ bài đầu.", correct: false, explain: "Theo lộ trình, khóa 1 đến 3 chỉ cần claude.ai; gói Pro bắt đầu từ khóa 4 với tài khoản cá nhân." }
 :::
 <!-- /BLOCK -->

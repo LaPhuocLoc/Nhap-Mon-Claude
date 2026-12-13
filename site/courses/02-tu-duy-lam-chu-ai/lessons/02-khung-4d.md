@@ -6,14 +6,14 @@ verified: 2026-12-13
 
 ## Học xong bài này bạn làm được gì
 
-Nếu bạn từng nhờ AI làm một việc mà thấy lúc thì kết quả rất ưng, lúc lại sai ý hoàn toàn, vấn đề thường không nằm ở câu lệnh dài hay ngắn, mà ở cách bạn phối hợp với AI. Trong bài này, mình sẽ giới thiệu với bạn khung 4D để việc làm với AI bớt cảm tính hơn.
+Nếu bạn từng nhờ AI làm một việc mà thấy lúc thì kết quả rất ưng, lúc lại sai ý hoàn toàn, vấn đề có thể không nằm ở câu lệnh dài hay ngắn, mà ở cách bạn phối hợp với AI. Trong bài này, mình sẽ giới thiệu với bạn khung 4D để việc làm với AI bớt cảm tính hơn.
 
 Học xong bài này, bạn sẽ:
 
 - Gọi tên và giải thích được bốn chữ D: Delegation (giao việc), Description (mô tả), Discernment (thẩm định) và Diligence (chịu trách nhiệm).
 - Vẽ lại được vòng lặp 4D từ trí nhớ và biết khi kết quả chưa đạt thì cần quay về bước nào.
-- Đặt một việc có thật bạn từng nhờ AI vào khung 4D để nhìn ra chữ D mình làm yếu nhất.
-- Hiểu vì sao Discernment là bước rất dễ bị bỏ qua khi AI trả về một sản phẩm trông đã hoàn chỉnh.
+- Đặt một việc có thật bạn từng nhờ AI vào khung 4D để nhìn ra chữ D bạn làm yếu nhất.
+- Hiểu vì sao Discernment là bước dễ bị bỏ qua khi AI trả về một sản phẩm trông đã hoàn chỉnh.
 
 ## Khung 4D từ đâu ra
 
@@ -25,24 +25,19 @@ Trong khung này, AI fluency được hiểu là khả năng làm việc với A
 
 ## Bốn chữ D: tên tiếng Anh, nghĩa tiếng Việt
 
-Để giữ thống nhất xuyên suốt khóa học, mình sẽ dùng tên tiếng Anh (`Delegation`, `Description`, `Discernment`, `Diligence`) làm tên chính. Nghĩa tiếng Việt tương ứng (`giao việc`, `mô tả`, `thẩm định`, `chịu trách nhiệm`) sẽ được đặt trong ngoặc ở lần xuất hiện đầu tiên trong mỗi bài và trong bảng thuật ngữ; từ các lần sau trong bài, mình sẽ chỉ gọi tên tiếng Anh. Các tên tiếng Việt này được chọn để bám sát nghĩa gốc — chẳng hạn `Diligence` ở đây là chịu trách nhiệm về sản phẩm cuối cùng và cách mình dùng AI, chứ không phải "sự chăm chỉ". Thông tin về giấy phép CC BY-NC-SA 4.0 của tài liệu, video khóa AI Fluency và phần phóng tác trong khóa học này cũng được ghi chú lại ngay bên dưới để bạn tiện tra cứu.
+Để giữ thống nhất xuyên suốt khóa học, mình sẽ dùng tên tiếng Anh (`Delegation`, `Description`, `Discernment`, `Diligence`) làm tên chính. Nghĩa tiếng Việt tương ứng (`giao việc`, `mô tả`, `thẩm định`, `chịu trách nhiệm`) sẽ được đặt trong ngoặc ở lần xuất hiện đầu tiên trong mỗi bài và trong bảng thuật ngữ; từ các lần sau trong bài, mình sẽ chỉ gọi tên tiếng Anh. Các tên tiếng Việt này được chọn để bám sát nghĩa gốc — chẳng hạn `Diligence` ở đây là chịu trách nhiệm về sản phẩm cuối cùng và cách bạn dùng AI, chứ không phải "sự chăm chỉ".
 
 ::: callout note Vì sao dùng tên tiếng Anh, kèm nghĩa tiếng Việt
 Khung gốc dùng bốn từ tiếng Anh, và khóa này cũng dùng chính các từ đó làm tên chính để bạn đọc được tài liệu gốc mà không phải nối lại: Delegation (giao việc), Description (mô tả), Discernment (thẩm định), Diligence (chịu trách nhiệm). Phần tiếng Việt trong ngoặc là cách dịch nghĩa của khóa, không phải tên chính thức của Anthropic; từ lần sau, khóa chỉ dùng tên tiếng Anh. Khung 4D do Rick Dakan và Joseph Feller xây dựng, tài liệu và video của khóa AI Fluency phát hành theo giấy phép CC BY-NC-SA 4.0. Phần nội dung phóng tác khung 4D trong khóa này (bản tiếng Việt, ví dụ, bài tập) cũng được chia sẻ theo CC BY-NC-SA 4.0.
 :::
 
-Nếu vẽ thành sơ đồ để dễ nhớ, bạn có thể hình dung ba bước `Delegation` → `Description` → `Discernment` nối tiếp nhau thành một vòng lặp: khi kiểm tra thấy kết quả chưa đạt, bạn quay lại `Description` để nói rõ hơn, hoặc quay hẳn về `Delegation` nếu nhận ra việc này không hợp để giao cho AI. Còn `Diligence` bao quanh cả ba bước đó, nhắc mình luôn giữ vai trò chịu trách nhiệm từ đầu đến cuối.
+Để dễ nhớ, bạn có thể hình dung ba bước `Delegation` → `Description` → `Discernment` nối tiếp nhau thành một vòng lặp, còn `Diligence` bao quanh cả ba bước đó, nhắc bạn luôn giữ vai trò chịu trách nhiệm từ đầu đến cuối. Hình dưới đây vẽ vòng lặp ấy.
 
 ::: figure diagrams/khung-4d.svg
 Khung 4D trong khóa này: Delegation, Description và Discernment nối thành một vòng lặp. Khi kết quả chưa đạt, bạn quay lại sửa phần mô tả; khi nhận ra việc không hợp để giao, bạn đổi cách giao hoặc tự làm. Diligence bao quanh cả ba: bạn đứng tên kết quả cuối. Bản gốc mô tả bốn năng lực liên kết với nhau; cách xếp thành vòng như hình là cách vẽ của khóa.
 :::
 
 Bảng dưới đây tóm tắt câu hỏi cốt lõi mà từng chữ D giải quyết, ba kỹ năng hoặc khía cạnh con đi kèm, cùng ví dụ minh họa với sản phẩm Pocket Ledger của khóa học:
-
-- **Delegation**: Quyết định xem có nên dùng AI không, dùng lúc nào và giao phần việc gì cho AI thay vì tự làm; gồm ba kỹ năng con là Problem Awareness, Platform Awareness và Task Delegation.
-- **Description**: Truyền đạt rõ ý tưởng, yêu cầu và các ràng buộc cho AI; gồm ba kỹ năng con là Product Description (mô tả sản phẩm cần có), Process Description (mô tả quy trình thực hiện) và Performance Description (mô tả cách AI nên cư xử).
-- **Discernment**: Đánh giá có phản biện những gì AI tạo ra ở cả ba khía cạnh là đầu ra, quá trình thực hiện và hành vi của AI.
-- **Diligence**: Chịu trách nhiệm về cách mình dùng AI và kết quả cuối cùng; gồm ba kỹ năng con là Creation Diligence, Transparency Diligence và Deployment Diligence.
 
 | Chữ D | Câu hỏi nó trả lời | Ba kỹ năng con (theo khung gốc) | Với Pocket Ledger |
 | --- | --- | --- | --- |
@@ -55,7 +50,7 @@ Trong lộ trình sắp tới, bài 3 sẽ đi sâu vào `Delegation` và bài 4
 
 ## Một việc đi qua cả bốn chữ D
 
-Để bạn dễ hình dung bốn chữ D phối hợp với nhau thế nào trong thực tế, mình cùng thử đặt một việc mẫu vào khung: thêm tính năng ngân sách tháng cho Pocket Ledger. Lưu ý là ví dụ dưới đây được minh họa bằng sản phẩm của khóa học để bạn dễ theo dõi, không phải kết quả chạy thật trên hệ thống.
+Để bạn dễ hình dung bốn chữ D phối hợp với nhau thế nào trong thực tế, chúng ta cùng thử đặt một việc mẫu vào khung: thêm tính năng ngân sách tháng cho Pocket Ledger. Lưu ý là ví dụ dưới đây được minh họa bằng sản phẩm của khóa học để bạn dễ theo dõi, không phải kết quả chạy thật trên hệ thống.
 
 | Bước | Ai làm gì với việc "thêm ngân sách tháng cho Pocket Ledger" |
 | --- | --- |
@@ -64,41 +59,34 @@ Trong lộ trình sắp tới, bài 3 sẽ đi sâu vào `Delegation` và bài 4
 | Discernment | Bạn tự tính tay vài trường hợp (ví dụ ngân sách 5.000.000 đ, đã chi 4.000.000 đ) rồi so với kết quả; hỏi Claude đã giả định điều gì. |
 | Diligence | Bạn đứng tên bản mô tả cuối, ghi rõ phần nào do Claude nháp, và chỉ đưa ra khi đã kiểm tra những ca có tiền. |
 
-Khi đi qua đủ bốn chữ D, công việc của bạn và phần việc của AI tách bạch rất rõ ràng:
-
-- **Delegation**: Bạn là người tự quyết quy tắc của ngân sách tháng (chẳng hạn chi tiêu chạm mức nào thì báo), còn Claude chỉ nhận nhiệm vụ nháp phương án thực hiện.
-- **Description**: Thay vì nói chung chung, bạn mô tả rõ "tháng" ở đây tính như thế nào và thế nào là "sắp hết" để Claude không tự suy đoán.
-- **Discernment**: Khi Claude đưa ra phương án, bạn không gật đầu ngay mà tự kiểm tra lại bằng một ví dụ có con số cụ thể xem cách tính có đúng với quy tắc bạn đặt ra không.
-- **Diligence**: Khi đưa tính năng này vào Pocket Ledger, bạn là người đứng tên chịu trách nhiệm cuối cùng và ghi rõ phần nào có AI hỗ trợ.
-
-Điểm hay nhất của vòng lặp này nằm ở lúc kết quả chưa ưng ý. Nếu ở bước `Discernment` bạn phát hiện lỗi, bạn có hai đường quay lui rõ ràng: quay về `Description` nếu nhận ra mình mô tả chưa đủ chi tiết, hoặc quay về `Delegation` nếu thấy việc này ngay từ đầu không nên giao cho AI làm thay. Mình không đẩy lỗi cho "AI dở", mà biết chính xác cần chỉnh lại ở bước nào.
+Điểm hay nhất của vòng lặp này nằm ở lúc kết quả chưa ưng ý. Nếu ở bước `Discernment` bạn phát hiện lỗi, bạn có hai đường quay lui rõ ràng: quay về `Description` nếu nhận ra mình mô tả chưa đủ chi tiết, hoặc quay về `Delegation` nếu thấy việc này ngay từ đầu không nên giao cho AI làm thay. Bạn không đẩy lỗi cho "AI dở", mà biết mình cần chỉnh lại ở bước nào.
 
 ## Dữ liệu cho thấy bước nào hay bị bỏ qua
 
-Trong báo cáo *The AI Fluency Index* công bố ngày 23/2/2026, Anthropic đã phân tích 9.830 cuộc trò chuyện nhiều lượt trên Claude.ai diễn ra trong một tuần (từ ngày 20 đến 26/1/2026). Con số rút ra rất đáng suy nghĩ: việc người dùng lặp lại và tinh chỉnh yêu cầu cực kỳ phổ biến (85,7% cuộc trò chuyện), nhưng hành vi kiểm chứng lại các sự kiện và nhận định quan trọng lại rất hiếm, chỉ chiếm 8,7%.
+Trong báo cáo *The AI Fluency Index* công bố ngày 23/2/2026, Anthropic đã phân tích 9.830 cuộc trò chuyện nhiều lượt trên Claude.ai diễn ra trong một tuần (từ ngày 20 đến 26/1/2026) và đếm xem người dùng làm những hành vi nào. Trước khi xem kết quả, bạn thử đoán ở phần tương tác bên dưới.
 
 ::: widget predict-reveal
 Câu hỏi dự đoán về hành vi phổ biến nhất và hiếm nhất trong 9.830 cuộc trò chuyện Claude.ai mà Anthropic phân tích, kèm đáp án và lời giải thích.
 {"question": "Anthropic phân tích 9.830 cuộc trò chuyện nhiều lượt trên Claude.ai (tuần 20 đến 26/1/2026) và đếm 11 hành vi quan sát được. Theo bạn, hành vi nào phổ biến nhất và hành vi nào hiếm nhất?", "choices": ["Phổ biến nhất: nêu định dạng và cấu trúc cần có. Hiếm nhất: nêu giọng điệu và văn phong.", "Phổ biến nhất: lặp lại và tinh chỉnh câu trả lời. Hiếm nhất: kiểm chứng các sự kiện và nhận định quan trọng.", "Phổ biến nhất: kiểm chứng sự kiện quan trọng. Hiếm nhất: lặp lại và tinh chỉnh câu trả lời.", "Phổ biến nhất: nêu đối tượng người đọc. Hiếm nhất: hỏi Claude về cách tiếp cận trước khi làm."], "answerIndex": 1, "explain": "Lặp lại và tinh chỉnh xuất hiện trong 85,7% cuộc trò chuyện, còn kiểm chứng sự kiện và nhận định quan trọng chỉ 8,7%. Một số con số khác trong cùng báo cáo: làm rõ mục tiêu trước khi nhờ giúp 51,1%, đưa ví dụ về kết quả tốt 41,1%, chất vấn khi lập luận của AI không thuyết phục 15,8%. Nhắc giới hạn: mẫu chỉ một tuần, chỉ Claude.ai, nghiêng về người dùng sớm, và mới quan sát được 11 trên 24 hành vi trong khung; số liệu này mô tả một nhóm người dùng chứ không chứng minh nguyên nhân."}
 :::
 
-Thú vị hơn nữa là khi nhìn riêng vào nhóm "builder" — những cuộc trò chuyện tạo ra một sản phẩm cụ thể như code, tài liệu hay công cụ (chiếm 12,3%, tương đương 1.209 cuộc trò chuyện). Nhóm này chỉ dẫn cho AI kỹ hơn rõ rệt: họ làm rõ mục tiêu cao hơn 14,7 điểm phần trăm, nêu định dạng mong muốn cao hơn 14,5 điểm phần trăm và đưa ví dụ cao hơn 13,4 điểm phần trăm. Thế nhưng, họ lại kiểm tra ít hơn: khả năng nhận ra AI thiếu ngữ cảnh thấp hơn 5,2 điểm phần trăm, kiểm chứng sự kiện thấp hơn 3,7 điểm phần trăm và chất vấn lập luận của AI thấp hơn 3,1 điểm phần trăm. Tác giả báo cáo gợi ý rằng có thể khi nhìn thấy một sản phẩm trông bóng bẩy, người dùng dễ tưởng mọi thứ đã xong, hoặc họ tự kiểm tra ở bên ngoài khung chat.
+Thú vị hơn nữa là khi nhìn riêng vào nhóm những cuộc trò chuyện tạo ra một sản phẩm cụ thể như code, tài liệu hay công cụ (chiếm 12,3%, tương đương 1.209 cuộc trò chuyện). So với các cuộc trò chuyện không tạo ra sản phẩm như vậy, nhóm này chỉ dẫn cho AI nhiều hơn: họ làm rõ mục tiêu cao hơn 14,7 điểm phần trăm, nêu định dạng mong muốn cao hơn 14,5 điểm phần trăm và đưa ví dụ cao hơn 13,4 điểm phần trăm. Thế nhưng, họ lại kiểm tra ít hơn: khả năng nhận ra AI thiếu ngữ cảnh thấp hơn 5,2 điểm phần trăm, kiểm chứng sự kiện thấp hơn 3,7 điểm phần trăm và chất vấn lập luận của AI thấp hơn 3,1 điểm phần trăm. Tác giả báo cáo gợi ý rằng có thể khi nhìn thấy một sản phẩm trông bóng bẩy, người dùng dễ tưởng mọi thứ đã xong, hoặc họ tự kiểm tra ở bên ngoài khung chat.
 
-Tuy vậy, khi đọc các con số này, mình cần nhớ rõ giới hạn của dữ liệu để không vội kết luận quan hệ nhân quả. Mẫu chỉ thu thập trong một tuần trên Claude.ai và nghiêng về nhóm người dùng sớm; nghiên cứu chỉ quan sát được 11 trên 24 hành vi của khung 4D (những hành vi liên quan đến sử dụng có trách nhiệm thường diễn ra ngoài khung chat nên không đo được). Ngoài ra, cách chấm có/không có thể bỏ sót các biểu hiện một phần, và cũng không ghi nhận được lúc người dùng tự kiểm tra trong đầu hay mang kết quả ra chạy thử bên ngoài.
+Tuy vậy, khi đọc các con số này, bạn cần nhớ rõ giới hạn của dữ liệu để không vội kết luận quan hệ nhân quả. Mẫu chỉ thu thập trong một tuần trên Claude.ai và nghiêng về nhóm người dùng sớm; nghiên cứu chỉ quan sát được 11 trên 24 hành vi của khung 4D (những hành vi liên quan đến sử dụng có trách nhiệm thường diễn ra ngoài khung chat nên không đo được). Ngoài ra, cách chấm có/không có thể bỏ sót các biểu hiện một phần, và cũng không ghi nhận được lúc người dùng tự kiểm tra trong đầu hay mang kết quả ra chạy thử bên ngoài.
 
 ::: callout verify Đọc con số cho đúng
 Trong cùng báo cáo, ở những cuộc trò chuyện tạo ra sản phẩm cụ thể (code, tài liệu, công cụ; 12,3% số cuộc), người dùng làm rõ mục tiêu nhiều hơn 14,7 điểm phần trăm, nhưng nhận ra Claude thiếu ngữ cảnh ít hơn 5,2 điểm, kiểm chứng sự kiện ít hơn 3,7 điểm và chất vấn lập luận ít hơn 3,1 điểm. Các tác giả đoán rằng sản phẩm trông bóng bẩy khiến người ta tưởng đã xong, hoặc người ta kiểm tra bên ngoài khung chat. Đây là quan sát tương quan, trên một nhóm có thể nghiêng về người dùng sớm. Dùng nó để nhắc mình kiểm lại, không phải để kết luận về mọi người.
 :::
 
-Cách đọc đúng nhất là xem đây như bức tranh của một nhóm người dùng tại một thời điểm, chứ không phải bộ mặt của "người dùng AI nói chung". Với riêng bạn, điều đáng rút ra là: hãy thử để ý xem bước `Discernment` của mình có vô tình bị bỏ qua mỗi khi AI trả về một kết quả trông đã hoàn chỉnh và mượt mà hay không.
+Cách đọc đúng nhất là xem đây như bức tranh của một nhóm người dùng tại một thời điểm, chứ không phải bộ mặt của "người dùng AI nói chung". Với riêng bạn, điều đáng rút ra là: hãy thử để ý xem bước `Discernment` của bạn có vô tình bị bỏ qua mỗi khi AI trả về một kết quả trông đã hoàn chỉnh và mượt mà hay không.
 
 ## Thử ngay: gắn 4D vào một việc có thật của bạn
 
-Bây giờ bạn thử áp dụng ngay khung 4D vào chính trải nghiệm của mình. Hãy chọn một việc gần đây bạn từng nhờ AI làm, hoặc một việc bạn sắp định nhờ. Viết nhanh mỗi chữ D một dòng ngắn: ở bước đó bạn đã làm gì, hoặc bước nào bạn chưa hề làm.
+Bây giờ bạn thử áp dụng ngay khung 4D vào chính trải nghiệm của bạn. Hãy chọn một việc gần đây bạn từng nhờ AI làm, hoặc một việc bạn sắp định nhờ. Viết nhanh mỗi chữ D một dòng ngắn: ở bước đó bạn đã làm gì, hoặc bước nào bạn chưa hề làm.
 
 Nếu chưa nghĩ ra việc nào ngay lúc này, bạn có thể dùng luôn tình huống gợi ý: "nhờ Claude viết một email xin dời hạn nộp báo cáo".
 
-Sau khi viết xong bốn dòng, bạn mở `claude.ai`, dán phần ghi chú của mình kèm prompt gợi ý dưới đây để Claude chỉ ra chữ D bạn làm yếu nhất và hỏi lại bạn đúng 3 câu.
+Sau khi viết xong bốn dòng, bạn mở `claude.ai`, dán phần ghi chú của bạn kèm prompt gợi ý dưới đây để Claude chỉ ra chữ D bạn làm yếu nhất và hỏi lại bạn đúng 3 câu.
 
 Điền bốn dòng cho một việc có thật (bỏ dòng nào bạn chưa làm thì ghi "chưa làm"), rồi dán nguyên cả khối vào claude.ai:
 
@@ -114,7 +102,7 @@ Cách mình đã làm theo từng chữ D:
 Hãy nhận xét thẳng: chữ D nào mình làm yếu nhất, bằng chứng nằm ở đâu trong những gì mình viết. Sau đó hỏi lại mình đúng 3 câu để làm rõ trước khi khuyên.
 ```
 
-Khi Claude đặt 3 câu hỏi, bạn hãy trả lời thẳng thắn rồi tự chọn ra một điều cụ thể mình sẽ làm khác đi ở lần nhờ AI tiếp theo. Bài thực hành này không có "đáp án đúng" hay điểm số; mục tiêu duy nhất là giúp bạn tự nhìn thấy chữ D mình hay bỏ qua nhất.
+Khi Claude đặt 3 câu hỏi, bạn hãy trả lời thẳng thắn rồi tự chọn ra một điều cụ thể bạn sẽ làm khác đi ở lần nhờ AI tiếp theo. Bài thực hành này không có "đáp án đúng" hay điểm số; mục tiêu duy nhất là giúp bạn tự nhìn thấy chữ D bạn hay bỏ qua nhất.
 
 ## Kiểm tra nhanh
 
@@ -122,7 +110,7 @@ Khi Claude đặt 3 câu hỏi, bạn hãy trả lời thẳng thắn rồi tự
 - id: q1
   prompt: "Bạn nhờ Claude viết phần cảnh báo ngân sách và nhận về một đoạn mô tả nhìn rất chỉn chu. Bạn sao chép dùng luôn mà chưa kiểm lại. Theo 4D, bạn đã bỏ qua chữ D nào?"
   options:
-    - { text: "Discernment (thẩm định): bạn chưa đánh giá kết quả và cách Claude làm ra nó trước khi dùng.", correct: true, explain: "Đây cũng là bước ít xuất hiện nhất trong dữ liệu của Anthropic: kiểm chứng sự kiện quan trọng chỉ có ở 8,7% cuộc trò chuyện được phân tích." }
+    - { text: "Discernment (thẩm định): bạn chưa đánh giá kết quả và cách Claude làm ra nó trước khi dùng.", correct: true, explain: "Việc kiểm chứng cũng hiếm trong dữ liệu của Anthropic: kiểm chứng sự kiện quan trọng chỉ có ở 8,7% cuộc trò chuyện được phân tích." }
     - { text: "Description (mô tả): vì Claude luôn cần prompt dài hơn.", correct: false, explain: "Vấn đề ở đây không phải độ dài prompt mà là việc dùng kết quả mà chưa đánh giá." }
     - { text: "Delegation (giao việc): vì không nên nhờ AI viết mô tả.", correct: false, explain: "Nhờ AI nháp là việc giao được; vấn đề là bạn không kiểm lại phần nó viết." }
 - id: q2

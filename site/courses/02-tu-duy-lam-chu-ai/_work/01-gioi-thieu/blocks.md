@@ -15,7 +15,7 @@ Khung 4D (Delegation (giao việc), Description (mô tả), Discernment (thẩm 
 | --- | --- | --- | --- |
 | 1 | Bản chất và giới hạn của AI | Đã có | Nền để hiểu Claude mạnh và yếu ở đâu |
 | 2 | Tư duy làm chủ AI khi xây sản phẩm (khóa này) | Đang học | Viết brief cho Pocket Ledger, chưa code |
-| 3 | Hệ sinh thái Claude và chọn model | Sắp ra mắt | Chưa có |
+| 3 | Hệ sinh thái Claude và chọn model | Đã có | Chưa có |
 | 4 | Claude Code nhập môn | Sắp ra mắt | Dựng Pocket Ledger (cần gói Pro trở lên) |
 | 5 | Claude Code thực chiến | Sắp ra mắt | Chưa có |
 | 6 | MCP | Sắp ra mắt | Chưa có |
