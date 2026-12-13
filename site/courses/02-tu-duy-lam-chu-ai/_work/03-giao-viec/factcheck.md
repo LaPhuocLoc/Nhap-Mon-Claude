@@ -1,0 +1,18 @@
+# factcheck — 03-giao-viec
+
+Kiểm ngày 2026-12-13. Bỏ qua output `claude -p` (A1, A2, B); kiểm cách nói kết luận từ 1 đến 3 lần chạy.
+
+| Fact | Verdict | Evidence | Suggested correction |
+|---|---|---|---|
+| Delegation: quyết định khi nào và dùng AI thế nào; ba kỹ năng con Problem Awareness, Platform Awareness, Task Delegation | ĐÚNG | https://academy.claude.com/courses/ai-fluency-framework-foundations ; https://ringling.libguides.com/ai/framework : "the ability to identify when and how to use AI tools and modalities effectively" | Giữ. |
+| Automation: AI thực hiện nhiệm vụ theo chỉ dẫn trực tiếp của người; hợp việc lặp lại, nhiều dữ liệu, cần định nghĩa rõ và kiểm soát chất lượng | ĐÚNG | Ringling: "AI performs tasks independently in response to direct human instructions"; "requires clear task definitions and quality control" | Giữ. |
+| Augmentation: người và AI cùng xác định, cùng thực hiện theo kiểu lặp; AI hỗ trợ tư duy | ĐÚNG | Ringling: "co-define and co-execute tasks iteratively"; "thinking partner" | Giữ. |
+| Agency: người thiết lập để AI hành động độc lập thay mình; định nghĩa hành vi về sau, không chỉ một việc đơn lẻ; ví dụ trong bài "sẽ gặp ở các khóa dùng Claude Code" | CẦN SỬA CÁCH NÓI | Ringling: "A human configures AI to perform future tasks independently, including for others ... defining the AI's characteristics and behavior"; ví dụ gốc: nhân vật game, gia sư, chatbot | Định nghĩa đúng. Câu "sẽ gặp ở các khóa dùng Claude Code" là cách ghép của khóa, không phải ví dụ gốc (ví dụ gốc là chatbot, gia sư, nhân vật tương tác, tức AI hành động cho người khác). Sửa: "Ví dụ trong khung gốc: chatbot, gia sư; trong lộ trình này, khái niệm tương tự sẽ gặp khi cấu hình agent ở các khóa Claude Code". |
+| Tên tiếng Việt "Tự động hóa / Cùng làm / Giao quyền chủ động" | ĐÚNG | Là lựa chọn dịch của khóa (facts F7) | Giữ; nên ghi một dòng là cách dịch của khóa. |
+| Bảng năm câu hỏi và Giao / Cùng làm / Giữ: khung của khóa, "thường nên" là xu hướng | ĐÚNG | Facts F7: không có nguồn nói "AI mạnh ở giữa, yếu hai đầu"; bảng chỉ là khung khóa | Giữ cách nói "thường nên". Bảo đảm bài ghi rõ đây không phải phân loại của Anthropic. |
+| Ba kết luận từ 3 lần chạy tình huống 1a ("cả ba lần đều đưa đăng nhập và đồng bộ vào bản đầu") | ĐÚNG | blocks.md dòng 61: "ở cả 3 lần chạy, tài khoản và đồng bộ đều nằm trong danh sách phiên bản đầu" | Giữ; cách nói gắn với số lần chạy, không khái quát. |
+| Tình huống 2: "trong vài lần thử này model hiện hành không bịa số" | ĐÚNG | blocks.md dòng 84 và q ghi "Trong 3 lần thử của mình model không bịa số" | Cách nói đúng mức (1 đến 3 lần). Không đổi thành "model không bịa số". |
+| Claude gợi ý nơi tra: Nielsen, Kantar, Decision Lab, Q&Me, báo cáo Money Lover, MISA, Momo, NHNN | KHÔNG RÕ | Facts F6: người soạn không kiểm chứng việc các tổ chức này công bố dữ liệu đó | Giữ lời dặn "tự tra"; thêm cụm "chưa kiểm chứng tổ chức nào có công bố số liệu này" nếu widget hiển thị tên cụ thể. |
+| Output lần 1: lý do bỏ liên kết ngân hàng là "tốn kém, rủi ro bảo mật và pháp lý, mỗi ngân hàng một kiểu" (Claude tự nêu) | KHÔNG RÕ | Không có nguồn kiểm; lần 2 còn nói "ở Việt Nam lại không có API mở thống nhất", câu này không dùng trong bài | Facts đã dặn người học tự kiểm; giữ. Không tự thêm "không có API mở" vì chưa kiểm (Ngân hàng Nhà nước có quy định Open API riêng cho ngân hàng, chưa đối chiếu). |
+| Lưu ý "đừng dán dữ liệu tài chính thật... xem cài đặt quyền riêng tư của gói bạn dùng" | ĐÚNG | Lời khuyên thực hành, không có số liệu | Giữ. |
+| "Nhắc lại từ khóa 1: bốn đặc tính (dự đoán token, kiến thức, bộ nhớ làm việc, điều hướng)" | KHÔNG RÕ | Nội dung khóa 1 nội bộ | Không kiểm bằng nguồn ngoài. |

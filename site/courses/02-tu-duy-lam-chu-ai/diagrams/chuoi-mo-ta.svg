@@ -1,0 +1,43 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tcm">
+  <title id="tcm">Chuỗi mô tả: lời người dùng, yêu cầu sản phẩm, đặc tả kỹ thuật, chỉ dẫn cho AI; khi sản phẩm lệch ý thì lần ngược từng mắt xích</title>
+  <defs>
+    <marker id="ahcm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--accent, #2f6f6a)"/>
+    </marker>
+  </defs>
+  <g font-family="var(--font-sans, sans-serif)" fill="var(--text, #1f1d1a)">
+    <rect x="12" y="40" width="152" height="150" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="26" y="68" font-size="16" font-weight="700">1. Người dùng</text>
+    <text x="26" y="94" font-size="14">Điều họ thật sự</text>
+    <text x="26" y="112" font-size="14">cần, kể cả phần</text>
+    <text x="26" y="130" font-size="14">họ chưa nói ra</text>
+
+    <rect x="196" y="40" width="152" height="150" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="210" y="68" font-size="16" font-weight="700">2. Yêu cầu</text>
+    <text x="210" y="94" font-size="14">Sản phẩm phải làm</text>
+    <text x="210" y="112" font-size="14">được gì, đo được</text>
+    <text x="210" y="130" font-size="14">bằng con số nào</text>
+
+    <rect x="380" y="40" width="152" height="150" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="394" y="68" font-size="16" font-weight="700">3. Đặc tả</text>
+    <text x="394" y="94" font-size="14">Xây bằng cách</text>
+    <text x="394" y="112" font-size="14">nào: thành phần,</text>
+    <text x="394" y="130" font-size="14">dữ liệu, ràng buộc</text>
+
+    <rect x="564" y="40" width="144" height="150" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--accent, #2f6f6a)" stroke-width="2"/>
+    <text x="578" y="68" font-size="16" font-weight="700">4. Chỉ dẫn AI</text>
+    <text x="578" y="94" font-size="14">Prompt: bối cảnh,</text>
+    <text x="578" y="112" font-size="14">ca biên, tiêu chí</text>
+    <text x="578" y="130" font-size="14">kiểm tra đạt/trượt</text>
+
+    <g stroke="var(--accent, #2f6f6a)" stroke-width="2.5" fill="none">
+      <path d="M164 115 L194 115" marker-end="url(#ahcm)"/>
+      <path d="M348 115 L378 115" marker-end="url(#ahcm)"/>
+      <path d="M532 115 L562 115" marker-end="url(#ahcm)"/>
+      <path d="M636 190 L636 232 L88 232 L88 194" marker-end="url(#ahcm)" stroke-dasharray="7 5"/>
+    </g>
+    <text x="360" y="262" font-size="16" font-weight="700" text-anchor="middle">Sản phẩm lệch ý? Lần ngược từ mắt xích 4 về 1</text>
+    <text x="360" y="288" font-size="14" text-anchor="middle">Hỏi lần lượt: prompt đã đủ chưa, đặc tả có làm rơi ý nào không,</text>
+    <text x="360" y="308" font-size="14" text-anchor="middle">yêu cầu có lệch không, hay ngay từ đầu đã nghe sai người dùng</text>
+  </g>
+</svg>

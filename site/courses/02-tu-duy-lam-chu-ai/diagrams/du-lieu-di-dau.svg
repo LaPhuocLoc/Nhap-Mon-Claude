@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img">
+<title>Dữ liệu của người dùng đi qua những đâu trong một app dùng Claude API</title>
+<rect x="0" y="0" width="720" height="360" fill="var(--surface, #fbf8f1)"/>
+<text x="360" y="30" font-family="var(--font-sans, sans-serif)" font-size="18" font-weight="700" fill="var(--text, #1f1d1a)" text-anchor="middle">Dữ liệu của người dùng đi đâu?</text>
+<rect x="14" y="56" width="150" height="104" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/>
+<text x="89" y="84" font-family="var(--font-sans, sans-serif)" font-size="15" font-weight="700" fill="var(--text, #1f1d1a)" text-anchor="middle">Người dùng</text>
+<text x="89" y="110" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">Gõ email, số</text>
+<text x="89" y="132" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">điện thoại, ghi chú</text>
+<line x1="166" y1="108" x2="188" y2="108" stroke="var(--accent, #2f6f6a)" stroke-width="2"/><polygon points="188,102 192,108 188,114" fill="var(--accent, #2f6f6a)"/>
+<rect x="192" y="56" width="150" height="104" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/>
+<text x="267" y="84" font-family="var(--font-sans, sans-serif)" font-size="15" font-weight="700" fill="var(--text, #1f1d1a)" text-anchor="middle">App (trình duyệt)</text>
+<text x="267" y="110" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">Không giữ key</text>
+<text x="267" y="132" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">bí mật ở đây</text>
+<line x1="344" y1="108" x2="366" y2="108" stroke="var(--accent, #2f6f6a)" stroke-width="2"/><polygon points="366,102 370,108 366,114" fill="var(--accent, #2f6f6a)"/>
+<rect x="370" y="56" width="150" height="104" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/>
+<text x="445" y="84" font-family="var(--font-sans, sans-serif)" font-size="15" font-weight="700" fill="var(--text, #1f1d1a)" text-anchor="middle">Server của bạn</text>
+<text x="445" y="110" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">Database, file log,</text>
+<text x="445" y="132" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">key trong biến môi trường</text>
+<line x1="522" y1="108" x2="544" y2="108" stroke="var(--accent, #2f6f6a)" stroke-width="2"/><polygon points="544,102 548,108 544,114" fill="var(--accent, #2f6f6a)"/>
+<rect x="548" y="56" width="150" height="104" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/>
+<text x="623" y="84" font-family="var(--font-sans, sans-serif)" font-size="15" font-weight="700" fill="var(--text, #1f1d1a)" text-anchor="middle">Claude API</text>
+<text x="623" y="110" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">Nhận nội dung bạn</text>
+<text x="623" y="132" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">gửi lên để xử lý</text>
+<rect x="14" y="188" width="150" height="104" rx="10" fill="none" stroke="var(--accent, #2f6f6a)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="89" y="214" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="700" fill="var(--accent, #2f6f6a)" text-anchor="middle">Thu gì, vì sao?</text>
+<text x="89" y="238" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text-muted, #6b665c)" text-anchor="middle">Câu hỏi tự kiểm:</text>
+<text x="89" y="258" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">Có xin đồng ý</text>
+<text x="89" y="278" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">rõ ràng chưa?</text>
+<rect x="192" y="188" width="150" height="104" rx="10" fill="none" stroke="var(--accent, #2f6f6a)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="267" y="214" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="700" fill="var(--accent, #2f6f6a)" text-anchor="middle">Key ở đâu?</text>
+<text x="267" y="238" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text-muted, #6b665c)" text-anchor="middle">Câu hỏi tự kiểm:</text>
+<text x="267" y="258" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">Không nằm trong code</text>
+<text x="267" y="278" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">hay file gửi đi</text>
+<rect x="370" y="188" width="150" height="104" rx="10" fill="none" stroke="var(--accent, #2f6f6a)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="445" y="214" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="700" fill="var(--accent, #2f6f6a)" text-anchor="middle">Lưu gì, bao lâu?</text>
+<text x="445" y="238" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text-muted, #6b665c)" text-anchor="middle">Câu hỏi tự kiểm:</text>
+<text x="445" y="258" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">Log có ghi ghi</text>
+<text x="445" y="278" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">chú của người dùng?</text>
+<rect x="548" y="188" width="150" height="104" rx="10" fill="none" stroke="var(--accent, #2f6f6a)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="623" y="214" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="700" fill="var(--accent, #2f6f6a)" text-anchor="middle">Gửi gì lên?</text>
+<text x="623" y="238" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text-muted, #6b665c)" text-anchor="middle">Câu hỏi tự kiểm:</text>
+<text x="623" y="258" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">Người dùng có</text>
+<text x="623" y="278" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">biết không?</text>
+<text x="360" y="332" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text-muted, #6b665c)" text-anchor="middle">Mỗi chỗ dữ liệu dừng lại là một chỗ bạn phải trả lời được</text>
+</svg>

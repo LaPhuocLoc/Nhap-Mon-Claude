@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img">
+<title>Bốn năng lực của khung AI Fluency và vòng lặp giữa Description và Discernment</title>
+<rect x="0" y="0" width="720" height="360" fill="var(--surface, #fbf8f1)"/>
+<text x="360" y="30" font-family="var(--font-sans, sans-serif)" font-size="18" font-weight="700" fill="var(--text, #1f1d1a)" text-anchor="middle">Bốn năng lực của khung AI Fluency (4D)</text>
+<rect x="12" y="56" width="162" height="150" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/>
+<circle cx="34" cy="82" r="12" fill="var(--accent, #2f6f6a)"/>
+<text x="34" y="88" font-family="var(--font-sans, sans-serif)" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="52" y="88" font-family="var(--font-sans, sans-serif)" font-size="15" font-weight="700" fill="var(--text, #1f1d1a)" text-anchor="start">Delegation</text>
+<text x="24" y="128" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="start">Việc nào giao cho</text>
+<text x="24" y="152" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="start">AI, việc nào bạn</text>
+<text x="24" y="176" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="start">giữ lại quyết?</text>
+<polygon points="177,125 187,131 177,137" fill="var(--accent, #2f6f6a)"/>
+<rect x="189" y="56" width="162" height="150" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/>
+<circle cx="211" cy="82" r="12" fill="var(--accent, #2f6f6a)"/>
+<text x="211" y="88" font-family="var(--font-sans, sans-serif)" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="229" y="88" font-family="var(--font-sans, sans-serif)" font-size="15" font-weight="700" fill="var(--text, #1f1d1a)" text-anchor="start">Description</text>
+<text x="201" y="128" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="start">Nói rõ sản phẩm,</text>
+<text x="201" y="152" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="start">cách làm và kết quả</text>
+<text x="201" y="176" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="start">bạn mong muốn</text>
+<polygon points="354,125 364,131 354,137" fill="var(--accent, #2f6f6a)"/>
+<rect x="366" y="56" width="162" height="150" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/>
+<circle cx="388" cy="82" r="12" fill="var(--accent, #2f6f6a)"/>
+<text x="388" y="88" font-family="var(--font-sans, sans-serif)" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="406" y="88" font-family="var(--font-sans, sans-serif)" font-size="15" font-weight="700" fill="var(--text, #1f1d1a)" text-anchor="start">Discernment</text>
+<text x="378" y="128" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="start">Chạy, thử rìa, soi</text>
+<text x="378" y="152" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="start">năm lăng kính, đi qua</text>
+<text x="378" y="176" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="start">các trạng thái</text>
+<polygon points="531,125 541,131 531,137" fill="var(--accent, #2f6f6a)"/>
+<rect x="543" y="56" width="162" height="150" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/>
+<circle cx="565" cy="82" r="12" fill="var(--accent, #2f6f6a)"/>
+<text x="565" y="88" font-family="var(--font-sans, sans-serif)" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="583" y="88" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="700" fill="var(--text, #1f1d1a)" text-anchor="start">Diligence</text>
+<text x="555" y="128" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="start">Dữ liệu, khóa, giấy</text>
+<text x="555" y="152" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="start">phép, trung thực về</text>
+<text x="555" y="176" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="start">vai trò của AI</text>
+<path d="M 450 212 L 450 256 L 280 256 L 280 214" fill="none" stroke="var(--accent, #2f6f6a)" stroke-width="2" stroke-dasharray="6 5"/>
+<polygon points="274,216 280,206 286,216" fill="var(--accent, #2f6f6a)"/>
+<text x="365" y="280" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">Discernment thấy chỗ lệch, Description nói lại, lặp lại</text>
+<text x="360" y="326" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text-muted, #6b665c)" text-anchor="middle">Không đi theo một đường thẳng: bạn quay lại bất cứ năng lực nào khi cần</text>
+</svg>
