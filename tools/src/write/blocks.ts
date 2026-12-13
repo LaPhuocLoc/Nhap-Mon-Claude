@@ -13,6 +13,20 @@ const BLOCK_RE = /<!--\s*BLOCK:([a-z0-9-]+)\s*-->\r?\n?([\s\S]*?)\r?\n?<!--\s*\/
 const PLACEHOLDER_RE = /\{\{BLOCK:([^}\s]*)\}\}/g;
 
 export function parseBlocks(text: string): Map<string, string> {
+  // Marker balance check first, so unclosed/stray markers name the id.
+  const markers = [...text.matchAll(/<!--\s*(\/BLOCK|BLOCK:([a-z0-9-]+))\s*-->/g)];
+  let open: string | null = null;
+  for (const m of markers) {
+    if (m[2]) {
+      if (open) throw new MergeError([`blocks.md: block "${open}" chưa đóng trước khi mở "${m[2]}"`]);
+      open = m[2];
+    } else {
+      if (!open) throw new MergeError(['blocks.md: có <!-- /BLOCK --> thừa, không có block đang mở']);
+      open = null;
+    }
+  }
+  if (open) throw new MergeError([`blocks.md: block "${open}" không có <!-- /BLOCK -->`]);
+
   const map = new Map<string, string>();
   for (const m of text.matchAll(BLOCK_RE)) {
     const id = m[1]!;
@@ -62,6 +76,9 @@ export function mergeDraft(draft: string, blocks: Map<string, string>): string {
   for (const id of counts.keys()) {
     if (!blocks.has(id)) problems.push(`placeholder lạ (không có trong blocks.md): ${id}`);
   }
+  for (const m of body.matchAll(/\{\{\s*block\s*:[^}\n]*\}\}/gi)) {
+    if (!/^\{\{BLOCK:[a-z0-9-]+\}\}$/.test(m[0])) problems.push(`placeholder bị sửa dạng: ${m[0]}`);
+  }
   if (problems.length) throw new MergeError(problems);
 
   const lines = body.split('\n');
@@ -76,5 +93,5 @@ export function mergeDraft(draft: string, blocks: Map<string, string>): string {
   if (left.length) {
     throw new MergeError(left.map((id) => `placeholder không nằm riêng một dòng: ${id}`));
   }
-  return merged.replace(/\n{3,}/g, '\n\n').trim() + '\n';
+  return merged;
 }

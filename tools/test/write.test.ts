@@ -68,6 +68,37 @@ describe('blocks', () => {
   });
 });
 
+describe('block fidelity and malformed placeholders', () => {
+  const tricky = '```txt\nline  \n\n\n\nafter two blanks   \n```\n\n\n| a | b |\n|---|---|';
+  const bm = parseBlocks(`<!-- BLOCK:t -->\n${tricky}\n<!-- /BLOCK -->\n`);
+  it('block content is byte-identical after merge', () => {
+    expect(bm.get('t')).toBe(tricky);
+    const out = mergeDraft('## A\n\n\n\ntext\n\n{{BLOCK:t}}\n\n\n\nend\n', bm);
+    expect(out.includes(tricky)).toBe(true);
+    expect(out).not.toMatch(/text\n\n\n/);
+  });
+  const one = parseBlocks('<!-- BLOCK:x -->\nX\n<!-- /BLOCK -->');
+  it.each([
+    ['spaced', '{{ BLOCK:x }}'],
+    ['lowercase', '{{block:x}}'],
+    ['uppercase id', '{{BLOCK:X}}'],
+  ])('malformed placeholder (%s) fails loudly', (_n, ph) => {
+    const e = err(() => mergeDraft(`## A\n${ph}\n`, one));
+    expect(e).toBeInstanceOf(MergeError);
+    expect(e.message).toContain('x');
+    if (!ph.includes('X')) expect(e.message).toContain(`placeholder bị sửa dạng: ${ph}`);
+  });
+  it('backticked placeholder fails loudly', () => {
+    const e = err(() => mergeDraft('## A\n`{{BLOCK:x}}`\n', one));
+    expect(e.message).toContain('không nằm riêng một dòng: x');
+  });
+  it('parseBlocks rejects unclosed / stray / nested markers naming the id', () => {
+    expect(err(() => parseBlocks('<!-- BLOCK:a -->\nA\n')).message).toContain('"a"');
+    expect(err(() => parseBlocks('<!-- BLOCK:a -->\nA\n<!-- BLOCK:b -->\nB\n<!-- /BLOCK -->')).message).toContain('"a"');
+    expect(err(() => parseBlocks('A\n<!-- /BLOCK -->')).message).toContain('thừa');
+  });
+});
+
 describe('sanitize (via mergeDraft)', () => {
   it('strips whole-answer markdown fence', () => {
     expect(mergeDraft('```markdown\n' + good + '```\n', blocks)).toContain('print(1)');
