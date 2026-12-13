@@ -11,7 +11,8 @@
     "build": "tsx tools/src/build/cli.ts",
     "lint": "tsx tools/src/lint/cli.ts",
     "write": "tsx tools/src/write/cli.ts",
-    "test": "pnpm -C tools test"
+    "test": "pnpm -C tools test",
+    "typecheck": "tsc -p tools/tsconfig.json"
   },
   "devDependencies": {
     "tsx": "^4.23.15",
