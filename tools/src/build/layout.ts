@@ -7,6 +7,8 @@ export const SITE_TITLE = 'Làm chủ Claude thực chiến';
 export const FOOTER_TEXT =
   'Nội dung tham khảo từ Anthropic Academy, viết lại bằng tiếng Việt. Không phải tài liệu chính thức của Anthropic.';
 
+const QUIZ_LABEL = 'Bài kiểm tra cuối khóa';
+
 export type NavLink = { href: string; title: string };
 
 export type PageOptions = {
@@ -20,6 +22,10 @@ export type PageOptions = {
   next?: NavLink;
   toc: { id: string; text: string }[];
   widgets: string[];
+  /** Course has a quiz.yaml: the sidebar ends with the quiz link. */
+  hasQuiz?: boolean;
+  /** This page is the quiz page (current item in sidebar and breadcrumb). */
+  isQuiz?: boolean;
 };
 
 export function escapeHtml(s: string): string {
@@ -40,10 +46,14 @@ function sidebar(o: PageOptions): string {
       return `<li><a href="${escapeHtml(href)}"${current}>${escapeHtml(l.title)}</a> <span class="meta">${l.minutes} phút</span></li>`;
     })
     .join('\n');
+  const quiz =
+    o.hasQuiz || o.isQuiz
+      ? `\n<li><a href="${escapeHtml(relPath(o.pageFile, join(o.outDir, course.slug, 'quiz.html')))}"${o.isQuiz ? ' aria-current="page"' : ''}>${QUIZ_LABEL}</a></li>`
+      : '';
   return `<aside class="sidebar" aria-label="Nội dung khóa">
 <h2 class="sidebar-title">Nội dung khóa</h2>
 <ol class="lesson-list">
-${items}
+${items}${quiz}
 </ol>
 </aside>`;
 }
@@ -53,9 +63,9 @@ function breadcrumb(o: PageOptions): string {
   const crumbs = [`<li><a href="${escapeHtml(home)}">Khóa học</a></li>`];
   if (o.course) {
     const courseHref = relPath(o.pageFile, join(o.outDir, o.course.slug, 'index.html'));
-    if (o.lesson) {
+    if (o.lesson || o.isQuiz) {
       crumbs.push(`<li><a href="${escapeHtml(courseHref)}">${escapeHtml(o.course.title)}</a></li>`);
-      crumbs.push(`<li aria-current="page">${escapeHtml(o.lesson.title)}</li>`);
+      crumbs.push(`<li aria-current="page">${escapeHtml(o.lesson?.title ?? o.title)}</li>`);
     } else {
       crumbs.push(`<li aria-current="page">${escapeHtml(o.course.title)}</li>`);
     }

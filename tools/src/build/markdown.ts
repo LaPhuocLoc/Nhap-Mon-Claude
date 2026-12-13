@@ -2,6 +2,7 @@ import MarkdownIt, { type MarkdownIt as Md, type StateCore, type Token } from 'm
 import anchor from 'markdown-it-anchor';
 import { createHighlighter, type Highlighter } from 'shiki';
 import { installComponents } from './components.js';
+import './quickcheck.js'; // registers ::: quickcheck before createMarkdown runs
 import type { Course } from './course.js';
 
 export type RenderContext = {

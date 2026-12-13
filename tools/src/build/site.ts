@@ -1,8 +1,11 @@
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { cp, mkdir, writeFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { relPath } from '../paths.js';
 import { copyAssets } from './assets.js';
+import { bundleWidgets } from './bundle.js';
+import { QUIZ_LINK_TEXT, parseQuiz, renderQuizPage } from './quiz.js';
 import { loadCourse, type Course } from './course.js';
 import { SITE_TITLE, escapeHtml, renderPage } from './layout.js';
 import { exportMarkdown } from './export-md.js';
@@ -76,6 +79,7 @@ export async function buildSite(opts: BuildOptions): Promise<BuildResult> {
   const courses = discoverCourses(siteDir);
 
   await copyAssets(outDir);
+  await bundleWidgets(outDir, join(siteDir, 'widgets', 'src'));
 
   const write = async (file: string, html: string): Promise<void> => {
     await mkdir(dirname(file), { recursive: true });
@@ -102,19 +106,30 @@ export async function buildSite(opts: BuildOptions): Promise<BuildResult> {
       if (!courses.some((c) => c.slug === slug)) warnings.push(`${course.slug}: không tìm thấy khóa tiên quyết "${slug}"`);
     }
 
+    const quizSrc = join(course.dir, 'quiz.yaml');
+    const quiz = existsSync(quizSrc) ? parseQuiz(readFileSync(quizSrc, 'utf8'), quizSrc) : undefined;
+    const quizFile = join(outDir, course.slug, 'quiz.html');
     const indexFile = join(outDir, course.slug, 'index.html');
     await write(
       indexFile,
       renderPage({
         title: course.title,
         course,
-        bodyHtml: courseBody(course, courses, indexFile, outDir, []),
+        bodyHtml: courseBody(
+          course,
+          courses,
+          indexFile,
+          outDir,
+          quiz ? [{ href: relPath(indexFile, quizFile), text: QUIZ_LINK_TEXT }] : [],
+        ),
         pageFile: indexFile,
         outDir,
         toc: [],
         widgets: [],
+        hasQuiz: quiz !== undefined,
       }),
     );
+    if (quiz) await write(quizFile, renderQuizPage(course, quiz, quizFile, outDir));
 
     const diagrams = join(course.dir, 'diagrams');
     if (existsSync(diagrams)) await cp(diagrams, join(outDir, course.slug, 'md', 'diagrams'), { recursive: true });
@@ -145,7 +160,13 @@ export async function buildSite(opts: BuildOptions): Promise<BuildResult> {
           pageFile,
           outDir,
           prev: i > 0 ? link(course.lessons[i - 1]) : undefined,
-          next: i < course.lessons.length - 1 ? link(course.lessons[i + 1]) : undefined,
+          next:
+            i < course.lessons.length - 1
+              ? link(course.lessons[i + 1])
+              : quiz
+                ? { href: relPath(pageFile, quizFile), title: QUIZ_LINK_TEXT }
+                : undefined,
+          hasQuiz: quiz !== undefined,
           toc,
           widgets: [...ctx.widgets],
         }),

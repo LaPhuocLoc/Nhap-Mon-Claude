@@ -1,4 +1,5 @@
 import { getComponent } from './components.js';
+import './quickcheck.js'; // registers ::: quickcheck
 import type { RenderContext } from './markdown.js';
 
 const FENCE = /^ {0,3}(`{3,}|~{3,})/;

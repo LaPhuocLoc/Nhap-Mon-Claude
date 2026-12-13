@@ -1,0 +1,25 @@
+title: Kiểm tra cuối khóa thử
+passPercent: 70
+questions:
+  - id: q1
+    prompt: Một đáp án đúng?
+    options:
+      - text: A đúng
+        correct: true
+        explain: Giải thích A.
+      - text: B sai
+        explain: Giải thích B.
+      - text: C sai </script>
+        explain: Giải thích C.
+  - id: q2
+    prompt: Nhiều đáp án đúng?
+    multi: true
+    options:
+      - text: X
+        correct: true
+        explain: Giải thích X.
+      - text: Y
+        correct: true
+        explain: Giải thích Y.
+      - text: Z
+        explain: Giải thích Z.
