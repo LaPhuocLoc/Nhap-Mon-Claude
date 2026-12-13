@@ -2,3 +2,4 @@ node_modules/
 .superpowers/
 tools/test/.tmp/
 .khoa-hoc.dang-build-*
+tools/test/.tmp-*

@@ -7,14 +7,14 @@ import { cleanOutput, formatTranscript, parseTranscript, stripAnsi } from '../sr
 
 const here = dirname(fileURLToPath(import.meta.url));
 const TMP_ROOT = join(here, '.tmp-capture');
-const NO_ENV = { hostname: null, usernames: [] };
+const NO_ENV = { hostname: null, usernames: [], home: null };
 const r = (s: string, o = NO_ENV): string => redact(s, o);
 
 describe('redact: personal paths', () => {
   it('replaces /Users/<name> and /home/<name> with ~', () => {
     expect(r('cd /Users/minhtran/code/pocket-ledger && ls')).toBe('cd ~/code/pocket-ledger && ls');
     expect(r('/home/alice/.config/x')).toBe('~/.config/x');
-    expect(r('đường dẫn /Users/Lộc Lạp/x')).not.toContain('Lộc');
+    expect(r('đường dẫn /Users/Minh Trần/x')).not.toContain('Minh');
   });
 
   it('replaces C:\\Users\\<name> in every spelling (backslash, forward slash, doubled, any case, spaces)', () => {
@@ -35,7 +35,7 @@ describe('redact: personal paths', () => {
 
 describe('redact: emails and secrets', () => {
   it('replaces email addresses', () => {
-    expect(r('Author: Lộc <loc.lap+x@example.co.uk>')).toBe('Author: Lộc <<email>>');
+    expect(r('Author: Minh <minh.tran+x@example.co.uk>')).toBe('Author: Minh <<email>>');
     expect(r('gửi tới a_b@mail.vn nhé')).toBe('gửi tới <email> nhé');
   });
 
@@ -68,20 +68,20 @@ describe('redact: emails and secrets', () => {
 
 describe('redact: machine and user names', () => {
   it('replaces the hostname, full and short, in any case', () => {
-    const o = { hostname: 'Locs-MacBook-Pro.local', usernames: [] };
-    expect(redact('on Locs-MacBook-Pro.local and locs-macbook-pro', o)).toBe('on <host> and <host>');
+    const o = { hostname: 'Minhs-MacBook-Pro.local', usernames: [], home: null };
+    expect(redact('on Minhs-MacBook-Pro.local and minhs-macbook-pro', o)).toBe('on <host> and <host>');
   });
 
   it('never replaces localhost or very short hostnames', () => {
-    expect(redact('http://localhost:3000', { hostname: 'localhost', usernames: [] })).toBe('http://localhost:3000');
-    expect(redact('a b ab', { hostname: 'ab', usernames: [] })).toBe('a b ab');
+    expect(redact('http://localhost:3000', { hostname: 'localhost', usernames: [], home: null })).toBe('http://localhost:3000');
+    expect(redact('a b ab', { hostname: 'ab', usernames: [], home: null })).toBe('a b ab');
   });
 
   it('replaces the login name as a whole word, but not common words', () => {
-    expect(redact('owner minhtran, minhtran2 stays', { hostname: null, usernames: ['minhtran'] })).toBe(
+    expect(redact('owner minhtran, minhtran2 stays', { hostname: null, usernames: ['minhtran'], home: null })).toBe(
       'owner <user>, minhtran2 stays',
     );
-    expect(redact('user node root admin', { hostname: null, usernames: ['user', 'node', 'root', 'admin'] })).toBe(
+    expect(redact('user node root admin', { hostname: null, usernames: ['user', 'node', 'root', 'admin'], home: null })).toBe(
       'user node root admin',
     );
   });
@@ -96,6 +96,88 @@ describe('redact: machine and user names', () => {
 
   it('is idempotent', () => {
     const s = 'x /Users/bob/y bob@example.com api_key=abcdefgh12345678';
+    expect(r(r(s))).toBe(r(s));
+  });
+});
+
+describe('redact: names with spaces and diacritics (the machine\'s own home first)', () => {
+  const at = (home: string) => ({ hostname: null, usernames: [], home });
+
+  it('replaces the literal home folder, whatever the name looks like', () => {
+    expect(redact('cd /Users/john smith/code && ls', at('/Users/john smith'))).toBe('cd ~/code && ls');
+    expect(redact('/Users/Lê Văn Hùng/Desktop', at('/Users/Lê Văn Hùng'))).toBe('~/Desktop');
+    expect(redact('C:\\Users\\Nguyễn Văn A> dir', at('C:\\Users\\Nguyễn Văn A'))).toBe('~> dir');
+  });
+
+  it('works at the end of a line, with no trailing separator', () => {
+    expect(redact('C:\\Users\\Lê Văn Hùng', at('C:\\Users\\Lê Văn Hùng'))).toBe('~');
+    expect(redact('pwd\n/Users/john smith\nxong', at('/Users/john smith'))).toBe('pwd\n~\nxong');
+  });
+
+  it('matches in any separator style and any case, and the doubled-backslash JSON form', () => {
+    const home = 'C:\\Users\\Lê Văn Hùng';
+    expect(redact('c:/users/lê văn hùng/proj', at(home))).toBe('~/proj');
+    expect(redact('{"p":"C:\\\\Users\\\\Lê Văn Hùng\\\\proj"}', at(home))).toBe('{"p":"~\\\\proj"}');
+    expect(redact('/Users/john\\ smith/x', at('/Users/john smith'))).toBe('~/x');
+  });
+
+  it('also hides the folder name on its own, but not as part of a longer word', () => {
+    const o = at('/Users/john smith');
+    expect(redact('owner: john smith, john smithson', o)).toBe('owner: <user>, john smithson');
+  });
+
+  it('does not swallow a longer folder that merely starts with the home path', () => {
+    expect(redact('/Users/john smith2/x', at('/Users/john smith'))).toContain('smith2');
+  });
+
+  it('without knowing the home, still removes capitalised multi-word names', () => {
+    expect(r('/Users/Lê Văn Hùng/Desktop')).toBe('~/Desktop');
+    expect(r('C:\\Users\\Nguyễn Văn A> dir')).toBe('~> dir');
+    expect(r('pwd: C:\\Users\\Lê Văn Hùng')).toBe('pwd: ~');
+  });
+
+  it('does not eat the rest of an ordinary line after a one-word name', () => {
+    expect(r('cd /Users/bob && cat /etc/hosts')).toBe('cd ~ && cat /etc/hosts');
+  });
+});
+
+describe('redact: more secret shapes', () => {
+  it('hides the password in URL userinfo and leaves the URL usable', () => {
+    expect(r('git clone https://alice:s3cr3t-pw@github.com/org/repo.git')).toBe(
+      'git clone https://<user>:<redacted>@github.com/org/repo.git',
+    );
+    expect(r('postgres://admin:p%40ss@db.example.com:5432/app')).toBe('postgres://<user>:<redacted>@db.example.com:5432/app');
+    expect(r('https://example.com/a@b/c')).toBe('https://example.com/a@b/c');
+  });
+
+  it('hides secret query parameters', () => {
+    expect(r('GET /v1/x?id=7&api_key=abc123&page=2')).toBe('GET /v1/x?id=7&api_key=<redacted>&page=2');
+    expect(r('https://h/p?token=xyz&sig=QWER%3D#top')).toBe('https://h/p?token=<redacted>&sig=<redacted>#top');
+    expect(r('?key=k1&secret=s1&password=p1')).toBe('?key=<redacted>&secret=<redacted>&password=<redacted>');
+    expect(r('/search?q=tokens&sort=asc')).toBe('/search?q=tokens&sort=asc');
+  });
+
+  it('hides JWTs', () => {
+    const jwt = 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dBjftJeZ4CVPmB92K27uhbUJU1p1r_wW1gFWFOEjXk';
+    expect(r(`token is ${jwt} ok`)).toBe('token is <redacted> ok');
+  });
+
+  it('hides npm tokens and Stripe keys', () => {
+    expect(r('//registry.npmjs.org/:_authToken=npm_abcdefghijklmnopqrstuvwxyz0123456789')).toBe(
+      '//registry.npmjs.org/:_authToken=<redacted>',
+    );
+    expect(r('npm_abcdefghijklmnopqrstuvwxyz0123456789')).toBe('<redacted>');
+    expect(r('sk_live_51Habcdefghijkl and sk_test_abcdefghijkl')).toBe('<redacted> and <redacted>');
+  });
+
+  it('hides quoted values that contain spaces', () => {
+    expect(r('password = "multi word value"')).toBe('password = "<redacted>"');
+    expect(r("DB_PASSWORD='correct horse battery'")).toBe("DB_PASSWORD='<redacted>'");
+    expect(r('{"secret": "two words here"}')).toBe('{"secret": "<redacted>"}');
+  });
+
+  it('stays idempotent on all of them', () => {
+    const s = 'https://a:b@h/?token=zz password = "multi word value" sk_live_abcdefgh1234';
     expect(r(r(s))).toBe(r(s));
   });
 });
@@ -249,6 +331,15 @@ describe('capture', () => {
       run({ name: 'treo', command: node('setInterval(()=>{},1000)'), timeoutMs: 300 }),
     ).rejects.toThrow(/quá/);
     expect(existsSync(file('01-demo', 'treo'))).toBe(false);
+  });
+
+  it.skipIf(process.platform === 'win32')('--timeout also stops the children of a shell, quickly', async () => {
+    const t0 = Date.now();
+    await expect(
+      run({ name: 'treo-shell', command: ['sleep 5; echo done'], shell: true, timeoutMs: 1000 }),
+    ).rejects.toThrow(/quá/);
+    expect(Date.now() - t0).toBeLessThan(3000);
+    expect(existsSync(file('01-demo', 'treo-shell'))).toBe(false);
   });
 
   it.skipIf(process.platform === 'win32')('runs a pipeline with --shell', async () => {

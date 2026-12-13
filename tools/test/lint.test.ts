@@ -197,3 +197,21 @@ describe('lint: terminal', () => {
     for (const i of issues) expect(i.message).not.toMatch(/^[:\s]|\.md:\d+/);
   });
 });
+
+describe('lint: nested blocks inside os-tabs', () => {
+  const bad = lintSite(fx('bad'));
+  const f = BAD + 'lessons/15-nested.md';
+  const issues = bad.filter((i) => i.file === f && i.rule === 'os-tabs');
+  it('tells the author to open os-tabs with ::::', () => {
+    expect(issues.map((i) => i.line)).toEqual([8]);
+    expect(issues[0]!.message).toMatch(/dùng `::::` cho os-tabs khi bên trong có khối `:::`/);
+  });
+  it('reports the stray bare ::: that follows the block, too', () => {
+    const stray = bad.filter((i) => i.file === f && i.rule === 'container');
+    expect(stray.map((i) => i.line)).toEqual([16]);
+    expect(stray[0]!.message).toMatch(/dùng `::::` cho os-tabs/);
+  });
+  it('accepts the :::: form (the ok fixture has one) and @-prose lines', () => {
+    expect(lintSite(fx('ok'))).toEqual([]);
+  });
+});

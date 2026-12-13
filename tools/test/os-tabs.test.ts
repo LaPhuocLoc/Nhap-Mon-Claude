@@ -81,6 +81,50 @@ describe('parseOsTabs', () => {
   });
 });
 
+describe('parseOsTabs: markers and nesting', () => {
+  it.each(['@mac', '@win', '@MacOS', '@Windows', '@osx', '@powershell', '@linux'])('reports the near-miss %s', (m) => {
+    expect(() => parseOsTabs(['@macos ✓ CI', 'a', `${m} ✓ CI`, 'b', '@windows ✓ CI', 'c'])).toThrow(
+      new RegExp(`${m}.*@macos.*@windows|${m}`),
+    );
+  });
+
+  it('leaves other @-lines alone: they are prose', () => {
+    const t = parseOsTabs([
+      '@macos ✓ CI',
+      '@anthropic-ai/claude-code là tên gói.',
+      '@everyone xem thử.',
+      '',
+      '@windows ✓ CI',
+      'x',
+    ]);
+    expect(t[0]!.lines.join('\n')).toContain('@anthropic-ai/claude-code');
+    expect(t[0]!.lines.join('\n')).toContain('@everyone');
+  });
+
+  const HINT = /dùng `::::` cho os-tabs khi bên trong có khối `:::`/;
+  it('a nested block with the same marker length ends the os-tabs early: says to use ::::', () => {
+    // what the build hands over for `::: os-tabs` … `::: terminal x` … `:::` (the first bare `:::` closed it)
+    expect(() => parseOsTabs(['@macos ✓ CI', 'a', '::: terminal captures/x.txt'])).toThrow(HINT);
+    expect(() => parseOsTabs(['@macos ✓ CI', 'a', ':::: callout note', 'b'])).toThrow(HINT);
+  });
+
+  it('a balanced nested block (os-tabs opened with ::::) is fine', () => {
+    const t = parseOsTabs(['@macos ✓ CI', '::: terminal captures/x.txt', ':::', '', '@windows ✓ CI', 'b']);
+    expect(t).toHaveLength(2);
+  });
+
+  it('a container line inside a code fence is just code', () => {
+    expect(() => parseOsTabs(['@macos ✓ CI', '```text', '::: terminal x', '```', '@windows ✓ CI', 'b'])).not.toThrow();
+  });
+});
+
+describe('os-tabs: nested block in a lesson', () => {
+  it('fails with the hint when the nested block uses the same marker length', async () => {
+    const src = '::: os-tabs\n@macos ✓ CI\n::: terminal captures/x.txt\n:::\n@windows ✓ CI\nb\n:::\n';
+    await expect(renderMarkdown(src, mkCtx())).rejects.toThrow(/01-a\.md:5: .*dùng `::::` cho os-tabs/);
+  });
+});
+
 describe('os-tabs HTML', () => {
   it('shows both panels with headings and status, so it works without JavaScript', async () => {
     const c = mkCtx();

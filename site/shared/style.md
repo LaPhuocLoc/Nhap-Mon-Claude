@@ -9,7 +9,7 @@
 7. Ví dụ chỉ lấy từ: thứ có thật và có nguồn, thứ người học tự dựng, hoặc nhãn tiếng Anh tối thiểu. Không bịa công ty, số liệu.
 8. ID model chỉ lấy từ models.md.
 9. Mỗi bài có frontmatter title, minutes, verified và đúng một khối `::: quickcheck` gồm 1–6 câu (lint kiểm).
-10. Tên file và slug chỉ dùng ASCII [a-z0-9-].
+10. Tên file và slug chỉ dùng ASCII [a-z0-9-]. Khối `:::` đặt trong `::: os-tabs` thì mở và đóng os-tabs bằng `::::`.
 11. Không nói mạnh hơn dữ kiện: kết quả một lần chạy chỉ là một lần chạy; tránh "rõ rệt", "hơn hẳn", "chắc chắn".
 12. Khối có sẵn (block) đã tự giải thích thì không kể lại nội dung của nó trước hay sau nó.
 13. Không hứa nội dung mà mục sau hoặc bài sau không có.

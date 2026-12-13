@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process';
+import { type ChildProcess, type SpawnOptions, spawn } from 'node:child_process';
 import { existsSync, statSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
@@ -132,6 +132,21 @@ export async function capture(o: CaptureOptions): Promise<CaptureResult> {
   return { file, exitCode, meta };
 }
 
+/** Stops the child and everything it started: its process group on POSIX, `taskkill /T` on Windows. */
+function killTree(child: ChildProcess): void {
+  const pid = child.pid;
+  if (pid === undefined) return;
+  try {
+    if (process.platform === 'win32') {
+      spawn('taskkill', ['/pid', String(pid), '/T', '/F'], { stdio: 'ignore' }).on('error', () => child.kill());
+    } else {
+      process.kill(-pid, 'SIGKILL'); // the child leads its own group (detached: true)
+    }
+  } catch {
+    child.kill('SIGKILL');
+  }
+}
+
 function run(
   command: string[],
   o: { cwd: string; shell: boolean; timeoutMs: number },
@@ -139,29 +154,38 @@ function run(
   return new Promise((resolvePromise, reject) => {
     // Without --shell the command is exec'd as is. Windows cannot exec .cmd shims (pnpm, npm) that way.
     const needsShell = o.shell || (process.platform === 'win32' && !/\.exe$/i.test(command[0]!));
+    const base: SpawnOptions = {
+      cwd: o.cwd,
+      stdio: ['ignore', 'pipe', 'pipe'],
+      env: colourless(),
+      detached: process.platform !== 'win32',
+    };
     const child = needsShell
-      ? spawn(o.shell ? command.join(' ') : command.map(quoteWord).join(' '), { cwd: o.cwd, shell: true, stdio: ['ignore', 'pipe', 'pipe'], env: colourless() })
-      : spawn(command[0]!, command.slice(1), { cwd: o.cwd, stdio: ['ignore', 'pipe', 'pipe'], env: colourless() });
+      ? spawn(o.shell ? command.join(' ') : command.map(quoteWord).join(' '), { ...base, shell: true })
+      : spawn(command[0]!, command.slice(1), base);
     const chunks: Buffer[] = [];
     child.stdout?.on('data', (b: Buffer) => chunks.push(b));
     child.stderr?.on('data', (b: Buffer) => chunks.push(b));
-    let timedOut = false;
+    let settled = false;
+    const settle = (f: () => void): void => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      f();
+    };
+    // Reject from the timer itself: a grandchild that keeps the pipes open would delay 'close' for ever.
     const timer = setTimeout(() => {
-      timedOut = true;
-      child.kill('SIGKILL');
+      killTree(child);
+      child.stdout?.destroy();
+      child.stderr?.destroy();
+      settle(() =>
+        reject(new Error(`lệnh chạy quá ${Math.round(o.timeoutMs / 1000)} giây nên bị dừng; không ghi transcript (dùng --timeout để tăng)`)),
+      );
     }, o.timeoutMs);
-    child.on('error', (err) => {
-      clearTimeout(timer);
-      reject(new Error(`không chạy được lệnh "${command[0]}": ${err.message}`));
-    });
-    child.on('close', (code) => {
-      clearTimeout(timer);
-      if (timedOut) {
-        reject(new Error(`lệnh chạy quá ${Math.round(o.timeoutMs / 1000)} giây nên bị dừng; không ghi transcript (dùng --timeout để tăng)`));
-        return;
-      }
-      resolvePromise({ output: Buffer.concat(chunks).toString('utf8'), exitCode: code });
-    });
+    child.on('error', (err) => settle(() => reject(new Error(`không chạy được lệnh "${command[0]}": ${err.message}`))));
+    child.on('close', (code) =>
+      settle(() => resolvePromise({ output: Buffer.concat(chunks).toString('utf8'), exitCode: code })),
+    );
   });
 }
 

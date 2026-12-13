@@ -4,7 +4,7 @@ import matter from 'gray-matter';
 import YAML from 'yaml';
 import { loadLesson } from '../build/course.js';
 import { LinkError, findLinks, resolveLink } from '../build/links.js';
-import { parseOsTabs } from '../build/components/os-tabs.js';
+import { OS_NESTED_HELP, parseOsTabs } from '../build/components/os-tabs.js';
 import { capturePath } from '../build/components/terminal.js';
 import { parseQuiz, parseYamlQuestions } from '../build/quiz.js';
 import { readTranscript } from '../capture/transcript.js';
@@ -229,6 +229,35 @@ function lintOsTabs(rel: string, lines: string[], fenced: boolean[]): LintIssue[
   return issues;
 }
 
+/**
+ * A bare `:::` with no block open (markdown-it prints it as text). Only checked in files that use os-tabs,
+ * where it is the usual leftover of a nested block closing os-tabs early.
+ */
+function lintStrayClosers(rel: string, lines: string[], fenced: boolean[]): LintIssue[] {
+  if (!lines.some((l, i) => !fenced[i] && /^:{3,}\s*os-tabs(\s|$)/.test(l))) return [];
+  const issues: LintIssue[] = [];
+  let open = 0;
+  lines.forEach((l, i) => {
+    if (fenced[i]) return;
+    const closer = /^(:{3,})\s*$/.exec(l);
+    if (open === 0) {
+      const o = /^(:{3,})\s*[a-z][a-z0-9-]*(?:\s|$)/.exec(l);
+      if (o) open = o[1]!.length;
+      else if (closer) {
+        issues.push({
+          file: rel,
+          line: i + 1,
+          rule: 'container',
+          message: `\`${closer[1]}\` thừa, không đóng khối nào; nếu khối ở trên nằm trong os-tabs, ${OS_NESTED_HELP}`,
+        });
+      }
+    } else if (closer && closer[1]!.length >= open) {
+      open = 0;
+    }
+  });
+  return issues;
+}
+
 /** Each `::: terminal captures/<tên>.txt` points to a transcript that exists and starts with valid meta. */
 function lintTerminals(rel: string, lines: string[], fenced: boolean[], baseDir: string): LintIssue[] {
   const issues: LintIssue[] = [];
@@ -332,7 +361,7 @@ function lintGuides(siteDir: string, ctx: Ctx): LintIssue[] {
     issues.push(...lintText(rel, text, ctx, { glossary: true, placeholder: true }));
     issues.push(...lintWidgets(rel, lines, fenced));
     issues.push(...lintLinks(rel, abs, lines, fenced, siteDir, dir));
-    issues.push(...lintOsTabs(rel, lines, fenced));
+    issues.push(...lintOsTabs(rel, lines, fenced), ...lintStrayClosers(rel, lines, fenced));
     issues.push(...lintTerminals(rel, lines, fenced, dir));
   }
   return issues;
@@ -370,7 +399,7 @@ export function lintSite(siteDir: string): LintIssue[] {
       issues.push(...lintText(relOf(courseFile), text, ctx, { glossary: true, placeholder: true }));
       const fenced = fencedLines(lines);
       issues.push(...lintLinks(relOf(courseFile), courseFile, lines, fenced, siteDir, cdir));
-      issues.push(...lintOsTabs(relOf(courseFile), lines, fenced));
+      issues.push(...lintOsTabs(relOf(courseFile), lines, fenced), ...lintStrayClosers(relOf(courseFile), lines, fenced));
       issues.push(...lintTerminals(relOf(courseFile), lines, fenced, cdir));
     } else {
       add(courseFile, 1, 'frontmatter', 'không có course.md');
@@ -395,7 +424,7 @@ export function lintSite(siteDir: string): LintIssue[] {
         issues.push(...lintWidgets(rel, lines, fenced));
         issues.push(...lintLinks(rel, abs, lines, fenced, siteDir, cdir));
         issues.push(...lintSvgIds(rel, lines, fenced, cdir));
-        issues.push(...lintOsTabs(rel, lines, fenced));
+        issues.push(...lintOsTabs(rel, lines, fenced), ...lintStrayClosers(rel, lines, fenced));
         issues.push(...lintTerminals(rel, lines, fenced, cdir));
         if (LESSON_FILE.test(n)) issues.push(...lintQuickcheck(rel, lines, fenced));
       }

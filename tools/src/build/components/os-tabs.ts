@@ -23,6 +23,11 @@ const OS_TAB: Record<Os, string> = { macos: 'macOS', windows: 'Windows' };
 
 const FENCE = /^ {0,3}(`{3,}|~{3,})/;
 const MARKER = /^@([A-Za-z][\w-]*)[ \t]*(.*)$/;
+/** Words that look like an attempt at a section marker (`@mac`, `@win`, `@MacOS` …); any other `@…` line is prose. */
+const NEAR_MISS = /^(?:mac|macos|osx|darwin|apple|win|windows|win32|win10|win11|pwsh|powershell|ps|linux|ubuntu)$/i;
+const OPENER = /^ {0,3}:{3,}\s*[a-z][a-z0-9-]*(?:\s|$)/;
+const BARE_CLOSER = /^ {0,3}:{3,}\s*$/;
+export const OS_NESTED_HELP = 'dùng `::::` cho os-tabs khi bên trong có khối `:::`';
 export const OS_STATUS_HELP = '"✓ YYYY-MM-DD", "✓ CI" hoặc "chưa kiểm thử"';
 
 function parseStatus(raw: string, os: string): OsStatus {
@@ -46,6 +51,7 @@ function parseStatus(raw: string, os: string): OsStatus {
 export function parseOsTabs(lines: string[]): OsSection[] {
   const found: { os: string; rest: string; at: number }[] = [];
   let fence: { ch: string; len: number } | undefined;
+  let depth = 0;
   lines.forEach((line, i) => {
     const f = FENCE.exec(line);
     if (fence) {
@@ -57,8 +63,15 @@ export function parseOsTabs(lines: string[]): OsSection[] {
       return;
     }
     const m = MARKER.exec(line);
-    if (m) found.push({ os: m[1]!, rest: m[2]!, at: i });
+    if (m && (m[1] === 'macos' || m[1] === 'windows' || NEAR_MISS.test(m[1]!))) {
+      found.push({ os: m[1]!, rest: m[2]!, at: i });
+    }
+    if (OPENER.test(line)) depth++;
+    else if (BARE_CLOSER.test(line)) depth--;
   });
+  // A block opened inside with the same marker length (`:::`) is closed by the first bare `:::`, which
+  // ends os-tabs too: the body then holds an opener that never closes.
+  if (depth > 0) throw new Error(`có khối \`:::\` lồng bên trong chưa đóng: ${OS_NESTED_HELP}`);
 
   const first = found[0]?.at ?? lines.length;
   if (lines.slice(0, first).some((l) => l.trim() !== '')) {
@@ -66,7 +79,7 @@ export function parseOsTabs(lines: string[]): OsSection[] {
   }
   for (const f of found) {
     if (f.os !== 'macos' && f.os !== 'windows') {
-      throw new Error(`@${f.os} không hợp lệ: os-tabs chỉ có hai phần, @macos và @windows`);
+      throw new Error(`@${f.os} không hợp lệ: os-tabs chỉ có hai phần, đúng @macos và @windows (chữ thường)`);
     }
   }
   const sections = new Map<Os, OsSection>();
