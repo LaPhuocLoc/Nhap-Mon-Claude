@@ -55,6 +55,7 @@ export const STYLESHEETS = [
   'assets/css/tokens.css',
   'assets/css/base.css',
   'assets/css/components.css',
+  'assets/css/widgets.css',
 ] as const;
 
 const require = createRequire(import.meta.url);

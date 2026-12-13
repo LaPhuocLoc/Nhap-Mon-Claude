@@ -126,13 +126,28 @@ registerComponent({
 const WIDGET_NAME = /^[a-z][a-z0-9-]*$/;
 const DEFAULT_FALLBACK = 'Phần tương tác này cần JavaScript. Bật JavaScript hoặc mở bài trên trình duyệt khác để dùng.';
 
-/** First paragraph = fallback text; the rest = JSON config. If the first block is itself JSON, there is no fallback. */
+/**
+ * First paragraph = fallback text; the rest = JSON config. If the first block is itself JSON, there is no fallback.
+ * The JSON may also follow the fallback without a blank line: the first paragraph is then split at the
+ * first line starting with `{` or `[` from which the remaining lines parse as JSON.
+ */
 function splitWidget(lines: string[]): { fallback: string; json: string } {
   const body = trimBlank(lines);
   const blank = body.findIndex((l) => l.trim() === '');
-  const first = (blank === -1 ? body : body.slice(0, blank)).join('\n');
-  const rest = (blank === -1 ? [] : body.slice(blank + 1)).join('\n');
+  const end = blank === -1 ? body.length : blank;
+  const first = body.slice(0, end).join('\n');
+  const rest = body.slice(blank === -1 ? body.length : blank + 1).join('\n');
   if (/^\s*[{[]/.test(first)) return { fallback: '', json: body.join('\n') };
+  for (let i = 1; i < end; i++) {
+    if (!/^\s*[{[]/.test(body[i]!)) continue;
+    const json = body.slice(i).join('\n');
+    try {
+      JSON.parse(json);
+    } catch {
+      continue;
+    }
+    return { fallback: body.slice(0, i).join('\n'), json };
+  }
   return { fallback: first, json: rest };
 }
 

@@ -2,11 +2,11 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, posix } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { copyAssets } from '../src/build/assets.js';
+import { STYLESHEETS, copyAssets } from '../src/build/assets.js';
 import { SITE_DIR } from '../src/paths.js';
 
 const DESIGN_DIR = join(SITE_DIR, 'design');
-const DESIGN_FILES = ['tokens.css', 'base.css', 'components.css'];
+const DESIGN_FILES = ['tokens.css', 'base.css', 'components.css', 'widgets.css'];
 const CLAY = ['#d97757', '#c6613f'];
 
 function readDesign(name: string): string {
@@ -141,6 +141,22 @@ describe('design css', () => {
       // e.g. `border-left: 3px solid …` or `border-left-width: 2px`
       expect(css, file).not.toMatch(/border-(left|right)(-width)?\s*:\s*(?:[2-9]|\d{2,})(?:\.\d+)?px/);
     }
+  });
+});
+
+describe('STYLESHEETS', () => {
+  it('links every design stylesheet in cascade order, widgets last', () => {
+    expect([...STYLESHEETS]).toEqual([
+      'assets/css/fonts.css',
+      'assets/css/tokens.css',
+      'assets/css/base.css',
+      'assets/css/components.css',
+      'assets/css/widgets.css',
+    ]);
+  });
+
+  it('widgets.css only uses colours through tokens (no raw hex)', () => {
+    expect(readDesign('widgets.css')).not.toMatch(/#[0-9a-f]{3,8}\b/i);
   });
 });
 

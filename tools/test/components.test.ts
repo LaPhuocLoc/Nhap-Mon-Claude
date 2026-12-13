@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -6,6 +6,7 @@ import type { Course } from '../src/build/course.js';
 import { exportMarkdown } from '../src/build/export-md.js';
 import { renderMarkdown, type RenderContext } from '../src/build/markdown.js';
 import { buildSite } from '../src/build/site.js';
+import { LESSONS_DIR, readWidgetBlocks } from '../../site/widgets/test/helpers.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const TMP_ROOT = join(here, '.tmp-components');
@@ -103,6 +104,36 @@ describe('widget', () => {
     const html = await renderMarkdown('::: widget demo\nChỉ có fallback.\n:::\n', ctx);
     expect(html).toContain('<script type="application/json">{}</script>');
     expect(html).toContain('Chỉ có fallback.');
+  });
+  it('splits a fallback line followed directly by JSON (no blank line), as the course-1 blocks are written', async () => {
+    const one = '::: widget markov\nMột cỗ máy đoán chữ nhỏ.\n{"messages": ["a b"], "start": "a"}\n:::\n';
+    const html = await renderMarkdown(one, ctx);
+    expect(embedded(html)).toEqual({ messages: ['a b'], start: 'a' });
+    expect(html).toMatch(/<div class="widget-fallback"><p>Một cỗ máy đoán chữ nhỏ\.<\/p>\s*<\/div>/);
+    const multi = '::: widget steer-scenarios\nBa tình huống.\n{\n "scenarios": [\n  {"title": "t"}\n ]\n}\n:::\n';
+    expect(embedded(await renderMarkdown(multi, ctx))).toEqual({ scenarios: [{ title: 't' }] });
+    const md = exportMarkdown(one, ctx);
+    expect(md).toContain('Một cỗ máy đoán chữ nhỏ.');
+    expect(md).not.toContain('"messages"');
+  });
+  it('renders every real course-1 widget block with its full config and a fallback without JSON', async () => {
+    const real = readWidgetBlocks();
+    expect(Object.keys(real).length).toBe(7);
+    for (const file of readdirSync(LESSONS_DIR).filter((f) => f.endsWith('.md'))) {
+      const src = readFileSync(join(LESSONS_DIR, file), 'utf8');
+      for (const m of src.matchAll(/^::: widget (\S+)\n[\s\S]*?^:::$/gm)) {
+        const html = await renderMarkdown(`${m[0]}\n`, ctx);
+        const key = `${file.slice(0, -3)}/${m[1]}`;
+        expect(embedded(html), key).toEqual(real[key]!.config);
+        const fallback = /<div class="widget-fallback">([\s\S]*?)<\/div>/.exec(html)![1]!;
+        expect(fallback, key).not.toMatch(/"\w+":/);
+      }
+    }
+  });
+  it('keeps a fallback line that merely starts with [ (a link) as fallback', async () => {
+    const html = await renderMarkdown('::: widget demo\nXem bản tĩnh:\n[đây](x.html)\n:::\n', ctx);
+    expect(html).toContain('<script type="application/json">{}</script>');
+    expect(html).toContain('<a href="x.html">đây</a>');
   });
   it('fails on invalid JSON with file and widget name', async () => {
     await expect(renderMarkdown('::: widget demo\nfb\n\n{oops\n:::\n', ctx)).rejects.toThrow(/01-a\.html[\s\S]*demo|demo[\s\S]*01-a\.html/);
