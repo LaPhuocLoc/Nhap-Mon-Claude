@@ -8,7 +8,6 @@ Lint báo mọi lần cột "Không dùng" xuất hiện trong văn xuôi bài h
 | mã thông báo | token | Giữ nguyên tiếng Anh. |
 | lời nhắc | prompt | Giữ nguyên tiếng Anh. |
 | ảo tưởng | ảo giác (hallucination) | Lần đầu xuất hiện trong bài ghi kèm "(hallucination)", các lần sau chỉ "ảo giác". |
-| mô hình | model | Giữ nguyên tiếng Anh. |
 | tác tử | agent | Giữ nguyên tiếng Anh. |
 | công cụ | tool | Giữ nguyên tiếng Anh khi nói về tool mà Claude gọi. |
 | tác tử con | subagent | Giữ nguyên tiếng Anh. |

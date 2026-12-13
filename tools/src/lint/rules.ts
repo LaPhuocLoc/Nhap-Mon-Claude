@@ -3,6 +3,7 @@ import { dirname, join, relative, resolve, sep } from 'node:path';
 import matter from 'gray-matter';
 import YAML from 'yaml';
 import { loadLesson } from '../build/course.js';
+import { parseQuiz } from '../build/quiz.js';
 
 export type LintIssue = { file: string; line: number; rule: string; message: string };
 
@@ -17,7 +18,8 @@ export const BANNED = [
   '#d97757',
   '#c6613f',
 ];
-const MODEL_RE = /claude-[a-z]+-[\w.-]+/g;
+// Model-shaped IDs only: claude-code-action, claude-agent-sdk, ... are not models.
+const MODEL_RE = /claude-(?:(?:fable|opus|sonnet|haiku|instant)-[\w.-]+|\d[\w.-]*)/g;
 const COURSE_DIR = /^\d+-[a-z0-9-]+$/;
 const LESSON_FILE = /^\d+-[a-z0-9-]+\.md$/;
 const SVG_FILE = /^[a-z0-9-]+\.svg$/;
@@ -264,7 +266,13 @@ export function lintSite(siteDir: string): LintIssue[] {
 
     const quiz = join(cdir, 'quiz.yaml');
     if (existsSync(quiz)) {
-      issues.push(...lintText(relOf(quiz), readText(quiz), ctx, { glossary: false, placeholder: false }));
+      const qtext = readText(quiz);
+      issues.push(...lintText(relOf(quiz), qtext, ctx, { glossary: false, placeholder: false }));
+      try {
+        parseQuiz(qtext, 'quiz.yaml');
+      } catch (err) {
+        add(quiz, 1, 'quiz', (err as Error).message);
+      }
     }
   }
   return issues;

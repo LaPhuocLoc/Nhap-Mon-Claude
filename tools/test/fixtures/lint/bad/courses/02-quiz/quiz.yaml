@@ -1,0 +1,11 @@
+title: Q
+questions:
+  - id: q1
+    prompt: Câu một?
+    options:
+      - text: a
+        correct: true
+      - text: b
+        explain: Sai.
+      - text: c
+        explain: Sai.

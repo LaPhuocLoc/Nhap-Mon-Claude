@@ -28,15 +28,34 @@ describe('lintSite', () => {
 
   it('model-id flags unknown ids only', () => {
     const m = bad.filter((i) => i.rule === 'model-id');
-    expect(m.map((i) => i.file).sort()).toEqual([BAD + 'lessons/02-model.md', BAD + 'quiz.yaml']);
+    expect(m.map((i) => i.file).sort()).toEqual([
+      BAD + 'lessons/02-model.md',
+      BAD + 'lessons/10-oldmodels.md',
+      BAD + 'lessons/10-oldmodels.md',
+      BAD + 'quiz.yaml',
+    ]);
     expect(m.every((i) => !i.message.includes('sonnet-5-5'))).toBe(true);
+  });
+
+  it('model-id: only model-shaped ids; old-style and unknown versions are flagged', () => {
+    const old = bad.filter((i) => i.file === BAD + 'lessons/10-oldmodels.md' && i.rule === 'model-id');
+    expect(old.map((i) => i.message).join('|')).toMatch(/claude-sonnet-4-6/);
+    expect(old.map((i) => i.message).join('|')).toMatch(/claude-3-5-sonnet-20241022/);
+    // claude-code-action, claude-agent-sdk, @anthropic-ai/claude-code, claude-opus-5-5 pass
+    expect(bad.filter((i) => i.file === BAD + 'lessons/09-notmodel.md')).toEqual([]);
+  });
+
+  it('quiz: parseQuiz errors are reported (option without explain)', () => {
+    const q = bad.filter((i) => i.file === 'courses/02-quiz/quiz.yaml' && i.rule === 'quiz');
+    expect(q).toHaveLength(1);
+    expect(q[0]!.message).toMatch(/explain/);
   });
 
   it('glossary: whole word, case-insensitive, skips code', () => {
     const g = bad.filter((i) => i.file === BAD + 'lessons/03-glossary.md' && i.rule === 'glossary');
     expect(g.map((i) => i.line).sort()).toEqual([6, 6]);
     expect(g.some((i) => i.message.includes('file'))).toBe(true);
-    expect(g.some((i) => i.message.includes('model'))).toBe(true);
+    expect(g.some((i) => i.message.includes('agent'))).toBe(true);
   });
 
   it('placeholder', () => expect(has(bad, 'lessons/04-placeholder.md', 'placeholder', 6)).toBe(true));
