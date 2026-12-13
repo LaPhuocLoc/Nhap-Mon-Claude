@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, posix } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { STYLESHEETS, copyAssets } from '../src/build/assets.js';
+import { CODE_THEME, getHighlighter } from '../src/build/markdown.js';
 import { SITE_DIR } from '../src/paths.js';
 
 const DESIGN_DIR = join(SITE_DIR, 'design');
@@ -120,6 +121,72 @@ describe('tokens.css', () => {
     expect(t('--font-serif')).toMatch(/^"Source Serif 4"/);
     expect(t('--font-sans')).toMatch(/^"Be Vietnam Pro"/);
     expect(t('--font-mono')).toMatch(/^"JetBrains Mono"/);
+  });
+});
+
+describe('code highlighting contrast (WCAG AA on --code-bg)', () => {
+  const tokens = parseTokens(readDesign('tokens.css'));
+  /** A token's colour, following `var(--other)` aliases to a #rrggbb value. */
+  const colour = (value: string, seen: string[] = []): string => {
+    const v = /^var\((--[a-z0-9-]+)\)$/.exec(value.trim());
+    if (!v) return value.trim();
+    const next = tokens.get(v[1]!);
+    if (next === undefined) throw new Error(`${seen.concat(v[1]!).join(' → ')}: not defined in tokens.css`);
+    return colour(next, seen.concat(v[1]!));
+  };
+  const codeBg = colour('var(--code-bg)');
+
+  const SAMPLES: Record<string, string> = {
+    ts: [
+      '// Đọc cấu hình rồi in ra',
+      "import { readFileSync } from 'node:fs';",
+      'export async function load(path: string, retries = 3): Promise<Config> {',
+      "  const raw = readFileSync(path, 'utf8');",
+      '  return { ...JSON.parse(raw), retries, ok: true, at: new Date(), re: /x+/g } as Config;',
+      '}',
+      'type Config = { ok: boolean; retries: number };',
+      'class A extends B { #x = null; get y() { return this.#x ?? `v${1}`; } }',
+    ].join('\n'),
+    bash: [
+      '#!/usr/bin/env bash',
+      '# cài và chạy',
+      'set -euo pipefail',
+      'export NAME="khoa hoc"',
+      'for f in *.md; do echo "$f" | wc -l; done',
+      'if [ -d out ]; then rm -rf out && pnpm build --out "${OUT:-khoa-hoc}"; fi',
+    ].join('\n'),
+    powershell: [
+      '# cài đặt trên Windows',
+      '$env:NAME = "khoa hoc"',
+      'Get-ChildItem -Path . -Filter *.md | ForEach-Object { Write-Host $_.Name }',
+      'if (Test-Path out) { Remove-Item -Recurse -Force out }',
+      'function Get-X([int]$n = 3) { return $n * 2 }',
+    ].join('\n'),
+    json: '{\n  "name": "khoa-hoc",\n  "version": 1,\n  "ok": true,\n  "list": [null, 2.5, "x"]\n}',
+    console: '$ pnpm build\nĐã build 12 trang',
+    diff: '--- a.txt\n+++ b.txt\n@@ -1 +1 @@\n- cũ\n+ mới',
+  };
+
+  it('every colour shiki emits for TS, bash, PowerShell, JSON, console and diff is >= 4.5:1', async () => {
+    const hl = await getHighlighter();
+    const seen = new Set<string>();
+    for (const [lang, code] of Object.entries(SAMPLES)) {
+      const html = hl.codeToHtml(code, { lang, theme: CODE_THEME });
+      const spans = html.replace(/^<pre[^>]*>/, ''); // the <pre> style is dropped by the build
+      for (const m of spans.matchAll(/(?<![-\w])color:\s*([^;"]+)/g)) seen.add(`${lang}|${m[1]!.trim()}`);
+    }
+    expect(seen.size).toBeGreaterThan(10);
+    for (const entry of seen) {
+      const [lang, value] = entry.split('|') as [string, string];
+      const hex = colour(value);
+      expect(hex, `${lang}: ${value}`).toMatch(/^#[0-9a-f]{6}$/i);
+      expect(contrast(hex, codeBg), `${lang}: ${value} = ${hex} on --code-bg`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it('keeps interactive borders >= 3:1 on the page and muted text >= 4.5:1 on code', () => {
+    expect(contrast(colour('var(--border-strong)'), colour('var(--bg)'))).toBeGreaterThanOrEqual(3);
+    expect(contrast(colour('var(--muted)'), codeBg)).toBeGreaterThanOrEqual(4.5);
   });
 });
 

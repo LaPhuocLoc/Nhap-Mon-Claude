@@ -5,4 +5,4 @@ order: 99
 prerequisites: []
 ---
 
-Ghi chú nội bộ của khóa, không hiển thị.
+Phần giới thiệu của khóa, có **chữ đậm** và link tới [bài một](lessons/01-a.md).

@@ -28,6 +28,12 @@ export type PageOptions = {
   isQuiz?: boolean;
 };
 
+/** `2026-12-13` → `13/12/2026`: how dates read in Vietnamese. Frontmatter stays ISO. */
+export function formatDate(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : iso;
+}
+
 export function escapeHtml(s: string): string {
   return s
     .replace(/&/g, '&amp;')
@@ -69,6 +75,8 @@ function breadcrumb(o: PageOptions): string {
     } else {
       crumbs.push(`<li aria-current="page">${escapeHtml(o.course.title)}</li>`);
     }
+  } else if (o.title !== SITE_TITLE) {
+    crumbs.push(`<li aria-current="page">${escapeHtml(o.title)}</li>`);
   }
   return `<nav class="breadcrumb" aria-label="Đường dẫn"><ol>${crumbs.join('')}</ol></nav>`;
 }
@@ -105,7 +113,7 @@ export function renderPage(o: PageOptions): string {
     .join('\n');
   const docTitle = o.title === SITE_TITLE ? SITE_TITLE : `${o.title} · ${SITE_TITLE}`;
   const meta = o.lesson
-    ? `<p class="meta">${o.lesson.minutes} phút · Kiểm tra lần cuối ${escapeHtml(o.lesson.verified)}</p>`
+    ? `<p class="meta">${o.lesson.minutes} phút · Kiểm tra lần cuối <time datetime="${escapeHtml(o.lesson.verified)}">${escapeHtml(formatDate(o.lesson.verified))}</time></p>`
     : '';
   const side = sidebar(o);
 

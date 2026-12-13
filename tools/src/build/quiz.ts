@@ -1,8 +1,10 @@
 import { join } from 'node:path';
+import MarkdownIt from 'markdown-it';
 import YAML from 'yaml';
 import { relPath } from '../paths.js';
 import type { Course } from './course.js';
 import { escapeHtml, renderPage } from './layout.js';
+import { explainParts, leadVerdict } from './quiz-format.js';
 
 export type QuizOption = { text: string; correct: boolean; explain: string };
 export type QuizQuestion = { id: string; prompt: string; options: QuizOption[]; multi?: boolean };
@@ -43,7 +45,14 @@ export function parseQuestions(raw: unknown, where: string): QuizQuestion[] {
       if (ro.correct !== undefined && typeof ro.correct !== 'boolean') {
         throw new QuizError(`${label}: lựa chọn #${oi + 1} có "correct" không phải true/false`);
       }
-      return { text: ro.text.trim(), correct: ro.correct === true, explain: ro.explain.trim() };
+      const correct = ro.correct === true;
+      const lead = leadVerdict(ro.explain);
+      if (lead && (lead === 'correct') !== correct) {
+        throw new QuizError(
+          `${label}: lựa chọn #${oi + 1} ${correct ? 'đúng' : 'sai'} nhưng giải thích lại mở đầu bằng "${ro.explain.trim().split(/[.:!,]/)[0]}"`,
+        );
+      }
+      return { text: ro.text.trim(), correct, explain: ro.explain.trim() };
     });
     const nCorrect = options.filter((o) => o.correct).length;
     if (nCorrect === 0) throw new QuizError(`${label} không có đáp án đúng`);
@@ -89,16 +98,32 @@ export function parseQuiz(yamlText: string, file = 'quiz.yaml'): Quiz {
 
 const jsonForScript = (v: unknown): string => JSON.stringify(v).replace(/</g, '\\u003c');
 
+/** Markdown → inline HTML for prompts, option texts and explanations (code spans, emphasis, links). */
+export type InlineRenderer = (markdown: string) => string;
+
+const plainMd = new MarkdownIt({ html: false, linkify: false, typographer: false });
+/** Inline renderer for quiz.yaml (no page context): raw HTML stays escaped. */
+export const plainInline: InlineRenderer = (s) => plainMd.renderInline(s);
+
+/** "Đáp án đúng" line(s): one answer inline, several as a list. Option texts are never joined by punctuation. */
+function correctSummary(q: QuizQuestion, inline: InlineRenderer): string {
+  const correct = q.options.filter((o) => o.correct);
+  if (correct.length === 1) return `<p>Đáp án đúng: ${inline(correct[0]!.text)}</p>`;
+  return `<p>Các đáp án đúng:</p>\n<ul>\n${correct.map((o) => `<li>${inline(o.text)}</li>`).join('\n')}\n</ul>`;
+}
+
 /**
  * Quiz markup. Without JS it is a readable form: every question, its options
- * and a <details> with the correct answer and each option's explanation.
- * quiz.js hides the details and takes over (see site/widgets/src/quiz.ts).
+ * and a <details> with the correct answer and each option's explanation
+ * (`dl.quiz-answers`: option text in <dt>, verdict + explanation in <dd data-option>).
+ * quiz.js hides the details and shows the same <dd> content under each option.
  * `uid` keeps radio-group names unique when a page holds several quizzes.
  */
 export function renderQuizBlock(
   data: Quiz,
   uid: string,
   variant: 'page' | 'quickcheck' = 'page',
+  inline: InlineRenderer = plainInline,
 ): string {
   const questions = data.questions
     .map((q) => {
@@ -107,27 +132,27 @@ export function renderQuizBlock(
       const options = q.options
         .map(
           (o, i) =>
-            `<li><label class="quiz-option"><input type="${type}" name="${escapeHtml(name)}" value="${i}"> <span>${escapeHtml(o.text)}</span></label></li>`,
+            `<li><label class="quiz-option"><input type="${type}" name="${escapeHtml(name)}" value="${i}"> <span>${inline(o.text)}</span></label></li>`,
         )
         .join('\n');
-      const correct = q.options.filter((o) => o.correct).map((o) => escapeHtml(o.text));
       const answers = q.options
-        .map(
-          (o) =>
-            `<li><strong>${o.correct ? 'Đúng' : 'Chưa đúng'}:</strong> ${escapeHtml(o.text)}. ${escapeHtml(o.explain)}</li>`,
-        )
+        .map((o, i) => {
+          const { verdict, text } = explainParts(o);
+          const cls = o.correct ? 'is-correct' : 'is-incorrect';
+          return `<dt>${inline(o.text)}</dt>\n<dd data-option="${i}"><strong class="quiz-verdict ${cls}">${escapeHtml(verdict)}</strong>${text ? ` ${inline(text)}` : ''}</dd>`;
+        })
         .join('\n');
       const hint = q.multi ? ' <span class="quiz-hint">(Chọn tất cả đáp án đúng)</span>' : '';
       return `<fieldset class="quiz-question" data-question="${escapeHtml(q.id)}">
-<legend class="quiz-prompt">${escapeHtml(q.prompt)}${hint}</legend>
+<legend class="quiz-prompt">${inline(q.prompt)}${hint}</legend>
 <ul class="quiz-options">
 ${options}
 </ul>
 <details><summary>Đáp án</summary>
-<p>Đáp án đúng: ${correct.join('; ')}</p>
-<ul>
+${correctSummary(q, inline)}
+<dl class="quiz-answers">
 ${answers}
-</ul>
+</dl>
 </details>
 <div class="quiz-feedback" aria-live="polite"></div>
 </fieldset>`;
@@ -140,6 +165,29 @@ ${questions}
 <div class="quiz-result" aria-live="polite"></div>
 </div>
 `;
+}
+
+/**
+ * The same questions as GitHub-friendly Markdown: options, then a <details> with the correct
+ * answer and, under each option, its verdict and explanation. Markdown in the texts is kept.
+ */
+export function quizToMarkdown(questions: QuizQuestion[]): string[] {
+  const out: string[] = [];
+  questions.forEach((q, i) => {
+    if (i > 0) out.push('');
+    out.push(`${i + 1}. ${q.prompt}`);
+    for (const o of q.options) out.push(`   - ${o.text}`);
+    out.push('', '   <details><summary>Đáp án</summary>', '');
+    const correct = q.options.filter((o) => o.correct);
+    if (correct.length === 1) out.push(`   Đáp án đúng: ${correct[0]!.text}`, '');
+    else out.push('   Các đáp án đúng:', '', ...correct.map((o) => `   - ${o.text}`), '');
+    for (const o of q.options) {
+      const { verdict, text } = explainParts(o);
+      out.push(`   - ${o.text}`, `     - **${verdict}**${text ? ` ${text}` : ''}`);
+    }
+    out.push('', '   </details>');
+  });
+  return out;
 }
 
 /** Builds `<course>/quiz.html`. The last lesson (if any) is the "Bài trước" link. */

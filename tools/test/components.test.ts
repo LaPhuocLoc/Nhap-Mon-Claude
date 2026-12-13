@@ -2,9 +2,10 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { COMPONENTS } from '../src/build/components/index.js';
 import type { Course } from '../src/build/course.js';
 import { exportMarkdown } from '../src/build/export-md.js';
-import { renderMarkdown, type RenderContext } from '../src/build/markdown.js';
+import { createRenderContext, renderMarkdown, type RenderContext } from '../src/build/markdown.js';
 import { buildSite } from '../src/build/site.js';
 import { LESSONS_DIR, readWidgetBlocks } from '../../site/widgets/test/helpers.js';
 
@@ -18,13 +19,16 @@ const SVG = `<?xml version="1.0" encoding="UTF-8"?>
 <!-- comment -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><title>Sơ đồ thử</title><rect width="10" height="10"/></svg>`;
 
-const mkCtx = (): RenderContext => ({
-  course: { slug: 'demo', dir: courseDir, lessons: [] } as unknown as Course,
-  pageFile: join(TMP_ROOT, 'out', 'demo', '01-a.html'),
-  outDir: join(TMP_ROOT, 'out'),
-  widgets: new Set(),
-  mdExport: false,
-});
+// Body starts on line 5 of the source, as after a 4-line frontmatter: errors must say 01-a.md:5+.
+const mkCtx = (): RenderContext =>
+  createRenderContext({
+    course: { slug: 'demo', dir: courseDir, lessons: [] } as unknown as Course,
+    sourceFile: join(courseDir, 'lessons', '01-a.md'),
+    bodyLine: 5,
+    siteDir: TMP_ROOT,
+    pageFile: join(TMP_ROOT, 'out', 'demo', '01-a.html'),
+    outDir: join(TMP_ROOT, 'out'),
+  });
 
 beforeAll(() => {
   mkdirSync(TMP_ROOT, { recursive: true });
@@ -55,8 +59,8 @@ describe('callout', () => {
     const html = await renderMarkdown('::: callout note Tiêu đề <b>&\nx\n:::\n', ctx);
     expect(html).toContain('<span class="callout-title">Tiêu đề &lt;b&gt;&amp;</span>');
   });
-  it('fails on unknown type naming file and type', async () => {
-    await expect(renderMarkdown('::: callout danger\nx\n:::\n', ctx)).rejects.toThrow(/01-a\.html.*danger|danger.*01-a\.html/);
+  it('fails on unknown type naming the source file, line and type', async () => {
+    await expect(renderMarkdown('::: callout danger\nx\n:::\n', ctx)).rejects.toThrow(/lessons\/01-a\.md:5: .*danger/);
   });
 });
 
@@ -131,15 +135,33 @@ describe('widget', () => {
     }
   });
   it('keeps a fallback line that merely starts with [ (a link) as fallback', async () => {
-    const html = await renderMarkdown('::: widget demo\nXem bản tĩnh:\n[đây](x.html)\n:::\n', ctx);
+    const html = await renderMarkdown('::: widget demo\nXem bản tĩnh:\n[đây](https://example.com/x)\n:::\n', ctx);
     expect(html).toContain('<script type="application/json">{}</script>');
-    expect(html).toContain('<a href="x.html">đây</a>');
+    expect(html).toContain('<a href="https://example.com/x">đây</a>');
   });
-  it('fails on invalid JSON with file and widget name', async () => {
-    await expect(renderMarkdown('::: widget demo\nfb\n\n{oops\n:::\n', ctx)).rejects.toThrow(/01-a\.html[\s\S]*demo|demo[\s\S]*01-a\.html/);
+  it('fails on invalid JSON naming the source .md and line (not the output .html), and the widget', async () => {
+    const err = await renderMarkdown('Mở đầu.\n\n::: widget demo\nfb\n\n{oops\n:::\n', ctx).catch((e: Error) => e);
+    expect((err as Error).message).toMatch(/lessons\/01-a\.md:7: widget "demo" có JSON cấu hình không hợp lệ/);
+    expect((err as Error).message).not.toContain('.html');
+  });
+  it('counts lines through nested containers', async () => {
+    const src = ['Một.', '', '::: callout note', 'Hai.', '', '::: widget Bad_Name', 'fb', ':::', ':::'].join('\n');
+    await expect(renderMarkdown(src, ctx)).rejects.toThrow(/01-a\.md:10: tên widget "Bad_Name"/);
+    expect(() => exportMarkdown(src, ctx)).toThrow(/01-a\.md:10: tên widget "Bad_Name"/);
   });
   it('rejects bad widget names', async () => {
     await expect(renderMarkdown('::: widget Bad_Name\nfb\n:::\n', ctx)).rejects.toThrow(/Bad_Name/);
+  });
+});
+
+describe('component registry', () => {
+  it('lists every component in components/index.ts; no side-effect imports elsewhere', () => {
+    expect(COMPONENTS.map((c) => c.name)).toEqual(['callout', 'figure', 'widget', 'quickcheck']);
+    for (const f of ['markdown.ts', 'export-md.ts']) {
+      const src = readFileSync(join(here, '..', 'src', 'build', f), 'utf8');
+      expect(src, f).not.toMatch(/^import '\.[^']*';$/m);
+      expect(src, f).toContain("from './components/index.js'");
+    }
   });
 });
 
@@ -194,5 +216,25 @@ describe('buildSite md export', () => {
     expect(md).toContain('![Cap](diagrams/x.svg)');
     expect(md.split('\n').some((l) => l.startsWith(':::'))).toBe(false);
     expect(existsSync(join(out, '99-demo', 'md', 'diagrams', 'x.svg'))).toBe(true);
+  });
+
+  it('reads CRLF sources: a CRLF callout exports and builds like an LF one', async () => {
+    const site = join(TMP_ROOT, 'site-crlf');
+    const cdir = join(site, 'courses', '97-crlf');
+    mkdirSync(join(cdir, 'lessons'), { recursive: true });
+    writeFileSync(join(cdir, 'course.md'), '---\r\ntitle: CRLF\r\ndescription: d\r\norder: 97\r\n---\r\nGiới thiệu.\r\n');
+    writeFileSync(
+      join(cdir, 'lessons', '01-a.md'),
+      '---\r\ntitle: Bài\r\nminutes: 3\r\nverified: 2026-12-13\r\n---\r\n\r\n::: callout tip Mẹo hay\r\nDòng một.\r\n\r\nDòng hai.\r\n:::\r\n\r\nHết.\r\n',
+    );
+    const out = join(TMP_ROOT, 'built-crlf');
+    await buildSite({ siteDir: site, outDir: out });
+    const html = readFileSync(join(out, '97-crlf', '01-a.html'), 'utf8');
+    expect(html).toContain('<aside class="callout callout-tip" role="note"><span class="callout-title">Mẹo hay</span>');
+    expect(html).toContain('<p>Dòng hai.</p>');
+    expect(html).not.toContain(':::');
+    const md = readFileSync(join(out, '97-crlf', 'md', '01-a.md'), 'utf8');
+    expect(md).toContain('> [!TIP]\n> **Mẹo hay**\n>\n> Dòng một.\n>\n> Dòng hai.\n\nHết.');
+    for (const text of [html, md, readFileSync(join(out, '97-crlf', 'index.html'), 'utf8')]) expect(text).not.toContain('\r');
   });
 });

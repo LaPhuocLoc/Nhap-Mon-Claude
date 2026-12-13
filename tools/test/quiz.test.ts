@@ -4,9 +4,10 @@ import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Course } from '../src/build/course.js';
 import { exportMarkdown } from '../src/build/export-md.js';
-import { renderMarkdown, type RenderContext } from '../src/build/markdown.js';
+import { createRenderContext, renderMarkdown, type RenderContext } from '../src/build/markdown.js';
 import { bundleWidgets } from '../src/build/bundle.js';
-import { QuizError, parseQuiz } from '../src/build/quiz.js';
+import { QuizError, parseQuiz, renderQuizBlock } from '../src/build/quiz.js';
+import { explainParts } from '../src/build/quiz-format.js';
 import { buildSite } from '../src/build/site.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -27,6 +28,17 @@ beforeAll(async () => {
   await buildSite({ siteDir: FIXTURE, outDir });
 });
 afterAll(() => rmSync(TMP_ROOT, { recursive: true, force: true }));
+
+const course = { slug: 'c', dir: here, lessons: [] } as unknown as Course;
+const mk = (): RenderContext =>
+  createRenderContext({
+    course,
+    sourceFile: join(here, 'lessons', 'l.md'),
+    bodyLine: 6,
+    siteDir: here,
+    pageFile: join(TMP_ROOT, 'o', 'c', 'l.html'),
+    outDir: join(TMP_ROOT, 'o'),
+  });
 
 describe('parseQuiz', () => {
   it('parses a valid quiz', () => {
@@ -55,6 +67,95 @@ describe('parseQuiz', () => {
   });
   it('rejects bad yaml with QuizError', () => {
     expect(() => parseQuiz('title: [oops')).toThrow(QuizError);
+  });
+  it('rejects an explanation whose own verdict contradicts the option', () => {
+    const lying = opt('a', '        correct: true\n').replace('explain: Vì a.', 'explain: "Sai. Vì a."') + opt('b') + opt('c');
+    expect(() => parseQuiz(quiz(q('q1', lying)))).toThrow(/lựa chọn #1 đúng nhưng giải thích lại mở đầu bằng "Sai"/);
+  });
+});
+
+describe('answer formatting (no-JS HTML and Markdown share one formatter)', () => {
+  const data = parseQuiz(
+    [
+      'questions:',
+      '  - id: q1',
+      '    prompt: "Đâu là câu hỏi?"',
+      '    options:',
+      '      - { text: "Chấm điểm rồi chọn.", correct: true, explain: "Đúng. Đây là cơ chế." }',
+      '      - { text: "Có phải tra cứu?", explain: "Sai. Không tra cứu." }',
+      '      - { text: "Chép câu có sẵn", explain: "Không có kho câu trả lời." }',
+    ].join('\n'),
+  );
+  const html = renderQuizBlock(data, 't');
+
+  it('keeps option text and explanation apart: no "..", "?." or doubled verdict', () => {
+    const details = /<details>[\s\S]*<\/details>/.exec(html)![0];
+    expect(details).not.toMatch(/\.\.|\?\./);
+    expect(details).not.toMatch(/(Đúng|Sai)\.?<\/strong>:? ?(Đúng|Sai)\./);
+    expect(details).toContain('<dt>Chấm điểm rồi chọn.</dt>');
+    expect(details).toContain('<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Đây là cơ chế.</dd>');
+    expect(details).toContain('<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Không tra cứu.</dd>');
+    // no verdict in the explanation: the label is added once
+    expect(details).toContain('<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Không có kho câu trả lời.</dd>');
+    expect(details).toContain('<p>Đáp án đúng: Chấm điểm rồi chọn.</p>');
+  });
+
+  it('exports the same answers to Markdown without gluing texts together', () => {
+    const md = exportMarkdown(`::: quickcheck\n${[
+      '- id: q1',
+      '  prompt: "Đâu là câu hỏi?"',
+      '  options:',
+      '    - { text: "Chấm điểm rồi chọn.", correct: true, explain: "Đúng. Đây là cơ chế." }',
+      '    - { text: "Có phải tra cứu?", explain: "Sai. Không tra cứu." }',
+      '    - { text: "Chép câu có sẵn", explain: "Không có kho câu trả lời." }',
+    ].join('\n')}\n:::`, mk());
+    expect(md).not.toMatch(/\.\.|\?\./);
+    expect(md).toContain('   - Chấm điểm rồi chọn.\n     - **Đúng.** Đây là cơ chế.');
+    expect(md).toContain('   - Có phải tra cứu?\n     - **Sai.** Không tra cứu.');
+    expect(md).toContain('   - Chép câu có sẵn\n     - **Sai.** Không có kho câu trả lời.');
+    expect(md).not.toMatch(/Sai\.\*\* Sai\.|Đúng\.\*\* Đúng\./);
+  });
+
+  it('explainParts reuses the explanation\'s own verdict', () => {
+    expect(explainParts({ correct: false, explain: 'Sai. Vì x.' })).toEqual({ verdict: 'Sai.', text: 'Vì x.' });
+    expect(explainParts({ correct: true, explain: 'Vì x.' })).toEqual({ verdict: 'Đúng.', text: 'Vì x.' });
+    expect(explainParts({ correct: false, explain: 'Sai lầm phổ biến.' })).toEqual({ verdict: 'Sai.', text: 'Sai lầm phổ biến.' });
+  });
+
+  it('lists several correct answers instead of joining them with "; "', () => {
+    const multi = parseQuiz(quiz(q('m', opt('a.', '        correct: true\n') + opt('b.', '        correct: true\n') + opt('c'), '    multi: true\n')));
+    const h = renderQuizBlock(multi, 'm');
+    expect(h).toContain('<p>Các đáp án đúng:</p>\n<ul>\n<li>a.</li>\n<li>b.</li>\n</ul>');
+    expect(h).not.toContain('.;');
+  });
+});
+
+describe('inline Markdown in quiz texts', () => {
+  const body = [
+    '- id: a',
+    '  prompt: "Chạy lệnh nào để *kiểm tra*?"',
+    '  options:',
+    '    - { text: "`pnpm check`", correct: true, explain: "Đúng. `pnpm check` chạy **toàn bộ** kiểm tra." }',
+    '    - { text: "<b>pnpm x</b>", explain: "Sai. Không có lệnh này." }',
+    '    - { text: "pnpm y", explain: "Sai. Xem [bài khác](https://example.com)." }',
+  ].join('\n');
+  it('renders code spans, emphasis and links in prompt, options and explanations; raw HTML stays text', async () => {
+    const h = await renderMarkdown(`::: quickcheck\n${body}\n:::\n`, mk());
+    expect(h).toContain('<legend class="quiz-prompt">Chạy lệnh nào để <em>kiểm tra</em>?</legend>');
+    expect(h).toContain('<span><code>pnpm check</code></span>');
+    expect(h).toContain('<code>pnpm check</code> chạy <strong>toàn bộ</strong> kiểm tra.');
+    expect(h).toContain('<a href="https://example.com">bài khác</a>');
+    expect(h).toContain('&lt;b&gt;pnpm x&lt;/b&gt;');
+    expect(h).not.toContain('<b>');
+  });
+  it('keeps the Markdown in the Markdown export', () => {
+    const md = exportMarkdown(`::: quickcheck\n${body}\n:::\n`, mk());
+    expect(md).toContain('   - `pnpm check`');
+    expect(md).toContain('**Đúng.** `pnpm check` chạy **toàn bộ** kiểm tra.');
+  });
+  it('renders inline Markdown on the quiz page too', () => {
+    const page = renderQuizBlock(parseQuiz(`questions:\n${body.replace(/^/gm, '  ')}`), 'quiz');
+    expect(page).toContain('<span><code>pnpm check</code></span>');
   });
 });
 
@@ -121,10 +222,6 @@ describe('course page and escaping (Task 3 gaps)', () => {
 });
 
 describe('quickcheck', () => {
-  const course = { slug: 'c', dir: here, lessons: [] } as unknown as Course;
-  const mk = (): RenderContext => ({
-    course, pageFile: join(TMP_ROOT, 'o', 'c', 'l.html'), outDir: join(TMP_ROOT, 'o'), widgets: new Set(), mdExport: false,
-  });
   const body = `- id: a\n  prompt: Hỏi?\n  options:\n    - {text: x, correct: true, explain: ex}\n    - {text: y, explain: ey}\n    - {text: z, explain: ez}\n`;
 
   it('renders the shared quiz markup and registers the widget', async () => {
@@ -135,12 +232,12 @@ describe('quickcheck', () => {
     expect(h).toContain('<details><summary>Đáp án</summary>');
     expect(ctx.widgets.has('quiz')).toBe(true);
   });
-  it('validates with the parseQuiz rules and names the file', async () => {
+  it('validates with the parseQuiz rules and names the source file and line', async () => {
     const bad = body.replace(', correct: true', '');
-    await expect(renderMarkdown(`::: quickcheck\n${bad}:::\n`, mk())).rejects.toThrow(/l\.html.*đáp án đúng/);
+    await expect(renderMarkdown(`Mở đầu.\n\n::: quickcheck\n${bad}:::\n`, mk())).rejects.toThrow(/lessons\/l\.md:8: câu "a" không có đáp án đúng/);
   });
   it('exports numbered questions with details answers', () => {
-    const md = exportMarkdown(`::: quickcheck\n${body}:::\n`, { ...mk(), mdExport: true });
+    const md = exportMarkdown(`::: quickcheck\n${body}:::\n`, mk());
     expect(md).toContain('1. Hỏi?');
     expect(md).toContain('   - x');
     expect(md).toContain('<details><summary>Đáp án</summary>');

@@ -1,7 +1,8 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import matter from 'gray-matter';
 import YAML from 'yaml';
+import { readSource } from '../text.js';
 
 export type Lesson = {
   slug: string;
@@ -10,6 +11,8 @@ export type Lesson = {
   minutes: number;
   verified: string;
   body: string;
+  /** 1-based line of `file` where `body` starts (after the frontmatter). */
+  bodyLine: number;
 };
 
 export type Course = {
@@ -20,6 +23,10 @@ export type Course = {
   prerequisites: string[];
   lessons: Lesson[];
   dir: string;
+  /** course.md and its Markdown body (shown on the course page under the description). */
+  file: string;
+  body: string;
+  bodyLine: number;
 };
 
 // YAML 1.2 core schema keeps `2026-12-13` as a string (no implicit Date).
@@ -27,10 +34,15 @@ const matterOptions = {
   engines: { yaml: (s: string) => YAML.parse(s, { schema: 'core' }) ?? {} },
 };
 
-function parseFile(file: string): { data: Record<string, unknown>; content: string } {
+/** Frontmatter, body, and the 1-based line where the body starts. Line endings are normalized to LF. */
+export function parseFile(file: string): { data: Record<string, unknown>; content: string; bodyLine: number } {
   try {
-    const parsed = matter(readFileSync(file, 'utf8'), matterOptions);
-    return { data: parsed.data as Record<string, unknown>, content: parsed.content };
+    const text = readSource(file);
+    // gray-matter's content is a suffix of the text it was given.
+    const parsed = matter(text, matterOptions);
+    const head = text.slice(0, text.length - parsed.content.length);
+    const bodyLine = (head.match(/\n/g)?.length ?? 0) + 1;
+    return { data: parsed.data as Record<string, unknown>, content: parsed.content, bodyLine };
   } catch (err) {
     throw new Error(`${file}: frontmatter không đọc được: ${(err as Error).message}`);
   }
@@ -48,7 +60,7 @@ function requireString(data: Record<string, unknown>, key: string, file: string)
 const LESSON_FILE = /^(\d+)-[a-z0-9-]+\.md$/;
 
 export function loadLesson(file: string): Lesson {
-  const { data, content } = parseFile(file);
+  const { data, content, bodyLine } = parseFile(file);
   const title = requireString(data, 'title', file);
   const minutes = data.minutes;
   if (typeof minutes !== 'number' || !Number.isFinite(minutes) || minutes <= 0) {
@@ -58,13 +70,13 @@ export function loadLesson(file: string): Lesson {
   if (typeof verified !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(verified)) {
     throw new Error(`${file}: thiếu hoặc sai frontmatter "verified" (cần YYYY-MM-DD)`);
   }
-  return { slug: basename(file, '.md'), file, title, minutes, verified, body: content };
+  return { slug: basename(file, '.md'), file, title, minutes, verified, body: content, bodyLine };
 }
 
 export function loadCourse(dir: string): Course {
   const courseFile = join(dir, 'course.md');
   if (!existsSync(courseFile)) throw new Error(`${dir}: không có course.md`);
-  const { data } = parseFile(courseFile);
+  const { data, content, bodyLine } = parseFile(courseFile);
   const title = requireString(data, 'title', courseFile);
   const description = requireString(data, 'description', courseFile);
   const order = data.order;
@@ -94,5 +106,8 @@ export function loadCourse(dir: string): Course {
     prerequisites: rawPre as string[],
     lessons: names.map((n) => loadLesson(join(lessonsDir, n))),
     dir,
+    file: courseFile,
+    body: content,
+    bodyLine,
   };
 }

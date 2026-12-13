@@ -1,10 +1,12 @@
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { main as buildCli } from '../src/build/cli.js';
 import { loadCourse } from '../src/build/course.js';
-import { renderMarkdown } from '../src/build/markdown.js';
-import { buildSite } from '../src/build/site.js';
+import { formatDate } from '../src/build/layout.js';
+import { createRenderContext, renderMarkdown, renderMarkdownWithToc } from '../src/build/markdown.js';
+import { BUILD_MARKER, buildSite } from '../src/build/site.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const FIXTURE_SITE = join(here, 'fixtures', 'site');
@@ -12,6 +14,7 @@ const TMP_ROOT = join(here, '.tmp');
 
 let outDir: string;
 const read = (rel: string): string => readFileSync(join(outDir, rel), 'utf8');
+const readdirOf = (d: string): string[] => (existsSync(d) ? readdirSync(d) : []);
 
 beforeAll(async () => {
   mkdirSync(TMP_ROOT, { recursive: true });
@@ -124,6 +127,21 @@ describe('buildSite', () => {
     expect(c).not.toContain('Nháp');
   });
 
+  it('renders the course.md body through Markdown, below the description', () => {
+    const c = read('99-demo/index.html');
+    const intro = '<p>Phần giới thiệu của khóa, có <strong>chữ đậm</strong> và link tới <a href="01-a.html">bài một</a>.</p>';
+    expect(c).toContain(intro);
+    expect(c.indexOf('Khóa mẫu dùng cho kiểm thử bộ build.')).toBeLessThan(c.indexOf(intro));
+    expect(c.indexOf(intro)).toBeLessThan(c.indexOf('Các bài'));
+  });
+
+  it('shows the verified date as dd/mm/yyyy (frontmatter stays ISO)', () => {
+    expect(formatDate('2026-12-13')).toBe('13/12/2026');
+    const a = read('99-demo/01-a.html');
+    expect(a).toContain('Kiểm tra lần cuối <time datetime="2026-12-13">13/12/2026</time>');
+    expect(a).not.toMatch(/>2026-12-13</);
+  });
+
   it('builds an empty site as just the home page', async () => {
     const empty = join(dirname(outDir), 'rong');
     const res = await buildSite({ siteDir: join(dirname(outDir), 'khong-co'), outDir: empty });
@@ -131,16 +149,108 @@ describe('buildSite', () => {
   });
 });
 
+describe('stale output', () => {
+  it('a removed lesson disappears from the output (html and md)', async () => {
+    const site = mkdtempSync(join(TMP_ROOT, 'site-'));
+    cpSync(FIXTURE_SITE, site, { recursive: true });
+    const out = join(site, '..', `${site.split(/[\\/]/).pop()}-out`);
+    await buildSite({ siteDir: site, outDir: out });
+    expect(existsSync(join(out, '99-demo', '02-b.html'))).toBe(true);
+    expect(existsSync(join(out, '99-demo', 'md', '02-b.md'))).toBe(true);
+    expect(existsSync(join(out, BUILD_MARKER))).toBe(true);
+    rmSync(join(site, 'courses', '99-demo', 'lessons', '02-b.md'));
+    const res = await buildSite({ siteDir: site, outDir: out });
+    expect(res.pages).not.toContain('99-demo/02-b.html');
+    expect(existsSync(join(out, '99-demo', '02-b.html'))).toBe(false);
+    expect(existsSync(join(out, '99-demo', 'md', '02-b.md'))).toBe(false);
+    expect(existsSync(join(out, '99-demo', '01-a.html'))).toBe(true);
+    // no temp folders left next to the output
+    expect(readdirOf(dirname(out)).filter((n) => n.includes('dang-build'))).toEqual([]);
+  });
+
+  it('refuses to replace a non-empty folder that has no build marker, and leaves it untouched', async () => {
+    const foreign = mkdtempSync(join(TMP_ROOT, 'la-'));
+    writeFileSync(join(foreign, 'ghi-chu.txt'), 'đừng xóa');
+    await expect(buildSite({ siteDir: FIXTURE_SITE, outDir: foreign })).rejects.toThrow(BUILD_MARKER);
+    expect(readFileSync(join(foreign, 'ghi-chu.txt'), 'utf8')).toBe('đừng xóa');
+    expect(existsSync(join(foreign, 'index.html'))).toBe(false);
+  });
+
+  it('refuses an output folder that contains the sources', async () => {
+    await expect(buildSite({ siteDir: FIXTURE_SITE, outDir: dirname(FIXTURE_SITE) })).rejects.toThrow(/chứa cả thư mục nguồn/);
+  });
+});
+
+describe('code blocks', () => {
+  const ctx = () =>
+    createRenderContext({
+      course: loadCourse(join(FIXTURE_SITE, 'courses', '99-demo')),
+      sourceFile: join(FIXTURE_SITE, 'courses', '99-demo', 'lessons', '01-a.md'),
+      bodyLine: 6,
+      siteDir: FIXTURE_SITE,
+      pageFile: join(outDir, '99-demo', 'x.html'),
+      outDir,
+    });
+
+  it('highlights powershell, console, tsx, jsx and diff without warnings', async () => {
+    const c = ctx();
+    const fences = {
+      powershell: 'Get-ChildItem -Path "C:\\"',
+      console: '$ pnpm build\nĐã build 3 trang',
+      tsx: 'const a = <b>x</b>;',
+      jsx: 'const a = <b>x</b>;',
+      diff: '- cũ\n+ mới',
+    };
+    for (const [lang, code] of Object.entries(fences)) {
+      const html = await renderMarkdown(`\`\`\`${lang}\n${code}\n\`\`\`\n`, c);
+      expect(html, lang).toContain('class="shiki');
+      expect(html, lang).toMatch(/style="color:var\(--code-token-[a-z-]+\)"/);
+    }
+    expect(c.warnings).toEqual([]);
+  });
+
+  it('warns about an unknown fence language, naming the source file, line and language', async () => {
+    const c = ctx();
+    const { html } = await renderMarkdownWithToc('Mở đầu.\n\n```kotlin\nval x = 1\n```\n', c);
+    expect(html).toContain('val x = 1');
+    expect(c.warnings).toHaveLength(1);
+    expect(c.warnings[0]).toMatch(/99-demo\/lessons\/01-a\.md:8: ngôn ngữ code "kotlin"/);
+  });
+
+  it('buildSite returns the warnings and the CLI prints them', async () => {
+    const site = mkdtempSync(join(TMP_ROOT, 'site-warn-'));
+    cpSync(FIXTURE_SITE, site, { recursive: true });
+    const lesson = join(site, 'courses', '99-demo', 'lessons', '02-b.md');
+    writeFileSync(lesson, readFileSync(lesson, 'utf8') + '\n```kotlin\nval x = 1\n```\n');
+    const out = `${site}-out`;
+    const res = await buildSite({ siteDir: site, outDir: out });
+    expect(res.warnings.some((w) => /02-b\.md:\d+: ngôn ngữ code "kotlin"/.test(w))).toBe(true);
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    try {
+      await buildCli(['node', 'cli', '--site', site, '--out', out]);
+      expect(warn.mock.calls.map((c) => String(c[0])).join('\n')).toMatch(/cảnh báo: .*02-b\.md:\d+: ngôn ngữ code "kotlin"/);
+      expect(log.mock.calls.map((c) => String(c[0])).join('\n')).toMatch(/1 cảnh báo/);
+    } finally {
+      warn.mockRestore();
+      log.mockRestore();
+    }
+  });
+});
+
 describe('renderMarkdown', () => {
   it('emits script tags only through renderPage widgets (no module scripts)', async () => {
     const course = loadCourse(join(FIXTURE_SITE, 'courses', '99-demo'));
-    const html = await renderMarkdown('## Tiêu đề Đặc Biệt\n\ntext', {
-      course,
-      pageFile: join(outDir, '99-demo', 'x.html'),
-      outDir,
-      widgets: new Set(),
-      mdExport: false,
-    });
+    const html = await renderMarkdown(
+      '## Tiêu đề Đặc Biệt\n\ntext',
+      createRenderContext({
+        course,
+        sourceFile: join(course.dir, 'lessons', '01-a.md'),
+        siteDir: FIXTURE_SITE,
+        pageFile: join(outDir, '99-demo', 'x.html'),
+        outDir,
+      }),
+    );
     expect(html).toContain('id="tieu-de-dac-biet"');
   });
 });

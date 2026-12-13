@@ -1,21 +1,32 @@
 import { existsSync, readdirSync, statSync } from 'node:fs';
-import { cp, mkdir, writeFile } from 'node:fs/promises';
-import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { cp, mkdir, rename, rm, writeFile } from 'node:fs/promises';
+import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { relPath } from '../paths.js';
+import { displayPath, readSource } from '../text.js';
 import { copyAssets } from './assets.js';
 import { bundleWidgets } from './bundle.js';
-import { QUIZ_LINK_TEXT, parseQuiz, renderQuizPage } from './quiz.js';
-import { loadCourse, type Course } from './course.js';
-import { SITE_TITLE, escapeHtml, renderPage } from './layout.js';
+import type { WidgetUse } from './components/index.js';
+import { loadCourse, parseFile, type Course } from './course.js';
 import { exportMarkdown } from './export-md.js';
-import { renderMarkdownWithToc, type RenderContext } from './markdown.js';
+import { SITE_TITLE, escapeHtml, renderPage } from './layout.js';
+import { GUIDES_OUT, outputOf } from './links.js';
+import { createRenderContext, renderMarkdownWithToc, type RenderContext } from './markdown.js';
+import { QUIZ_LINK_TEXT, parseQuiz, renderQuizPage } from './quiz.js';
 
 export type BuildOptions = { siteDir: string; outDir: string };
 export type BuildResult = { pages: string[]; warnings: string[] };
 
-/** Extra links on a course page (Task 5 adds the quiz link through this). */
+/** Extra links on a course page (the quiz link). */
 export type CourseLink = { href: string; text: string };
+
+/**
+ * Marks a folder as build output. The build replaces the whole output folder, so it refuses
+ * to replace a non-empty folder without this file (a mistyped `--out` must not wipe anything).
+ */
+export const BUILD_MARKER = '.khoa-hoc-build';
+const MARKER_TEXT =
+  'Thư mục này do `pnpm build` tạo ra từ site/. Mỗi lần build xóa và tạo lại toàn bộ thư mục; đừng sửa tay.\n';
 
 const totalMinutes = (c: Course): number => c.lessons.reduce((n, l) => n + l.minutes, 0);
 
@@ -27,6 +38,25 @@ function discoverCourses(siteDir: string): Course[] {
     .filter((n) => existsSync(join(root, n, 'course.md')))
     .map((n) => loadCourse(join(root, n)));
   return courses.sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
+}
+
+type Guide = { slug: string; file: string; title: string; body: string; bodyLine: number };
+
+/** Shared guides: `site/guides/<slug>.md` → `huong-dan/<slug>.html` (GĐ2 adds header and home links). */
+function discoverGuides(siteDir: string): Guide[] {
+  const dir = join(siteDir, 'guides');
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((n) => /^[a-z0-9][a-z0-9-]*\.md$/.test(n))
+    .sort()
+    .map((n) => {
+      const file = join(dir, n);
+      const { data, content, bodyLine } = parseFile(file);
+      if (typeof data.title !== 'string' || data.title.trim() === '') {
+        throw new Error(`${displayPath(file)}: thiếu hoặc sai frontmatter "title" (cần chuỗi không rỗng)`);
+      }
+      return { slug: n.slice(0, -3), file, title: data.title.trim(), body: content, bodyLine };
+    });
 }
 
 function homeBody(courses: Course[], pageFile: string, outDir: string): string {
@@ -44,8 +74,16 @@ function homeBody(courses: Course[], pageFile: string, outDir: string): string {
   return `<ul class="course-cards">\n${cards}\n</ul>`;
 }
 
-function courseBody(c: Course, all: Course[], pageFile: string, outDir: string, links: CourseLink[]): string {
+function courseBody(
+  c: Course,
+  all: Course[],
+  pageFile: string,
+  outDir: string,
+  links: CourseLink[],
+  introHtml: string,
+): string {
   const parts: string[] = [`<p>${escapeHtml(c.description)}</p>`];
+  if (introHtml.trim() !== '') parts.push(introHtml.trimEnd());
   parts.push(`<p class="meta">${c.lessons.length} bài · ${totalMinutes(c)} phút</p>`);
   if (c.prerequisites.length > 0) {
     const items = c.prerequisites
@@ -72,19 +110,108 @@ function courseBody(c: Course, all: Course[], pageFile: string, outDir: string, 
   return parts.join('\n');
 }
 
+/**
+ * Every `::: widget <name>` needs `site/widgets/src/<name>.ts`, and that module's pure
+ * `parseConfig(json)` must accept the block's config: a bad config fails here, not in a browser.
+ */
+async function checkWidgets(uses: WidgetUse[], widgetsDir: string): Promise<void> {
+  for (const u of uses) {
+    const file = join(widgetsDir, `${u.name}.ts`);
+    if (!existsSync(file)) {
+      throw new Error(`${u.where}: widget "${u.name}" không có mã nguồn ${displayPath(file)}`);
+    }
+    const mod = (await import(pathToFileURL(file).href)) as { parseConfig?: (json: unknown) => unknown };
+    if (typeof mod.parseConfig !== 'function') {
+      throw new Error(`${u.where}: ${displayPath(file)} không export hàm parseConfig(json)`);
+    }
+    try {
+      mod.parseConfig(u.config);
+    } catch (err) {
+      throw new Error(`${u.where}: widget "${u.name}" có cấu hình sai: ${(err as Error).message}`);
+    }
+  }
+}
+
+/** Refuses an existing, non-empty output folder that is not ours. */
+function assertReplaceable(outDir: string, siteDir: string): void {
+  const inside = relative(resolve(outDir), resolve(siteDir));
+  if (inside === '' || (!inside.startsWith('..') && !isAbsolute(inside))) {
+    throw new Error(`${outDir}: thư mục đầu ra chứa cả thư mục nguồn ${siteDir}; chọn --out khác`);
+  }
+  if (!existsSync(outDir)) return;
+  if (!statSync(outDir).isDirectory()) throw new Error(`${outDir}: đã có và không phải thư mục`);
+  const names = readdirSync(outDir);
+  if (names.length > 0 && !names.includes(BUILD_MARKER)) {
+    throw new Error(
+      `${outDir}: thư mục đã có nội dung nhưng không có file ${BUILD_MARKER}, nên không phải đầu ra của build. ` +
+        'Build không xóa thư mục lạ; chọn --out khác hoặc tự dọn thư mục này.',
+    );
+  }
+}
+
+/**
+ * Builds the whole site into a fresh sibling folder, then swaps it in place of `outDir`:
+ * nothing from an earlier build (a removed lesson, a renamed diagram) survives.
+ */
 export async function buildSite(opts: BuildOptions): Promise<BuildResult> {
-  const { siteDir, outDir } = opts;
+  const siteDir = resolve(opts.siteDir);
+  const outDir = resolve(opts.outDir);
+  assertReplaceable(outDir, siteDir);
+  await mkdir(dirname(outDir), { recursive: true });
+  const tmp = join(dirname(outDir), `.${basename(outDir)}.dang-build-${process.pid}`);
+  await rm(tmp, { recursive: true, force: true });
+  try {
+    const result = await buildInto(siteDir, tmp);
+    if (existsSync(outDir)) {
+      const old = `${tmp}-cu`;
+      await rm(old, { recursive: true, force: true });
+      await rename(outDir, old);
+      await rename(tmp, outDir);
+      await rm(old, { recursive: true, force: true });
+    } else {
+      await rename(tmp, outDir);
+    }
+    return result;
+  } catch (err) {
+    await rm(tmp, { recursive: true, force: true });
+    throw err;
+  }
+}
+
+async function buildInto(siteDir: string, outDir: string): Promise<BuildResult> {
   const pages: string[] = [];
   const warnings: string[] = [];
   const courses = discoverCourses(siteDir);
+  const guides = discoverGuides(siteDir);
+  const widgetsDir = join(siteDir, 'widgets', 'src');
 
+  await mkdir(outDir, { recursive: true });
+  await writeFile(join(outDir, BUILD_MARKER), MARKER_TEXT, 'utf8');
   await copyAssets(outDir);
-  await bundleWidgets(outDir, join(siteDir, 'widgets', 'src'));
+  await bundleWidgets(outDir, widgetsDir);
 
-  const write = async (file: string, html: string): Promise<void> => {
+  const write = async (file: string, text: string, page = true): Promise<void> => {
     await mkdir(dirname(file), { recursive: true });
-    await writeFile(file, html, 'utf8');
-    pages.push(relPath(join(outDir, 'index.html'), file));
+    await writeFile(file, text, 'utf8');
+    if (page) pages.push(relPath(join(outDir, 'index.html'), file));
+  };
+
+  /** Renders one Markdown source; collects its warnings and checks its widgets. */
+  const render = async (
+    src: string,
+    o: Omit<Parameters<typeof createRenderContext>[0], 'siteDir' | 'outDir'>,
+  ): Promise<{ html: string; toc: { id: string; text: string }[]; ctx: RenderContext }> => {
+    const ctx = createRenderContext({ ...o, siteDir, outDir });
+    const { html, toc } = await renderMarkdownWithToc(src, ctx);
+    await checkWidgets(ctx.widgetUses, widgetsDir);
+    warnings.push(...ctx.warnings);
+    return { html, toc, ctx };
+  };
+
+  /** GitHub-friendly copy of the same source (links rewritten for the export's location). */
+  const writeMd = async (title: string, src: string, ctx: RenderContext): Promise<void> => {
+    const exportCtx: RenderContext = { ...ctx, widgets: new Set(), widgetUses: [], warnings: [] };
+    await write(ctx.mdFile!, `# ${title}\n\n${exportMarkdown(src, exportCtx).trim()}\n`, false);
   };
 
   const homeFile = join(outDir, 'index.html');
@@ -107,9 +234,15 @@ export async function buildSite(opts: BuildOptions): Promise<BuildResult> {
     }
 
     const quizSrc = join(course.dir, 'quiz.yaml');
-    const quiz = existsSync(quizSrc) ? parseQuiz(readFileSync(quizSrc, 'utf8'), quizSrc) : undefined;
+    const quiz = existsSync(quizSrc) ? parseQuiz(readSource(quizSrc), displayPath(quizSrc)) : undefined;
     const quizFile = join(outDir, course.slug, 'quiz.html');
     const indexFile = join(outDir, course.slug, 'index.html');
+    const intro = await render(course.body, {
+      sourceFile: course.file,
+      bodyLine: course.bodyLine,
+      course,
+      pageFile: indexFile,
+    });
     await write(
       indexFile,
       renderPage({
@@ -121,11 +254,12 @@ export async function buildSite(opts: BuildOptions): Promise<BuildResult> {
           indexFile,
           outDir,
           quiz ? [{ href: relPath(indexFile, quizFile), text: QUIZ_LINK_TEXT }] : [],
+          intro.html,
         ),
         pageFile: indexFile,
         outDir,
         toc: [],
-        widgets: [],
+        widgets: [...intro.ctx.widgets],
         hasQuiz: quiz !== undefined,
       }),
     );
@@ -135,17 +269,16 @@ export async function buildSite(opts: BuildOptions): Promise<BuildResult> {
     if (existsSync(diagrams)) await cp(diagrams, join(outDir, course.slug, 'md', 'diagrams'), { recursive: true });
 
     for (const [i, lesson] of course.lessons.entries()) {
-      const pageFile = join(outDir, course.slug, `${lesson.slug}.html`);
-      const ctx: RenderContext = { course, pageFile, outDir, widgets: new Set(), mdExport: false };
-      const { html, toc } = await renderMarkdownWithToc(lesson.body, ctx);
-      // GitHub-friendly copy of the same source: khoa-hoc/<course>/md/<lesson>.md
-      const mdFile = join(outDir, course.slug, 'md', `${lesson.slug}.md`);
-      await mkdir(dirname(mdFile), { recursive: true });
-      await writeFile(
-        mdFile,
-        `# ${lesson.title}\n\n${exportMarkdown(lesson.body.trim(), { ...ctx, widgets: new Set(), mdExport: true })}\n`,
-        'utf8',
-      );
+      const out = outputOf(lesson.file, siteDir)!;
+      const pageFile = join(outDir, out.html);
+      const { html, toc, ctx } = await render(lesson.body, {
+        sourceFile: lesson.file,
+        bodyLine: lesson.bodyLine,
+        course,
+        pageFile,
+        mdFile: join(outDir, out.md),
+      });
+      await writeMd(lesson.title, lesson.body, ctx);
       const link = (l: (typeof course.lessons)[number]) => ({
         href: relPath(pageFile, join(outDir, course.slug, `${l.slug}.html`)),
         title: l.title,
@@ -159,10 +292,10 @@ export async function buildSite(opts: BuildOptions): Promise<BuildResult> {
           bodyHtml: html,
           pageFile,
           outDir,
-          prev: i > 0 ? link(course.lessons[i - 1]) : undefined,
+          prev: i > 0 ? link(course.lessons[i - 1]!) : undefined,
           next:
             i < course.lessons.length - 1
-              ? link(course.lessons[i + 1])
+              ? link(course.lessons[i + 1]!)
               : quiz
                 ? { href: relPath(pageFile, quizFile), title: QUIZ_LINK_TEXT }
                 : undefined,
@@ -172,6 +305,18 @@ export async function buildSite(opts: BuildOptions): Promise<BuildResult> {
         }),
       );
     }
+  }
+
+  for (const guide of guides) {
+    const pageFile = join(outDir, GUIDES_OUT, `${guide.slug}.html`);
+    const { html, toc, ctx } = await render(guide.body, {
+      sourceFile: guide.file,
+      bodyLine: guide.bodyLine,
+      pageFile,
+      mdFile: join(outDir, GUIDES_OUT, 'md', `${guide.slug}.md`),
+    });
+    await writeMd(guide.title, guide.body, ctx);
+    await write(pageFile, renderPage({ title: guide.title, bodyHtml: html, pageFile, outDir, toc, widgets: [...ctx.widgets] }));
   }
 
   return { pages, warnings };
