@@ -13,6 +13,7 @@
     "test": "pnpm -C tools test"
   },
   "devDependencies": {
+    "tsx": "^4.23.15",
     "typescript": "^5.9.3"
   }
 }

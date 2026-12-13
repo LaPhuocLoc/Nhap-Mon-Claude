@@ -657,3 +657,36 @@ figcaption {
   background: var(--terminal-border);
   color: var(--terminal-text);
 }
+
+/* ---------- Danh sách khóa ở trang chủ ---------- */
+
+.course-cards {
+  list-style: none;
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+@media (min-width: 40rem) {
+  .course-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.course-card {
+  padding: var(--space-4) var(--space-5);
+  border: var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.course-card h2 {
+  margin-top: 0;
+  font-size: var(--fs-lg, 1.25rem);
+}
+
+.course-card h2 a {
+  text-decoration: none;
+}
