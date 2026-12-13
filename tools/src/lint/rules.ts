@@ -1,9 +1,11 @@
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { dirname, join, relative, resolve, sep } from 'node:path';
+import { existsSync, readdirSync, statSync } from 'node:fs';
+import { join, relative, resolve, sep } from 'node:path';
 import matter from 'gray-matter';
 import YAML from 'yaml';
 import { loadLesson } from '../build/course.js';
-import { parseQuiz } from '../build/quiz.js';
+import { LinkError, findLinks, resolveLink } from '../build/links.js';
+import { parseQuiz, parseYamlQuestions } from '../build/quiz.js';
+import { readSource } from '../text.js';
 
 export type LintIssue = { file: string; line: number; rule: string; message: string };
 
@@ -27,7 +29,7 @@ const SVG_FILE = /^[a-z0-9-]+\.svg$/;
 const escapeRe = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const posix = (p: string): string => p.split(sep).join('/');
 const cleanModelId = (s: string): string => s.replace(/[.-]+$/, '');
-const readText = (f: string): string => readFileSync(f, 'utf8').replace(/^﻿/, '').normalize('NFC');
+const readText = (f: string): string => readSource(f).normalize('NFC');
 
 /** Whole-word (Unicode-aware, Vietnamese letters count as letters) matcher. */
 export function wordRegex(term: string): RegExp {
@@ -129,27 +131,24 @@ function lintWidgets(rel: string, lines: string[], fenced: boolean[]): LintIssue
   return issues;
 }
 
-function lintLinks(rel: string, absFile: string, lines: string[], fenced: boolean[], courseDir: string): LintIssue[] {
+/** Relative links and images, resolved exactly as the build resolves them (tools/src/build/links.ts). */
+function lintLinks(
+  rel: string,
+  absFile: string,
+  lines: string[],
+  fenced: boolean[],
+  siteDir: string,
+  courseDir: string,
+): LintIssue[] {
   const issues: LintIssue[] = [];
-  const exists = (target: string): boolean => {
-    if (existsSync(target)) return true;
-    return target.endsWith('.html') && existsSync(target.slice(0, -5) + '.md');
-  };
   lines.forEach((l, i) => {
     if (fenced[i]) return;
-    const prose = blankInlineCode(l);
-    for (const m of prose.matchAll(/!?\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g)) {
-      const href = m[1]!;
-      if (/^([a-z][a-z0-9+.-]*:|#|\/\/)/i.test(href)) continue;
-      let p = href.split('#')[0]!.split('?')[0]!;
-      if (p === '') continue;
+    for (const { href } of findLinks(l)) {
       try {
-        p = decodeURIComponent(p);
-      } catch {
-        /* keep raw */
-      }
-      if (!exists(resolve(dirname(absFile), p))) {
-        issues.push({ file: rel, line: i + 1, rule: 'links', message: `link trỏ tới file không tồn tại: ${href}` });
+        resolveLink(href, absFile, siteDir);
+      } catch (err) {
+        if (!(err instanceof LinkError)) throw err;
+        issues.push({ file: rel, line: i + 1, rule: 'links', message: err.message });
       }
     }
     const fig = /^:{3,}\s*figure\s+(\S+)/.exec(l);
@@ -157,6 +156,54 @@ function lintLinks(rel: string, absFile: string, lines: string[], fenced: boolea
       issues.push({ file: rel, line: i + 1, rule: 'links', message: `figure trỏ tới SVG không tồn tại: ${fig[1]}` });
     }
   });
+  return issues;
+}
+
+/** Exactly one `::: quickcheck` per lesson, with 1–6 valid questions. */
+export const QUICKCHECK_MAX = 6;
+function lintQuickcheck(rel: string, lines: string[], fenced: boolean[]): LintIssue[] {
+  const blocks: { line: number; body: string[] }[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    if (fenced[i] || !/^:{3,}\s*quickcheck(\s|$)/.test(lines[i]!)) continue;
+    const body: string[] = [];
+    let j = i + 1;
+    for (; j < lines.length && !/^:{3,}\s*$/.test(lines[j]!); j++) body.push(lines[j]!);
+    blocks.push({ line: i + 1, body });
+    i = j;
+  }
+  const issue = (line: number, message: string): LintIssue => ({ file: rel, line, rule: 'quickcheck', message });
+  if (blocks.length === 0) return [issue(1, 'bài chưa có khối ::: quickcheck (cần đúng một khối, 1–6 câu)')];
+  const issues: LintIssue[] = [];
+  if (blocks.length > 1) {
+    issues.push(issue(blocks[1]!.line, `bài có ${blocks.length} khối ::: quickcheck; chỉ được có một`));
+  }
+  for (const b of blocks) {
+    try {
+      const n = parseYamlQuestions(b.body.join('\n'), 'quickcheck').length;
+      if (n > QUICKCHECK_MAX) issues.push(issue(b.line, `quickcheck có ${n} câu; tối đa ${QUICKCHECK_MAX}`));
+    } catch (err) {
+      issues.push(issue(b.line, (err as Error).message));
+    }
+  }
+  return issues;
+}
+
+/** Diagrams are inlined into the page: no script, no event handlers, and a <title> for screen readers. */
+function lintSvg(rel: string, text: string): LintIssue[] {
+  const issues: LintIssue[] = [];
+  const lineAt = (i: number): number => text.slice(0, i).split('\n').length;
+  const checks: [RegExp, string][] = [
+    [/<script\b/gi, 'SVG chứa <script>'],
+    [/\son[a-z]+\s*=/gi, 'SVG chứa thuộc tính sự kiện on…='],
+    [/javascript:/gi, 'SVG chứa "javascript:"'],
+    [/<foreignObject\b/gi, 'SVG chứa <foreignObject>'],
+  ];
+  for (const [re, message] of checks) {
+    for (const m of text.matchAll(re)) issues.push({ file: rel, line: lineAt(m.index!), rule: 'svg', message });
+  }
+  if (!/<title\b[^>]*>[^<]*\S[^<]*<\/title>/i.test(text)) {
+    issues.push({ file: rel, line: 1, rule: 'svg', message: 'SVG thiếu <title> (tên của hình cho trình đọc màn hình)' });
+  }
   return issues;
 }
 
@@ -227,7 +274,10 @@ export function lintSite(siteDir: string): LintIssue[] {
     if (existsSync(courseFile)) {
       const err = checkCourseFrontmatter(courseFile);
       if (err) add(courseFile, 1, 'frontmatter', err);
-      issues.push(...lintText(relOf(courseFile), readText(courseFile), ctx, { glossary: false, placeholder: false }));
+      const text = readText(courseFile);
+      const lines = text.split('\n');
+      issues.push(...lintText(relOf(courseFile), text, ctx, { glossary: true, placeholder: true }));
+      issues.push(...lintLinks(relOf(courseFile), courseFile, lines, fencedLines(lines), siteDir, cdir));
     } else {
       add(courseFile, 1, 'frontmatter', 'không có course.md');
     }
@@ -249,8 +299,9 @@ export function lintSite(siteDir: string): LintIssue[] {
         const fenced = fencedLines(lines);
         issues.push(...lintText(rel, text, ctx, { glossary: true, placeholder: true }));
         issues.push(...lintWidgets(rel, lines, fenced));
-        issues.push(...lintLinks(rel, abs, lines, fenced, cdir));
+        issues.push(...lintLinks(rel, abs, lines, fenced, siteDir, cdir));
         issues.push(...lintSvgIds(rel, lines, fenced, cdir));
+        if (LESSON_FILE.test(n)) issues.push(...lintQuickcheck(rel, lines, fenced));
       }
     }
 
@@ -260,7 +311,9 @@ export function lintSite(siteDir: string): LintIssue[] {
         if (!n.endsWith('.svg')) continue;
         const abs = join(diagDir, n);
         if (!SVG_FILE.test(n)) add(abs, 1, 'ascii-slug', `tên file SVG "${n}" phải khớp ${SVG_FILE}`);
-        issues.push(...lintText(relOf(abs), readText(abs), ctx, { glossary: false, placeholder: false }));
+        const svg = readText(abs);
+        issues.push(...lintText(relOf(abs), svg, ctx, { glossary: false, placeholder: false }));
+        issues.push(...lintSvg(relOf(abs), svg));
       }
     }
 

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)">
+<script>alert(1)</script>
+<a href="javascript:alert(1)"><text>x</text></a>
+<foreignObject><p>x</p></foreignObject>
+</svg>

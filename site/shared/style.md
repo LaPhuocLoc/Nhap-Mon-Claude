@@ -8,5 +8,5 @@
 6. Mỗi mục có một ý chính, nêu ngay ở câu đầu.
 7. Ví dụ chỉ lấy từ: thứ có thật và có nguồn, thứ người học tự dựng, hoặc nhãn tiếng Anh tối thiểu. Không bịa công ty, số liệu.
 8. ID model chỉ lấy từ models.md.
-9. Mỗi bài có frontmatter title, minutes, verified và 1–3 câu kiểm tra nhanh.
+9. Mỗi bài có frontmatter title, minutes, verified và đúng một khối `::: quickcheck` gồm 1–6 câu (lint kiểm).
 10. Tên file và slug chỉ dùng ASCII [a-z0-9-].

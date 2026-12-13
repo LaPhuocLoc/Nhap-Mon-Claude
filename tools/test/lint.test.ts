@@ -79,6 +79,36 @@ describe('lintSite', () => {
 
   it('frontmatter', () => expect(has(bad, 'lessons/08-fm.md', 'frontmatter')).toBe(true));
 
+  it('quickcheck: exactly one block per lesson, with 1–6 questions', () => {
+    const q = (file: string) => bad.filter((i) => i.file === BAD + file && i.rule === 'quickcheck');
+    expect(q('lessons/02-model.md').map((i) => i.message).join()).toMatch(/chưa có khối ::: quickcheck/);
+    expect(q('lessons/11-qc-two.md')).toHaveLength(1);
+    expect(q('lessons/11-qc-two.md')[0]!.message).toMatch(/2 khối/);
+    expect(q('lessons/12-qc-many.md')).toHaveLength(1);
+    expect(q('lessons/12-qc-many.md')[0]!).toMatchObject({ line: 8 });
+    expect(q('lessons/12-qc-many.md')[0]!.message).toMatch(/7 câu; tối đa 6/);
+    expect(q('lessons/09-notmodel.md')).toEqual([]);
+  });
+
+  it('quickcheck: every committed course lesson passes (R18: 1–6 questions)', () => {
+    const real = lintSite(join(here, '..', '..', 'site')).filter((i) => i.rule === 'quickcheck');
+    expect(real).toEqual([]);
+  });
+
+  it('svg: script, on* handlers, javascript:, foreignObject and a missing <title>', () => {
+    const svg = bad.filter((i) => i.file === BAD + 'diagrams/c.svg' && i.rule === 'svg').map((i) => i.message);
+    expect(svg.some((m) => m.includes('<script>'))).toBe(true);
+    expect(svg.some((m) => m.includes('on…='))).toBe(true);
+    expect(svg.some((m) => m.includes('javascript:'))).toBe(true);
+    expect(svg.some((m) => m.includes('<foreignObject>'))).toBe(true);
+    expect(svg.some((m) => m.includes('<title>'))).toBe(true);
+    expect(has(bad, 'diagrams/c.svg', 'svg', 2)).toBe(true); // <script> line
+  });
+
+  it('glossary also covers the course.md body (it is shown on the course page)', () => {
+    expect(has(bad, 'course.md', 'glossary', 6)).toBe(true);
+  });
+
   it('every issue has the LintIssue shape', () => {
     for (const i of bad) {
       expect(typeof i.file).toBe('string');

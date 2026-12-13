@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { LinkError, outputOf, resolveLink } from '../src/build/links.js';
 import { buildSite } from '../src/build/site.js';
+import { lintSite } from '../src/lint/rules.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const TMP_ROOT = join(here, '.tmp-links');
@@ -154,6 +155,20 @@ describe('link resolver (one meaning for source, HTML and Markdown export)', () 
       await expect(buildSite({ siteDir: site, outDir: out })).rejects.toThrow(
         /03-hong\.md:6: link trỏ tới file không tồn tại: 02-y\.html/,
       );
+    } finally {
+      rmSync(join(site, 'courses/01-a/lessons/03-hong.md'));
+    }
+  });
+
+  it('lint resolves links the same way', () => {
+    expect(lintSite(site).filter((i) => i.rule === 'links')).toEqual([]);
+    put('courses/01-a/lessons/03-hong.md', BROKEN);
+    try {
+      const issues = lintSite(site).filter((i) => i.rule === 'links');
+      expect(issues.map((i) => [i.file, i.line])).toEqual([
+        ['courses/01-a/lessons/03-hong.md', 6],
+        ['courses/01-a/lessons/03-hong.md', 6],
+      ]);
     } finally {
       rmSync(join(site, 'courses/01-a/lessons/03-hong.md'));
     }
