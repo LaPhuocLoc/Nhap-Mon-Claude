@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn cài đặt · Làm chủ Claude thực chiến</title>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/widgets.css">
+</head>
+<body>
+<a class="skip-link" href="#noi-dung">Bỏ qua, tới nội dung</a>
+<header class="site-header">
+<div class="site-header-inner">
+<a class="site-title" href="../index.html">Làm chủ Claude thực chiến</a>
+<nav class="breadcrumb" aria-label="Đường dẫn"><ol><li><a href="../index.html">Khóa học</a></li><li aria-current="page">Hướng dẫn cài đặt</li></ol></nav>
+<nav class="site-nav" aria-label="Hướng dẫn chung"><a href="cai-dat.html" aria-current="page">Hướng dẫn cài đặt</a></nav>
+</div>
+</header>
+<div class="page">
+<main class="main" id="noi-dung">
+<h1>Hướng dẫn cài đặt</h1>
+
+<nav class="toc" aria-label="Mục lục">
+<p class="meta">Mục lục</p>
+<ol>
+<li><a href="#trang-nay-giup-ban-lam-gi">Trang này giúp bạn làm gì</a></li>
+<li><a href="#ban-can-gi-cho-tung-khoa">Bạn cần gì cho từng khóa</a></li>
+<li><a href="#cai-git-node-js-va-pnpm">Cài Git, Node.js và pnpm</a></li>
+<li><a href="#cai-claude-code">Cài Claude Code</a></li>
+<li><a href="#dang-nhap-claude-code">Đăng nhập Claude Code</a></li>
+<li><a href="#cai-vs-code-tuy-chon">Cài VS Code (tùy chọn)</a></li>
+<li><a href="#kiem-tra-moi-thu-da-cai-xong">Kiểm tra mọi thứ đã cài xong</a></li>
+<li><a href="#khi-gap-loi">Khi gặp lỗi</a></li>
+<li><a href="#nguon">Nguồn</a></li>
+</ol>
+</nav>
+<div class="prose">
+<h2 id="trang-nay-giup-ban-lam-gi" tabindex="-1">Trang này giúp bạn làm gì</h2>
+<p>Đây là trang hướng dẫn cài đặt dùng chung cho cả lộ trình học, áp dụng từ khóa 4 (Claude Code nhập môn) trở đi. Làm xong trang này một lần, bạn sẽ dùng được cho các khóa thực hành tiếp theo mà không phải cài lại từ đầu.</p>
+<p>Sau khi hoàn thành các bước bên dưới, máy của bạn sẽ có sẵn Git, Node.js, pnpm và Claude Code chạy được trong terminal, đã đăng nhập bằng tài khoản gói Pro trở lên. Riêng VS Code là phần mềm tùy chọn, bạn có thể cài thêm nếu muốn.</p>
+<p>Trong toàn bộ bài này, mình dùng lệnh cho macOS làm chính; nếu dùng Windows, bạn sẽ chạy lệnh trong PowerShell. Mọi phần có cả hai hệ điều hành đều được xếp gọn theo từng tab, kèm nhãn cho biết lệnh đó đã được mình kiểm thử thật trên máy hay chưa.</p>
+<aside class="callout callout-note" role="note"><span class="callout-title">Nhãn kiểm thử trên mỗi tab</span><p>Nhãn cạnh tên hệ điều hành cho biết lệnh trong tab đã được kiểm thử ở đâu: <code>✓ &lt;ngày&gt;</code> là chạy thật trên máy của mình vào ngày đó, <code>✓ CI</code> là chạy trong CI, <code>chưa kiểm thử</code> là chưa chạy. Với trang này, lệnh cài đặt được chép nguyên văn từ tài liệu chính thức nên mình để <code>chưa kiểm thử</code>. Chỉ các lệnh kiểm tra phiên bản ở mục cuối được chạy thật trên macOS.</p>
+</aside>
+<p>Mọi lệnh cài đặt nằm trong các khối bên dưới, không nằm trong phần chữ, để bạn sao chép cho chính xác.</p>
+<h2 id="ban-can-gi-cho-tung-khoa" tabindex="-1">Bạn cần gì cho từng khóa</h2>
+<p>Nếu bạn đang học khóa 1 đến khóa 3, bạn chưa cần cài bất kỳ công cụ nào trên trang này. Ba khóa đầu chỉ dùng trực tiếp trên web <code>claude.ai</code> (gói Free vẫn học được, dù một số tính năng có thể khác nhau tùy gói).</p>
+<p>Từ khóa 4 đến khóa 7, bạn cần gói trả phí từ Pro trở lên (Pro, Max, Ultra, Team, Enterprise, hoặc tài khoản Console), vì gói Free không có Claude Code. Ngoài việc cài các công cụ ở dưới, bạn không cần tạo hay nạp thêm API key cho các khóa này.</p>
+<p>Đến khóa 8, API key mới xuất hiện như một lựa chọn thêm, chỉ dùng khi bạn muốn chạy phần thực hành gọi API.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Bảng"><table>
+<thead>
+<tr>
+<th>Khóa</th>
+<th>Bạn cần</th>
+<th>Cài trên máy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 đến 3</td>
+<td>Tài khoản claude.ai; gói Free học được, tính năng có thể khác theo gói</td>
+<td>Không cần cài gì</td>
+</tr>
+<tr>
+<td>4 đến 7 (sắp ra mắt)</td>
+<td>Gói Claude Pro trở lên và Claude Code; không cần API key</td>
+<td>Git, Node.js từ 22, pnpm, Claude Code (VS Code là tùy chọn)</td>
+</tr>
+<tr>
+<td>8 (sắp ra mắt)</td>
+<td>Như khóa 4 đến 7; API key là tùy chọn, chỉ cần nếu bạn muốn chạy phần thực hành gọi API</td>
+<td>Như khóa 4 đến 7</td>
+</tr>
+</tbody>
+</table></div>
+<p>Trước khi cài, bạn kiểm tra nhanh xem máy có đáp ứng yêu cầu tối thiểu dưới đây không.</p>
+<aside class="callout callout-note" role="note"><span class="callout-title">Yêu cầu máy tối thiểu của Claude Code</span><ul>
+<li>macOS 13.0 trở lên, hoặc Windows 10 phiên bản 1809 trở lên (hoặc Windows Server 2019 trở lên).</li>
+<li>RAM 4 GB trở lên, bộ xử lý x64 hoặc ARM64.</li>
+<li>Có kết nối internet.</li>
+</ul>
+</aside>
+<h2 id="cai-git-node-js-va-pnpm" tabindex="-1">Cài Git, Node.js và pnpm</h2>
+<p>Trước khi cài Claude Code, bạn cần ba công cụ nền:</p>
+<ul>
+<li><strong>Git</strong>: dùng để tải về và theo dõi các thay đổi của bộ code thực hành.</li>
+<li><strong>Node.js</strong>: môi trường để chạy ứng dụng web trên máy của bạn. Khóa học dùng bản LTS (phiên bản hỗ trợ dài hạn) từ 22 trở lên.</li>
+<li><strong>pnpm</strong>: công cụ tải và quản lý các thư viện đi kèm của ứng dụng.</li>
+</ul>
+<p>Hãy cài Node.js trước pnpm. Trên Windows, pnpm được cài thông qua npm (đi kèm khi bạn cài Node.js), vì Windows Defender đôi khi chặn bản cài chạy độc lập. Bạn không cần cài thêm Python hay công cụ biên dịch C/C++.</p>
+<p>Một lưu ý hay bị quên: cài xong mỗi công cụ, hãy đóng cửa sổ terminal cũ và mở cửa sổ mới, để máy nhận đường dẫn của công cụ vừa cài.</p>
+<div class="os-tabs" data-widget="os-tabs">
+<section class="os-panel" data-os="macos" data-label="macOS chưa kiểm thử">
+<p class="os-heading"><span class="os-name">macOS</span> <span class="os-status os-status-untested">chưa kiểm thử</span></p>
+<p><strong>Git.</strong> Dùng bản Git của Apple trong Command Line Tools:</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span style="color:var(--code-token-function)">xcode-select</span><span style="color:var(--code-token-string)"> --install</span></span></code></pre>
+<p>Nếu bạn đã dùng Homebrew, <code>brew install git</code> cũng được.</p>
+<p><strong>Node.js.</strong> Mở https://nodejs.org/en/download, chọn bản LTS (từ 22 trở lên), tải bộ cài cho macOS và chạy nó.</p>
+<p><strong>pnpm.</strong> Cài sau khi Node.js xong:</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span style="color:var(--code-token-function)">curl</span><span style="color:var(--code-token-string)"> -fsSL</span><span style="color:var(--code-token-string)"> https://get.pnpm.io/install.sh</span><span style="color:var(--code-token-keyword)"> |</span><span style="color:var(--code-token-function)"> sh</span><span style="color:var(--code-token-string)"> -</span></span></code></pre>
+<p>Sau đó mở cửa sổ terminal mới.</p>
+</section>
+<section class="os-panel" data-os="windows" data-label="Windows chưa kiểm thử">
+<p class="os-heading"><span class="os-name">Windows (PowerShell)</span> <span class="os-status os-status-untested">chưa kiểm thử</span></p>
+<p>Mở PowerShell (không cần chạy bằng quyền Administrator).</p>
+<p><strong>Git.</strong> Dùng winget:</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span style="color:var(--code-foreground)">winget install </span><span style="color:var(--code-token-keyword)">--</span><span style="color:var(--code-foreground)">id Git.Git </span><span style="color:var(--code-token-keyword)">-</span><span style="color:var(--code-foreground)">e </span><span style="color:var(--code-token-keyword)">--</span><span style="color:var(--code-foreground)">source winget</span></span></code></pre>
+<p>Gói winget này không do dự án Git for Windows duy trì, nên có thể không phải bản mới nhất. Nếu muốn bản mới nhất, tải bộ cài từ https://git-scm.com/install/windows. Khi cài, chọn &quot;Add to PATH&quot;.</p>
+<p><strong>Node.js.</strong> Mở https://nodejs.org/en/download, chọn bản LTS (từ 22 trở lên), tải bộ cài Windows Installer (<code>.msi</code>) và chạy nó.</p>
+<p><strong>pnpm.</strong> Cài bằng npm, vì tài liệu của pnpm khuyên cách này trên Windows (Windows Defender đôi khi chặn bản cài chạy độc lập):</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span style="color:var(--code-foreground)">npm install </span><span style="color:var(--code-token-keyword)">-</span><span style="color:var(--code-foreground)">g pnpm@latest</span></span></code></pre>
+<p>Sau đó mở cửa sổ PowerShell mới.</p>
+</section>
+</div>
+<h2 id="cai-claude-code" tabindex="-1">Cài Claude Code</h2>
+<p>Bạn cài Claude Code bằng bộ cài chính thức (native installer). Cách cài này không cần Node.js, và trên Windows cũng không đòi bạn mở terminal bằng quyền Administrator.</p>
+<p>Lệnh cài không hiện tiến trình khi đang tải, nên trông có thể như bị đứng. Bạn cứ đợi lệnh chạy xong, rồi mở cửa sổ terminal mới. Với bản cài này, Claude Code tự cập nhật ở chế độ nền.</p>
+<p>Nếu bạn dùng Windows, nên có Git for Windows (đã cài ở bước trên) để Claude Code dùng được công cụ Bash. Nếu chưa có, Claude Code chạy lệnh bằng PowerShell.</p>
+<div class="os-tabs" data-widget="os-tabs">
+<section class="os-panel" data-os="macos" data-label="macOS chưa kiểm thử">
+<p class="os-heading"><span class="os-name">macOS</span> <span class="os-status os-status-untested">chưa kiểm thử</span></p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span style="color:var(--code-token-function)">curl</span><span style="color:var(--code-token-string)"> -fsSL</span><span style="color:var(--code-token-string)"> https://claude.ai/install.sh</span><span style="color:var(--code-token-keyword)"> |</span><span style="color:var(--code-token-function)"> bash</span></span></code></pre>
+</section>
+<section class="os-panel" data-os="windows" data-label="Windows chưa kiểm thử">
+<p class="os-heading"><span class="os-name">Windows (PowerShell)</span> <span class="os-status os-status-untested">chưa kiểm thử</span></p>
+<p>Chạy lệnh này trong PowerShell (dấu nhắc có chữ <code>PS</code>), không phải CMD:</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span style="color:var(--code-foreground)">irm https:</span><span style="color:var(--code-token-keyword)">//</span><span style="color:var(--code-foreground)">claude.ai</span><span style="color:var(--code-token-keyword)">/</span><span style="color:var(--code-foreground)">install.ps1 </span><span style="color:var(--code-token-keyword)">|</span><span style="color:var(--code-foreground)"> iex</span></span></code></pre>
+</section>
+</div>
+<h2 id="dang-nhap-claude-code" tabindex="-1">Đăng nhập Claude Code</h2>
+<p>Để đăng nhập, bạn gõ <code>claude</code> trong terminal. Lần đầu chạy, Claude Code mở trình duyệt để bạn đăng nhập bằng tài khoản claude.ai có gói Pro trở lên. Với khóa 4 đến khóa 7, bạn chỉ cần đăng nhập như vậy, không cần API key.</p>
+<p>Khi bạn xác nhận xong trên trình duyệt, terminal hiện dòng <code>Login successful</code>. Nhấn Enter là bắt đầu dùng được.</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span style="color:var(--code-token-function)">claude</span></span></code></pre>
+<aside class="callout callout-warning" role="note"><span class="callout-title">Máy bạn đã đặt ANTHROPIC_API_KEY?</span><p>Nếu biến môi trường <code>ANTHROPIC_API_KEY</code> đang có trên máy và bạn đồng ý khi Claude Code hỏi, nó sẽ dùng key đó thay cho gói đăng ký của bạn. Từ khóa 4 đến 7 bạn không cần key này. Để quay về gói đăng ký, bỏ biến đó khỏi môi trường (trên macOS: <code>unset ANTHROPIC_API_KEY</code>), rồi gõ <code>/status</code> trong Claude Code để xem nó đang dùng cách đăng nhập nào.</p>
+</aside>
+<h2 id="cai-vs-code-tuy-chon" tabindex="-1">Cài VS Code (tùy chọn)</h2>
+<p>VS Code là một trình soạn thảo code. Bạn vẫn học được khóa 4 khi không có nó, nên bước này là tùy chọn. Mình vẫn khuyên cài vì nó giúp bạn mở thư mục, đọc file và xem code Claude viết ra dễ hơn so với chỉ nhìn cửa sổ dòng lệnh.</p>
+<div class="os-tabs" data-widget="os-tabs">
+<section class="os-panel" data-os="macos" data-label="macOS chưa kiểm thử">
+<p class="os-heading"><span class="os-name">macOS</span> <span class="os-status os-status-untested">chưa kiểm thử</span></p>
+<p>Tải bản <code>.dmg</code> từ https://code.visualstudio.com/download, mở nó và kéo Visual Studio Code vào thư mục Applications.</p>
+<p>Để gõ <code>code .</code> mở thư mục hiện tại từ terminal: mở VS Code, nhấn Cmd+Shift+P, chạy lệnh &quot;Shell Command: Install 'code' command in PATH&quot; (tên có thể khác một chút giữa các phiên bản), rồi mở terminal mới.</p>
+</section>
+<section class="os-panel" data-os="windows" data-label="Windows chưa kiểm thử">
+<p class="os-heading"><span class="os-name">Windows (PowerShell)</span> <span class="os-status os-status-untested">chưa kiểm thử</span></p>
+<p>Tải bản User Setup từ https://code.visualstudio.com/download và chạy. Bản này không cần quyền Administrator. Bộ cài thêm VS Code vào PATH; ở bước &quot;Select Additional Tasks&quot;, đừng bỏ chọn &quot;Add to PATH&quot;.</p>
+<p>Sau khi cài, mở PowerShell mới và chạy <code>code --version</code> để kiểm tra.</p>
+</section>
+</div>
+<h2 id="kiem-tra-moi-thu-da-cai-xong" tabindex="-1">Kiểm tra mọi thứ đã cài xong</h2>
+<p>Mở một cửa sổ terminal mới và chạy bốn lệnh kiểm tra phiên bản cho Claude Code, Node.js, pnpm và Git. Cả bốn lệnh phải in ra số phiên bản, không báo lỗi không tìm thấy lệnh, và Node.js phải từ bản 22 trở lên.</p>
+<p>Kết quả trên macOS dưới đây là output mình chạy thật ngày 13/12/2026. Số phiên bản trên máy bạn có thể khác. Phần Windows chưa được kiểm thử.</p>
+<div class="os-tabs" data-widget="os-tabs">
+<section class="os-panel" data-os="macos" data-label="macOS ✓ 2026-12-13">
+<p class="os-heading"><span class="os-name">macOS</span> <span class="os-status os-status-ok">✓ 2026-12-13</span></p>
+<div class="terminal" role="group" aria-label="Terminal: claude --version" data-cwd="~" data-tool="claude">
+<div class="terminal-bar"><span class="terminal-title">claude --version</span><time class="terminal-date" datetime="2026-12-13">13/12/2026</time></div>
+<pre class="terminal-body" tabindex="0"><code><span class="prompt">$ </span>claude --version
+2.1.339 (Claude Code)</code></pre>
+</div>
+<div class="terminal" role="group" aria-label="Terminal: node -v" data-cwd="~" data-tool="node">
+<div class="terminal-bar"><span class="terminal-title">node -v</span><time class="terminal-date" datetime="2026-12-13">13/12/2026</time></div>
+<pre class="terminal-body" tabindex="0"><code><span class="prompt">$ </span>node -v
+v22.23.3</code></pre>
+</div>
+<div class="terminal" role="group" aria-label="Terminal: pnpm -v" data-cwd="~" data-tool="pnpm">
+<div class="terminal-bar"><span class="terminal-title">pnpm -v</span><time class="terminal-date" datetime="2026-12-13">13/12/2026</time></div>
+<pre class="terminal-body" tabindex="0"><code><span class="prompt">$ </span>pnpm -v
+12.18.0</code></pre>
+</div>
+<div class="terminal" role="group" aria-label="Terminal: git --version" data-cwd="~" data-tool="git">
+<div class="terminal-bar"><span class="terminal-title">git --version</span><time class="terminal-date" datetime="2026-12-13">13/12/2026</time></div>
+<pre class="terminal-body" tabindex="0"><code><span class="prompt">$ </span>git --version
+git version 2.54.0 (Apple Git-157)</code></pre>
+</div>
+</section>
+<section class="os-panel" data-os="windows" data-label="Windows chưa kiểm thử">
+<p class="os-heading"><span class="os-name">Windows (PowerShell)</span> <span class="os-status os-status-untested">chưa kiểm thử</span></p>
+<p>Chạy bốn lệnh này trong PowerShell mới:</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span style="color:var(--code-foreground)">claude </span><span style="color:var(--code-token-keyword)">--</span><span style="color:var(--code-foreground)">version</span></span>
+<span class="line"><span style="color:var(--code-foreground)">node </span><span style="color:var(--code-token-keyword)">-</span><span style="color:var(--code-foreground)">v</span></span>
+<span class="line"><span style="color:var(--code-foreground)">pnpm </span><span style="color:var(--code-token-keyword)">-</span><span style="color:var(--code-foreground)">v</span></span>
+<span class="line"><span style="color:var(--code-foreground)">git </span><span style="color:var(--code-token-keyword)">--</span><span style="color:var(--code-foreground)">version</span></span></code></pre>
+<p>Kết quả mong đợi: mỗi lệnh in ra một số phiên bản, với <code>claude --version</code> có dạng <code>2.1.211 (Claude Code)</code> (số có thể khác).</p>
+</section>
+</div>
+<h2 id="khi-gap-loi" tabindex="-1">Khi gặp lỗi</h2>
+<p>Có bốn nhóm lỗi hay gặp khi cài. Bạn tìm đúng triệu chứng máy mình đang gặp.</p>
+<h3 id="lenh-bao-khong-tim-thay-path-chua-cap-nhat" tabindex="-1">Lệnh báo không tìm thấy (PATH chưa cập nhật)</h3>
+<p>Triệu chứng: bạn gõ lệnh kiểm tra nhưng terminal báo <code>command not found: claude</code> (trên macOS) hoặc <code>'claude' is not recognized</code> (trên Windows).</p>
+<p>Nghĩa là thư mục chứa công cụ vừa cài chưa nằm trong danh sách đường dẫn (PATH) của cửa sổ terminal hiện tại. Việc đầu tiên: đóng cửa sổ đó và mở một terminal mới. Nếu vẫn chưa được, làm theo khối bên dưới.</p>
+<div class="os-tabs" data-widget="os-tabs">
+<section class="os-panel" data-os="macos" data-label="macOS chưa kiểm thử">
+<p class="os-heading"><span class="os-name">macOS</span> <span class="os-status os-status-untested">chưa kiểm thử</span></p>
+<p>Kiểm tra bộ cài đã đặt <code>claude</code> vào đúng chỗ chưa:</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span style="color:var(--code-token-function)">ls</span><span style="color:var(--code-token-string)"> -la</span><span style="color:var(--code-token-string)"> ~/.local/bin/claude</span></span></code></pre>
+<p>Nếu có, kiểm tra thư mục đó có trong PATH không:</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span style="color:var(--code-token-function)">echo</span><span style="color:var(--code-foreground)"> $PATH </span><span style="color:var(--code-token-keyword)">|</span><span style="color:var(--code-token-function)"> tr</span><span style="color:var(--code-token-string-expression)"> ':'</span><span style="color:var(--code-token-string-expression)"> '\n'</span><span style="color:var(--code-token-keyword)"> |</span><span style="color:var(--code-token-function)"> grep</span><span style="color:var(--code-token-string)"> -Fx</span><span style="color:var(--code-token-string-expression)"> "$HOME/.local/bin"</span></span></code></pre>
+<p>Nếu lệnh trên không in gì, thêm nó vào cấu hình zsh (macOS dùng zsh mặc định) rồi nạp lại:</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span style="color:var(--code-token-function)">echo</span><span style="color:var(--code-token-string-expression)"> 'export PATH="$HOME/.local/bin:$PATH"'</span><span style="color:var(--code-token-keyword)"> >></span><span style="color:var(--code-token-string)"> ~/.zshrc</span></span>
+<span class="line"><span style="color:var(--code-token-function)">source</span><span style="color:var(--code-token-string)"> ~/.zshrc</span></span></code></pre>
+<p>Rồi chạy lại <code>claude --version</code>.</p>
+</section>
+<section class="os-panel" data-os="windows" data-label="Windows chưa kiểm thử">
+<p class="os-heading"><span class="os-name">Windows (PowerShell)</span> <span class="os-status os-status-untested">chưa kiểm thử</span></p>
+<p>Kiểm tra bộ cài đã đặt <code>claude.exe</code> vào đúng chỗ chưa:</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span style="color:var(--code-token-function)">Test-Path</span><span style="color:var(--code-token-string-expression)"> "$</span><span style="color:var(--code-token-constant)">env:</span><span style="color:var(--code-token-string-expression)">USERPROFILE\.local\bin\claude.exe"</span></span></code></pre>
+<p>Nếu kết quả là <code>True</code>, kiểm tra thư mục đó có trong PATH không:</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span style="color:var(--code-foreground)">$</span><span style="color:var(--code-token-constant)">env:</span><span style="color:var(--code-foreground)">PATH </span><span style="color:var(--code-token-keyword)">-split</span><span style="color:var(--code-token-string-expression)"> ';'</span><span style="color:var(--code-token-keyword)"> |</span><span style="color:var(--code-token-function)"> Select-String</span><span style="color:var(--code-token-string-expression)"> '\.local\\bin'</span></span></code></pre>
+<p>Nếu lệnh trên không in gì, thêm nó vào PATH của người dùng:</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span style="color:var(--code-foreground)">$currentPath </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> [</span><span style="color:var(--code-token-keyword)">Environment</span><span style="color:var(--code-foreground)">]::GetEnvironmentVariable(</span><span style="color:var(--code-token-string-expression)">'PATH'</span><span style="color:var(--code-token-keyword)">,</span><span style="color:var(--code-token-string-expression)"> 'User'</span><span style="color:var(--code-foreground)">)</span></span>
+<span class="line"><span style="color:var(--code-foreground)">[</span><span style="color:var(--code-token-keyword)">Environment</span><span style="color:var(--code-foreground)">]::SetEnvironmentVariable(</span><span style="color:var(--code-token-string-expression)">'PATH'</span><span style="color:var(--code-token-keyword)">,</span><span style="color:var(--code-token-string-expression)"> "$currentPath;$</span><span style="color:var(--code-token-constant)">env:</span><span style="color:var(--code-token-string-expression)">USERPROFILE\.local\bin"</span><span style="color:var(--code-token-keyword)">,</span><span style="color:var(--code-token-string-expression)"> 'User'</span><span style="color:var(--code-foreground)">)</span></span></code></pre>
+<p>Đóng và mở lại terminal, rồi chạy lại <code>claude --version</code>.</p>
+</section>
+</div>
+<p>Nếu terminal của bạn nằm bên trong một trình soạn thảo (ví dụ VS Code), nó lấy PATH từ trình soạn thảo đó: hãy thoát hẳn và mở lại trình soạn thảo.</p>
+<h3 id="powershell-chan-script-khi-chay-pnpm" tabindex="-1">PowerShell chặn script khi chạy pnpm</h3>
+<p>Triệu chứng: khi chạy <code>pnpm</code> (hoặc <code>npm</code>), PowerShell báo <code>running scripts is disabled on this system</code>.</p>
+<p>Lỗi này chỉ có trên Windows. Chính sách thực thi (execution policy) của PowerShell đang chặn các file script <code>.ps1</code>, mà npm tạo ra làm launcher cho các lệnh cài qua npm. Chính sách này không ảnh hưởng tới bộ cài Claude Code ở trên. Bạn có hai cách xử lý trong khối bên dưới.</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span style="color:var(--code-token-function)">Set-ExecutionPolicy</span><span style="color:var(--code-token-keyword)"> -</span><span style="color:var(--code-foreground)">ExecutionPolicy RemoteSigned </span><span style="color:var(--code-token-keyword)">-</span><span style="color:var(--code-foreground)">Scope CurrentUser</span></span></code></pre>
+<p>Lệnh này chỉ đổi chính sách cho tài khoản Windows của bạn (<code>-Scope CurrentUser</code>), không đổi cho cả máy. <code>RemoteSigned</code> cho phép chạy script do bạn tự viết trên máy, còn script tải từ internet thì phải có chữ ký. Nếu máy do công ty quản lý, Group Policy có thể ghi đè lệnh này; khi đó hãy hỏi bộ phận IT.</p>
+<p>Cách khác không đổi chính sách: gọi bản <code>.cmd</code> của lệnh, ví dụ <code>npm.cmd</code> thay cho <code>npm</code>.</p>
+<h3 id="mang-cong-ty-va-proxy" tabindex="-1">Mạng công ty và proxy</h3>
+<p>Triệu chứng: bạn làm đúng các bước nhưng bộ cài hoặc Claude Code không kết nối ra ngoài được khi đang dùng mạng công ty có proxy hoặc tường lửa.</p>
+<p>Claude Code đọc các biến môi trường proxy chuẩn như <code>HTTPS_PROXY</code>, <code>HTTP_PROXY</code> và <code>NO_PROXY</code>. Nếu mạng công ty dùng chứng chỉ CA riêng hoặc chặn một số địa chỉ, bạn cần khai báo thêm như trong khối bên dưới.</p>
+<div class="os-tabs" data-widget="os-tabs">
+<section class="os-panel" data-os="macos" data-label="macOS chưa kiểm thử">
+<p class="os-heading"><span class="os-name">macOS</span> <span class="os-status os-status-untested">chưa kiểm thử</span></p>
+<p>Đặt biến môi trường trước khi chạy <code>claude</code>. Địa chỉ dưới đây chỉ là ví dụ, hãy thay bằng địa chỉ proxy của công ty:</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span style="color:var(--code-token-keyword)">export</span><span style="color:var(--code-foreground)"> HTTPS_PROXY</span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)">http://proxy.example.com:8080</span></span></code></pre>
+<p>Nếu công ty dùng chứng chỉ CA riêng, trỏ Claude Code tới file chứng chỉ:</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span style="color:var(--code-token-keyword)">export</span><span style="color:var(--code-foreground)"> NODE_EXTRA_CA_CERTS</span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)">/path/to/ca-cert.pem</span></span></code></pre>
+</section>
+<section class="os-panel" data-os="windows" data-label="Windows chưa kiểm thử">
+<p class="os-heading"><span class="os-name">Windows (PowerShell)</span> <span class="os-status os-status-untested">chưa kiểm thử</span></p>
+<p>Trong PowerShell, đặt biến cho phiên hiện tại:</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span style="color:var(--code-foreground)">$</span><span style="color:var(--code-token-constant)">env:</span><span style="color:var(--code-foreground)">HTTPS_PROXY </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-string-expression)"> "http://proxy.example.com:8080"</span></span></code></pre>
+</section>
+</div>
+<p>Viết địa chỉ proxy dưới dạng URL đầy đủ, có <code>http://</code>. Claude Code không hỗ trợ proxy SOCKS. Nếu proxy của công ty chặn mạng, nhờ IT cho phép các địa chỉ <code>api.anthropic.com</code>, <code>claude.ai</code>, <code>platform.claude.com</code> và <code>downloads.claude.ai</code> (bộ cài và cập nhật dùng địa chỉ cuối). Để xem cấu hình có được nạp không, gõ <code>/status</code> trong Claude Code.</p>
+<h3 id="dang-nhap-khong-duoc" tabindex="-1">Đăng nhập không được</h3>
+<p>Triệu chứng: bạn chạy <code>claude</code> nhưng trình duyệt không tự mở, mã đăng nhập bị báo thiếu, hoặc đăng nhập xong lại gặp lỗi <code>403</code>. Các cách xử lý nằm trong khối bên dưới.</p>
+<ul>
+<li>Trình duyệt không tự mở: nhấn <code>c</code> để chép đường dẫn đăng nhập, rồi dán vào trình duyệt.</li>
+<li>Báo &quot;That doesn't look like the full code&quot;: chép toàn bộ mã đăng nhập từ trình duyệt, kể cả dấu <code>#</code> ở giữa, rồi dán lại.</li>
+<li>Đăng nhập mãi không được và chưa rõ nguyên nhân: gõ <code>/logout</code>, đóng Claude Code, chạy lại <code>claude</code> và đăng nhập từ đầu.</li>
+<li>Báo <code>API Error: 403 Request not allowed</code> sau khi đăng nhập: kiểm tra gói của bạn còn hiệu lực ở https://claude.ai/settings. Proxy của công ty cũng có thể gây lỗi này.</li>
+</ul>
+<h2 id="nguon" tabindex="-1">Nguồn</h2>
+<p>Mình lấy các lệnh trên trang này từ tài liệu chính thức vào ngày 13/12/2026. Tài liệu có thể đổi theo thời gian; nếu thấy khác với trang này, hãy làm theo tài liệu chính thức.</p>
+<aside class="callout callout-verify" role="note"><span class="callout-title">Nguồn và ngày tra</span><p>Tra ngày 13/12/2026. Các lệnh cài đặt Claude Code, lệnh đăng nhập, cách xử lý PATH và proxy lấy từ tài liệu Claude Code; phần còn lại lấy từ tài liệu của từng công cụ.</p>
+<ul>
+<li>Claude Code, cài đặt và yêu cầu hệ thống: https://code.claude.com/docs/en/setup</li>
+<li>Claude Code, đăng nhập: https://code.claude.com/docs/en/authentication</li>
+<li>Claude Code, xử lý lỗi cài đặt và đăng nhập: https://code.claude.com/docs/en/troubleshoot-install</li>
+<li>Claude Code, proxy và mạng công ty: https://code.claude.com/docs/en/network-config</li>
+<li>Git, macOS: https://git-scm.com/install/mac</li>
+<li>Git, Windows: https://git-scm.com/install/windows</li>
+<li>Node.js: https://nodejs.org/en/download</li>
+<li>Corepack: https://github.com/nodejs/corepack</li>
+<li>pnpm: https://pnpm.io/installation</li>
+<li>VS Code, macOS: https://code.visualstudio.com/docs/setup/mac</li>
+<li>VS Code, Windows: https://code.visualstudio.com/docs/setup/windows</li>
+<li>PowerShell execution policy (Microsoft): https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies</li>
+</ul>
+</aside>
+
+</div>
+
+</main>
+
+</div>
+<footer class="site-footer">
+<p>Nội dung tham khảo từ Anthropic Academy, viết lại bằng tiếng Việt. Không phải tài liệu chính thức của Anthropic.</p>
+</footer>
+<script src="../assets/js/os-tabs.js" defer></script>
+</body>
+</html>
