@@ -45,6 +45,16 @@ function parse(raw: unknown): Scenario[] | string {
   return out;
 }
 
+/**
+ * Pure config check. The build runs it on every `::: widget` block, so a bad config fails
+ * before it reaches a browser. Throws an Error that names the problem.
+ */
+export function parseConfig(json: unknown): Scenario[] {
+  const parsed = parse(json);
+  if (typeof parsed === 'string') throw new Error(parsed);
+  return parsed;
+}
+
 export function mount(root: HTMLElement): void {
   if (root.hasAttribute('data-mounted')) return;
   const parsed = parse(readConfig(root));

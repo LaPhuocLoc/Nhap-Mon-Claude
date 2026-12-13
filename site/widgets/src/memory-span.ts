@@ -19,6 +19,16 @@ function parse(raw: unknown): Config | string {
   return { words: raw.words.map((w) => w.trim()), msPerWord: ms };
 }
 
+/**
+ * Pure config check. The build runs it on every `::: widget` block, so a bad config fails
+ * before it reaches a browser. Throws an Error that names the problem.
+ */
+export function parseConfig(json: unknown): Config {
+  const parsed = parse(json);
+  if (typeof parsed === 'string') throw new Error(parsed);
+  return parsed;
+}
+
 const seconds = (ms: number): string => `${(ms / 1000).toFixed(1).replace(/\.0$/, '').replace('.', ',')} giây`;
 
 export function mount(root: HTMLElement): void {

@@ -23,10 +23,11 @@ describe('self-mount', () => {
 });
 
 describe('widget sources', () => {
-  it('exist for all five course-1 widgets and export mount()', () => {
+  it('exist for all five course-1 widgets and export mount() and parseConfig()', () => {
     for (const name of WIDGETS) {
       const src = readFileSync(join(SRC, `${name}.ts`), 'utf8');
       expect(src, name).toMatch(/export function mount\(\s*root: HTMLElement/);
+      expect(src, name).toMatch(/export function parseConfig\(json: unknown\)/);
       expect(src, name).toContain(`const NAME = '${name}';`);
       expect(src, name).toMatch(/^autoMount\(NAME, /m);
     }

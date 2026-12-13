@@ -32,6 +32,16 @@ function parse(raw: unknown): Config | string {
   return { words: raw.words as Record<string, Vec>, k: Math.min(k, entries.length - 1), metric };
 }
 
+/**
+ * Pure config check. The build runs it on every `::: widget` block, so a bad config fails
+ * before it reaches a browser. Throws an Error that names the problem.
+ */
+export function parseConfig(json: unknown): Config {
+  const parsed = parse(json);
+  if (typeof parsed === 'string') throw new Error(parsed);
+  return parsed;
+}
+
 // ---------- label placement ----------
 
 type Box = [number, number, number, number];

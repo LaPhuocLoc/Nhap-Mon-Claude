@@ -20,6 +20,16 @@ function parse(raw: unknown): Config | string {
   return { messages: raw.messages, start: tokenize(raw.start)[0]!, maxWords: max };
 }
 
+/**
+ * Pure config check. The build runs it on every `::: widget` block, so a bad config fails
+ * before it reaches a browser. Throws an Error that names the problem.
+ */
+export function parseConfig(json: unknown): Config {
+  const parsed = parse(json);
+  if (typeof parsed === 'string') throw new Error(parsed);
+  return parsed;
+}
+
 function tempHint(t: number): string {
   if (t === 0) return 'Bằng 0: luôn lấy từ đứng đầu bảng (nếu nhiều từ ngang điểm thì chia đều cho chúng). Viết lại nhiều lần, câu gần như lặp lại.';
   if (t < 0.95) return 'Thấp: xác suất dồn về những từ hay gặp nhất. Câu chắc chắn hơn, dễ lặp lại.';
