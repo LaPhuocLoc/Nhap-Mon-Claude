@@ -7,7 +7,6 @@ Bộ khóa tự học tiếng Việt về Claude, miễn phí. Nội dung tham k
 ## Mở nhanh
 
 - **Bản đang soạn:** nhấp đúp [MO-KHOA-HOC-DANG-SOAN.html](MO-KHOA-HOC-DANG-SOAN.html), hoặc mở `khoa-hoc/index.html`. Chạy offline được, không cần server.
-- **Bản cũ** (bản dịch ban đầu, 11 khóa): mở `ban-cu/index.html`.
 
 ## Cấu trúc thư mục
 
@@ -18,7 +17,6 @@ Bộ khóa tự học tiếng Việt về Claude, miễn phí. Nội dung tham k
 | `tools/` | Công cụ build, lint, viết bài với agy (`pnpm write`), capture terminal, đóng gói lab. |
 | `labs/` | `pocket-ledger.bundle`: toàn bộ lịch sử git của web app thực hành (khóa 4–8), kèm tag từng bài. Làm việc với app: `git clone labs/pocket-ledger.bundle labs/pocket-ledger`. |
 | `docs/` | Thiết kế, kế hoạch, review, quyết định, tiến độ (`TIEN-DO.md`), tài liệu soạn thảo lưu lại khi tạm dừng (`tam-dung/`). |
-| `ban-cu/` | **Bản cũ**: bản dịch ban đầu gồm 11 khóa, giữ nguyên để tham khảo. |
 
 ## Lệnh thường dùng (cần Node 22+ và pnpm)
 

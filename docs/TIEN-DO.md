@@ -50,7 +50,7 @@ Nhánh: `main` (bản mới đã gộp vào main ngày 13/12/2026). Thiết kế
    - khóa 7 (Agent Skills);
    - khóa 8 (Claude API + replay);
    - khóa 9 (doanh nghiệp);
-   - hoàn thiện (trang chủ, gỡ `ban-cu/` khi bản mới đủ).
+   - hoàn thiện (trang chủ, README).
 
 ## Cách làm tiếp
 
@@ -73,5 +73,6 @@ pnpm test && pnpm lint && pnpm build
 
 ## Lưu ý
 
-- Commit `5187257` có chứa tên đăng nhập máy của tác giả trong một file test. Các commit sau đã xóa, nhưng lịch sử git vẫn còn. Nếu sau này công khai repo, nên dọn lịch sử trước.
 - Phần cài đặt trên Windows và Node 24/26 chưa kiểm thử. Cần chạy CI.
+
+- Repo chuyển sang public ngày 13/12/2026. Bản dịch cũ (11 khóa) đã gỡ khỏi repo và toàn bộ lịch sử git, vì chứa slide nội bộ ghi CONFIDENTIAL và bản dịch nguyên văn chưa ghi nguồn. Bản sao lưu đầy đủ chỉ nằm trên máy tác giả. Thư mục `docs/review/` vẫn giữ các báo cáo review bản cũ, dùng làm tham khảo mục tiêu kiến thức.
