@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giới thiệu khóa học: Bản chất và giới hạn của AI · Làm chủ Claude thực chiến</title>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/widgets.css">
+</head>
+<body>
+<a class="skip-link" href="#noi-dung">Bỏ qua, tới nội dung</a>
+<header class="site-header">
+<div class="site-header-inner">
+<a class="site-title" href="../index.html">Làm chủ Claude thực chiến</a>
+<nav class="breadcrumb" aria-label="Đường dẫn"><ol><li><a href="../index.html">Khóa học</a></li><li><a href="index.html">Bản chất và giới hạn của AI</a></li><li aria-current="page">Giới thiệu khóa học: Bản chất và giới hạn của AI</li></ol></nav>
+</div>
+</header>
+<div class="page page-with-sidebar">
+<main class="main" id="noi-dung">
+<h1>Giới thiệu khóa học: Bản chất và giới hạn của AI</h1>
+<p class="meta">10 phút · Kiểm tra lần cuối 2026-12-13</p>
+<nav class="toc" aria-label="Mục lục">
+<p class="meta">Mục lục</p>
+<ol>
+<li><a href="#hoc-xong-bai-nay-ban-lam-duoc-gi">Học xong bài này bạn làm được gì</a></li>
+<li><a href="#mot-co-che-bon-dac-tinh">Một cơ chế, bốn đặc tính</a></li>
+<li><a href="#vi-sao-hoc-ban-chat-ma-khong-hoc-meo">Vì sao học bản chất mà không học mẹo</a></li>
+<li><a href="#thu-ngay-hoi-claude-ve-chinh-no">Thử ngay: hỏi Claude về chính nó</a></li>
+<li><a href="#lo-trinh-va-buoc-tiep-theo">Lộ trình và bước tiếp theo</a></li>
+<li><a href="#kiem-tra-nhanh">Kiểm tra nhanh</a></li>
+</ol>
+</nav>
+<div class="prose">
+<h2 id="hoc-xong-bai-nay-ban-lam-duoc-gi" tabindex="-1">Học xong bài này bạn làm được gì</h2>
+<p>Chào bạn, mừng bạn đến với bài mở đầu của khóa học về Claude. Nếu bạn chưa từng viết một dòng code nào, yên tâm nhé: khóa này không yêu cầu biết lập trình.</p>
+<p>Điều khóa học này muốn trao cho bạn là cái nhìn thực tế: <strong>AI hoạt động ra sao, nên mạnh ở đâu và yếu ở đâu</strong>. Mình sẽ không dạy bạn mấy mẹo viết prompt để &quot;ép&quot; một model cụ thể phải nghe lời, vì những mẹo đó rất nhanh lỗi thời.</p>
+<p>Đây là <strong>khóa 1 trong lộ trình 9 khóa</strong>. Khóa kế tiếp (khóa 2) có tên là <em>&quot;Tư duy làm chủ AI khi xây sản phẩm&quot;</em>, nhưng bạn không cần học trước khóa 2 mới hiểu được bài này.</p>
+<p>Để học và thực hành ngay, bạn chỉ cần:</p>
+<ul>
+<li>Một tài khoản <strong>claude.ai</strong> (gói Free là đủ, dù các tính năng có khác nhau đôi chút tùy gói).</li>
+<li>Khoảng <strong>10 phút</strong> đọc và thử trực tiếp trên claude.ai.</li>
+</ul>
+<p>Lưu ý nhỏ về tài khoản: từ khóa 1 đến khóa 3, bạn chỉ cần tài khoản claude.ai thông thường. Từ khóa 4 (làm việc với Claude Code) mới cần gói trả phí Pro trở lên.</p>
+<p>Học xong bài hôm nay, bạn sẽ gọi tên được <strong>bốn đặc tính</strong> của một model ngôn ngữ và biết rõ mỗi đặc tính giúp trả lời câu hỏi nào trước khi giao việc cho AI.</p>
+<aside class="callout callout-note" role="note"><span class="callout-title">Bạn đang ở đâu trong lộ trình</span><p>Đây là khóa 1 trong 9 khóa. Khóa này không cần kiến thức lập trình. Bạn chỉ cần một tài khoản claude.ai để làm các bài &quot;thử ngay&quot;; gói Free dùng được, tính năng có thể khác nhau tùy gói. Từ khóa 4 (Claude Code) bạn mới cần gói trả phí Pro trở lên.</p>
+</aside>
+<h2 id="mot-co-che-bon-dac-tinh" tabindex="-1">Một cơ chế, bốn đặc tính</h2>
+<p>Nhiều người mới dùng AI thường thấy khó hiểu: sao lúc thì nó viết hay và thông minh bất ngờ, lúc lại bịa ra câu trả lời sai rành rành mà giọng vẫn tỉnh bơ?</p>
+<p>Thực ra, phần lớn điểm mạnh và điểm yếu của AI tạo sinh đều mọc ra từ <strong>cùng một cơ chế gốc</strong>, nên bạn có thể đoán trước được. Claude vốn không phải một model thô, mà đã được tinh chỉnh (fine-tune) để trở thành trợ lý hữu ích; tuy vậy, ở bước huấn luyện nền tảng ban đầu, nó được luyện trên kho văn bản khổng lồ để làm một việc cốt lõi: <strong>dự đoán từ tiếp theo</strong> dựa trên phần văn bản đứng trước. Chính vì được rèn để viết tiếp sao cho hợp mạch, nó viết cực kỳ trôi chảy — và cũng chính vì ưu tiên sự trôi chảy đó, nó có thể viết mượt mà cả những thông tin sai.</p>
+<p>Để dễ hình dung và dễ áp dụng khi dùng Claude hằng ngày, khóa học này chia cơ chế đó thành <strong>bốn đặc tính</strong>. Đây là khung khái niệm của riêng khóa học (không phải thuật ngữ chuẩn của ngành), mỗi đặc tính gắn với một câu hỏi thực tế:</p>
+<ul>
+<li><strong>Dự đoán token tiếp theo (next-token prediction)</strong> — <em>Câu trả lời này đến từ đâu?</em>
+Khi sinh chữ, model đoán từng mẩu văn bản nhỏ nối tiếp nhau, gọi là <strong>token</strong>. Một token là đơn vị nhỏ nhất mà model xử lý: nó có thể là một từ trọn vẹn, một phần của từ, một ký tự hoặc dấu câu (số ký tự trong mỗi token còn tùy vào từng model và từng ngôn ngữ).</li>
+<li><strong>Kiến thức (knowledge)</strong> — <em>Model biết gì, và biết đến lúc nào?</em>
+Những gì model &quot;thuộc&quot; từ quá trình huấn luyện đều dừng lại ở một mốc cắt dữ liệu nhất định (cutoff). Chuyện xảy ra sau mốc này không nằm trong trí nhớ gốc của nó.</li>
+<li><strong>Bộ nhớ làm việc (working memory)</strong> — <em>Model đang &quot;nhìn thấy&quot; gì ngay lúc này?</em>
+Đó chính là <strong>context window</strong>: phần văn bản mà model có thể nhìn lại và tham chiếu trong lúc tạo câu trả lời cho bạn. Nó khác hoàn toàn với kho dữ liệu huấn luyện khổng lồ trước kia — giống như trang giấy đặt ngay trên bàn làm việc vậy.</li>
+<li><strong>Khả năng điều hướng (steerability)</strong> — <em>Bạn lái được model đi đúng ý đến mức nào bằng chỉ dẫn?</em>
+Cách bạn đặt yêu cầu, nêu bối cảnh hay đặt quy tắc sẽ kéo câu trả lời đi theo hướng bạn muốn, trong một giới hạn nhất định.</li>
+</ul>
+<p>Một điểm rất quan trọng: mỗi đặc tính không phải câu chuyện trắng đen &quot;làm được&quot; hay &quot;không làm được&quot;, mà là một <strong>dải phổ</strong> trải dài từ vùng làm tốt sang vùng dễ sai. Các bài sau chúng ta sẽ mổ xẻ từng đặc tính một; bài này chỉ mở ra tấm bản đồ để bạn nhìn thấy toàn cảnh trước.</p>
+<figure class="figure"><svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t1">
+  <title id="t1">Bốn đặc tính quyết định câu trả lời của Claude: dự đoán token tiếp theo, kiến thức, bộ nhớ làm việc, khả năng điều hướng</title>
+  <g font-family="var(--font-sans, sans-serif)" fill="var(--text, #1f1d1a)">
+    
+    <rect x="20" y="20" width="320" height="110" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="36" y="50" font-size="18" font-weight="700">1. Dự đoán token tiếp theo</text>
+    <text x="36" y="76" font-size="15">Câu trả lời đến từ đâu?</text>
+    <text x="36" y="100" font-size="14" opacity="0.75">Viết tiếp từng mẩu văn bản (token)</text>
+    <text x="36" y="118" font-size="14" opacity="0.75">theo mẫu đã học</text>
+    
+    <rect x="380" y="20" width="320" height="110" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="396" y="50" font-size="18" font-weight="700">2. Kiến thức</text>
+    <text x="396" y="76" font-size="15">Model biết gì, biết đến lúc nào?</text>
+    <text x="396" y="100" font-size="14" opacity="0.75">Rộng nhưng không đều, dừng ở</text>
+    <text x="396" y="118" font-size="14" opacity="0.75">mốc cắt dữ liệu</text>
+    
+    <rect x="250" y="148" width="220" height="64" rx="32" fill="var(--accent, #2f6f6a)" stroke="var(--accent, #2f6f6a)"/>
+    <text x="360" y="176" font-size="16" font-weight="700" text-anchor="middle" fill="#ffffff">Câu trả lời</text>
+    <text x="360" y="198" font-size="16" font-weight="700" text-anchor="middle" fill="#ffffff">của Claude</text>
+    <g stroke="var(--accent, #2f6f6a)" stroke-width="2" fill="none">
+      <path d="M180 130 L180 180 L250 180"/>
+      <path d="M540 130 L540 180 L470 180"/>
+      <path d="M180 230 L180 180"/>
+      <path d="M540 230 L540 180"/>
+    </g>
+    
+    <rect x="20" y="230" width="320" height="110" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="36" y="260" font-size="18" font-weight="700">3. Bộ nhớ làm việc</text>
+    <text x="36" y="286" font-size="15">Model đang nhìn thấy gì lúc này?</text>
+    <text x="36" y="310" font-size="14" opacity="0.75">Chỉ đọc được phần nằm trong</text>
+    <text x="36" y="328" font-size="14" opacity="0.75">context window</text>
+    
+    <rect x="380" y="230" width="320" height="110" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="396" y="260" font-size="18" font-weight="700">4. Khả năng điều hướng</text>
+    <text x="396" y="286" font-size="15">Bạn lái được đến mức nào?</text>
+    <text x="396" y="310" font-size="14" opacity="0.75">Chỉ dẫn càng rõ, càng dễ kiểm</text>
+    <text x="396" y="328" font-size="14" opacity="0.75">chứng thì càng dễ lái (steerability)</text>
+  </g>
+</svg><figcaption>Bốn đặc tính cùng quyết định câu trả lời của Claude. Mỗi đặc tính trả lời một câu hỏi và là một dải phổ từ vùng làm tốt đến vùng dễ sai.</figcaption></figure>
+<h2 id="vi-sao-hoc-ban-chat-ma-khong-hoc-meo" tabindex="-1">Vì sao học bản chất mà không học mẹo</h2>
+<p>Thế giới AI thay đổi nhanh hơn bất kỳ mẹo vặt nào. Chỉ riêng dòng Claude 5 hiện hành đã có bốn model khác nhau là <strong>Fable 5.2</strong>, <strong>Opus 5.5</strong>, <strong>Sonnet 5.5</strong> và <strong>Haiku 5.5</strong>. Một câu thần chú hay mẹo viết prompt từng hiệu quả ở model này hoàn toàn có thể mất tác dụng ở phiên bản kế tiếp. Ngược lại, cơ chế vận hành cốt lõi của model ngôn ngữ đổi chậm hơn rất nhiều. Hiểu bản chất giúp bạn dùng bền qua nhiều đời model.</p>
+<p>Mục tiêu của khóa học này là giúp bạn xây dựng <strong>&quot;niềm tin có cân chỉnh&quot;</strong>: không tin mù quáng mọi chữ AI viết ra, nhưng cũng không cực đoan bác bỏ hết mọi thứ nó làm. Trước khi giao một việc cho Claude, bạn chỉ cần tự hỏi hai câu ngắn gọn: <em>Việc này đang nằm ở đâu trên bốn dải phổ?</em> và <em>Nếu AI làm sai ở đây, mình mất gì?</em></p>
+<p>Mình không hứa là học xong bạn sẽ hết bị AI nói sai — vì bản thân cơ chế của nó không cho phép điều đó. Điều mình dám hứa là học xong, bạn sẽ <strong>biết chính xác khi nào cần kiểm tra lại</strong>.</p>
+<p>Cũng vì giao diện thay đổi liên tục, trong khóa này mình sẽ tránh chỉ từng nút bấm hay menu chi tiết trên <code>claude.ai</code>. Bạn chỉ cần biết Claude hiện dùng được qua trình duyệt web (<code>claude.ai</code>), ứng dụng trên máy tính (Mac, Windows) và ứng dụng di động (iOS, Android).</p>
+<h2 id="thu-ngay-hoi-claude-ve-chinh-no" tabindex="-1">Thử ngay: hỏi Claude về chính nó</h2>
+<p>Đọc lý thuyết xong, bạn hãy thử ngay một bài thực hành nhỏ trên <code>claude.ai</code>. Hãy mở một cuộc trò chuyện mới, dán câu hỏi mẫu chạm vào cả đặc tính <strong>kiến thức</strong> lẫn <strong>dự đoán token</strong> dưới đây và gửi đi:</p>
+<blockquote>
+<p>Dữ liệu bạn học được cập nhật đến khoảng thời điểm nào? Khi trả lời mình, bạn có đang tra Internet không? Trả lời trong 3 câu.</p>
+</blockquote>
+<p>Để bạn dễ đối chiếu, đây là kết quả chạy thật khi hỏi cùng câu trên bằng công cụ dòng lệnh Claude Code (dùng model Sonnet 5.5) với chế độ <strong>tắt toàn bộ tool</strong>, tức là không có tìm kiếm web:</p>
+<blockquote>
+<p>Dữ liệu huấn luyện của mình được cập nhật đến khoảng tháng 6/2026. Trong cuộc trò chuyện này mình không tra Internet; mình chỉ trả lời dựa trên kiến thức đã học (và ngữ cảnh môi trường bạn cung cấp). Vì vậy, những sự kiện sau thời điểm đó mình có thể không biết hoặc không chính xác.</p>
+</blockquote>
+<p>Rất có thể câu trả lời bạn nhận được trên <code>claude.ai</code> sẽ khác với đoạn trên, vì trên <code>claude.ai</code> gói Free cũng đã có sẵn khả năng tìm kiếm web, nên cách Claude phản hồi về việc tra Internet có thể khác đi. Chính sự khác biệt đó là thứ đáng để bạn quan sát!</p>
+<p>Khi đọc câu trả lời của Claude, bạn hãy để ý ba điểm sau:</p>
+<ol>
+<li>Model có nêu <strong>mốc cutoff</strong> dữ liệu của mình hay không (với dòng Claude 5 hiện tại là khoảng tháng 6/2026).</li>
+<li>Model nói rõ nó <strong>có hay không</strong> đang tra Internet để trả lời bạn.</li>
+<li>Model tự nhắc rằng với những sự kiện sau mốc đó, nó <strong>có thể không biết hoặc trả lời không chính xác</strong>.</li>
+</ol>
+<p>Sau đó, bạn thử mở thêm <strong>một cuộc trò chuyện mới tinh</strong> và dán lại y nguyên câu hỏi vừa rồi. Nhiều khả năng ý chính vẫn gần giống nhau, nhưng câu chữ lại khác đi ít nhiều. Đó chính là dấu vết của việc sinh văn bản <strong>có yếu tố ngẫu nhiên (sampling)</strong> — lý do vì sao cùng một câu hỏi lại hiếm khi cho ra hai câu trả lời giống hệt từng chữ. Phần này mình sẽ giải thích kỹ hơn ở các bài sau.</p>
+<p>Dán prompt này vào một cuộc trò chuyện mới trên claude.ai:</p>
+<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Dữ liệu bạn học được cập nhật đến khoảng thời điểm nào? Khi trả lời mình, bạn có đang tra Internet không? Trả lời trong 3 câu.</span></span></code></pre>
+<p>Một lần chạy thật (Claude Sonnet 5.5, chạy bằng Claude Code, tắt mọi tool, ngày 13/12/2026). Câu trả lời của bạn trên claude.ai có thể khác, vì claude.ai có thể có tìm kiếm web và vì model sinh văn bản có yếu tố ngẫu nhiên:</p>
+<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Dữ liệu huấn luyện của mình được cập nhật đến khoảng tháng 6/2026. Trong cuộc trò chuyện này mình không tra Internet; mình chỉ trả lời dựa trên kiến thức đã học (và ngữ cảnh môi trường bạn cung cấp). Vì vậy, những sự kiện sau thời điểm đó mình có thể không biết hoặc không chính xác.</span></span></code></pre>
+<h2 id="lo-trinh-va-buoc-tiep-theo" tabindex="-1">Lộ trình và bước tiếp theo</h2>
+<p>Toàn bộ khóa 1 sẽ đi theo một mạch rõ ràng: đầu tiên mình làm rõ <strong>AI là gì</strong>, tiếp theo tìm hiểu <strong>tính cách của AI hình thành thế nào</strong>, rồi lần lượt đi sâu vào <strong>từng đặc tính trong bốn đặc tính</strong> bạn vừa làm quen.</p>
+<p>Ở bài kế tiếp — <strong>&quot;AI là gì&quot;</strong> — chúng ta sẽ phân biệt rõ hai khái niệm hay bị đánh đồng: AI tạo sinh khác gì với AI phân loại truyền thống, và &quot;model&quot; khác gì với &quot;sản phẩm&quot; mà bạn đang bấm dùng hằng ngày.</p>
+<p>Trước khi chuyển sang kiểm tra nhanh, cùng ôn lại bốn đặc tính và bốn câu hỏi đi kèm nhé:</p>
+<ul>
+<li><strong>Dự đoán token tiếp theo</strong>: Câu trả lời đến từ đâu?</li>
+<li><strong>Kiến thức</strong>: Model biết gì, biết đến lúc nào?</li>
+<li><strong>Bộ nhớ làm việc</strong>: Model đang &quot;nhìn thấy&quot; gì lúc này?</li>
+<li><strong>Khả năng điều hướng</strong>: Bạn lái được model đến mức nào bằng chỉ dẫn?</li>
+</ul>
+<h2 id="kiem-tra-nhanh" tabindex="-1">Kiểm tra nhanh</h2>
+<div class="quiz" data-quiz data-variant="quickcheck">
+<script type="application/json">{"title":"Kiểm tra nhanh","passPercent":70,"questions":[{"id":"q1","prompt":"Đặc tính nào trong bốn đặc tính trả lời câu hỏi 'Model đang nhìn thấy những gì ngay lúc này?'","options":[{"text":"Bộ nhớ làm việc (working memory), tức context window","correct":true,"explain":"Đúng. Context window là phần văn bản model đọc được khi sinh câu trả lời."},{"text":"Kiến thức (knowledge)","correct":false,"explain":"Kiến thức nói về những gì model đã học khi huấn luyện, và nó có mốc cắt dữ liệu; không phải thứ model đang 'nhìn' lúc này."},{"text":"Khả năng điều hướng (steerability)","correct":false,"explain":"Steerability nói về mức độ bạn lái được model bằng chỉ dẫn, không phải về lượng thông tin model đọc được."}]},{"id":"q2","prompt":"Vì sao khóa học tập trung vào cách AI hoạt động thay vì các mẹo viết prompt cho một model cụ thể?","options":[{"text":"Vì model đổi liên tục, còn cơ chế nền tảng thì đổi chậm hơn nhiều nên hiểu cơ chế dùng được lâu","correct":true,"explain":"Đúng. Mẹo gắn với một model có thể hết tác dụng, còn hiểu cơ chế giúp bạn đoán được khi nào AI dễ sai ở bất kỳ model nào."},{"text":"Vì prompt không còn ảnh hưởng gì đến câu trả lời","correct":false,"explain":"Sai. Prompt vẫn ảnh hưởng mạnh; chỉ là khóa này dạy nền tảng trước."},{"text":"Vì các model Claude đã chính xác tuyệt đối nên không cần mẹo","correct":false,"explain":"Sai. Không model nào chính xác tuyệt đối; mục tiêu của khóa là biết khi nào cần kiểm lại."}]},{"id":"q3","prompt":"Khi bạn hỏi lại đúng cùng một câu trong cuộc trò chuyện mới và nhận câu chữ khác đi, điều này cho thấy gì?","options":[{"text":"Model sinh văn bản có yếu tố ngẫu nhiên nên cùng đầu vào vẫn có thể ra đầu ra khác nhau","correct":true,"explain":"Đúng. Đây là hệ quả của cách model sinh từng token, và ngay cả khi đặt temperature bằng 0 qua API kết quả cũng không hoàn toàn xác định."},{"text":"Claude đã bị lỗi","correct":false,"explain":"Không phải lỗi. Đây là hành vi bình thường của model ngôn ngữ."},{"text":"Claude nhớ cuộc trò chuyện trước và cố tình đổi cách trả lời","correct":false,"explain":"Không cần giả định này. Cách giải thích đơn giản hơn là yếu tố ngẫu nhiên khi model sinh từng token."}]}],"variant":"quickcheck"}</script>
+<fieldset class="quiz-question" data-question="q1">
+<legend class="quiz-prompt">Đặc tính nào trong bốn đặc tính trả lời câu hỏi 'Model đang nhìn thấy những gì ngay lúc này?'</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="0"> <span>Bộ nhớ làm việc (working memory), tức context window</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="1"> <span>Kiến thức (knowledge)</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="2"> <span>Khả năng điều hướng (steerability)</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Bộ nhớ làm việc (working memory), tức context window</p>
+<ul>
+<li><strong>Đúng:</strong> Bộ nhớ làm việc (working memory), tức context window. Đúng. Context window là phần văn bản model đọc được khi sinh câu trả lời.</li>
+<li><strong>Chưa đúng:</strong> Kiến thức (knowledge). Kiến thức nói về những gì model đã học khi huấn luyện, và nó có mốc cắt dữ liệu; không phải thứ model đang 'nhìn' lúc này.</li>
+<li><strong>Chưa đúng:</strong> Khả năng điều hướng (steerability). Steerability nói về mức độ bạn lái được model bằng chỉ dẫn, không phải về lượng thông tin model đọc được.</li>
+</ul>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q2">
+<legend class="quiz-prompt">Vì sao khóa học tập trung vào cách AI hoạt động thay vì các mẹo viết prompt cho một model cụ thể?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="0"> <span>Vì model đổi liên tục, còn cơ chế nền tảng thì đổi chậm hơn nhiều nên hiểu cơ chế dùng được lâu</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="1"> <span>Vì prompt không còn ảnh hưởng gì đến câu trả lời</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="2"> <span>Vì các model Claude đã chính xác tuyệt đối nên không cần mẹo</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Vì model đổi liên tục, còn cơ chế nền tảng thì đổi chậm hơn nhiều nên hiểu cơ chế dùng được lâu</p>
+<ul>
+<li><strong>Đúng:</strong> Vì model đổi liên tục, còn cơ chế nền tảng thì đổi chậm hơn nhiều nên hiểu cơ chế dùng được lâu. Đúng. Mẹo gắn với một model có thể hết tác dụng, còn hiểu cơ chế giúp bạn đoán được khi nào AI dễ sai ở bất kỳ model nào.</li>
+<li><strong>Chưa đúng:</strong> Vì prompt không còn ảnh hưởng gì đến câu trả lời. Sai. Prompt vẫn ảnh hưởng mạnh; chỉ là khóa này dạy nền tảng trước.</li>
+<li><strong>Chưa đúng:</strong> Vì các model Claude đã chính xác tuyệt đối nên không cần mẹo. Sai. Không model nào chính xác tuyệt đối; mục tiêu của khóa là biết khi nào cần kiểm lại.</li>
+</ul>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q3">
+<legend class="quiz-prompt">Khi bạn hỏi lại đúng cùng một câu trong cuộc trò chuyện mới và nhận câu chữ khác đi, điều này cho thấy gì?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="0"> <span>Model sinh văn bản có yếu tố ngẫu nhiên nên cùng đầu vào vẫn có thể ra đầu ra khác nhau</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="1"> <span>Claude đã bị lỗi</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="2"> <span>Claude nhớ cuộc trò chuyện trước và cố tình đổi cách trả lời</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Model sinh văn bản có yếu tố ngẫu nhiên nên cùng đầu vào vẫn có thể ra đầu ra khác nhau</p>
+<ul>
+<li><strong>Đúng:</strong> Model sinh văn bản có yếu tố ngẫu nhiên nên cùng đầu vào vẫn có thể ra đầu ra khác nhau. Đúng. Đây là hệ quả của cách model sinh từng token, và ngay cả khi đặt temperature bằng 0 qua API kết quả cũng không hoàn toàn xác định.</li>
+<li><strong>Chưa đúng:</strong> Claude đã bị lỗi. Không phải lỗi. Đây là hành vi bình thường của model ngôn ngữ.</li>
+<li><strong>Chưa đúng:</strong> Claude nhớ cuộc trò chuyện trước và cố tình đổi cách trả lời. Không cần giả định này. Cách giải thích đơn giản hơn là yếu tố ngẫu nhiên khi model sinh từng token.</li>
+</ul>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<div class="quiz-result" aria-live="polite"></div>
+</div>
+
+</div>
+<nav class="page-nav" aria-label="Chuyển bài">
+
+<a class="page-nav-next" rel="next" href="02-ai-la-gi.html"><span class="page-nav-label">Bài tiếp</span><span class="page-nav-title">AI là gì? Model, sản phẩm và AI tạo sinh</span></a>
+</nav>
+</main>
+<aside class="sidebar" aria-label="Nội dung khóa">
+<h2 class="sidebar-title">Nội dung khóa</h2>
+<ol class="lesson-list">
+<li><a href="01-gioi-thieu.html" aria-current="page"><span class="lesson-list-title">Giới thiệu khóa học: Bản chất và giới hạn của AI</span> <span class="meta">10 phút</span></a></li>
+<li><a href="02-ai-la-gi.html"><span class="lesson-list-title">AI là gì? Model, sản phẩm và AI tạo sinh</span> <span class="meta">20 phút</span></a></li>
+<li><a href="03-tinh-cach-cua-ai.html"><span class="lesson-list-title">Tính cách của AI hình thành thế nào</span> <span class="meta">25 phút</span></a></li>
+<li><a href="04-du-doan-token.html"><span class="lesson-list-title">AI viết từng mảnh một: token, xác suất và độ ngẫu nhiên</span> <span class="meta">35 phút</span></a></li>
+<li><a href="05-kien-thuc.html"><span class="lesson-list-title">AI biết gì, không biết gì: kiến thức, mốc chốt dữ liệu và ảo giác</span> <span class="meta">35 phút</span></a></li>
+<li><a href="06-bo-nho-lam-viec.html"><span class="lesson-list-title">Bộ nhớ làm việc của AI: context window và cách làm việc với chat dài</span> <span class="meta">35 phút</span></a></li>
+<li><a href="07-dieu-huong.html"><span class="lesson-list-title">Điều hướng Claude: câu chữ của bạn và ý định thật</span> <span class="meta">35 phút</span></a></li>
+<li><a href="08-khi-dac-tinh-va-cham.html"><span class="lesson-list-title">Khi các đặc tính va chạm: bốn tình huống lỗi và cách xử lý</span> <span class="meta">40 phút</span></a></li>
+<li><a href="09-tong-ket.html"><span class="lesson-list-title">Tổng kết khóa: bốn đặc tính thành bốn thói quen</span> <span class="meta">20 phút</span></a></li>
+<li><a href="quiz.html">Bài kiểm tra cuối khóa</a></li>
+</ol>
+</aside>
+</div>
+<footer class="site-footer">
+<p>Nội dung tham khảo từ Anthropic Academy, viết lại bằng tiếng Việt. Không phải tài liệu chính thức của Anthropic.</p>
+</footer>
+<script src="../assets/js/quiz.js" defer></script>
+</body>
+</html>

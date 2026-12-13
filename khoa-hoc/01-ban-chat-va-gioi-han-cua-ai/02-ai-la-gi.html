@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI là gì? Model, sản phẩm và AI tạo sinh · Làm chủ Claude thực chiến</title>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/widgets.css">
+</head>
+<body>
+<a class="skip-link" href="#noi-dung">Bỏ qua, tới nội dung</a>
+<header class="site-header">
+<div class="site-header-inner">
+<a class="site-title" href="../index.html">Làm chủ Claude thực chiến</a>
+<nav class="breadcrumb" aria-label="Đường dẫn"><ol><li><a href="../index.html">Khóa học</a></li><li><a href="index.html">Bản chất và giới hạn của AI</a></li><li aria-current="page">AI là gì? Model, sản phẩm và AI tạo sinh</li></ol></nav>
+</div>
+</header>
+<div class="page page-with-sidebar">
+<main class="main" id="noi-dung">
+<h1>AI là gì? Model, sản phẩm và AI tạo sinh</h1>
+<p class="meta">20 phút · Kiểm tra lần cuối 2026-12-13</p>
+<nav class="toc" aria-label="Mục lục">
+<p class="meta">Mục lục</p>
+<ol>
+<li><a href="#hoc-xong-bai-nay-ban-lam-duoc-gi">Học xong bài này bạn làm được gì</a></li>
+<li><a href="#ai-tao-sinh-khac-gi-ai-phan-loai">AI tạo sinh khác gì AI phân loại</a></li>
+<li><a href="#model-va-san-pham-claude-la-cai-nao">Model và sản phẩm: &quot;Claude&quot; là cái nào?</a></li>
+<li><a href="#nhin-tan-mat-cung-prompt-hai-model">Nhìn tận mắt: cùng prompt, hai model</a></li>
+<li><a href="#mot-co-che-hai-mat-nang-luc-va-gioi-han">Một cơ chế, hai mặt: năng lực và giới hạn</a></li>
+<li><a href="#thu-ngay-phan-loai-nam-tinh-nang-ai-ban-dung">Thử ngay: phân loại năm tính năng AI bạn dùng</a></li>
+<li><a href="#kiem-tra-nhanh">Kiểm tra nhanh</a></li>
+</ol>
+</nav>
+<div class="prose">
+<h2 id="hoc-xong-bai-nay-ban-lam-duoc-gi" tabindex="-1">Học xong bài này bạn làm được gì</h2>
+<p>Sau bài này, bạn sẽ nắm được ba điểm nền tảng để dùng Claude chủ động hơn:</p>
+<ul>
+<li>Phân biệt được AI tạo sinh (tạo ra nội dung mới) với các loại AI phân loại, xếp hạng hoặc dự đoán mà bạn vẫn gặp hằng ngày mà không để ý.</li>
+<li>Phân biệt rõ &quot;model&quot; (bộ não xử lý, ví dụ Claude Sonnet 5.5) với &quot;sản phẩm&quot; (nơi bạn mở ra để dùng model, như <code>claude.ai</code>, Claude Code hay Claude API).</li>
+<li>Hiểu một ý tưởng xuyên suốt cả khóa học: điểm mạnh lẫn điểm yếu của AI tạo sinh phần lớn đều bắt nguồn từ cùng một cơ chế hoạt động.</li>
+</ul>
+<h2 id="ai-tao-sinh-khac-gi-ai-phan-loai" tabindex="-1">AI tạo sinh khác gì AI phân loại</h2>
+<p>Khi nghe hai chữ &quot;AI&quot;, nhiều người nghĩ ngay đến một khung chat biết trả lời câu hỏi. Thực ra, &quot;AI&quot; là cái tên rất rộng. Rất nhiều tính năng bạn dùng mỗi ngày đều là AI, nhưng chúng không hề viết ra câu chữ mới:</p>
+<ul>
+<li><strong>Bộ lọc thư rác</strong> trong hộp thư: nhìn một email đến rồi phân loại xem đó là thư bình thường hay thư rác.</li>
+<li><strong>Gợi ý video tiếp theo</strong> trên nền tảng xem video: xếp hạng các video có sẵn và dự đoán video nào bạn có khả năng bấm xem nhất.</li>
+<li><strong>Tự động gắn thẻ khuôn mặt</strong> trong ảnh: nhận diện khuôn mặt có sẵn trong bức ảnh thuộc về ai.</li>
+</ul>
+<p>Điểm chung của nhóm này là chúng <strong>phân loại, xếp hạng hoặc dự đoán dựa trên những thứ đã có sẵn</strong>.</p>
+<p><strong>AI tạo sinh (generative AI)</strong> đi theo hướng khác: nó <strong>tạo ra nội dung mới</strong> — có thể là văn bản, hình ảnh, mã nguồn hoặc âm thanh. Trong khóa học này, mình và bạn sẽ tập trung vào <strong>model ngôn ngữ lớn (LLM)</strong>, tức là các model được huấn luyện trên lượng văn bản rất lớn để sinh câu chữ mới, trả lời câu hỏi và tóm tắt thông tin. Cách chúng tạo văn bản là sinh nối tiếp từng mẩu nhỏ gọi là <strong>token</strong> (ở mục sau bạn sẽ thấy hai model tự giải thích token là gì).</p>
+<p>Tuy nhiên, đường ranh giữa hai nhóm không phải lúc nào cũng sắc nét. Ví dụ, việc dịch một đoạn văn ngày nay có thể làm bằng model tạo sinh để viết lại câu hoàn chỉnh bằng ngôn ngữ đích.</p>
+<p>Vì vậy, khi gặp một tính năng gắn mác AI, bạn đừng cố tìm một đáp án tuyệt đối kiểu &quot;chắc chắn 100% là loại A hay loại B&quot;. Thay vào đó, hãy tự hỏi: <strong>nó đang gán nhãn hoặc sắp xếp thứ có sẵn, hay đang viết ra thứ mới?</strong></p>
+<aside class="callout callout-note" role="note"><span class="callout-title">Đường ranh không phải lúc nào cũng sắc nét</span><p>Cùng một việc (ví dụ dịch thuật) có thể làm bằng hệ thống phân loại hoặc bằng model tạo sinh. Câu hỏi hữu ích hơn &quot;nó là loại nào?&quot; là: nó đang gán nhãn cho thứ có sẵn, hay đang viết ra thứ mới?</p>
+</aside>
+<h2 id="model-va-san-pham-claude-la-cai-nao" tabindex="-1">Model và sản phẩm: &quot;Claude&quot; là cái nào?</h2>
+<p>Trong đời sống hằng ngày, mọi người hay gọi chung tất cả là &quot;Claude&quot;. Nhưng thực chất, cái tên này đang chỉ hai thứ khác nhau: <strong>model</strong> và <strong>sản phẩm</strong>.</p>
+<p><strong>Model</strong> là &quot;bộ não&quot; đã được huấn luyện của Anthropic, có tên và phiên bản rõ ràng. Dòng Claude hiện hành gồm bốn model chính, mỗi model có một mã ID riêng để dùng trong API:</p>
+<ul>
+<li><strong>Fable 5.2</strong> (<code>claude-fable-5-2</code>): độ trễ ở mức vừa, dành cho suy luận khó và các công việc agentic dài hơi.</li>
+<li><strong>Opus 5.5</strong> (<code>claude-opus-5-5</code>): độ trễ ở mức vừa, dành cho lập trình agentic dài và các công việc tri thức.</li>
+<li><strong>Sonnet 5.5</strong> (<code>claude-sonnet-5-5</code>): độ trễ nhanh, là tổ hợp tốt nhất giữa tốc độ và trí thông minh.</li>
+<li><strong>Haiku 5.5</strong> (<code>claude-haiku-5-5</code>): nhanh nhất trong bốn model, phù hợp cho các việc khối lượng lớn, cần độ trễ thấp như phân loại, trích xuất hay định tuyến.</li>
+</ul>
+<p>Cả bốn model này đều nhận được đầu vào là văn bản lẫn hình ảnh, xuất ra văn bản và có khả năng dùng tool.</p>
+<p><strong>Sản phẩm</strong> là &quot;cánh cửa&quot; nơi bạn gặp và tương tác với model. Hiện có ba cửa chính:</p>
+<ol>
+<li><strong>Ứng dụng claude.ai</strong>: Đây là nơi quen thuộc nhất với người mới, dùng được trực tiếp trên web (<code>claude.ai</code>), qua ứng dụng Claude Desktop (trên Mac và Windows) hoặc ứng dụng di động (trên iOS và Android). Trên web và desktop, tên model đang dùng nằm ngay dưới ô nhập liệu; trên di động thì nằm trong ô nhập. Bạn có thể bấm vào đó để mở bộ chọn model (danh sách model hiển thị sẽ tùy thuộc vào tài khoản của bạn).</li>
+<li><strong>Claude Code</strong>: Đây là công cụ lập trình agentic, có thể đọc cả thư mục mã nguồn (codebase), chỉnh sửa file, chạy lệnh và tích hợp với công cụ phát triển. Claude Code dùng chung một engine ở nhiều bề mặt khác nhau: terminal, IDE, ứng dụng desktop và trình duyệt web (lưu ý là tab Code trong ứng dụng desktop cần gói trả phí nếu bạn đăng nhập bằng tài khoản <code>claude.ai</code>).</li>
+<li><strong>Claude API (Messages API)</strong>: Đây là cổng dành cho lập trình viên muốn gọi model từ bên trong phần mềm của họ. Thay vì gõ vào khung chat, code của lập trình viên sẽ gửi yêu cầu POST tới Messages API, ghi rõ muốn dùng <code>model</code> nào (chẳng hạn <code>claude-opus-5-5</code>), giới hạn <code>max_tokens</code> và danh sách tin nhắn <code>messages</code>, xác thực bằng API key hoặc đăng nhập CLI trên tài khoản Claude Console.</li>
+</ol>
+<p>Cách tách bạch dễ nhớ nhất là: <strong>sản phẩm quyết định bạn có tool gì trong tay</strong> (ví dụ Claude Code có tool để đọc codebase, sửa file và chạy lệnh), còn <strong>model quyết định chất lượng &quot;suy nghĩ&quot; nền</strong> đằng sau câu trả lời. Một model có thể xuất hiện ở nhiều sản phẩm khác nhau, và trong cùng một sản phẩm bạn cũng có thể đổi qua lại giữa các model.</p>
+<p>Chính vì vậy, mỗi khi nghe ai đó nói &quot;Claude làm sai rồi&quot;, câu hỏi đầu tiên bạn nên đặt ra là: <strong>dùng model nào, trong sản phẩm nào, và với chỉ dẫn gì?</strong></p>
+<figure class="figure"><svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t2">
+  <title id="t2">Model và sản phẩm: bốn model Claude (Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5) được dùng qua ba sản phẩm: ứng dụng claude.ai, Claude Code và Claude API</title>
+  <g font-family="var(--font-sans, sans-serif)" fill="var(--text, #1f1d1a)">
+    <text x="130" y="30" font-size="16" font-weight="700" text-anchor="middle">MODEL (bộ não)</text>
+    <text x="545" y="30" font-size="16" font-weight="700" text-anchor="middle">SẢN PHẨM (nơi bạn dùng model)</text>
+
+    <rect x="20" y="46" width="220" height="56" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="130" y="70" font-size="16" font-weight="700" text-anchor="middle">Fable 5.2</text>
+    <text x="130" y="90" font-size="14" text-anchor="middle" opacity="0.75">suy luận khó, tác vụ dài</text>
+
+    <rect x="20" y="114" width="220" height="56" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="130" y="138" font-size="16" font-weight="700" text-anchor="middle">Opus 5.5</text>
+    <text x="130" y="158" font-size="14" text-anchor="middle" opacity="0.75">code agentic, công việc tri thức</text>
+
+    <rect x="20" y="182" width="220" height="56" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="130" y="206" font-size="16" font-weight="700" text-anchor="middle">Sonnet 5.5</text>
+    <text x="130" y="226" font-size="14" text-anchor="middle" opacity="0.75">cân bằng tốc độ và trí thông minh</text>
+
+    <rect x="20" y="250" width="220" height="56" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="130" y="274" font-size="16" font-weight="700" text-anchor="middle">Haiku 5.5</text>
+    <text x="130" y="294" font-size="14" text-anchor="middle" opacity="0.75">nhanh nhất, việc khối lượng lớn</text>
+
+    
+    <g stroke="var(--accent, #2f6f6a)" stroke-width="2" fill="none">
+      <path d="M240 176 L300 176"/>
+      <path d="M300 176 L300 76 L330 76"/>
+      <path d="M300 176 L330 176"/>
+      <path d="M300 176 L300 276 L330 276"/>
+    </g>
+    <g fill="var(--accent, #2f6f6a)">
+      <path d="M330 70 L342 76 L330 82 Z"/>
+      <path d="M330 170 L342 176 L330 182 Z"/>
+      <path d="M330 270 L342 276 L330 282 Z"/>
+    </g>
+
+    <rect x="344" y="46" width="360" height="62" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--accent, #2f6f6a)" stroke-width="1.5"/>
+    <text x="360" y="70" font-size="16" font-weight="700">Ứng dụng claude.ai</text>
+    <text x="360" y="92" font-size="14" opacity="0.75">trò chuyện trên web, desktop, di động</text>
+
+    <rect x="344" y="146" width="360" height="62" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--accent, #2f6f6a)" stroke-width="1.5"/>
+    <text x="360" y="170" font-size="16" font-weight="700">Claude Code</text>
+    <text x="360" y="192" font-size="14" opacity="0.75">đọc codebase, sửa file, chạy lệnh</text>
+
+    <rect x="344" y="246" width="360" height="62" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--accent, #2f6f6a)" stroke-width="1.5"/>
+    <text x="360" y="270" font-size="16" font-weight="700">Claude API</text>
+    <text x="360" y="292" font-size="14" opacity="0.75">lập trình viên gọi model từ code của họ</text>
+
+    <text x="360" y="342" font-size="14" text-anchor="middle" opacity="0.8">Cùng một model có thể có mặt ở nhiều sản phẩm</text>
+  </g>
+</svg><figcaption>Model (bộ não) và sản phẩm (nơi bạn gặp model) là hai thứ khác nhau. Bốn model Claude hiện hành có thể xuất hiện trong ba cửa chính: ứng dụng claude.ai, Claude Code và Claude API.</figcaption></figure>
+<h2 id="nhin-tan-mat-cung-prompt-hai-model" tabindex="-1">Nhìn tận mắt: cùng prompt, hai model</h2>
+<p>Để bạn thấy rõ &quot;model&quot; là một biến số có thể thay đổi được, mình đã chạy thử đúng một prompt trong cùng một sản phẩm là Claude Code (tắt toàn bộ tool), chỉ đổi từ model <strong>Sonnet 5.5</strong> sang <strong>Haiku 5.5</strong>, mỗi model chạy đúng một lần.</p>
+<p>Prompt mình dùng là:</p>
+<blockquote>
+<p>Giải thích 'token' trong AI cho người mới, tối đa 3 câu.</p>
+</blockquote>
+<p>Mình chọn giới hạn &quot;tối đa 3 câu&quot; để bạn kiểm tra dễ dàng bằng mắt thường, thay vì giới hạn theo số từ. Dưới đây là câu trả lời nguyên văn của từng model:</p>
+<p><strong>Với <code>claude-sonnet-5-5</code>:</strong></p>
+<blockquote>
+<p><strong>Token</strong> là đơn vị nhỏ nhất mà mô hình AI chia văn bản ra để xử lý — có thể là một từ, một phần của từ, hoặc một ký tự (ví dụ &quot;xin chào&quot; có thể được tách thành vài token). AI đọc, hiểu và tạo ra câu trả lời bằng cách xử lý từng token một, giống như ghép từng mảnh Lego. Số token cũng quyết định giới hạn độ dài hội thoại và chi phí khi dùng dịch vụ AI.</p>
+</blockquote>
+<p><strong>Với <code>claude-haiku-5-5</code>:</strong></p>
+<blockquote>
+<p><strong>Token</strong> là đơn vị nhỏ nhất mà AI dùng để đọc và xử lý văn bản, thường là một từ, một phần của từ hoặc một dấu câu. Ví dụ, câu &quot;Tôi yêu AI&quot; có thể được tách thành khoảng 4 token. AI tính độ dài đầu vào, đầu ra và chi phí sử dụng dựa trên số lượng token.</p>
+</blockquote>
+<p>Nhìn bằng mắt, bạn có thể thấy cả hai câu trả lời đều gói gọn trong 3 câu và truyền đạt cùng một ý chính: token là đơn vị nhỏ nhất để AI xử lý văn bản, liên quan đến độ dài và chi phí. Nhưng cách diễn đạt lại khác nhau: Sonnet 5.5 mượn hình ảnh ghép từng mảnh Lego và nhắc thêm về giới hạn độ dài hội thoại; còn Haiku 5.5 lại đưa ví dụ câu &quot;Tôi yêu AI&quot; (con số &quot;khoảng 4 token&quot; ở đây là ước lượng minh họa của chính model trong câu trả lời, không phải phép đo cố định).</p>
+<p>Điều rút ra từ thử nghiệm nhỏ này không phải là model nào &quot;tốt hơn&quot; hay &quot;kém hơn&quot; — chỉ qua một lần chạy, mình không thể và cũng không nên kết luận như vậy. Điều quan trọng bạn cần nhớ là: <strong>model là một biến số bạn tự chọn được</strong>. Bạn có thể chọn Haiku khi muốn phản hồi nhanh hơn và rẻ hơn cho các tác vụ khối lượng lớn, hoặc chọn Sonnet khi muốn cân bằng giữa tốc độ và trí thông minh.</p>
+<p>Một lần chạy thật, cùng prompt, cùng sản phẩm (Claude Code, tắt mọi tool, ngày 13/12/2026), chỉ đổi model. Prompt:</p>
+<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Giải thích 'token' trong AI cho người mới, tối đa 3 câu.</span></span></code></pre>
+<p>Claude Sonnet 5.5 (<code>claude-sonnet-5-5</code>) trả lời:</p>
+<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>**Token** là đơn vị nhỏ nhất mà mô hình AI chia văn bản ra để xử lý — có thể là một từ, một phần của từ, hoặc một ký tự (ví dụ "xin chào" có thể được tách thành vài token). AI đọc, hiểu và tạo ra câu trả lời bằng cách xử lý từng token một, giống như ghép từng mảnh Lego. Số token cũng quyết định giới hạn độ dài hội thoại và chi phí khi dùng dịch vụ AI.</span></span></code></pre>
+<p>Claude Haiku 5.5 (<code>claude-haiku-5-5</code>) trả lời:</p>
+<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>**Token** là đơn vị nhỏ nhất mà AI dùng để đọc và xử lý văn bản, thường là một từ, một phần của từ hoặc một dấu câu. Ví dụ, câu "Tôi yêu AI" có thể được tách thành khoảng 4 token. AI tính độ dài đầu vào, đầu ra và chi phí sử dụng dựa trên số lượng token.</span></span></code></pre>
+<p>Đây là một lần chạy cho mỗi model: hai đoạn có cùng ý chính nhưng diễn đạt khác (Sonnet dùng hình ảnh ghép Lego, Haiku đưa một ví dụ câu ngắn). Cả hai đều đúng ba câu. Chỉ từ một lần chạy, bạn không thể kết luận model nào tốt hơn.</p>
+<h2 id="mot-co-che-hai-mat-nang-luc-va-gioi-han" tabindex="-1">Một cơ chế, hai mặt: năng lực và giới hạn</h2>
+<p>Tại sao cùng một AI có lúc giúp bạn tóm tắt tài liệu rất mượt, nhưng có lúc lại bịa ra một chi tiết nghe rất xuôi tai? Câu trả lời nằm ở cách nó được tạo ra.</p>
+<p>Trước hết, một LLM trải qua giai đoạn học dự đoán từ tiếp theo dựa trên các đoạn văn bản đứng trước, trên một kho văn bản lớn không gán nhãn. Tuy nhiên, một model chỉ dừng ở bước này thì chưa tự nhiên giỏi việc trả lời câu hỏi hay làm theo chỉ dẫn. Vì vậy, Anthropic tiếp tục tinh chỉnh nó (qua các bước như fine-tuning và RLHF) để trở thành một trợ lý biết đối thoại và hỗ trợ bạn. Ở bài sau, mình sẽ kể kỹ hơn về quá trình này.</p>
+<p>Chính cơ chế nền tảng đó tạo ra hai mặt đi liền nhau:</p>
+<ul>
+<li><strong>Điểm mạnh</strong>: AI viết rất trôi chảy, tóm tắt gọn gàng, và dễ dàng đổi giọng văn theo yêu cầu vì nó đã học rất sâu các mẫu ngôn ngữ tự nhiên.</li>
+<li><strong>Điểm yếu</strong>: Vì mục tiêu gốc là viết ra phần tiếp theo hợp lý về mặt ngôn ngữ, nó có thể viết trôi chảy cả những điều sai sự thật — hiện tượng này gọi là <em>ảo giác (hallucination)</em>, hay nói nôm na là &quot;bịa&quot;.</li>
+</ul>
+<p>Chúng ta không cần coi AI &quot;thông minh như con người&quot;, cũng không nên xem nhẹ nó như &quot;một cái máy đoán chữ vô tri&quot;. Hãy nhìn nó một cách trung tính như một công cụ có quy luật hoạt động riêng. Xuyên suốt khóa học này, mình và bạn sẽ dùng <strong>bốn đặc tính</strong> làm bốn &quot;trục&quot; định vị: <strong>dự đoán token</strong>, <strong>kiến thức</strong>, <strong>bộ nhớ làm việc</strong>, và <strong>điều hướng</strong>. Nhờ bốn trục này, bạn sẽ biết việc mình định làm đang nằm ở vùng AI làm tốt hay vùng dễ sai.</p>
+<p>Trước khi giao một việc quan trọng cho AI, bạn hãy tập thói quen giữ <strong>&quot;niềm tin có cân chỉnh&quot;</strong> bằng cách tự hỏi ba câu:</p>
+<ol>
+<li>Việc này nằm ở đâu trên dải phổ năng lực của AI?</li>
+<li>Nó có nằm sát vùng hạn chế nào của model không?</li>
+<li>Nếu AI làm sai trong việc này, cái giá mình phải trả là gì?</li>
+</ol>
+<h2 id="thu-ngay-phan-loai-nam-tinh-nang-ai-ban-dung" tabindex="-1">Thử ngay: phân loại năm tính năng AI bạn dùng</h2>
+<p>Bây giờ đến lượt bạn tự kiểm tra lại những tính năng AI quanh mình. Hãy lấy giấy hoặc mở một ghi chú, làm theo 4 bước ngắn sau:</p>
+<ol>
+<li><strong>Tự liệt kê và tự đoán</strong>: Ghi ra 5 tính năng có AI mà bạn đã dùng trong tuần này. Tự đoán trước xem mỗi tính năng thuộc nhóm <strong>AI tạo sinh</strong> hay <strong>AI phân loại/xếp hạng/dự đoán</strong>.</li>
+<li><strong>Nhờ Claude kiểm tra</strong>: Mở <code>claude.ai</code> và dán danh sách của bạn vào kèm yêu cầu phân loại. Nếu chưa kịp nghĩ ra đủ 5 tính năng, bạn có thể dùng thử prompt mẫu dưới đây:</li>
+</ol>
+<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Với mỗi tính năng dưới đây, cho mình biết nó là AI tạo sinh (tạo nội dung mới) hay AI phân loại/xếp hạng/dự đoán. Mỗi tính năng trả lời đúng một dòng, dạng: tên tính năng: loại, vì sao (tối đa 12 từ).</span></span>
+<span class="line"><span>1. Bộ lọc thư rác trong hộp thư</span></span>
+<span class="line"><span>2. Gợi ý video tiếp theo trên nền tảng xem video</span></span>
+<span class="line"><span>3. Chatbot viết giúp mình email xin nghỉ phép</span></span>
+<span class="line"><span>4. Tự động gắn thẻ khuôn mặt trong ảnh</span></span>
+<span class="line"><span>5. Dịch một đoạn văn từ tiếng Anh sang tiếng Việt</span></span></code></pre>
+<ol start="3">
+<li><strong>Đối chiếu với một lượt chạy thật</strong>: Dưới đây là câu trả lời nguyên văn mình đã chạy thử bằng <code>claude-sonnet-5-5</code> cho chính 5 mục mẫu ở trên để bạn so sánh:</li>
+</ol>
+<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>1. Bộ lọc thư rác: AI phân loại, vì gán nhãn thư là rác hay không.</span></span>
+<span class="line"><span>2. Gợi ý video tiếp theo: AI xếp hạng/dự đoán, vì dự đoán video bạn sẽ thích.</span></span>
+<span class="line"><span>3. Chatbot viết email xin nghỉ phép: AI tạo sinh, vì tạo văn bản mới.</span></span>
+<span class="line"><span>4. Tự động gắn thẻ khuôn mặt: AI phân loại, vì nhận diện khuôn mặt thuộc ai.</span></span>
+<span class="line"><span>5. Dịch đoạn văn Anh sang Việt: AI tạo sinh, vì sinh văn bản mới bằng tiếng Việt.</span></span></code></pre>
+<p>Hãy quan sát lại danh sách của bạn: có mục nào bạn đoán khác với Claude không? Có mục nào khiến bạn thấy lưỡng lự (ví dụ như mục dịch thuật — nơi đường ranh không hề sắc nét)? Và trong 5 mục đó, mục nào dễ gặp kiểu lỗi như viết trôi chảy nhưng sai sự thật mà khóa học này sẽ giúp bạn nhận diện?</p>
+<ol start="4">
+<li><strong>Chọn một việc cho riêng bạn</strong>: Trước khi sang bài tiếp theo, bạn hãy ghi lại <strong>một việc cụ thể mà bạn dự định giao cho Claude trong thời gian tới</strong>. Ở các bài sau, mình và bạn sẽ quay lại chính công việc này để áp dụng từng bước.</li>
+</ol>
+<p>Dán prompt này vào claude.ai. Bạn có thể thay năm mục mẫu bằng năm tính năng AI bạn thật sự đã dùng tuần này:</p>
+<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Với mỗi tính năng dưới đây, cho mình biết nó là AI tạo sinh (tạo nội dung mới) hay AI phân loại/xếp hạng/dự đoán. Mỗi tính năng trả lời đúng một dòng, dạng: tên tính năng: loại, vì sao (tối đa 12 từ).</span></span>
+<span class="line"><span>1. Bộ lọc thư rác trong hộp thư</span></span>
+<span class="line"><span>2. Gợi ý video tiếp theo trên nền tảng xem video</span></span>
+<span class="line"><span>3. Chatbot viết giúp mình email xin nghỉ phép</span></span>
+<span class="line"><span>4. Tự động gắn thẻ khuôn mặt trong ảnh</span></span>
+<span class="line"><span>5. Dịch một đoạn văn từ tiếng Anh sang tiếng Việt</span></span></code></pre>
+<p>Trước khi gửi, tự ghi đáp án của bạn ra giấy. Sau khi nhận câu trả lời, hỏi tiếp: &quot;Trong năm tính năng này, cái nào dễ gặp kiểu lỗi bịa thông tin nhất? Trả lời trong 2 câu.&quot;</p>
+<p>Một lần chạy thật (Claude Sonnet 5.5, chạy bằng Claude Code, tắt mọi tool, ngày 13/12/2026) với đúng prompt trên. Câu trả lời của bạn có thể khác về chữ, và có thể khác ở mục mơ hồ như dịch thuật:</p>
+<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>1. Bộ lọc thư rác: AI phân loại, vì gán nhãn thư là rác hay không.</span></span>
+<span class="line"><span>2. Gợi ý video tiếp theo: AI xếp hạng/dự đoán, vì dự đoán video bạn sẽ thích.</span></span>
+<span class="line"><span>3. Chatbot viết email xin nghỉ phép: AI tạo sinh, vì tạo văn bản mới.</span></span>
+<span class="line"><span>4. Tự động gắn thẻ khuôn mặt: AI phân loại, vì nhận diện khuôn mặt thuộc ai.</span></span>
+<span class="line"><span>5. Dịch đoạn văn Anh sang Việt: AI tạo sinh, vì sinh văn bản mới bằng tiếng Việt.</span></span></code></pre>
+<h2 id="kiem-tra-nhanh" tabindex="-1">Kiểm tra nhanh</h2>
+<p>Trước khi khép lại bài học này, bạn thử làm nhanh vài câu kiểm tra bên dưới để rà lại những điểm quan trọng vừa xem nhé.</p>
+<div class="quiz" data-quiz data-variant="quickcheck">
+<script type="application/json">{"title":"Kiểm tra nhanh","passPercent":70,"questions":[{"id":"q1","prompt":"Tính năng nào dưới đây là AI tạo sinh?","options":[{"text":"Chatbot viết giúp bạn một email xin nghỉ phép","correct":true,"explain":"Đúng. Nó tạo ra văn bản mới thay vì chỉ gán nhãn cho thứ có sẵn."},{"text":"Bộ lọc thư rác quyết định thư nào là rác","correct":false,"explain":"Đây là bài toán phân loại: gán nhãn 'rác' hoặc 'không rác' cho thư có sẵn."},{"text":"Hệ thống sắp xếp thứ tự các video gợi ý","correct":false,"explain":"Đây là xếp hạng và dự đoán trên nội dung có sẵn, không tạo nội dung mới."}]},{"id":"q2","prompt":"Câu nào mô tả đúng quan hệ giữa model và sản phẩm?","options":[{"text":"Model là bộ não (ví dụ Claude Sonnet 5.5); sản phẩm là nơi bạn dùng model đó (claude.ai, Claude Code, API)","correct":true,"explain":"Đúng. Cùng một model có thể có mặt ở nhiều sản phẩm, và một sản phẩm có thể cho bạn đổi model."},{"text":"Claude Code và Claude Sonnet 5.5 là hai tên gọi của cùng một thứ","correct":false,"explain":"Sai. Claude Code là sản phẩm (công cụ lập trình agentic), Sonnet 5.5 là model chạy bên dưới hoặc được chọn trong đó."},{"text":"Mỗi sản phẩm chỉ chạy được đúng một model cố định","correct":false,"explain":"Sai. Ví dụ claude.ai có bộ chọn model, và API cho bạn chỉ định model trong từng yêu cầu."}]},{"id":"q3","prompt":"Vì sao điểm mạnh và điểm yếu của AI tạo sinh thường được nói là 'hai mặt của cùng một cơ chế'?","options":[{"text":"Vì cùng khả năng viết tiếp văn bản trôi chảy vừa giúp nó viết hay, vừa khiến nó có thể viết trôi chảy cả điều sai","correct":true,"explain":"Đúng. Đó là lý do bạn cần định vị việc của mình trên dải phổ năng lực - giới hạn thay vì tin hoặc nghi toàn bộ."},{"text":"Vì điểm mạnh do con người viết sẵn, còn điểm yếu do lỗi phần mềm","correct":false,"explain":"Sai. Cả hai đều xuất phát từ cách model được huấn luyện và cách nó sinh văn bản."},{"text":"Vì AI tạo sinh lúc đúng lúc sai một cách hoàn toàn ngẫu nhiên","correct":false,"explain":"Sai. Điểm mạnh và yếu phân bố theo những trục có thể đoán trước, đó là nội dung của cả khóa."}]}],"variant":"quickcheck"}</script>
+<fieldset class="quiz-question" data-question="q1">
+<legend class="quiz-prompt">Tính năng nào dưới đây là AI tạo sinh?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="0"> <span>Chatbot viết giúp bạn một email xin nghỉ phép</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="1"> <span>Bộ lọc thư rác quyết định thư nào là rác</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="2"> <span>Hệ thống sắp xếp thứ tự các video gợi ý</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Chatbot viết giúp bạn một email xin nghỉ phép</p>
+<ul>
+<li><strong>Đúng:</strong> Chatbot viết giúp bạn một email xin nghỉ phép. Đúng. Nó tạo ra văn bản mới thay vì chỉ gán nhãn cho thứ có sẵn.</li>
+<li><strong>Chưa đúng:</strong> Bộ lọc thư rác quyết định thư nào là rác. Đây là bài toán phân loại: gán nhãn 'rác' hoặc 'không rác' cho thư có sẵn.</li>
+<li><strong>Chưa đúng:</strong> Hệ thống sắp xếp thứ tự các video gợi ý. Đây là xếp hạng và dự đoán trên nội dung có sẵn, không tạo nội dung mới.</li>
+</ul>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q2">
+<legend class="quiz-prompt">Câu nào mô tả đúng quan hệ giữa model và sản phẩm?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="0"> <span>Model là bộ não (ví dụ Claude Sonnet 5.5); sản phẩm là nơi bạn dùng model đó (claude.ai, Claude Code, API)</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="1"> <span>Claude Code và Claude Sonnet 5.5 là hai tên gọi của cùng một thứ</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="2"> <span>Mỗi sản phẩm chỉ chạy được đúng một model cố định</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Model là bộ não (ví dụ Claude Sonnet 5.5); sản phẩm là nơi bạn dùng model đó (claude.ai, Claude Code, API)</p>
+<ul>
+<li><strong>Đúng:</strong> Model là bộ não (ví dụ Claude Sonnet 5.5); sản phẩm là nơi bạn dùng model đó (claude.ai, Claude Code, API). Đúng. Cùng một model có thể có mặt ở nhiều sản phẩm, và một sản phẩm có thể cho bạn đổi model.</li>
+<li><strong>Chưa đúng:</strong> Claude Code và Claude Sonnet 5.5 là hai tên gọi của cùng một thứ. Sai. Claude Code là sản phẩm (công cụ lập trình agentic), Sonnet 5.5 là model chạy bên dưới hoặc được chọn trong đó.</li>
+<li><strong>Chưa đúng:</strong> Mỗi sản phẩm chỉ chạy được đúng một model cố định. Sai. Ví dụ claude.ai có bộ chọn model, và API cho bạn chỉ định model trong từng yêu cầu.</li>
+</ul>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q3">
+<legend class="quiz-prompt">Vì sao điểm mạnh và điểm yếu của AI tạo sinh thường được nói là 'hai mặt của cùng một cơ chế'?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="0"> <span>Vì cùng khả năng viết tiếp văn bản trôi chảy vừa giúp nó viết hay, vừa khiến nó có thể viết trôi chảy cả điều sai</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="1"> <span>Vì điểm mạnh do con người viết sẵn, còn điểm yếu do lỗi phần mềm</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="2"> <span>Vì AI tạo sinh lúc đúng lúc sai một cách hoàn toàn ngẫu nhiên</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Vì cùng khả năng viết tiếp văn bản trôi chảy vừa giúp nó viết hay, vừa khiến nó có thể viết trôi chảy cả điều sai</p>
+<ul>
+<li><strong>Đúng:</strong> Vì cùng khả năng viết tiếp văn bản trôi chảy vừa giúp nó viết hay, vừa khiến nó có thể viết trôi chảy cả điều sai. Đúng. Đó là lý do bạn cần định vị việc của mình trên dải phổ năng lực - giới hạn thay vì tin hoặc nghi toàn bộ.</li>
+<li><strong>Chưa đúng:</strong> Vì điểm mạnh do con người viết sẵn, còn điểm yếu do lỗi phần mềm. Sai. Cả hai đều xuất phát từ cách model được huấn luyện và cách nó sinh văn bản.</li>
+<li><strong>Chưa đúng:</strong> Vì AI tạo sinh lúc đúng lúc sai một cách hoàn toàn ngẫu nhiên. Sai. Điểm mạnh và yếu phân bố theo những trục có thể đoán trước, đó là nội dung của cả khóa.</li>
+</ul>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<div class="quiz-result" aria-live="polite"></div>
+</div>
+
+</div>
+<nav class="page-nav" aria-label="Chuyển bài">
+<a class="page-nav-prev" rel="prev" href="01-gioi-thieu.html"><span class="page-nav-label">Bài trước</span><span class="page-nav-title">Giới thiệu khóa học: Bản chất và giới hạn của AI</span></a>
+<a class="page-nav-next" rel="next" href="03-tinh-cach-cua-ai.html"><span class="page-nav-label">Bài tiếp</span><span class="page-nav-title">Tính cách của AI hình thành thế nào</span></a>
+</nav>
+</main>
+<aside class="sidebar" aria-label="Nội dung khóa">
+<h2 class="sidebar-title">Nội dung khóa</h2>
+<ol class="lesson-list">
+<li><a href="01-gioi-thieu.html"><span class="lesson-list-title">Giới thiệu khóa học: Bản chất và giới hạn của AI</span> <span class="meta">10 phút</span></a></li>
+<li><a href="02-ai-la-gi.html" aria-current="page"><span class="lesson-list-title">AI là gì? Model, sản phẩm và AI tạo sinh</span> <span class="meta">20 phút</span></a></li>
+<li><a href="03-tinh-cach-cua-ai.html"><span class="lesson-list-title">Tính cách của AI hình thành thế nào</span> <span class="meta">25 phút</span></a></li>
+<li><a href="04-du-doan-token.html"><span class="lesson-list-title">AI viết từng mảnh một: token, xác suất và độ ngẫu nhiên</span> <span class="meta">35 phút</span></a></li>
+<li><a href="05-kien-thuc.html"><span class="lesson-list-title">AI biết gì, không biết gì: kiến thức, mốc chốt dữ liệu và ảo giác</span> <span class="meta">35 phút</span></a></li>
+<li><a href="06-bo-nho-lam-viec.html"><span class="lesson-list-title">Bộ nhớ làm việc của AI: context window và cách làm việc với chat dài</span> <span class="meta">35 phút</span></a></li>
+<li><a href="07-dieu-huong.html"><span class="lesson-list-title">Điều hướng Claude: câu chữ của bạn và ý định thật</span> <span class="meta">35 phút</span></a></li>
+<li><a href="08-khi-dac-tinh-va-cham.html"><span class="lesson-list-title">Khi các đặc tính va chạm: bốn tình huống lỗi và cách xử lý</span> <span class="meta">40 phút</span></a></li>
+<li><a href="09-tong-ket.html"><span class="lesson-list-title">Tổng kết khóa: bốn đặc tính thành bốn thói quen</span> <span class="meta">20 phút</span></a></li>
+<li><a href="quiz.html">Bài kiểm tra cuối khóa</a></li>
+</ol>
+</aside>
+</div>
+<footer class="site-footer">
+<p>Nội dung tham khảo từ Anthropic Academy, viết lại bằng tiếng Việt. Không phải tài liệu chính thức của Anthropic.</p>
+</footer>
+<script src="../assets/js/quiz.js" defer></script>
+</body>
+</html>

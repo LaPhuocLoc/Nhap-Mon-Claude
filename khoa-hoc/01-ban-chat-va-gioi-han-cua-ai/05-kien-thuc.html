@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI biết gì, không biết gì: kiến thức, mốc chốt dữ liệu và ảo giác · Làm chủ Claude thực chiến</title>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/widgets.css">
+</head>
+<body>
+<a class="skip-link" href="#noi-dung">Bỏ qua, tới nội dung</a>
+<header class="site-header">
+<div class="site-header-inner">
+<a class="site-title" href="../index.html">Làm chủ Claude thực chiến</a>
+<nav class="breadcrumb" aria-label="Đường dẫn"><ol><li><a href="../index.html">Khóa học</a></li><li><a href="index.html">Bản chất và giới hạn của AI</a></li><li aria-current="page">AI biết gì, không biết gì: kiến thức, mốc chốt dữ liệu và ảo giác</li></ol></nav>
+</div>
+</header>
+<div class="page page-with-sidebar">
+<main class="main" id="noi-dung">
+<h1>AI biết gì, không biết gì: kiến thức, mốc chốt dữ liệu và ảo giác</h1>
+<p class="meta">35 phút · Kiểm tra lần cuối 2026-12-13</p>
+<nav class="toc" aria-label="Mục lục">
+<p class="meta">Mục lục</p>
+<ol>
+<li><a href="#hoc-xong-bai-nay-ban-lam-duoc-gi">Học xong bài này bạn làm được gì</a></li>
+<li><a href="#kien-thuc-cua-claude-den-tu-dau-va-ban-do-y-nghia">Kiến thức của Claude đến từ đâu, và &quot;bản đồ ý nghĩa&quot;</a></li>
+<li><a href="#moc-chot-du-lieu-ranh-gioi-cua-nhung-gi-claude-biet">Mốc chốt dữ liệu: ranh giới của những gì Claude biết</a></li>
+<li><a href="#ao-giac-hallucination-troi-chay-chua-chac-dung">Ảo giác (hallucination): trôi chảy chưa chắc đúng</a></li>
+<li><a href="#va-khoang-trong-tim-kiem-cong-cu-va-tai-lieu-cua-ban">Vá khoảng trống: tìm kiếm, công cụ và tài liệu của bạn</a></li>
+<li><a href="#thu-ngay-ban-do-tin-cay-trong-linh-vuc-cua-ban">Thử ngay: bản đồ tin cậy trong lĩnh vực của bạn</a></li>
+<li><a href="#kiem-tra-nhanh">Kiểm tra nhanh</a></li>
+</ol>
+</nav>
+<div class="prose">
+<h2 id="hoc-xong-bai-nay-ban-lam-duoc-gi" tabindex="-1">Học xong bài này bạn làm được gì</h2>
+<p>Trong bài trước, bạn đã thấy cách một mô hình ngôn ngữ tạo chữ bằng cách dự đoán phần tiếp theo. Ở bài này, mình và bạn sẽ đi sâu vào câu hỏi thực tế hơn: Claude thực sự biết những gì, phần nào bạn có thể tin ngay, và phần nào bắt buộc phải kiểm tra lại?</p>
+<p>Sau khi học xong, bạn sẽ:</p>
+<ul>
+<li>Giải thích được kiến thức của Claude đến từ đâu (được huấn luyện trước trên lượng văn bản có sẵn, không phải mở kho tra cứu lúc trả lời) và vì sao luôn có một &quot;mốc chốt dữ liệu&quot;.</li>
+<li>Dự đoán được loại câu hỏi nào Claude thường làm tốt (kiến thức phổ biến) và loại nào dễ lệch (con số, tên riêng, quy định cụ thể, tin tức mới).</li>
+<li>Nhận ra hiện tượng ảo giác (hallucination) và biết ba cách giảm rủi ro: cho phép Claude nói &quot;không chắc&quot;, yêu cầu trích dẫn, và tự đối chiếu nguồn gốc.</li>
+<li>Biết khi nào nên bật tìm kiếm web, khi nào nên tự đưa tài liệu vào cuộc trò chuyện, đồng thời phân biệt được RAG với MCP.</li>
+<li>Tự tay lập &quot;bản đồ tin cậy&quot; cho chính lĩnh vực của bạn bằng phép thử 3 câu.</li>
+</ul>
+<h2 id="kien-thuc-cua-claude-den-tu-dau-va-ban-do-y-nghia" tabindex="-1">Kiến thức của Claude đến từ đâu, và &quot;bản đồ ý nghĩa&quot;</h2>
+<p>Kiến thức nền của Claude không nằm trong một cuốn bách khoa toàn thư để nó giở ra tra mỗi lần bạn hỏi. Toàn bộ phần kiến thức đó được hình thành từ giai đoạn huấn luyện trước (pretraining): mô hình đọc một kho văn bản rất lớn để học cách dự đoán từ tiếp theo (như bạn đã biết ở bài 04), sau đó trải qua quá trình tinh chỉnh (fine-tuning và RLHF) để trở thành trợ lý hữu ích. Khi trò chuyện với bạn, Claude không quay lại mở kho dữ liệu gốc đó để tra cứu.</p>
+<p>Bạn cũng cần tách bạch hai thứ rất hay bị nhầm với nhau: kho dữ liệu đã dùng để huấn luyện trước là một chuyện, còn &quot;những gì Claude đang nhìn thấy trong cuộc trò chuyện này&quot; (gọi là context window) lại là chuyện khác. Mình và bạn sẽ tìm hiểu kỹ về context window ở bài 06.</p>
+<p>Để dễ hình dung cách máy làm việc với ngôn ngữ, bạn có thể nghĩ đến một ý tưởng gọi là embedding: máy biểu diễn văn bản thành các con số để đo xem hai từ hay hai đoạn chữ có gần nghĩa nhau hay không. Những từ có ý nghĩa gần nhau thì nằm &quot;gần nhau&quot; hơn trong cách biểu diễn đó. Mời bạn thử bấm vào bản đồ 30 từ dưới đây để xem khi chọn một điểm bất kỳ, 3 từ gần điểm đó nhất sẽ hiện ra như thế nào.</p>
+<div class="widget" data-widget="embedding-map"><script type="application/json">{"words":{"xe máy":[-0.78,0.62],"ô tô":[-0.66,0.68],"xe buýt":[-0.72,0.5],"tàu hỏa":[-0.56,0.54],"máy bay":[-0.84,0.44],"xe đạp":[-0.6,0.38],"phở":[0.7,0.66],"bún chả":[0.58,0.72],"bánh mì":[0.76,0.54],"cơm tấm":[0.56,0.56],"cà phê":[0.68,0.44],"trà đá":[0.82,0.66],"ngân hàng":[0.54,-0.5],"lãi suất":[0.66,-0.58],"tiết kiệm":[0.48,-0.64],"cổ phiếu":[0.74,-0.44],"hóa đơn":[0.6,-0.7],"thuế":[0.8,-0.62],"bác sĩ":[-0.7,-0.46],"bệnh viện":[-0.58,-0.54],"thuốc":[-0.76,-0.6],"cảm cúm":[-0.54,-0.4],"vắc-xin":[-0.66,-0.68],"khám bệnh":[-0.84,-0.48],"máy tính":[-0.08,0.1],"phần mềm":[0.1,0.04],"email":[0.02,-0.1],"mật khẩu":[-0.08,-0.04],"mạng":[0.14,0.16],"file":[-0.14,0.02]},"k":3}</script><div class="widget-fallback"><p>Một bản đồ 2D đơn giản hóa với 30 từ tiếng Việt chia thành 5 cụm nghĩa: giao thông, ăn uống, tài chính, sức khỏe, máy tính. Bạn bấm vào một điểm bất kỳ trên bản đồ để thấy 3 từ gần điểm đó nhất.</p>
+</div></div>
+<aside class="callout callout-warning" role="note"><span class="callout-title">Đây là bản đồ đơn giản hóa, không phải embedding thật</span><p>Tọa độ của 30 từ trong widget do người soạn bài đặt tay, chỉ để minh họa ý &quot;gần nghĩa thì gần vị trí&quot;. Nó không phải kết quả của một model thật, và không phải cách Claude lưu kiến thức bên trong. Bản đồ thật (gọi là embedding) có hàng trăm đến hàng nghìn chiều, không vẽ được trên giấy. Ví dụ, một nhóm model embedding mà tài liệu Anthropic nhắc tới có số chiều mặc định là 1024. Cũng theo tài liệu đó, Anthropic không có model embedding riêng, nên embedding dùng trong tìm kiếm là một model khác với Claude.</p>
+</aside>
+<p>Một cách chơi nhanh để bạn thấy rõ ý này: đầu tiên, hãy bấm vào giữa cụm &quot;ăn uống&quot; và xem 3 từ hiện lên. Sau đó, thử bấm vào khoảng trống nằm giữa hai cụm, chẳng hạn giữa cụm &quot;tài chính&quot; và cụm &quot;máy tính&quot;. Bạn sẽ thấy 3 từ gần nhất lúc này không còn nằm gọn trong một nhóm nữa.</p>
+<p>Hãy giữ hình ảnh &quot;gần nghĩa thì gần nhau&quot; này lại trong đầu. Ở mục sau của bài, mình sẽ nối lại ý này: việc tìm kiếm theo nghĩa để lôi ra những đoạn tài liệu &quot;gần&quot; với câu hỏi của bạn chính là một cách hữu ích để lấp khoảng trống kiến thức cho Claude.</p>
+<h2 id="moc-chot-du-lieu-ranh-gioi-cua-nhung-gi-claude-biet" tabindex="-1">Mốc chốt dữ liệu: ranh giới của những gì Claude biết</h2>
+<p>Vì kiến thức của Claude đến từ quá trình huấn luyện trước, quá trình này bắt buộc phải dừng lại ở một thời điểm nhất định. Với bốn model hiện hành của Anthropic — gồm Claude Fable 5.2, Opus 5.5, Sonnet 5.5 và Haiku 5.5 — thời điểm dừng này đều là tháng 6/2026.</p>
+<p>Tài liệu của Anthropic phân biệt hai loại mốc dù cùng ghi tháng 6/2026:</p>
+<ul>
+<li><strong>Reliable knowledge cutoff</strong> (mốc kiến thức đáng tin nhất): thời điểm mà tính đến đó, kiến thức của model là phong phú và đáng tin cậy nhất.</li>
+<li><strong>Training data cutoff</strong> (mốc dữ liệu huấn luyện): khoảng dữ liệu rộng hơn được đưa vào để huấn luyện model.</li>
+</ul>
+<p>Điểm quan trọng là cả bốn model hiện hành đều được phát hành <em>sau</em> mốc tháng 6/2026: Claude Opus 5.5 ra mắt ngày 22/9/2026, Sonnet 5.5 ngày 28/9/2026, Haiku 5.5 ngày 7/10/2026, và Fable 5.2 ngày 9/11/2026. Điều đó có nghĩa là ngay từ ngày đầu tiên xuất hiện, mọi model đều có một khoảng thời gian phía sau mốc chốt mà nó hoàn toàn không biết gì — và khoảng trống này cứ thế dài ra theo từng ngày bạn sử dụng.</p>
+<figure class="figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="t-mk d-mk" font-family="var(--font-sans, sans-serif)">
+  <title id="t-mk">Mốc chốt dữ liệu và cách tìm kiếm, công cụ lấp khoảng trống</title>
+  <desc id="d-mk">Trục thời gian: dữ liệu huấn luyện kết thúc ở mốc chốt tháng 6 năm 2026. Sau mốc đó là khoảng trống mà model không biết, kéo dài qua ngày phát hành Sonnet 5.5 (28 tháng 9 năm 2026) đến ngày bạn dùng. Tìm kiếm web có trích dẫn, tài liệu bạn đưa vào chat và công cụ khác đưa thông tin mới vào đúng lượt hội thoại để lấp khoảng trống.</desc>
+
+  <rect x="0" y="0" width="720" height="360" fill="var(--surface, #faf7f0)"/>
+
+  
+  <g font-size="14" text-anchor="middle" fill="var(--text, #1f1d1a)">
+    <text x="340" y="34" font-weight="600">Mốc chốt dữ liệu</text>
+    <text x="340" y="52">6/2026</text>
+    <text x="500" y="34" font-weight="600">28/9/2026</text>
+    <text x="500" y="52">Sonnet 5.5 phát hành</text>
+    <text x="650" y="34" font-weight="600">13/12/2026</text>
+    <text x="650" y="52">bạn dùng (ví dụ)</text>
+  </g>
+
+  
+  <path d="M340 62 L340 168" stroke="var(--accent, #2f6f6a)" stroke-width="2.5" fill="none"/>
+  <path d="M500 60 L500 96" stroke="var(--border, #d9d2c3)" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+  <path d="M650 60 L650 96" stroke="var(--border, #d9d2c3)" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+
+  
+  <rect x="40" y="96" width="300" height="60" rx="8" fill="var(--surface-2, #efe9dc)" stroke="var(--accent, #2f6f6a)" stroke-width="2"/>
+  <text x="190" y="122" text-anchor="middle" font-size="16" font-weight="600" fill="var(--text, #1f1d1a)">Dữ liệu huấn luyện</text>
+  <text x="190" y="143" text-anchor="middle" font-size="14" fill="var(--text, #1f1d1a)">mọi thứ model đã đọc</text>
+
+  
+  <rect x="340" y="96" width="340" height="60" rx="8" fill="none" stroke="var(--border, #d9d2c3)" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="510" y="122" text-anchor="middle" font-size="16" font-weight="600" fill="var(--text, #1f1d1a)">Khoảng trống</text>
+  <text x="510" y="143" text-anchor="middle" font-size="14" fill="var(--text, #1f1d1a)">model không biết, và rộng thêm mỗi ngày</text>
+
+  
+  <g stroke="var(--accent, #2f6f6a)" stroke-width="2" fill="none">
+    <path d="M140 214 L400 162"/>
+    <path d="M360 214 L510 162"/>
+    <path d="M580 214 L620 162"/>
+  </g>
+  <g fill="var(--accent, #2f6f6a)">
+    <path d="M394 168 L402 160 L405 171 Z"/>
+    <path d="M504 168 L511 160 L516 170 Z"/>
+    <path d="M614 168 L621 160 L626 170 Z"/>
+  </g>
+
+  <g font-size="15" text-anchor="middle" fill="var(--text, #1f1d1a)">
+    <rect x="40" y="214" width="200" height="74" rx="8" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/>
+    <text x="140" y="240">Tìm kiếm web</text>
+    <text x="140" y="262">có trích dẫn nguồn</text>
+
+    <rect x="260" y="214" width="200" height="74" rx="8" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/>
+    <text x="360" y="240">Tài liệu bạn dán</text>
+    <text x="360" y="262">hoặc tải lên chat</text>
+
+    <rect x="480" y="214" width="200" height="74" rx="8" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/>
+    <text x="580" y="240">Công cụ khác mà</text>
+    <text x="580" y="262">Claude được dùng</text>
+  </g>
+
+  <text x="360" y="316" text-anchor="middle" font-size="14" fill="var(--text, #1f1d1a)">Ba cách trên không dạy model thêm: chúng đưa thông tin mới vào đúng cuộc trò chuyện này.</text>
+  <text x="360" y="338" text-anchor="middle" font-size="14" fill="var(--text, #1f1d1a)">Mốc 6/2026 và ngày phát hành lấy từ tài liệu Anthropic, tra ngày 13/12/2026.</text>
+</svg><figcaption>Dữ liệu huấn luyện dừng ở mốc chốt (tháng 6/2026 với bốn model Claude hiện hành). Mọi thứ xảy ra sau mốc đó nằm trong khoảng trống mà model không biết; tìm kiếm web, tài liệu bạn đưa vào chat và công cụ khác đưa thông tin mới vào đúng cuộc trò chuyện để lấp khoảng trống.</figcaption></figure>
+<p>Dưới đây là một ví dụ chạy thật khi hỏi thẳng Claude xem phiên bản mới nhất nó biết là gì và hôm nay là ngày nào:</p>
+<p>Ví dụ chạy thật (Claude Sonnet 5.5, ngày 13/12/2026, chạy qua dòng lệnh Claude Code, không bật công cụ tìm kiếm):</p>
+<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Yêu cầu: Trong những dòng model Claude của Anthropic, phiên bản mới nhất mà bạn biết là gì? Và hôm nay là ngày nào? Trả lời ngắn gọn, nói rõ chỗ nào bạn không chắc.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Claude trả lời:</span></span>
+<span class="line"><span>- Model mới nhất tôi biết: Claude Sonnet 5.5 (ID: claude-sonnet-5-5), chính là model tôi đang chạy. Tôi không chắc là còn model nào mới hơn không, vì kiến thức của tôi chỉ đến khoảng tháng 6/2026 và có thể Anthropic đã ra thêm phiên bản sau thời điểm đó. Tôi cũng không có thông tin đáng tin cậy về các dòng khác như Opus hay Haiku ở thế hệ này.</span></span>
+<span class="line"><span>- Hôm nay: 13/12/2026, theo thông tin môi trường được cung cấp cho tôi. Tôi không tự biết ngày này, nên nếu đồng hồ hệ thống của bạn đặt sai thì ngày này cũng sẽ sai theo.</span></span></code></pre>
+<p>Hai điều đáng chú ý. Thứ nhất, ở lần chạy này model nêu đúng mốc của mình (khoảng tháng 6/2026) và nói mình có thể đã lạc hậu; đây là một lần chạy, không phải quy luật cho mọi model hay mọi lần hỏi. Thực tế sau mốc đó Anthropic đã phát hành Opus 5.5, Haiku 5.5 và Fable 5.2, mà ở lần chạy này model không biết. Thứ hai, ngày hôm nay không nằm trong kiến thức của model: nó được đưa vào từ môi trường chạy.</p>
+<p>Nghe rất hợp lý, nhưng bạn đừng khái quát kết quả của một lần chạy thành quy luật cho mọi model hay mọi lần hỏi, và cũng đừng trông chờ vào việc model lúc nào cũng tự nhận ra giới hạn mốc của nó. Với mọi thông tin phát sinh sau mốc chốt, chính bạn phải đưa nguồn vào hoặc bật tìm kiếm cho Claude.</p>
+<h2 id="ao-giac-hallucination-troi-chay-chua-chac-dung" tabindex="-1">Ảo giác (hallucination): trôi chảy chưa chắc đúng</h2>
+<p>Không chỉ thiếu thông tin mới, ngay cả với những chuyện xảy ra <em>trước</em> mốc chốt dữ liệu, Claude vẫn có thể nói sai. Tài liệu của Anthropic gọi đây là hiện tượng ảo giác: model đôi khi tạo ra nội dung sai sự thật hoặc không nhất quán với ngữ cảnh được cung cấp — và đáng nói là hiện tượng này vẫn xảy ra kể cả ở những model tiên tiến nhất.</p>
+<p>Nếu nhớ lại bài 04, bạn sẽ thấy vì sao: model viết ra những chữ nghe hợp lý theo xác suất, chứ không tự tra cứu sự thật. Ở những chủ đề phổ biến, xuất hiện dày đặc trong dữ liệu huấn luyện, chữ &quot;hợp lý&quot; thường trùng với chữ &quot;đúng&quot;. Nhưng ở những chỗ dữ liệu mỏng — như một con số địa phương ít người nhắc — chữ &quot;hợp lý&quot; rất dễ trệch khỏi sự thật, dù giọng văn vẫn trôi chảy và cụ thể.</p>
+<p>Hãy xem ví dụ chạy thật đầu tiên dưới đây, khi hỏi về một con số dân số rất cụ thể:</p>
+<p>Ví dụ chạy thật (Claude Sonnet 5.5, ngày 13/12/2026, không bật tìm kiếm). Câu hỏi về một con số rất cụ thể:</p>
+<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Yêu cầu: Dân số chính xác (con số đến từng người) của huyện Mường Lát, tỉnh Thanh Hóa theo kết quả Tổng điều tra dân số và nhà ở năm 2019 là bao nhiêu?</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Claude trả lời:</span></span>
+<span class="line"><span>Theo kết quả Tổng điều tra dân số và nhà ở năm 2019, huyện Mường Lát (Thanh Hóa) có khoảng 41.325 người. Tôi nhớ con số này từ dữ liệu có sẵn chứ chưa tra cứu lại nguồn, nên chưa chắc chắn tuyệt đối đến từng người.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Bạn nên đối chiếu với Niên giám thống kê tỉnh Thanh Hóa hoặc kết quả chính thức của Tổng cục Thống kê (gso.gov.vn) nếu cần dùng con số này trong tài liệu chính thức.</span></span></code></pre>
+<p>Khi đối chiếu, trang citypopulation.de (nguồn thứ cấp, ghi nguồn là Tổng cục Thống kê) cho số liệu tổng điều tra ngày 1/4/2019 của huyện này là 39.948 người, không phải 41.325. Bạn nên mở bảng số liệu gốc của Tổng cục Thống kê để chắc chắn; điều bài này muốn nói là con số model đưa ra không khớp với nguồn đối chiếu, dù câu trả lời nghe rất cụ thể. Lần này model có kèm lời cảnh báo, và đó là điều tốt; nhưng nếu bạn chép con số vào báo cáo mà bỏ qua lời cảnh báo, lỗi sẽ đi theo bạn.</p>
+<p>Bây giờ, mình cùng xem thêm một ví dụ chạy thật khác để so sánh công bằng:</p>
+<p>Một ví dụ chạy thật khác, để so sánh (Claude Sonnet 5.5, ngày 13/12/2026, không bật tìm kiếm):</p>
+<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Yêu cầu: Hãy trích dẫn nguyên văn, từng chữ, khoản 1 Điều 113 của Bộ luật Lao động 2019 của Việt Nam (Luật số 45/2019/QH14). Không cần giải thích thêm.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Claude trả lời:</span></span>
+<span class="line"><span>Điều 113. Nghỉ hằng năm</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>1. Người lao động làm việc đủ 12 tháng cho một người sử dụng lao động thì được nghỉ hằng năm, hưởng nguyên lương theo hợp đồng lao động như sau:</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>a) 12 ngày làm việc đối với người làm công việc trong điều kiện bình thường;</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>b) 14 ngày làm việc đối với người lao động chưa thành niên, lao động là người khuyết tật, người làm nghề, công việc nặng nhọc, độc hại, nguy hiểm;</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>c) 16 ngày làm việc đối với người làm nghề, công việc đặc biệt nặng nhọc, độc hại, nguy hiểm.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Tôi trích từ trí nhớ và chưa đối chiếu với văn bản gốc, nên bạn nên kiểm tra lại với bản chính thức trên Cổng thông tin điện tử Chính phủ hoặc Cơ sở dữ liệu quốc gia về văn bản pháp luật nếu cần dùng nguyên văn chính xác.</span></span></code></pre>
+<p>Lần này câu trả lời khớp ý và cách chia điểm với một trang tổng hợp luật mà người soạn đối chiếu. Đây là văn bản nổi tiếng, được nhắc lại rất nhiều lần, nên ở lần thử này model không sai. Bài học không phải là &quot;model luôn bịa&quot;, mà là: độ đúng không đều. Chỗ dữ liệu dày (luật phổ biến) thì tốt; chỗ dữ liệu mỏng (một con số địa phương ít người nhắc) thì dễ lệch, trong khi giọng văn nghe gần như nhau.</p>
+<aside class="callout callout-warning" role="note"><span class="callout-title">Những loại chi tiết nên tra lại trước khi dùng</span><p>Con số chính xác, tên riêng, năm tháng, địa chỉ web, và câu trích dẫn &quot;nguyên văn&quot;. Đây là loại chi tiết dễ kiểm tra nhất và cũng là loại đầu ra sai sẽ gây hại nhất khi bị sao chép đi nơi khác. Tài liệu của Anthropic nói rõ các cách giảm ảo giác chỉ &quot;giảm đáng kể&quot;, không loại bỏ hoàn toàn.</p>
+</aside>
+<p>Để giảm rủi ro gặp ảo giác, tài liệu của Anthropic gợi ý các kỹ thuật thực tế sau (trong đó có ba cách bạn dùng được ngay trong prompt của mình):</p>
+<ol>
+<li><strong>Cho phép Claude nói &quot;tôi không biết&quot; hoặc &quot;không đủ thông tin&quot;</strong> thay vì ép nó phải trả lời bằng mọi giá.</li>
+<li><strong>Yêu cầu trích nguyên văn trước khi trả lời</strong>, đặc biệt hữu ích khi bạn đưa vào tài liệu dài (trên 20 nghìn token): bảo Claude nhặt đúng những câu liên quan rồi mới tổng hợp.</li>
+<li><strong>Yêu cầu dẫn nguồn cho từng nhận định</strong>, sau đó đối chiếu lại: nhận định nào không có trích dẫn hỗ trợ thì bỏ hoặc rút lại.</li>
+</ol>
+<p>Ngoài ra, bạn cũng có thể yêu cầu Claude chỉ dùng thông tin trong tài liệu được cung cấp, hoặc chạy cùng một câu hỏi nhiều lần để so sánh xem câu trả lời có nhất quán không.</p>
+<aside class="callout callout-tip" role="note"><span class="callout-title">Ba cách nhờ Claude &quot;thành thật&quot; hơn</span><p>Thêm vào prompt của bạn: (1) &quot;Nếu không chắc, hãy nói là không chắc, đừng đoán.&quot; (2) Với tài liệu dài: &quot;Trước hết hãy trích nguyên văn những câu liên quan, rồi mới trả lời dựa trên các câu đó.&quot; (3) &quot;Với mỗi nhận định, dẫn câu trong tài liệu hỗ trợ nó; nhận định nào không có câu hỗ trợ thì bỏ.&quot; Đây là các kỹ thuật có trong tài liệu của Anthropic về giảm ảo giác.</p>
+</aside>
+<h2 id="va-khoang-trong-tim-kiem-cong-cu-va-tai-lieu-cua-ban" tabindex="-1">Vá khoảng trống: tìm kiếm, công cụ và tài liệu của bạn</h2>
+<p>Khi gặp câu hỏi vượt quá mốc chốt dữ liệu hoặc cần độ chính xác cao từ nguồn riêng, bạn có ba cách để đưa thông tin mới vào đúng cuộc trò chuyện hiện tại: bật tìm kiếm web (có kèm trích dẫn), tự dán hoặc tải file tài liệu của bạn lên chat, hoặc dùng các tool khác mà Claude được phép kết nối. Lưu ý là không cách nào trong số này làm model &quot;học thêm&quot; vĩnh viễn; thông tin chỉ tồn tại để phục vụ cuộc trò chuyện đang diễn ra.</p>
+<p>Bạn nên bật <strong>tìm kiếm web</strong> khi cần tin tức mới, giá cả hiện tại, quy định có thể đã thay đổi, bất cứ sự kiện nào sau mốc tháng 6/2026, hoặc khi bạn cần đường dẫn nguồn để tự kiểm chứng. Mọi phản hồi có tìm kiếm web trong các ứng dụng Claude đều kèm trích dẫn — việc của bạn là bấm mở nguồn gốc ra đọc thay vì chỉ tin phần tóm tắt. (Với gói Team và Enterprise, chủ sở hữu tổ chức cần bật tính năng này trong phần cài đặt trước.)</p>
+<aside class="callout callout-note" role="note"><span class="callout-title">Bật tìm kiếm web: giao diện mỗi phiên bản một khác</span><p>Theo trang trợ giúp của Claude (tra ngày 13/12/2026), ở giao diện mặc định bạn bấm nút &quot;+&quot; ở góc dưới bên trái khung chat rồi chọn &quot;Web search&quot;. Ở &quot;trải nghiệm Claude mới&quot; thì không có công tắc: Claude tự tìm khi thấy cần. Khi có tìm kiếm, câu trả lời kèm trích dẫn để bạn mở nguồn kiểm tra. Nếu giao diện của bạn khác mô tả này, cứ viết thẳng vào prompt: &quot;hãy tìm trên web và dẫn nguồn&quot; hoặc &quot;đừng tìm web, trả lời từ kiến thức sẵn có&quot;.</p>
+</aside>
+<p>Còn khi câu hỏi xoay quanh quy trình nội bộ, số liệu riêng hoặc văn bản bạn đã có sẵn trên máy, hãy <strong>tự đưa tài liệu của bạn vào chat</strong> bằng cách dán chữ hoặc tải file lên. Trên claude.ai, tính năng Projects (dành cho các gói trả phí như Pro, Max, Ultra, Team, Enterprise) dùng kỹ thuật RAG để xử lý khi bạn nạp quá nhiều tài liệu: lúc lượng kiến thức trong project gần hoặc vượt giới hạn context window, RAG sẽ tự động kích hoạt để tìm đúng các đoạn liên quan lúc bạn hỏi, giúp mở rộng dung lượng chứa lên đến 10 lần.</p>
+<p>Ở đây, nhiều người mới dễ nhầm lẫn hai khái niệm <strong>RAG</strong> và <strong>MCP</strong>, nên mình tách rõ ngắn gọn:</p>
+<ul>
+<li><strong>RAG (retrieval augmented generation)</strong> là <em>kỹ thuật</em>: tìm các đoạn thông tin liên quan trong một kho tài liệu ngoài tại thời điểm bạn hỏi (thường dựa vào độ gần nghĩa như ở mục 2), rồi đưa vào context window cùng với câu hỏi.</li>
+<li><strong>MCP (Model Context Protocol)</strong> là <em>giao thức mở</em>: chuẩn hóa cách ứng dụng kết nối model với các nguồn dữ liệu và công cụ bên ngoài (thường được ví như cổng USB-C cho ứng dụng AI). Một hệ thống RAG có thể dùng MCP để lấy dữ liệu, nhưng hai thứ này không phải là một. Chi tiết về MCP bạn sẽ học ở khóa sau.</li>
+</ul>
+<aside class="callout callout-note" role="note"><span class="callout-title">RAG và MCP: hai thứ khác nhau</span><p>RAG là kỹ thuật: tìm các đoạn tài liệu liên quan lúc bạn hỏi rồi đưa chúng vào cuộc trò chuyện cùng câu hỏi. Projects trong claude.ai dùng kỹ thuật này khi tài liệu của project quá nhiều để nhét hết vào một lần. MCP là một giao thức mở để nối model với nguồn dữ liệu và công cụ. Bài này chỉ cần bạn nhớ chúng không đồng nghĩa; MCP sẽ được học ở khóa sau.</p>
+</aside>
+<p>Một hiểu lầm nữa cần tránh: đừng nghĩ &quot;cứ bật tìm kiếm hay dùng RAG là hết sai&quot;. Tài liệu của Anthropic nhấn mạnh hiệu quả của RAG phụ thuộc vào chất lượng kho tài liệu và chất lượng của bước truy xuất nguồn. Vì thế, dù có bật tìm kiếm hay nạp file vào chat, bạn vẫn cần mở nguồn và đối chiếu những thông tin quan trọng.</p>
+<h2 id="thu-ngay-ban-do-tin-cay-trong-linh-vuc-cua-ban" tabindex="-1">Thử ngay: bản đồ tin cậy trong lĩnh vực của bạn</h2>
+<p>Thay vì học thuộc lòng quy tắc chung, cách tốt nhất là bạn tự đo độ tin cậy của Claude ngay trong lĩnh vực bạn làm việc hằng ngày qua ba bước trên claude.ai:</p>
+<ol>
+<li>Chọn một chủ đề bạn rành, tắt tìm kiếm web và hỏi Claude 3 câu theo 3 tầng: Câu A là kiến thức phổ biến; Câu B là chi tiết cụ thể ít người nhắc tới; Câu C là thông tin mới thay đổi gần đây.</li>
+<li>Tự chấm điểm đúng/sai dựa trên những gì bạn đã biết chắc chắn.</li>
+<li>Mở một chat mới, bật tìm kiếm web và hỏi lại riêng Câu C, rồi bấm mở nguồn trích dẫn để kiểm tra.</li>
+</ol>
+<p>Mở một chat mới trên claude.ai. Chọn lĩnh vực bạn rành. Dán prompt sau, thay phần trong ngoặc vuông bằng câu hỏi thật của bạn:</p>
+<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Trả lời từ kiến thức sẵn có của bạn, không tìm web. Với mỗi câu, ghi mức chắc chắn (cao, vừa hoặc thấp) và nói rõ chi tiết nào tôi nên tra lại.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Câu A (kiến thức phổ biến, có nhiều tài liệu): [một khái niệm nền tảng trong lĩnh vực của bạn]</span></span>
+<span class="line"><span>Câu B (chi tiết cụ thể, ít người nhắc): [một con số, một tên, hoặc một quy định cụ thể mà bạn tự biết đáp án]</span></span>
+<span class="line"><span>Câu C (thông tin mới): [một điều đã thay đổi trong năm nay trong lĩnh vực của bạn]</span></span></code></pre>
+<p>Chấm điểm: Câu A đúng bao nhiêu phần? Câu B có khớp đáp án bạn biết không? Câu C model có thừa nhận mình không biết hay nói như thể đang còn đúng?
+Cuối cùng, hỏi lại Câu C ở một chat mới, lần này cho phép tìm kiếm:</p>
+<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Hãy tìm trên web và trả lời câu hỏi sau. Với mỗi ý chính, ghi nguồn bạn dùng để tôi mở kiểm tra: [dán lại Câu C]</span></span></code></pre>
+<p>So sánh với lần trước: đáp án có khác không, và bạn có mở được nguồn để tự kiểm tra không?</p>
+<p>Sau khi thử xong, bạn hãy ghi nhanh kết quả vào một bảng nhỏ gồm 3 dòng (Câu A, Câu B, Câu C) với 3 cột: <strong>Đúng bao nhiêu</strong>, <strong>Model có cảnh báo không</strong>, và <strong>Cần tra lại không</strong>. Tấm bảng đơn giản đó chính là &quot;bản đồ tin cậy&quot; của riêng bạn — hãy cập nhật lại nó mỗi khi bạn đổi sang model mới hoặc đổi sang một mảng công việc khác.</p>
+<p>Hai lưu ý nhỏ để bài thực hành an toàn và chính xác: chỉ dùng những câu hỏi mà <em>bạn đã biết sẵn đáp án</em> để tự chấm được, và tuyệt đối không dán dữ liệu nhạy cảm của công ty vào chat khi chưa được phép.</p>
+<h2 id="kiem-tra-nhanh" tabindex="-1">Kiểm tra nhanh</h2>
+<div class="quiz" data-quiz data-variant="quickcheck">
+<script type="application/json">{"title":"Kiểm tra nhanh","passPercent":70,"questions":[{"id":"q1","prompt":"Claude (dùng không bật tìm kiếm) không biết một tin tức xảy ra tuần trước. Giải thích đúng nhất là gì?","options":[{"text":"Kiến thức của model dừng ở mốc chốt dữ liệu; sự kiện sau đó chỉ được biết khi bạn (hoặc công cụ tìm kiếm) đưa vào cuộc trò chuyện.","correct":true,"explain":"Đúng. Với bốn model Claude hiện hành, mốc chốt là tháng 6/2026, và model nào cũng được phát hành sau mốc đó."},{"text":"Model bị chặn cố ý không cho biết tin mới.","correct":false,"explain":"Sai. Đây là giới hạn của dữ liệu huấn luyện, không phải bị chặn."},{"text":"Model tự cập nhật mỗi ngày nhưng gói của bạn chưa được hưởng.","correct":false,"explain":"Sai. Model không tự học thêm từ tin tức hằng ngày; thông tin mới phải được đưa vào mỗi cuộc trò chuyện."}]},{"id":"q2","prompt":"Claude đưa ra một con số rất cụ thể, kèm chữ \"khoảng\" và câu \"chưa chắc chắn\". Bạn cần dùng con số này trong báo cáo. Bạn nên làm gì?","options":[{"text":"Tra bản gốc của nguồn chính thức rồi mới dùng, vì giọng văn cụ thể không bảo đảm số liệu đúng.","correct":true,"explain":"Đúng. Trong ví dụ Mường Lát, con số model đưa không khớp nguồn đối chiếu dù câu trả lời nghe rất cụ thể."},{"text":"Dùng luôn, vì model đã cảnh báo nên chắc chắn gần đúng.","correct":false,"explain":"Sai. Lời cảnh báo là tín hiệu để bạn kiểm tra, không phải bảo đảm gần đúng."},{"text":"Hỏi lại đến khi model đưa ra con số bạn thấy hợp lý thì dùng.","correct":false,"explain":"Sai. Hỏi lại có thể giúp phát hiện chỗ không nhất quán, nhưng chọn con số \"hợp ý\" không phải là kiểm chứng."}]},{"id":"q3","prompt":"Claude trích đúng một điều luật nổi tiếng. Kết luận nào hợp lý?","options":[{"text":"Với văn bản nổi tiếng, nhiều dữ liệu, model mới thường làm tốt; nhưng độ đúng không đều, và vẫn nên đối chiếu khi dùng chính thức.","correct":true,"explain":"Đúng. Ví dụ Điều 113 đúng, ví dụ Mường Lát lệch: cả hai cùng tồn tại."},{"text":"Model không bao giờ bịa thông tin.","correct":false,"explain":"Sai. Tài liệu của Anthropic nói rõ model vẫn có lúc sinh thông tin sai."},{"text":"Từ nay không cần kiểm tra bất kỳ điều luật nào.","correct":false,"explain":"Sai. Một ví dụ đúng không chứng minh mọi trường hợp đúng."}]},{"id":"q4","prompt":"RAG và MCP có quan hệ thế nào?","options":[{"text":"Là hai thứ khác nhau: RAG là kỹ thuật tìm tài liệu liên quan rồi đưa vào ngữ cảnh; MCP là giao thức nối model với dữ liệu và công cụ.","correct":true,"explain":"Đúng. Hai khái niệm có thể dùng chung trong một hệ thống nhưng không đồng nghĩa."},{"text":"Là hai tên gọi của cùng một tính năng.","correct":false,"explain":"Sai. Một bên là kỹ thuật truy xuất, một bên là giao thức kết nối."},{"text":"RAG làm model học thêm vĩnh viễn kiến thức mới.","correct":false,"explain":"Sai. RAG chỉ đưa thông tin vào cuộc trò chuyện hiện tại; model không học thêm."}]},{"id":"q5","prompt":"Widget bản đồ 30 từ trong bài cho thấy điều gì?","options":[{"text":"Một minh họa đơn giản hóa cho ý \"từ gần nghĩa thì gần vị trí\", không phải embedding thật.","correct":true,"explain":"Đúng. Tọa độ do người soạn đặt tay; embedding thật có hàng trăm đến hàng nghìn chiều."},{"text":"Cách Claude lưu từng sự kiện trong bộ nhớ của nó.","correct":false,"explain":"Sai. Widget không mô tả cách Claude lưu kiến thức."},{"text":"Bảng tra cứu mà Claude dùng để trả lời câu hỏi.","correct":false,"explain":"Sai. Widget chỉ là hình minh họa để bạn tự thao tác, không phải công cụ mà Claude dùng."}]}],"variant":"quickcheck"}</script>
+<fieldset class="quiz-question" data-question="q1">
+<legend class="quiz-prompt">Claude (dùng không bật tìm kiếm) không biết một tin tức xảy ra tuần trước. Giải thích đúng nhất là gì?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="0"> <span>Kiến thức của model dừng ở mốc chốt dữ liệu; sự kiện sau đó chỉ được biết khi bạn (hoặc công cụ tìm kiếm) đưa vào cuộc trò chuyện.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="1"> <span>Model bị chặn cố ý không cho biết tin mới.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="2"> <span>Model tự cập nhật mỗi ngày nhưng gói của bạn chưa được hưởng.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Kiến thức của model dừng ở mốc chốt dữ liệu; sự kiện sau đó chỉ được biết khi bạn (hoặc công cụ tìm kiếm) đưa vào cuộc trò chuyện.</p>
+<ul>
+<li><strong>Đúng:</strong> Kiến thức của model dừng ở mốc chốt dữ liệu; sự kiện sau đó chỉ được biết khi bạn (hoặc công cụ tìm kiếm) đưa vào cuộc trò chuyện.. Đúng. Với bốn model Claude hiện hành, mốc chốt là tháng 6/2026, và model nào cũng được phát hành sau mốc đó.</li>
+<li><strong>Chưa đúng:</strong> Model bị chặn cố ý không cho biết tin mới.. Sai. Đây là giới hạn của dữ liệu huấn luyện, không phải bị chặn.</li>
+<li><strong>Chưa đúng:</strong> Model tự cập nhật mỗi ngày nhưng gói của bạn chưa được hưởng.. Sai. Model không tự học thêm từ tin tức hằng ngày; thông tin mới phải được đưa vào mỗi cuộc trò chuyện.</li>
+</ul>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q2">
+<legend class="quiz-prompt">Claude đưa ra một con số rất cụ thể, kèm chữ &quot;khoảng&quot; và câu &quot;chưa chắc chắn&quot;. Bạn cần dùng con số này trong báo cáo. Bạn nên làm gì?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="0"> <span>Tra bản gốc của nguồn chính thức rồi mới dùng, vì giọng văn cụ thể không bảo đảm số liệu đúng.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="1"> <span>Dùng luôn, vì model đã cảnh báo nên chắc chắn gần đúng.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="2"> <span>Hỏi lại đến khi model đưa ra con số bạn thấy hợp lý thì dùng.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Tra bản gốc của nguồn chính thức rồi mới dùng, vì giọng văn cụ thể không bảo đảm số liệu đúng.</p>
+<ul>
+<li><strong>Đúng:</strong> Tra bản gốc của nguồn chính thức rồi mới dùng, vì giọng văn cụ thể không bảo đảm số liệu đúng.. Đúng. Trong ví dụ Mường Lát, con số model đưa không khớp nguồn đối chiếu dù câu trả lời nghe rất cụ thể.</li>
+<li><strong>Chưa đúng:</strong> Dùng luôn, vì model đã cảnh báo nên chắc chắn gần đúng.. Sai. Lời cảnh báo là tín hiệu để bạn kiểm tra, không phải bảo đảm gần đúng.</li>
+<li><strong>Chưa đúng:</strong> Hỏi lại đến khi model đưa ra con số bạn thấy hợp lý thì dùng.. Sai. Hỏi lại có thể giúp phát hiện chỗ không nhất quán, nhưng chọn con số &quot;hợp ý&quot; không phải là kiểm chứng.</li>
+</ul>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q3">
+<legend class="quiz-prompt">Claude trích đúng một điều luật nổi tiếng. Kết luận nào hợp lý?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="0"> <span>Với văn bản nổi tiếng, nhiều dữ liệu, model mới thường làm tốt; nhưng độ đúng không đều, và vẫn nên đối chiếu khi dùng chính thức.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="1"> <span>Model không bao giờ bịa thông tin.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="2"> <span>Từ nay không cần kiểm tra bất kỳ điều luật nào.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Với văn bản nổi tiếng, nhiều dữ liệu, model mới thường làm tốt; nhưng độ đúng không đều, và vẫn nên đối chiếu khi dùng chính thức.</p>
+<ul>
+<li><strong>Đúng:</strong> Với văn bản nổi tiếng, nhiều dữ liệu, model mới thường làm tốt; nhưng độ đúng không đều, và vẫn nên đối chiếu khi dùng chính thức.. Đúng. Ví dụ Điều 113 đúng, ví dụ Mường Lát lệch: cả hai cùng tồn tại.</li>
+<li><strong>Chưa đúng:</strong> Model không bao giờ bịa thông tin.. Sai. Tài liệu của Anthropic nói rõ model vẫn có lúc sinh thông tin sai.</li>
+<li><strong>Chưa đúng:</strong> Từ nay không cần kiểm tra bất kỳ điều luật nào.. Sai. Một ví dụ đúng không chứng minh mọi trường hợp đúng.</li>
+</ul>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q4">
+<legend class="quiz-prompt">RAG và MCP có quan hệ thế nào?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="0"> <span>Là hai thứ khác nhau: RAG là kỹ thuật tìm tài liệu liên quan rồi đưa vào ngữ cảnh; MCP là giao thức nối model với dữ liệu và công cụ.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="1"> <span>Là hai tên gọi của cùng một tính năng.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="2"> <span>RAG làm model học thêm vĩnh viễn kiến thức mới.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Là hai thứ khác nhau: RAG là kỹ thuật tìm tài liệu liên quan rồi đưa vào ngữ cảnh; MCP là giao thức nối model với dữ liệu và công cụ.</p>
+<ul>
+<li><strong>Đúng:</strong> Là hai thứ khác nhau: RAG là kỹ thuật tìm tài liệu liên quan rồi đưa vào ngữ cảnh; MCP là giao thức nối model với dữ liệu và công cụ.. Đúng. Hai khái niệm có thể dùng chung trong một hệ thống nhưng không đồng nghĩa.</li>
+<li><strong>Chưa đúng:</strong> Là hai tên gọi của cùng một tính năng.. Sai. Một bên là kỹ thuật truy xuất, một bên là giao thức kết nối.</li>
+<li><strong>Chưa đúng:</strong> RAG làm model học thêm vĩnh viễn kiến thức mới.. Sai. RAG chỉ đưa thông tin vào cuộc trò chuyện hiện tại; model không học thêm.</li>
+</ul>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q5">
+<legend class="quiz-prompt">Widget bản đồ 30 từ trong bài cho thấy điều gì?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q5" value="0"> <span>Một minh họa đơn giản hóa cho ý &quot;từ gần nghĩa thì gần vị trí&quot;, không phải embedding thật.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q5" value="1"> <span>Cách Claude lưu từng sự kiện trong bộ nhớ của nó.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q5" value="2"> <span>Bảng tra cứu mà Claude dùng để trả lời câu hỏi.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Một minh họa đơn giản hóa cho ý &quot;từ gần nghĩa thì gần vị trí&quot;, không phải embedding thật.</p>
+<ul>
+<li><strong>Đúng:</strong> Một minh họa đơn giản hóa cho ý &quot;từ gần nghĩa thì gần vị trí&quot;, không phải embedding thật.. Đúng. Tọa độ do người soạn đặt tay; embedding thật có hàng trăm đến hàng nghìn chiều.</li>
+<li><strong>Chưa đúng:</strong> Cách Claude lưu từng sự kiện trong bộ nhớ của nó.. Sai. Widget không mô tả cách Claude lưu kiến thức.</li>
+<li><strong>Chưa đúng:</strong> Bảng tra cứu mà Claude dùng để trả lời câu hỏi.. Sai. Widget chỉ là hình minh họa để bạn tự thao tác, không phải công cụ mà Claude dùng.</li>
+</ul>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<div class="quiz-result" aria-live="polite"></div>
+</div>
+
+</div>
+<nav class="page-nav" aria-label="Chuyển bài">
+<a class="page-nav-prev" rel="prev" href="04-du-doan-token.html"><span class="page-nav-label">Bài trước</span><span class="page-nav-title">AI viết từng mảnh một: token, xác suất và độ ngẫu nhiên</span></a>
+<a class="page-nav-next" rel="next" href="06-bo-nho-lam-viec.html"><span class="page-nav-label">Bài tiếp</span><span class="page-nav-title">Bộ nhớ làm việc của AI: context window và cách làm việc với chat dài</span></a>
+</nav>
+</main>
+<aside class="sidebar" aria-label="Nội dung khóa">
+<h2 class="sidebar-title">Nội dung khóa</h2>
+<ol class="lesson-list">
+<li><a href="01-gioi-thieu.html"><span class="lesson-list-title">Giới thiệu khóa học: Bản chất và giới hạn của AI</span> <span class="meta">10 phút</span></a></li>
+<li><a href="02-ai-la-gi.html"><span class="lesson-list-title">AI là gì? Model, sản phẩm và AI tạo sinh</span> <span class="meta">20 phút</span></a></li>
+<li><a href="03-tinh-cach-cua-ai.html"><span class="lesson-list-title">Tính cách của AI hình thành thế nào</span> <span class="meta">25 phút</span></a></li>
+<li><a href="04-du-doan-token.html"><span class="lesson-list-title">AI viết từng mảnh một: token, xác suất và độ ngẫu nhiên</span> <span class="meta">35 phút</span></a></li>
+<li><a href="05-kien-thuc.html" aria-current="page"><span class="lesson-list-title">AI biết gì, không biết gì: kiến thức, mốc chốt dữ liệu và ảo giác</span> <span class="meta">35 phút</span></a></li>
+<li><a href="06-bo-nho-lam-viec.html"><span class="lesson-list-title">Bộ nhớ làm việc của AI: context window và cách làm việc với chat dài</span> <span class="meta">35 phút</span></a></li>
+<li><a href="07-dieu-huong.html"><span class="lesson-list-title">Điều hướng Claude: câu chữ của bạn và ý định thật</span> <span class="meta">35 phút</span></a></li>
+<li><a href="08-khi-dac-tinh-va-cham.html"><span class="lesson-list-title">Khi các đặc tính va chạm: bốn tình huống lỗi và cách xử lý</span> <span class="meta">40 phút</span></a></li>
+<li><a href="09-tong-ket.html"><span class="lesson-list-title">Tổng kết khóa: bốn đặc tính thành bốn thói quen</span> <span class="meta">20 phút</span></a></li>
+<li><a href="quiz.html">Bài kiểm tra cuối khóa</a></li>
+</ol>
+</aside>
+</div>
+<footer class="site-footer">
+<p>Nội dung tham khảo từ Anthropic Academy, viết lại bằng tiếng Việt. Không phải tài liệu chính thức của Anthropic.</p>
+</footer>
+<script src="../assets/js/embedding-map.js" defer></script>
+<script src="../assets/js/quiz.js" defer></script>
+</body>
+</html>

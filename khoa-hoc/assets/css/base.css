@@ -1,0 +1,363 @@
+/*
+ * Base: reset nhẹ và kiểu chữ cho bài đọc dài tiếng Việt.
+ * Thân bài dùng serif (--font-serif), phần giao diện dùng sans (--font-sans).
+ * Phụ thuộc tokens.css.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-kerning: normal;
+  /* URL hoặc chuỗi dài không được đẩy trang rộng hơn màn hình. */
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+/* ---------- Tiêu đề ---------- */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-heading);
+  color: var(--text);
+  margin: var(--space-7) 0 var(--space-3);
+  text-wrap: balance;
+  scroll-margin-top: var(--space-5);
+}
+
+h1 {
+  font-size: var(--fs-h1);
+  margin-top: 0;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: var(--fs-h2);
+}
+
+h3 {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  margin-top: var(--space-6);
+}
+
+h4,
+h5,
+h6 {
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-semibold);
+  margin-top: var(--space-5);
+}
+
+/* ---------- Đoạn văn ---------- */
+
+p,
+ul,
+ol,
+dl,
+blockquote,
+pre,
+table,
+figure {
+  margin: 0 0 var(--space-5);
+}
+
+strong,
+b {
+  font-weight: var(--fw-semibold);
+}
+
+small {
+  font-size: var(--fs-sm);
+}
+
+hr {
+  border: 0;
+  border-top: var(--rule);
+  margin: var(--space-7) 0;
+}
+
+/* ---------- Link ---------- */
+
+a {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  /* Dấu nặng (ạ, ụ) nằm dưới chân chữ: gạch chân cần lùi xa hơn bình thường. */
+  text-underline-offset: 0.24em;
+  text-decoration-skip-ink: auto;
+}
+
+a:hover {
+  color: var(--accent-strong);
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- Danh sách ---------- */
+
+ul,
+ol {
+  padding-left: 1.4em;
+}
+
+li + li,
+li > ul,
+li > ol {
+  margin-top: var(--space-2);
+}
+
+li > ul,
+li > ol {
+  margin-bottom: 0;
+}
+
+li::marker {
+  color: var(--muted);
+}
+
+ol > li::marker {
+  font-family: var(--font-sans);
+  font-size: 0.9em;
+}
+
+dt {
+  font-weight: var(--fw-semibold);
+}
+
+dd {
+  margin: 0 0 var(--space-3) var(--space-5);
+}
+
+/* ---------- Trích dẫn ---------- */
+
+blockquote {
+  padding: 0 0 0 var(--space-5);
+  border-left: 1px solid var(--border-strong);
+  color: var(--muted);
+}
+
+blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Code ---------- */
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+}
+
+:not(pre) > code {
+  font-size: 0.86em;
+  padding: 0.1em 0.35em;
+  background: var(--code-bg);
+  border: var(--rule);
+  border-radius: var(--radius);
+  /* Tên hàm, đường dẫn dài vẫn xuống dòng được ở màn 375px. */
+  overflow-wrap: anywhere;
+}
+
+kbd {
+  font-size: 0.82em;
+  padding: 0.05em 0.4em;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+}
+
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: var(--space-4);
+  background: var(--code-bg);
+  border: var(--rule);
+  border-radius: var(--radius);
+  font-size: var(--fs-code);
+  line-height: var(--lh-code);
+  tab-size: 2;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+/* Shiki gắn màu nền theo theme vào thuộc tính style; giữ nền giấy của site. */
+pre.shiki {
+  background-color: var(--code-bg) !important;
+}
+
+pre code {
+  font-size: inherit;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+/* ---------- Bảng ---------- */
+
+/* Bảng nằm trong .table-wrap và tự cuộn ngang trong khung đó. */
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0 0 var(--space-5);
+  border: var(--rule);
+  border-radius: var(--radius);
+}
+
+.table-wrap > table {
+  margin: 0;
+  border: 0;
+}
+
+/* Lưới an toàn khi bảng chưa được bọc: bảng tự cuộn, trang không cuộn. */
+.prose > table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  min-width: 100%;
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  /* Từ tiếng Việt ngắn (một âm tiết) nên cột tự co rất hẹp; giữ cột đủ rộng, bảng cuộn trong khung. */
+  min-width: 7em;
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: var(--rule);
+}
+
+th {
+  font-weight: var(--fw-semibold);
+  background: var(--surface-2);
+}
+
+tbody tr:last-child > td {
+  border-bottom: 0;
+}
+
+/* ---------- Media ---------- */
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+img,
+video,
+canvas {
+  display: block;
+}
+
+/* ---------- details / summary (đáp án khi tắt JS, mục gập) ---------- */
+
+details {
+  margin: 0 0 var(--space-5);
+}
+
+summary {
+  font-family: var(--font-sans);
+  font-size: var(--fs-ui);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-ui);
+  cursor: pointer;
+  /* Giữ display: list-item để còn tam giác mở/gập; padding đủ vùng chạm 44px. */
+  padding-block: calc((var(--tap-min) - 1.5em) / 2);
+}
+
+summary::marker,
+summary::-webkit-details-marker {
+  color: var(--muted);
+}
+
+/* ---------- Focus ---------- */
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ---------- Tiện ích ---------- */
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Vùng nội dung bài: giới hạn độ dài dòng để đọc lâu không mỏi. */
+.prose {
+  max-width: var(--measure);
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

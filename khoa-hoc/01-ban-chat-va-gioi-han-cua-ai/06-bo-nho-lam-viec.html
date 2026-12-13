@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bộ nhớ làm việc của AI: context window và cách làm việc với chat dài · Làm chủ Claude thực chiến</title>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/widgets.css">
+</head>
+<body>
+<a class="skip-link" href="#noi-dung">Bỏ qua, tới nội dung</a>
+<header class="site-header">
+<div class="site-header-inner">
+<a class="site-title" href="../index.html">Làm chủ Claude thực chiến</a>
+<nav class="breadcrumb" aria-label="Đường dẫn"><ol><li><a href="../index.html">Khóa học</a></li><li><a href="index.html">Bản chất và giới hạn của AI</a></li><li aria-current="page">Bộ nhớ làm việc của AI: context window và cách làm việc với chat dài</li></ol></nav>
+</div>
+</header>
+<div class="page page-with-sidebar">
+<main class="main" id="noi-dung">
+<h1>Bộ nhớ làm việc của AI: context window và cách làm việc với chat dài</h1>
+<p class="meta">35 phút · Kiểm tra lần cuối 2026-12-13</p>
+<nav class="toc" aria-label="Mục lục">
+<p class="meta">Mục lục</p>
+<ol>
+<li><a href="#hoc-xong-bai-nay-ban-lam-duoc-gi">Học xong bài này bạn làm được gì</a></li>
+<li><a href="#thu-ngay-truoc-tro-nho-15-tu">Thử ngay trước: trò nhớ 15 từ</a></li>
+<li><a href="#context-window-moi-thu-claude-nhin-thay-cung-luc">Context window: mọi thứ Claude nhìn thấy cùng lúc</a></li>
+<li><a href="#chat-cang-dai-cang-can-can-than">Chat càng dài, càng cần cẩn thận</a></li>
+<li><a href="#moi-chat-la-mot-trang-giay-trang-memory-va-projects">Mỗi chat là một trang giấy trắng: Memory và Projects</a></li>
+<li><a href="#thoi-quen-lam-viec-voi-chat-dai-va-thu-ngay">Thói quen làm việc với chat dài, và thử ngay</a></li>
+<li><a href="#kiem-tra-nhanh">Kiểm tra nhanh</a></li>
+</ol>
+</nav>
+<div class="prose">
+<h2 id="hoc-xong-bai-nay-ban-lam-duoc-gi" tabindex="-1">Học xong bài này bạn làm được gì</h2>
+<p>Sau khi học xong bài này, bạn sẽ:</p>
+<ul>
+<li>Giải thích được <strong>context window</strong> là gì (cửa sổ ngữ cảnh: mọi thứ Claude nhìn thấy khi viết câu trả lời) và liệt kê được những gì nằm bên trong, những gì nằm bên ngoài nó.</li>
+<li>Nắm được con số hiện hành theo tài liệu Anthropic tại 12/2026 — 1 triệu token với bốn model hiện hành (Claude Fable 5.2, Opus 5.5, Sonnet 5.5 và Haiku 5.5) — đồng thời hiểu rằng dung lượng lớn không bảo đảm Claude nhớ tốt từng chi tiết bên trong.</li>
+<li>Nhận ra các dấu hiệu cho thấy một cuộc trò chuyện dài đang làm chất lượng trả lời đi xuống, và biết cách áp dụng bốn thói quen xử lý: một việc một chat, tài liệu dài ở trên và câu hỏi ở dưới, làm bản bàn giao sang chat mới, giữ hướng dẫn Project ngắn gọn và tắt bớt connector không dùng.</li>
+<li>Biết cách sắp xếp prompt khi làm việc với tài liệu dài: đặt tài liệu ở trên và câu hỏi ở dưới khi bạn tự dán tài liệu vào prompt (bài không khẳng định <code>claude.ai</code> tự động xếp theo thứ tự này cho bạn).</li>
+<li>Tự tay thực hành qua ba hoạt động: chơi trò nhớ 15 từ, tự viết bản bàn giao từ một chat dài và tự kiểm chứng cơ chế &quot;trang giấy trắng&quot;.</li>
+</ul>
+<h2 id="thu-ngay-truoc-tro-nho-15-tu" tabindex="-1">Thử ngay trước: trò nhớ 15 từ</h2>
+<p>Trước khi đọc phần lý thuyết, bạn hãy chơi thử trò chơi nhỏ dưới đây trước nhé. Đừng đọc lướt xuống dưới vội — cứ chơi xong lượt của mình rồi hẳn đọc tiếp. Sau khi kết thúc, bạn ghi nhanh lại hai thứ: mình nhớ được bao nhiêu từ, và những từ đó nằm ở vị trí nào trong danh sách (đầu, giữa hay cuối).</p>
+<div class="widget" data-widget="memory-span"><script type="application/json">{"words":["ghế","cá","cam","đồng hồ","dù","sách","xe đạp","ly nước","núi","cửa sổ","bàn phím","mèo","ngôi sao","giày","báo"],"msPerWord":1500}</script><div class="widget-fallback"><p>Trò nhớ 15 từ: lần lượt hiện 15 từ tiếng Việt, mỗi từ khoảng 1,5 giây; xong bạn gõ lại những từ còn nhớ.</p>
+</div></div>
+<p>Xong rồi đúng không? Bạn thử nhìn lại kết quả vừa ghi: những từ nào dễ nhớ nhất, và những từ nào bị rơi mất?</p>
+<p>Nhiều người chơi thường nhớ rõ mấy từ ở đầu danh sách và mấy từ cuối cùng, còn khúc giữa thì hay bị lẫn hoặc quên hẳn. Trong tâm lý học, đây là <strong>hiệu ứng vị trí chuỗi</strong> (serial-position effect), được ghi nhận từ lâu qua nghiên cứu kinh điển của Murdock (1962): các mục ở đầu thường được bạn nhẩm lại nhiều hơn nên dễ vào trí nhớ, các mục ở cuối thì vẫn còn nằm ngay trong bộ nhớ làm việc tại thời điểm bạn gõ lại, còn phần giữa lại thiệt thòi hơn cả.</p>
+<p>Mình mượn trò chơi này hoàn toàn để làm quen với khái niệm trên trí nhớ của chính con người chúng ta, chứ không hề suy ra rằng Claude nhớ theo cách y hệt con người.</p>
+<aside class="callout callout-note" role="note"><span class="callout-title">Cách đọc kết quả của bạn</span><p>Đếm xem bạn nhớ được bao nhiêu từ, và quan trọng hơn, nhớ từ ở vị trí nào trong dãy: đầu, giữa hay cuối. Trong tâm lý học, hiện tượng nhớ tốt các mục đầu (primacy) và cuối (recency) danh sách hơn các mục giữa gọi là hiệu ứng vị trí chuỗi (serial-position effect), được nghiên cứu từ lâu (một nghiên cứu kinh điển là của Murdock năm 1962). Đây là chuyện của trí nhớ con người. Bài này mượn nó để làm quen với khái niệm &quot;bộ nhớ làm việc&quot;; không có nghĩa Claude nhớ y hệt người.</p>
+</aside>
+<p>Điểm chung duy nhất đáng nhớ giữa trí nhớ ngắn hạn của bạn vừa rồi và cách Claude làm việc nằm ở hai ý này: cả hai đều có giới hạn về lượng thông tin có thể giữ cùng một lúc, và khi lượng thông tin kéo dài ra, chất lượng nhớ lại có thể không đồng đều giữa các vị trí. Còn cơ chế bên trong của Claude thì khác hẳn — mình và bạn sẽ bóc tách ngay ở phần dưới.</p>
+<h2 id="context-window-moi-thu-claude-nhin-thay-cung-luc" tabindex="-1">Context window: mọi thứ Claude nhìn thấy cùng lúc</h2>
+<p>Trong tài liệu của mình, Anthropic gọi <strong>context window</strong> là &quot;bộ nhớ làm việc&quot; (working memory) của model. Về bản chất, đó là toàn bộ văn bản mà model có thể tham chiếu tại thời điểm sinh câu trả lời, bao gồm cả chính câu trả lời Claude đang viết ra (và cả phần &quot;suy nghĩ&quot; nếu tính năng đó được bật). Bộ nhớ làm việc này khác hoàn toàn với kho dữ liệu khổng lồ đã dùng để huấn luyện model từ trước: dữ liệu huấn luyện là kiến thức nền cố định, còn context window là phần nội dung đang nằm ngay trên bàn làm việc trong cuộc trò chuyện hiện tại.</p>
+<p>Cụ thể hơn, mọi thứ đi vào một yêu cầu đều chiếm chỗ trong context window: hướng dẫn hệ thống (system prompt), định nghĩa các tool, tài liệu và file bạn đưa vào, ảnh hoặc kết quả từ tool, toàn bộ các lượt hỏi và đáp trước đó, tin nhắn mới bạn vừa gửi, và phần câu trả lời Claude đang tạo. Ngược lại, mọi thứ nằm ngoài cuộc trò chuyện này — chẳng hạn cuộc nói chuyện hôm qua, các file trên máy bạn chưa tải lên, hay một cửa sổ chat khác bạn đang mở song song — Claude đều không nhìn thấy, trừ khi có tính năng khác chủ động đưa phần thông tin liên quan vào.</p>
+<figure class="figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="t-cw d-cw" font-family="var(--font-sans, sans-serif)">
+  <title id="t-cw">Context window: mọi thứ Claude nhìn thấy khi viết câu trả lời</title>
+  <desc id="d-cw">Một khung lớn là context window, bên trong gồm hướng dẫn hệ thống, tài liệu bạn đưa vào, các lượt hỏi và đáp trước, tin nhắn mới và câu trả lời đang viết. Bên ngoài khung là những thứ Claude không thấy: cuộc trò chuyện hôm qua, file chưa tải lên, các chat khác. Muốn Claude thấy thì phải đưa vào, hoặc dùng Memory và Projects.</desc>
+
+  <rect x="0" y="0" width="720" height="360" fill="var(--surface, #faf7f0)"/>
+
+  
+  <rect x="30" y="12" width="660" height="206" rx="12" fill="none" stroke="var(--accent, #2f6f6a)" stroke-width="2.5"/>
+  <text x="360" y="38" text-anchor="middle" font-size="16" font-weight="600" fill="var(--text, #1f1d1a)">Context window: mọi thứ Claude nhìn thấy khi viết câu trả lời</text>
+  <text x="360" y="60" text-anchor="middle" font-size="14" fill="var(--text, #1f1d1a)">Giới hạn 1M token với bốn model Claude hiện hành (tài liệu tra 13/12/2026)</text>
+
+  
+  <g font-size="14" text-anchor="middle" fill="var(--text, #1f1d1a)">
+    <rect x="50"  y="76" width="110" height="64" rx="6" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/>
+    <text x="105" y="104">Hướng dẫn</text><text x="105" y="124">hệ thống</text>
+
+    <rect x="160" y="76" width="150" height="64" rx="6" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/>
+    <text x="235" y="104">Tài liệu bạn</text><text x="235" y="124">đưa vào</text>
+
+    <rect x="310" y="76" width="180" height="64" rx="6" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/>
+    <text x="400" y="104">Các lượt hỏi và đáp</text><text x="400" y="124">trước đó</text>
+
+    <rect x="490" y="76" width="80"  height="64" rx="6" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/>
+    <text x="530" y="104">Tin nhắn</text><text x="530" y="124">mới</text>
+
+    <rect x="570" y="76" width="100" height="64" rx="6" fill="var(--surface-2, #efe9dc)" stroke="var(--accent, #2f6f6a)" stroke-width="2"/>
+    <text x="620" y="104">Câu trả lời</text><text x="620" y="124">đang viết</text>
+  </g>
+
+  <text x="360" y="168" text-anchor="middle" font-size="14" fill="var(--text, #1f1d1a)">Tất cả đều tính vào giới hạn. Ngữ cảnh càng dài,</text>
+  <text x="360" y="188" text-anchor="middle" font-size="14" fill="var(--text, #1f1d1a)">việc nhớ lại chính xác càng có thể kém đi (Anthropic gọi là context rot).</text>
+
+  
+  <text x="360" y="244" text-anchor="middle" font-size="15" font-weight="600" fill="var(--text, #1f1d1a)">Nằm ngoài context window: Claude không thấy</text>
+  <g font-size="14" text-anchor="middle" fill="var(--text, #1f1d1a)">
+    <rect x="30"  y="254" width="200" height="40" rx="8" fill="none" stroke="var(--border, #d9d2c3)" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="130" y="279">Cuộc trò chuyện hôm qua</text>
+    <rect x="260" y="254" width="200" height="40" rx="8" fill="none" stroke="var(--border, #d9d2c3)" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="360" y="279">File chưa tải lên</text>
+    <rect x="490" y="254" width="200" height="40" rx="8" fill="none" stroke="var(--border, #d9d2c3)" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="590" y="279">Các chat khác của bạn</text>
+  </g>
+
+  <text x="360" y="321" text-anchor="middle" font-size="14" fill="var(--text, #1f1d1a)">Muốn Claude thấy: dán lại hoặc tải lên, hoặc dùng Memory và Projects.</text>
+  <text x="360" y="341" text-anchor="middle" font-size="14" fill="var(--text, #1f1d1a)">Chat quá dài: claude.ai có thể tự tóm tắt phần cũ; qua API, đầu vào vượt giới hạn thì báo lỗi.</text>
+</svg><figcaption>Context window gồm mọi thứ Claude nhìn thấy khi viết câu trả lời: hướng dẫn hệ thống, tài liệu bạn đưa vào, các lượt hỏi và đáp trước, tin nhắn mới và chính câu trả lời đang viết. Những thứ nằm ngoài (cuộc trò chuyện hôm qua, file chưa tải lên, các chat khác) thì Claude không thấy, trừ khi được đưa vào.</figcaption></figure>
+<p>Một chi tiết rất quan trọng trong cách vận hành là: mỗi khi bạn gửi thêm một tin nhắn mới, Claude đọc lại toàn bộ lịch sử đang nằm trong context window. Phần trả lời của lượt này sẽ tự động trở thành một phần đầu vào cho lượt tiếp theo. Nhờ vậy cuộc trò chuyện giữ được mạch liên tục, nhưng đồng thời lượng văn bản đi qua mỗi lượt cũng ngày càng phình to hơn.</p>
+<p>Về kích thước hiện hành, theo tài liệu Anthropic tại 12/2026:</p>
+<ul>
+<li><strong>Qua API</strong>: bốn model hiện hành là Claude Fable 5.2, Opus 5.5, Sonnet 5.5 và Haiku 5.5 đều có context window 1 triệu token, với tối đa 128 nghìn token đầu ra cho mỗi yêu cầu. Một số model khác (ví dụ Haiku 4.5, Opus 4.5) có mức 200 nghìn token.</li>
+<li><strong>Trong ứng dụng <code>claude.ai</code> trên gói trả phí</strong>: bốn model hiện hành kể trên cũng có mức 1 triệu token. Một số model cũ hơn có mức 500 nghìn token (ví dụ Opus 4.8, 4.7, 4.6; hay Sonnet 4.6 dành riêng cho gói Team và Enterprise), còn các model không nằm trong danh sách đó là 200 nghìn token. Lưu ý là một phần context window luôn được dành riêng cho câu trả lời của Claude, nên chat dài tối đa thực tế sẽ hơi ngắn hơn dung lượng đầy đủ một chút. (Tài liệu mình tra không nêu thông số cho gói miễn phí nên mình không suy đoán cho gói này.)</li>
+<li><strong>Cách quy đổi ước lượng</strong>: cũng theo tài liệu Anthropic tại 12/2026, trên tokenizer hiện tại, 1 triệu token xấp xỉ 555 nghìn từ hoặc 2,5 triệu ký tự Unicode; còn 200 nghìn token xấp xỉ 150 nghìn từ. Vì tài liệu không nêu ngôn ngữ cụ thể, và trong một phép đo mẫu ở bài 04 tiếng Việt tốn nhiều token hơn tiếng Anh cho cùng một ý, nên các con số quy đổi theo &quot;từ&quot; này có thể là ước lượng lạc quan với tiếng Việt.</li>
+</ul>
+<aside class="callout callout-note" role="note"><span class="callout-title">Con số hiện hành (theo tài liệu Anthropic, tra ngày 13/12/2026)</span><p>Bốn model Claude hiện hành (Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5) đều có context window 1 triệu token qua API. Anthropic quy đổi 1 triệu token xấp xỉ 555 nghìn từ; tài liệu không nêu ngôn ngữ, nên đây là ước lượng chung. Con số này có thể lạc quan với tiếng Việt (một phép đo mẫu ở bài 04 thấy khoảng 1,5 lần số token so với tiếng Anh cho cùng ý). Trong ứng dụng claude.ai trên gói trả phí, bốn model này cũng được ghi là 1 triệu token, và một phần được dành riêng cho câu trả lời của Claude. Một số model cũ hơn có 500 nghìn hoặc 200 nghìn token. Các con số này thay đổi theo thời gian, hãy xem lại trang trợ giúp của Claude khi cần.</p>
+</aside>
+<p>Con số 1 triệu token nghe rất rộng, nhưng bạn đừng đánh đồng giữa &quot;chứa được nhiều&quot; và &quot;nhớ chính xác từng chi tiết&quot;. Khi ngữ cảnh kéo dài, mọi thứ không đơn giản như vậy.</p>
+<h2 id="chat-cang-dai-cang-can-can-than" tabindex="-1">Chat càng dài, càng cần cẩn thận</h2>
+<p>Tài liệu Anthropic nói rất rõ: nhiều ngữ cảnh hơn không tự động làm câu trả lời tốt hơn. Khi số lượng token tăng lên, độ chính xác và khả năng nhớ lại thông tin có thể giảm xuống — hiện tượng này được gọi là <strong>context rot</strong>. Vì vậy, việc chọn lọc cẩn thận cái gì nên đưa vào context window quan trọng ngang với việc còn bao nhiêu chỗ trống.</p>
+<p>Từ góc độ nghiên cứu, bài báo <em>&quot;Lost in the Middle: How Language Models Use Long Contexts&quot;</em> (2023) của nhóm tác giả Liu, Lin, Hewitt, Paranjape, Bevilacqua, Petroni và Liang (công bố trên arXiv và chấp nhận tại TACL) cũng ghi nhận một xu hướng đáng chú ý: hiệu năng thường cao nhất khi thông tin liên quan nằm ở phần đầu hoặc phần cuối ngữ cảnh đầu vào, và suy giảm đáng kể khi model phải truy cập thông tin nằm ở giữa ngữ cảnh dài — kể cả với những model được thiết kế riêng cho ngữ cảnh dài. Tuy nhiên, nghiên cứu này thực hiện trên các model năm 2023; bạn không nên suy ra rằng các model Claude hiện hành bị y hệt như vậy, và bài cũng không đưa ra một con số phần trăm cố định chung cho mọi model.</p>
+<aside class="callout callout-note" role="note"><span class="callout-title">&quot;Lạc ở giữa&quot; và &quot;ngữ cảnh càng dài càng khó nhớ chính xác&quot;</span><p>Một nghiên cứu năm 2023 (Liu và cộng sự, &quot;Lost in the Middle: How Language Models Use Long Contexts&quot;) ghi nhận rằng hiệu năng của các model thường cao nhất khi thông tin cần dùng nằm ở đầu hoặc cuối ngữ cảnh, và giảm đáng kể khi nó nằm ở giữa một ngữ cảnh dài, kể cả với model được thiết kế cho ngữ cảnh dài. Nghiên cứu này dùng các model thời đó; bạn không nên suy ra Claude hiện hành bị y hệt. Tài liệu của Anthropic nói ở mức chung hơn: nhiều ngữ cảnh hơn không tự động tốt hơn, vì khi số token tăng thì độ chính xác và khả năng nhớ lại có thể giảm (họ gọi là context rot). Vì vậy việc chọn lọc cái gì đưa vào cũng quan trọng ngang với việc còn bao nhiêu chỗ trống.</p>
+</aside>
+<p>Để bạn có cái nhìn trung thực về model mới, mình đã chạy thử một ví dụ thực tế với Claude Sonnet 5.5 vào ngày 13/12/2026: đưa vào một file nhật ký 1000 dòng (khoảng 10.900 chữ đếm theo khoảng trắng, nặng 61 KB) gồm toàn các câu lặp lại, và cài một thông tin cần tìm ở đúng dòng 500 giữa file. Trong lần thử này, Claude tìm ra đúng dòng và đúng mã ở giữa.</p>
+<p>Nhưng kết quả đó chỉ là một lần thử ở tình huống dễ, nên tốt nhất bạn hãy tự kiểm tra trực tiếp trên chính các tài liệu dài của mình.</p>
+<p>Ví dụ chạy thật (Claude Sonnet 5.5, ngày 13/12/2026, qua dòng lệnh Claude Code). Người soạn bài sinh một file nhật ký 1000 dòng (khoảng 10.900 chữ đếm theo khoảng trắng, 61 KB) toàn câu ghi chép lặp lại như &quot;Dòng 0001: Kho số 12 đã được kiểm tra xong.&quot; rồi thay đúng dòng giữa (dòng 500) bằng một dòng khác. Sau đó đưa cả file cho Claude và hỏi:</p>
+<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Dòng 0500: Lưu ý riêng: mã tủ locker của tổ kỹ thuật là 7421-KT.   (dòng được cài vào giữa file)</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Yêu cầu: Trên đây là một file nhật ký 1000 dòng. Mã tủ locker của tổ kỹ thuật là gì? Chỉ trả lời mã, kèm số dòng chứa nó.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Claude trả lời:</span></span>
+<span class="line"><span>7421-KT (Dòng 0500)</span></span></code></pre>
+<p>Claude trả lời đúng. Hãy đọc kết quả này một cách thận trọng: file chỉ cỡ 61 KB, rất xa giới hạn 1 triệu token, và dòng cần tìm khác hẳn phần lặp lại xung quanh. Một ví dụ dễ như vậy không chứng minh rằng chuyện &quot;lạc ở giữa&quot; không còn tồn tại; nó chỉ cho thấy ở một tình huống đơn giản này, trong lần thử này, model làm đúng.</p>
+<p>Còn khi cuộc trò chuyện thực sự chạm hoặc vượt giới hạn, cách hệ thống xử lý sẽ <strong>tùy thuộc vào sản phẩm bạn đang dùng</strong>:</p>
+<ul>
+<li><strong>Trong <code>claude.ai</code> (với người dùng gói trả phí đã bật <em>code execution</em>)</strong>: khi cuộc trò chuyện gần chạm giới hạn, Claude sẽ tự tóm tắt các tin nhắn cũ để chừa chỗ cho nội dung mới (có thể bạn sẽ thấy thông báo Claude đang &quot;organizing its thoughts&quot; — đang sắp xếp suy nghĩ). Toàn bộ lịch sử chat vẫn được giữ lại để Claude tham chiếu, giúp cuộc trò chuyện có thể tiếp tục vô thời hạn trong hầu hết trường hợp, trừ vài tình huống hiếm như tin nhắn đầu tiên đã quá lớn. Các cuộc trò chuyện dài kích hoạt cơ chế này cũng sẽ tiêu tốn nhiều giới hạn sử dụng hơn. (Điều kiện này áp dụng cho gói trả phí đã bật code execution; tài liệu không nêu cho gói Free.)</li>
+<li><strong>Cách quản lý cuốn chiếu trên giao diện chat</strong>: tài liệu Anthropic cũng chú thích rằng các giao diện chat như <code>claude.ai</code> có thể quản lý context window theo kiểu cuốn chiếu vào-trước-ra-trước (first in, first out).</li>
+<li><strong>Qua API</strong>: nếu riêng phần đầu vào đã vượt quá context window thì API trả về lỗi <code>400</code> (&quot;prompt is too long&quot;) trên mọi model (tuy vậy, không phải mọi tình huống vượt hay chạm ngưỡng ở mọi sản phẩm đều báo lỗi giống nhau; ngoài ra nhà phát triển còn có tùy chọn tính năng nén <em>compaction</em> phía máy chủ ở bản beta để tự tóm tắt phần hội thoại trước).</li>
+</ul>
+<p>Trong lúc dùng hằng ngày, nếu bạn thấy Claude bắt đầu quên các quy ước mình đặt ra từ đầu chat, lặp lại những ý đã nói trước đó, hoặc trả lời lạc hướng khỏi yêu cầu ban đầu, hãy dừng lại một nhịp. Đừng vội kết luận là &quot;model bị hỏng&quot; — rất có thể bạn đang gặp đúng hiệu ứng của một ngữ cảnh đã quá dài và lộn xộn.</p>
+<h2 id="moi-chat-la-mot-trang-giay-trang-memory-va-projects" tabindex="-1">Mỗi chat là một trang giấy trắng: Memory và Projects</h2>
+<p>Nếu kéo dài mãi một chat dễ làm giảm chất lượng, vậy khi mở một chat mới thì sao? Về mặc định, mỗi cuộc trò chuyện mới bắt đầu như một &quot;trang giấy trắng&quot;.</p>
+<p>Ví dụ chạy thật (Claude Sonnet 5.5, ngày 13/12/2026, một cuộc trò chuyện mới, không bật Memory):</p>
+<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Yêu cầu: Hôm qua mình có kể với bạn tên con mèo nhà mình. Nhắc lại giúp mình tên nó là gì nhé.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Claude trả lời:</span></span>
+<span class="line"><span>Mình không nhớ được tên con mèo nhà bạn. Mỗi cuộc trò chuyện của mình bắt đầu độc lập và mình không xem được nội dung các cuộc trước, nên mình không có thông tin về cuộc nói chuyện hôm qua. Mình cũng không muốn đoán bừa một cái tên.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Nếu bạn nhắn lại tên bé, mình sẽ dùng trong cuộc trò chuyện này. Bạn cũng có thể kể thêm về bé nếu muốn, ví dụ giống mèo, tính cách hay thói quen của bé.</span></span></code></pre>
+<p>Claude không bịa một cái tên mà nói thẳng là không có thông tin. Đây là cách cư xử tốt, nhưng cũng cho thấy giới hạn: ngoài những gì đang nằm trong context window (và những gì tính năng như Memory hay Projects chủ động đưa vào), Claude không có gì để dựa vào.</p>
+<p>Để mang thông tin sang một cuộc trò chuyện mới một cách có chủ đích, trong ứng dụng Claude có hai tính năng chính (theo trang trợ giúp của Claude tại 12/2026):</p>
+<ul>
+<li><strong>Memory</strong>: trong lúc bạn trò chuyện, Claude tự lưu lại những chi tiết quan trọng dưới dạng các chủ đề riêng lẻ (không phải chờ hết chat mới tóm tắt cả cuộc trò chuyện) và dùng lại khi trả lời ở những chat sau. Memory mặc định bật cho các gói Free, Pro, Max và Ultra trên web, Claude Desktop và di động; với gói Team và Enterprise thì do chủ sở hữu tổ chức quyết định. Bạn có thể xem và chỉnh sửa những gì đã lưu bằng cách vào <code>Settings &gt; Your Claude</code>, bấm <code>Manage</code> cạnh <code>Your memory</code> (theo đường dẫn giao diện tại thời điểm 12/2026), hoặc nhắn trực tiếp ngay trong chat để dặn Claude nhớ, sửa hoặc quên đi một thông tin nào đó. Nếu muốn một cuộc trò chuyện không dùng đến Memory, bạn tạo chat mới, bấm dấu <code>+</code> và tắt <code>Memory</code> trước khi gửi tin nhắn đầu tiên (chat đó vẫn nằm trong lịch sử, khác với chat ẩn danh không lưu vào cả bộ nhớ lẫn lịch sử).</li>
+<li><strong>Projects</strong>: là không gian làm việc riêng có lịch sử chat, kho tài liệu (project knowledge), hướng dẫn và bộ nhớ riêng cho từng project. Bên trong một project, Claude dùng bộ nhớ của project đó cùng với bộ nhớ tài khoản từ các chat ngoài project (nhưng không dùng bộ nhớ của project khác); bạn cũng có thể tắt <code>Use account memory</code> ở trang project để tách biệt hẳn. Khi tài liệu trong project nhiều tới mức gần hoặc vượt giới hạn context window, tính năng RAG (truy xuất tăng cường) sẽ tự động bật mà không cần cài đặt gì, nâng sức chứa của project lên đến 10 lần bằng cách chỉ nạp những phần liên quan vào context window (RAG cho Projects áp dụng cho các gói trả phí Pro, Max, Ultra, Team, Enterprise).</li>
+</ul>
+<aside class="callout callout-note" role="note"><span class="callout-title">Memory và Projects: hai cách mang thông tin sang cuộc trò chuyện mới</span><p>Theo các trang trợ giúp của Claude (tra ngày 13/12/2026). Memory: Claude lưu các chủ đề về bạn khi trò chuyện và dùng lại khi trả lời; mặc định bật với các gói Free, Pro, Max và Ultra; bạn xem và sửa được những gì đã lưu (Settings, mục &quot;Your Claude&quot;, nút &quot;Manage&quot;), có thể tắt cho từng chat trước khi gửi tin đầu tiên, và chat ẩn danh không lưu vào bộ nhớ. Projects: mỗi project có tài liệu, hướng dẫn và bộ nhớ riêng; khi tài liệu của project quá nhiều để đưa hết vào context window, tính năng RAG tự bật để chỉ nạp phần liên quan (gói trả phí). Giao diện có thể đổi, nếu không thấy đúng tên nút thì tìm theo ý nghĩa.</p>
+</aside>
+<p>Để chọn đúng công cụ cho từng việc, bạn có thể chia rất đơn giản như sau:</p>
+<ul>
+<li>Thông tin gắn với bản thân bạn và dùng lặp đi lặp lại ở nhiều việc (như vai trò công việc, phong cách viết bạn thích): hợp với <strong>Memory</strong>.</li>
+<li>Bộ tài liệu nền và quy ước riêng cho <strong>một dự án cụ thể</strong>: hợp với <strong>Projects</strong>.</li>
+<li>Thông tin chỉ dùng đúng một lần cho tác vụ trước mắt: dán thẳng vào chat hiện tại, xong việc là xong.</li>
+</ul>
+<aside class="callout callout-security" role="note"><span class="callout-title">Memory lưu thông tin về bạn: kiểm soát thứ được lưu</span><p>Vì Memory giữ lại các chủ đề từ cuộc trò chuyện của bạn, hãy xem định kỳ trong phần quản lý Memory xem Claude đã lưu gì, sửa hoặc xóa chi tiết không muốn giữ. Với công việc có dữ liệu nhạy cảm của công ty hay khách hàng, hãy hỏi bộ phận công nghệ thông tin về quy định trước khi dùng, và tắt Memory cho chat đó nếu cần.</p>
+</aside>
+<h2 id="thoi-quen-lam-viec-voi-chat-dai-va-thu-ngay" tabindex="-1">Thói quen làm việc với chat dài, và thử ngay</h2>
+<p>Bốn thói quen dưới đây là đề xuất thực hành của khóa học, được xây dựng có nền tảng từ các tài liệu và khuyến nghị của Anthropic. Còn mức độ hiệu quả thực tế trong công việc của bạn tới đâu, chính bạn hãy tự thử nghiệm và đánh giá nhé:</p>
+<ol>
+<li><strong>Một việc một chat</strong>: mỗi đầu việc độc lập nên mở một cuộc trò chuyện riêng. Khi một chat dài đang đẩy bạn chạm tới giới hạn sử dụng, trang trợ giúp của Claude cũng khuyên bạn nên bắt đầu một cuộc trò chuyện mới (hoặc chuyển sang dùng Projects).</li>
+<li><strong>Tài liệu dài đặt ở trên, câu hỏi đặt ở dưới</strong>: khi bạn tự dán một tài liệu lớn (từ 20 nghìn token trở lên) vào prompt, hãy đặt phần dữ liệu dài ở đầu prompt, còn câu hỏi, chỉ dẫn và ví dụ đặt ở phía dưới. Theo tài liệu Anthropic, câu hỏi đặt ở cuối có thể cải thiện chất lượng phản hồi tới 30% trong các thử nghiệm của họ, nhất là với đầu vào phức tạp có nhiều tài liệu. (Lưu ý là mình đang nói tới cách bạn tự xếp thứ tự trong prompt; khóa học không khẳng định <code>claude.ai</code> tự động sắp xếp lại theo thứ tự này cho bạn.)</li>
+<li><strong>Khi chat dài lộn xộn, nhờ Claude viết &quot;bản bàn giao&quot; rồi sang chat mới</strong>: thay vì cố giải thích lại từ đầu ở một chat đã quá tải, hãy nhờ Claude tóm tắt lại mục tiêu, các quyết định đã chốt, phần còn dang dở và bước tiếp theo, rồi dán bản bàn giao đó vào một chat mới sạch sẽ.</li>
+<li><strong>Giữ hướng dẫn của Project ngắn gọn và tắt bớt connector không dùng</strong>: phần hướng dẫn của Project chỉ nên ghi bối cảnh chung, nguyên tắc chính và vai trò của Claude. Đồng thời, bạn nên hạn chế bật thừa các tool và connector không cần thiết, vì chúng tiêu tốn nhiều token; ít tool dư thừa thì còn nhiều chỗ trống cho cuộc trò chuyện của bạn hơn.</li>
+</ol>
+<aside class="callout callout-tip" role="note"><span class="callout-title">Tài liệu dài ở trên, câu hỏi ở dưới</span><p>Anthropic khuyên với tài liệu lớn (từ khoảng 20 nghìn token): đặt tài liệu ở đầu prompt, còn câu hỏi và chỉ dẫn ở cuối. Họ ghi nhận câu hỏi đặt cuối có thể cải thiện chất lượng câu trả lời tới 30% trong các thử nghiệm của họ, nhất là với đầu vào phức tạp nhiều tài liệu. Khi bạn dán tài liệu vào prompt, hãy đặt tài liệu trước và câu hỏi sau cùng. Khóa không khẳng định claude.ai tự sắp xếp theo thứ tự này cho bạn.</p>
+</aside>
+<p>Bây giờ tới phần thực hành của chính bạn. Ở bài tập đầu tiên, bạn hãy lấy một cuộc trò chuyện dài thật của mình, nhờ Claude viết một bản bàn giao theo khung mẫu dưới đây, rồi dán sang một chat mới. Làm xong, bạn tự chấm xem: Claude có làm tiếp đúng mạch công việc không, và bản bàn giao đó đã bỏ sót chi tiết quan trọng nào?</p>
+<p>Chọn một công việc bạn đang làm với Claude và đã qua khoảng 10 lượt trao đổi (hoặc bắt đầu một việc mới và cho nó trao đổi tới chừng đó). Khi chat đã dài, dán prompt này:</p>
+<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Chat này đã dài. Hãy viết một "bản bàn giao" để tôi dán vào một chat mới và làm tiếp, gồm:</span></span>
+<span class="line"><span>1. Mục tiêu của công việc (1 đến 2 câu).</span></span>
+<span class="line"><span>2. Những quyết định đã chốt (gạch đầu dòng).</span></span>
+<span class="line"><span>3. Những điều còn dang dở hoặc chưa chắc.</span></span>
+<span class="line"><span>4. Quy tắc, giọng văn, định dạng tôi đã yêu cầu.</span></span>
+<span class="line"><span>5. Việc cần làm tiếp theo.</span></span>
+<span class="line"><span>Chỉ ghi những gì có trong cuộc trò chuyện này, không thêm thông tin mới. Mục nào thiếu thông tin thì ghi "chưa có".</span></span></code></pre>
+<p>Mở một chat mới, dán bản bàn giao rồi gõ:</p>
+<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Dựa trên bản bàn giao trên, hãy làm tiếp việc cần làm tiếp theo. Nếu có chỗ nào chưa rõ, hãy hỏi tôi trước khi làm.</span></span></code></pre>
+<p>Ở bài tập thứ hai, bạn hãy tự chạy thí nghiệm &quot;trang giấy trắng&quot; rồi so sánh kết quả khi đưa quy ước vào trong một Project. Nhớ lưu ý rằng kết quả bạn nhận được hôm nay có thể khác ví dụ trong bài tùy vào việc tài khoản của bạn có đang bật Memory hay không, nên bạn hãy ghi lại trạng thái cài đặt của mình lúc thử nhé.</p>
+<p>Thí nghiệm ngắn về &quot;trang giấy trắng&quot;. Trong một chat mới, gõ:</p>
+<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Quy ước làm việc của mình: mọi báo cáo phải có phần "Rủi ro" ở cuối và không quá 5 câu. Hãy nhắc lại quy ước này để mình biết bạn đã hiểu.</span></span></code></pre>
+<p>Sau đó mở một chat mới khác (không dùng Projects, và tắt Memory nếu bạn đang bật) rồi gõ:</p>
+<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Viết giúp mình một báo cáo ngắn về việc dời lịch họp tuần sau.</span></span></code></pre>
+<p>Quan sát Claude có áp dụng quy ước ở chat đầu không. Rồi thử lại: đặt quy ước đó vào hướng dẫn của một Project, tạo chat mới trong Project và gõ lại yêu cầu thứ hai.</p>
+<p>Sau mỗi lần thử, bạn chỉ cần ghi kết quả gói gọn trong một dòng theo công thức: <strong>&quot;mình làm gì, Claude làm gì, mình rút ra gì&quot;</strong>. Không có một đáp án đúng duy nhất nào ở đây cả — điều giá trị nhất là bạn trực tiếp nhìn thấy cách Claude phản ứng trên chính dữ liệu và cài đặt của bạn.</p>
+<h2 id="kiem-tra-nhanh" tabindex="-1">Kiểm tra nhanh</h2>
+<p>Trước khi khép lại bài học, bạn làm nhanh vài câu hỏi ngắn dưới đây để tự kiểm tra xem mình đã nắm chắc các ý chính chưa nhé.</p>
+<div class="quiz" data-quiz data-variant="quickcheck">
+<script type="application/json">{"title":"Kiểm tra nhanh","passPercent":70,"questions":[{"id":"q1","prompt":"Context window là gì?","options":[{"text":"Toàn bộ văn bản Claude có thể tham chiếu khi viết câu trả lời: hướng dẫn hệ thống, tài liệu, các lượt trước, tin nhắn mới và cả câu trả lời đang viết.","correct":true,"explain":"Đúng. Anthropic mô tả đây là \"bộ nhớ làm việc\" của model, và mọi thứ đưa vào yêu cầu đều tính vào giới hạn."},{"text":"Chỉ tin nhắn mới nhất bạn vừa gửi.","correct":false,"explain":"Sai. Các lượt trước và tài liệu bạn đưa vào cũng nằm trong context window."},{"text":"Mọi cuộc trò chuyện bạn từng có với Claude.","correct":false,"explain":"Sai. Các cuộc trò chuyện khác nằm ngoài context window, trừ khi tính năng như Memory đưa phần liên quan vào."}]},{"id":"q2","prompt":"Theo tài liệu Anthropic (tra ngày 13/12/2026), bốn model Claude hiện hành có context window cỡ nào?","options":[{"text":"Khoảng 1 triệu token.","correct":true,"explain":"Đúng. Con số này áp dụng cho Fable 5.2, Opus 5.5, Sonnet 5.5 và Haiku 5.5. Con số có thể thay đổi, nên hãy xem lại tài liệu."},{"text":"Khoảng 4 nghìn token.","correct":false,"explain":"Sai. Đó là mức nhỏ hơn rất nhiều so với tài liệu hiện hành."},{"text":"Không có giới hạn.","correct":false,"explain":"Sai. Context window luôn có giới hạn; vượt giới hạn thì tùy sản phẩm mà báo lỗi hoặc tự tóm tắt phần cũ."}]},{"id":"q3","prompt":"Một chat đã rất dài và Claude bắt đầu lơ là các yêu cầu từ đầu. Cách xử lý hợp lý nhất?","options":[{"text":"Nhờ Claude viết bản bàn giao tóm tắt, rồi mở chat mới, dán bản bàn giao và làm tiếp.","correct":true,"explain":"Đúng. Đây là thói quen đề xuất dựa trên việc ngữ cảnh dài có thể làm giảm độ chính xác khi nhớ lại; hiệu quả cụ thể bạn tự kiểm tra bằng bài tập."},{"text":"Nhắn thêm thật nhiều lần \"nhớ yêu cầu ban đầu nhé\" trong cùng chat.","correct":false,"explain":"Sai. Nhắc thêm làm ngữ cảnh dài thêm mà không giải quyết gốc vấn đề."},{"text":"Kết luận model đã hỏng vĩnh viễn và đổi sang công cụ khác.","correct":false,"explain":"Sai. Đó là hiệu ứng của ngữ cảnh dài, không phải model hỏng; chat mới sẽ bắt đầu lại sạch sẽ."}]},{"id":"q4","prompt":"Bạn tải lên một tài liệu 30 trang và hỏi một câu. Cách sắp xếp nào đúng theo khuyến nghị của Anthropic?","options":[{"text":"Tài liệu ở trước, câu hỏi ở sau.","correct":true,"explain":"Đúng. Anthropic khuyên đặt dữ liệu dài ở đầu và câu hỏi ở cuối, và ghi nhận cải thiện tới 30% trong các thử nghiệm của họ."},{"text":"Câu hỏi ở trước, rồi dán tài liệu sau cùng.","correct":false,"explain":"Sai. Khuyến nghị ngược lại: câu hỏi đặt cuối."},{"text":"Chia tài liệu thành nhiều mảnh nhỏ xen giữa các ghi chú vụn của bạn.","correct":false,"explain":"Sai. Không có khuyến nghị nào cho cách làm này, và nó làm ngữ cảnh lộn xộn hơn."}]},{"id":"q5","prompt":"Hôm qua bạn kể với Claude một thông tin riêng. Hôm nay bạn mở chat mới (không Memory, không Projects) và hỏi lại. Điều gì xảy ra?","options":[{"text":"Claude không có thông tin đó; nếu bạn không dán lại, nó phải hỏi hoặc đoán.","correct":true,"explain":"Đúng. Ví dụ chạy thật trong bài cho thấy Claude nói thẳng là không nhớ và không đoán bừa."},{"text":"Claude nhớ mọi chat cũ của bạn một cách tự động.","correct":false,"explain":"Sai. Mỗi cuộc trò chuyện bắt đầu độc lập, trừ khi có tính năng như Memory hay Projects."},{"text":"Claude chỉ quên khi chat đạt đủ 1 triệu token.","correct":false,"explain":"Sai. Việc quên giữa các chat không liên quan đến độ dài; nó do thông tin nằm ngoài context window."}]},{"id":"q6","prompt":"Nghiên cứu \"Lost in the Middle\" (2023) cho biết điều gì?","options":[{"text":"Các model thời đó thường dùng tốt thông tin ở đầu và cuối ngữ cảnh dài, và kém hơn đáng kể với thông tin ở giữa; model hiện hành có thể khác, nên hãy tự thử trên tài liệu của bạn.","correct":true,"explain":"Đúng. Đó là kết quả được nêu trong bài nghiên cứu; bài không đưa ra một con số phần trăm chung cho mọi model."},{"text":"Mọi model luôn mất đúng 30% độ chính xác ở giữa tài liệu.","correct":false,"explain":"Sai. Không có con số chung như vậy trong nguồn đã kiểm tra."},{"text":"Hiện tượng này chỉ xảy ra với con người, không liên quan đến AI.","correct":false,"explain":"Sai. Hiệu ứng vị trí ở người là chuyện khác; nghiên cứu này đo trực tiếp trên các model ngôn ngữ."}]}],"variant":"quickcheck"}</script>
+<fieldset class="quiz-question" data-question="q1">
+<legend class="quiz-prompt">Context window là gì?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="0"> <span>Toàn bộ văn bản Claude có thể tham chiếu khi viết câu trả lời: hướng dẫn hệ thống, tài liệu, các lượt trước, tin nhắn mới và cả câu trả lời đang viết.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="1"> <span>Chỉ tin nhắn mới nhất bạn vừa gửi.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="2"> <span>Mọi cuộc trò chuyện bạn từng có với Claude.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Toàn bộ văn bản Claude có thể tham chiếu khi viết câu trả lời: hướng dẫn hệ thống, tài liệu, các lượt trước, tin nhắn mới và cả câu trả lời đang viết.</p>
+<ul>
+<li><strong>Đúng:</strong> Toàn bộ văn bản Claude có thể tham chiếu khi viết câu trả lời: hướng dẫn hệ thống, tài liệu, các lượt trước, tin nhắn mới và cả câu trả lời đang viết.. Đúng. Anthropic mô tả đây là &quot;bộ nhớ làm việc&quot; của model, và mọi thứ đưa vào yêu cầu đều tính vào giới hạn.</li>
+<li><strong>Chưa đúng:</strong> Chỉ tin nhắn mới nhất bạn vừa gửi.. Sai. Các lượt trước và tài liệu bạn đưa vào cũng nằm trong context window.</li>
+<li><strong>Chưa đúng:</strong> Mọi cuộc trò chuyện bạn từng có với Claude.. Sai. Các cuộc trò chuyện khác nằm ngoài context window, trừ khi tính năng như Memory đưa phần liên quan vào.</li>
+</ul>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q2">
+<legend class="quiz-prompt">Theo tài liệu Anthropic (tra ngày 13/12/2026), bốn model Claude hiện hành có context window cỡ nào?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="0"> <span>Khoảng 1 triệu token.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="1"> <span>Khoảng 4 nghìn token.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="2"> <span>Không có giới hạn.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Khoảng 1 triệu token.</p>
+<ul>
+<li><strong>Đúng:</strong> Khoảng 1 triệu token.. Đúng. Con số này áp dụng cho Fable 5.2, Opus 5.5, Sonnet 5.5 và Haiku 5.5. Con số có thể thay đổi, nên hãy xem lại tài liệu.</li>
+<li><strong>Chưa đúng:</strong> Khoảng 4 nghìn token.. Sai. Đó là mức nhỏ hơn rất nhiều so với tài liệu hiện hành.</li>
+<li><strong>Chưa đúng:</strong> Không có giới hạn.. Sai. Context window luôn có giới hạn; vượt giới hạn thì tùy sản phẩm mà báo lỗi hoặc tự tóm tắt phần cũ.</li>
+</ul>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q3">
+<legend class="quiz-prompt">Một chat đã rất dài và Claude bắt đầu lơ là các yêu cầu từ đầu. Cách xử lý hợp lý nhất?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="0"> <span>Nhờ Claude viết bản bàn giao tóm tắt, rồi mở chat mới, dán bản bàn giao và làm tiếp.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="1"> <span>Nhắn thêm thật nhiều lần &quot;nhớ yêu cầu ban đầu nhé&quot; trong cùng chat.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="2"> <span>Kết luận model đã hỏng vĩnh viễn và đổi sang công cụ khác.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Nhờ Claude viết bản bàn giao tóm tắt, rồi mở chat mới, dán bản bàn giao và làm tiếp.</p>
+<ul>
+<li><strong>Đúng:</strong> Nhờ Claude viết bản bàn giao tóm tắt, rồi mở chat mới, dán bản bàn giao và làm tiếp.. Đúng. Đây là thói quen đề xuất dựa trên việc ngữ cảnh dài có thể làm giảm độ chính xác khi nhớ lại; hiệu quả cụ thể bạn tự kiểm tra bằng bài tập.</li>
+<li><strong>Chưa đúng:</strong> Nhắn thêm thật nhiều lần &quot;nhớ yêu cầu ban đầu nhé&quot; trong cùng chat.. Sai. Nhắc thêm làm ngữ cảnh dài thêm mà không giải quyết gốc vấn đề.</li>
+<li><strong>Chưa đúng:</strong> Kết luận model đã hỏng vĩnh viễn và đổi sang công cụ khác.. Sai. Đó là hiệu ứng của ngữ cảnh dài, không phải model hỏng; chat mới sẽ bắt đầu lại sạch sẽ.</li>
+</ul>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q4">
+<legend class="quiz-prompt">Bạn tải lên một tài liệu 30 trang và hỏi một câu. Cách sắp xếp nào đúng theo khuyến nghị của Anthropic?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="0"> <span>Tài liệu ở trước, câu hỏi ở sau.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="1"> <span>Câu hỏi ở trước, rồi dán tài liệu sau cùng.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="2"> <span>Chia tài liệu thành nhiều mảnh nhỏ xen giữa các ghi chú vụn của bạn.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Tài liệu ở trước, câu hỏi ở sau.</p>
+<ul>
+<li><strong>Đúng:</strong> Tài liệu ở trước, câu hỏi ở sau.. Đúng. Anthropic khuyên đặt dữ liệu dài ở đầu và câu hỏi ở cuối, và ghi nhận cải thiện tới 30% trong các thử nghiệm của họ.</li>
+<li><strong>Chưa đúng:</strong> Câu hỏi ở trước, rồi dán tài liệu sau cùng.. Sai. Khuyến nghị ngược lại: câu hỏi đặt cuối.</li>
+<li><strong>Chưa đúng:</strong> Chia tài liệu thành nhiều mảnh nhỏ xen giữa các ghi chú vụn của bạn.. Sai. Không có khuyến nghị nào cho cách làm này, và nó làm ngữ cảnh lộn xộn hơn.</li>
+</ul>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q5">
+<legend class="quiz-prompt">Hôm qua bạn kể với Claude một thông tin riêng. Hôm nay bạn mở chat mới (không Memory, không Projects) và hỏi lại. Điều gì xảy ra?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q5" value="0"> <span>Claude không có thông tin đó; nếu bạn không dán lại, nó phải hỏi hoặc đoán.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q5" value="1"> <span>Claude nhớ mọi chat cũ của bạn một cách tự động.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q5" value="2"> <span>Claude chỉ quên khi chat đạt đủ 1 triệu token.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Claude không có thông tin đó; nếu bạn không dán lại, nó phải hỏi hoặc đoán.</p>
+<ul>
+<li><strong>Đúng:</strong> Claude không có thông tin đó; nếu bạn không dán lại, nó phải hỏi hoặc đoán.. Đúng. Ví dụ chạy thật trong bài cho thấy Claude nói thẳng là không nhớ và không đoán bừa.</li>
+<li><strong>Chưa đúng:</strong> Claude nhớ mọi chat cũ của bạn một cách tự động.. Sai. Mỗi cuộc trò chuyện bắt đầu độc lập, trừ khi có tính năng như Memory hay Projects.</li>
+<li><strong>Chưa đúng:</strong> Claude chỉ quên khi chat đạt đủ 1 triệu token.. Sai. Việc quên giữa các chat không liên quan đến độ dài; nó do thông tin nằm ngoài context window.</li>
+</ul>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q6">
+<legend class="quiz-prompt">Nghiên cứu &quot;Lost in the Middle&quot; (2023) cho biết điều gì?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q6" value="0"> <span>Các model thời đó thường dùng tốt thông tin ở đầu và cuối ngữ cảnh dài, và kém hơn đáng kể với thông tin ở giữa; model hiện hành có thể khác, nên hãy tự thử trên tài liệu của bạn.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q6" value="1"> <span>Mọi model luôn mất đúng 30% độ chính xác ở giữa tài liệu.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q6" value="2"> <span>Hiện tượng này chỉ xảy ra với con người, không liên quan đến AI.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Các model thời đó thường dùng tốt thông tin ở đầu và cuối ngữ cảnh dài, và kém hơn đáng kể với thông tin ở giữa; model hiện hành có thể khác, nên hãy tự thử trên tài liệu của bạn.</p>
+<ul>
+<li><strong>Đúng:</strong> Các model thời đó thường dùng tốt thông tin ở đầu và cuối ngữ cảnh dài, và kém hơn đáng kể với thông tin ở giữa; model hiện hành có thể khác, nên hãy tự thử trên tài liệu của bạn.. Đúng. Đó là kết quả được nêu trong bài nghiên cứu; bài không đưa ra một con số phần trăm chung cho mọi model.</li>
+<li><strong>Chưa đúng:</strong> Mọi model luôn mất đúng 30% độ chính xác ở giữa tài liệu.. Sai. Không có con số chung như vậy trong nguồn đã kiểm tra.</li>
+<li><strong>Chưa đúng:</strong> Hiện tượng này chỉ xảy ra với con người, không liên quan đến AI.. Sai. Hiệu ứng vị trí ở người là chuyện khác; nghiên cứu này đo trực tiếp trên các model ngôn ngữ.</li>
+</ul>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<div class="quiz-result" aria-live="polite"></div>
+</div>
+
+</div>
+<nav class="page-nav" aria-label="Chuyển bài">
+<a class="page-nav-prev" rel="prev" href="05-kien-thuc.html"><span class="page-nav-label">Bài trước</span><span class="page-nav-title">AI biết gì, không biết gì: kiến thức, mốc chốt dữ liệu và ảo giác</span></a>
+<a class="page-nav-next" rel="next" href="07-dieu-huong.html"><span class="page-nav-label">Bài tiếp</span><span class="page-nav-title">Điều hướng Claude: câu chữ của bạn và ý định thật</span></a>
+</nav>
+</main>
+<aside class="sidebar" aria-label="Nội dung khóa">
+<h2 class="sidebar-title">Nội dung khóa</h2>
+<ol class="lesson-list">
+<li><a href="01-gioi-thieu.html"><span class="lesson-list-title">Giới thiệu khóa học: Bản chất và giới hạn của AI</span> <span class="meta">10 phút</span></a></li>
+<li><a href="02-ai-la-gi.html"><span class="lesson-list-title">AI là gì? Model, sản phẩm và AI tạo sinh</span> <span class="meta">20 phút</span></a></li>
+<li><a href="03-tinh-cach-cua-ai.html"><span class="lesson-list-title">Tính cách của AI hình thành thế nào</span> <span class="meta">25 phút</span></a></li>
+<li><a href="04-du-doan-token.html"><span class="lesson-list-title">AI viết từng mảnh một: token, xác suất và độ ngẫu nhiên</span> <span class="meta">35 phút</span></a></li>
+<li><a href="05-kien-thuc.html"><span class="lesson-list-title">AI biết gì, không biết gì: kiến thức, mốc chốt dữ liệu và ảo giác</span> <span class="meta">35 phút</span></a></li>
+<li><a href="06-bo-nho-lam-viec.html" aria-current="page"><span class="lesson-list-title">Bộ nhớ làm việc của AI: context window và cách làm việc với chat dài</span> <span class="meta">35 phút</span></a></li>
+<li><a href="07-dieu-huong.html"><span class="lesson-list-title">Điều hướng Claude: câu chữ của bạn và ý định thật</span> <span class="meta">35 phút</span></a></li>
+<li><a href="08-khi-dac-tinh-va-cham.html"><span class="lesson-list-title">Khi các đặc tính va chạm: bốn tình huống lỗi và cách xử lý</span> <span class="meta">40 phút</span></a></li>
+<li><a href="09-tong-ket.html"><span class="lesson-list-title">Tổng kết khóa: bốn đặc tính thành bốn thói quen</span> <span class="meta">20 phút</span></a></li>
+<li><a href="quiz.html">Bài kiểm tra cuối khóa</a></li>
+</ol>
+</aside>
+</div>
+<footer class="site-footer">
+<p>Nội dung tham khảo từ Anthropic Academy, viết lại bằng tiếng Việt. Không phải tài liệu chính thức của Anthropic.</p>
+</footer>
+<script src="../assets/js/memory-span.js" defer></script>
+<script src="../assets/js/quiz.js" defer></script>
+</body>
+</html>

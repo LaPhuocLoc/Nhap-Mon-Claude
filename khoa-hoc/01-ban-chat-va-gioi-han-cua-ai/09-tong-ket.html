@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tổng kết khóa: bốn đặc tính thành bốn thói quen · Làm chủ Claude thực chiến</title>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/widgets.css">
+</head>
+<body>
+<a class="skip-link" href="#noi-dung">Bỏ qua, tới nội dung</a>
+<header class="site-header">
+<div class="site-header-inner">
+<a class="site-title" href="../index.html">Làm chủ Claude thực chiến</a>
+<nav class="breadcrumb" aria-label="Đường dẫn"><ol><li><a href="../index.html">Khóa học</a></li><li><a href="index.html">Bản chất và giới hạn của AI</a></li><li aria-current="page">Tổng kết khóa: bốn đặc tính thành bốn thói quen</li></ol></nav>
+</div>
+</header>
+<div class="page page-with-sidebar">
+<main class="main" id="noi-dung">
+<h1>Tổng kết khóa: bốn đặc tính thành bốn thói quen</h1>
+<p class="meta">20 phút · Kiểm tra lần cuối 2026-12-13</p>
+<nav class="toc" aria-label="Mục lục">
+<p class="meta">Mục lục</p>
+<ol>
+<li><a href="#hoc-xong-bai-nay-ban-lam-duoc-gi">Học xong bài này bạn làm được gì</a></li>
+<li><a href="#bon-dac-tinh-nhin-lai-va-bon-thoi-quen">Bốn đặc tính nhìn lại và bốn thói quen</a></li>
+<li><a href="#khi-hai-dac-tinh-gap-nhau">Khi hai đặc tính gặp nhau</a></li>
+<li><a href="#niem-tin-co-can-chinh-thanh-thao-tac">Niềm tin có cân chỉnh thành thao tác</a></li>
+<li><a href="#thu-ngay-danh-sach-kiem-tra-cua-rieng-ban">Thử ngay: danh sách kiểm tra của riêng bạn</a></li>
+<li><a href="#buoc-tiep-theo">Bước tiếp theo</a></li>
+<li><a href="#kiem-tra-nhanh">Kiểm tra nhanh</a></li>
+</ol>
+</nav>
+<div class="prose">
+<h2 id="hoc-xong-bai-nay-ban-lam-duoc-gi" tabindex="-1">Học xong bài này bạn làm được gì</h2>
+<p>Bài tổng kết này gói gọn toàn bộ khóa học trong khoảng 20 phút đọc và thực hành (riêng mục thử ngay cần tài khoản trên claude.ai). Sau khi đi hết bài, bạn sẽ có trong tay bốn thứ rõ ràng:</p>
+<ul>
+<li>Bản tóm tắt cả khóa trong một trang: một cơ chế gốc (model viết tiếp văn bản), bốn đặc tính và bốn thói quen đi kèm.</li>
+<li>Cách biến từng đặc tính thành một thao tác cụ thể để áp dụng ngay vào việc hằng ngày.</li>
+<li>Một danh sách kiểm tra riêng cho công việc của chính bạn và một cam kết thay đổi thực hiện ngay trong tuần này.</li>
+<li>Bức tranh rõ về khóa học kế tiếp trong lộ trình và lý do hai khóa nối tiếp nhau theo đúng thứ tự này.</li>
+</ul>
+<h2 id="bon-dac-tinh-nhin-lai-va-bon-thoi-quen" tabindex="-1">Bốn đặc tính nhìn lại và bốn thói quen</h2>
+<p>Cả điểm mạnh lẫn điểm yếu của AI tạo sinh đều bắt nguồn từ cùng một cơ chế: model được luyện để viết tiếp văn bản, rồi được huấn luyện thêm để làm theo chỉ dẫn. Chính vì vậy, câu trả lời của Claude nghe rất tự nhiên và trôi chảy — nhưng sự trôi chảy đó không bảo đảm thông tin là đúng.</p>
+<p>Trong các bài <em>Dự đoán token</em>, <em>Kiến thức</em>, <em>Bộ nhớ làm việc</em> và <em>Điều hướng</em>, mình và bạn đã tách cơ chế này thành bốn đặc tính để dễ quan sát. Mỗi đặc tính trả lời một câu hỏi riêng khi bạn làm việc với AI:</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Bảng"><table>
+<thead>
+<tr>
+<th>Đặc tính</th>
+<th>Câu hỏi nó trả lời</th>
+<th>Điều cần nhớ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dự đoán token tiếp theo</td>
+<td>Câu trả lời đến từ đâu?</td>
+<td>Model viết ra chữ nghe hợp lý; trôi chảy không bảo đảm đúng</td>
+</tr>
+<tr>
+<td>Kiến thức</td>
+<td>Model biết gì, biết đến lúc nào?</td>
+<td>Không đều theo chủ đề, có mốc dừng dữ liệu; chi tiết hiếm dễ lệch</td>
+</tr>
+<tr>
+<td>Bộ nhớ làm việc</td>
+<td>Model đang nhìn thấy gì?</td>
+<td>Cửa sổ ngữ cảnh hữu hạn; chat dài thì cần canh chừng</td>
+</tr>
+<tr>
+<td>Khả năng điều hướng</td>
+<td>Bạn lái được đến đâu?</td>
+<td>Model bám chữ chặt, không đọc được ý; mục tiêu và ranh giới là việc của bạn</td>
+</tr>
+</tbody>
+</table></div>
+<p>Điều quan trọng nhất cần nhớ là mỗi đặc tính không hoạt động theo kiểu &quot;làm được hay không làm được&quot;. Nó là một dải phổ trải dài từ vùng model xử lý rất mượt tới vùng rất dễ trượt. Việc của bạn không phải là thuộc lòng mẹo vặt, mà là nhận ra đầu việc mình đang giao nằm ở đâu trên dải phổ đó.</p>
+<p>Từ bốn đặc tính này, khóa học tổng hợp thành bốn thói quen tương ứng để bạn phản xạ nhanh khi dùng AI. Lưu ý nhỏ: cách ghép cặp dưới đây là cách tổng hợp riêng của khóa học dựa trên tài liệu và thử nghiệm thực tế, không phải thuật ngữ hay khuyến nghị chính thức của Anthropic.</p>
+<figure class="figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="t d">
+  <title id="t">Bốn đặc tính của AI và bốn thói quen tương ứng</title>
+  <desc id="d">Bốn hàng, mỗi hàng nối một đặc tính của model với một thói quen thực tế. Dự đoán token tiếp theo dẫn tới thói quen kiểm chứng tên, con số, trích dẫn. Kiến thức dẫn tới đưa tài liệu thật vào hoặc bật tìm kiếm. Bộ nhớ làm việc dẫn tới nhắc lại quy tắc hoặc mở chat mới kèm bản bàn giao. Khả năng điều hướng dẫn tới nêu mục tiêu và ranh giới, giao việc tính toán cho công cụ.</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--accent, #2f6f6a)"/>
+    </marker>
+  </defs>
+  <g font-family="var(--font-sans, sans-serif)" fill="var(--text, #1f1d1a)">
+    <text x="16" y="28" font-size="15" font-weight="700" fill="var(--accent, #2f6f6a)">BỐN ĐẶC TÍNH CỦA MODEL</text>
+    <text x="364" y="28" font-size="15" font-weight="700" fill="var(--accent, #2f6f6a)">THÓI QUEN CỦA BẠN</text>
+
+    <g stroke="var(--border, #d9d2c3)" stroke-width="1.5">
+      <rect x="16" y="44" width="300" height="68" rx="10" fill="var(--surface-2, #efe9dc)"/>
+      <rect x="16" y="120" width="300" height="68" rx="10" fill="var(--surface-2, #efe9dc)"/>
+      <rect x="16" y="196" width="300" height="68" rx="10" fill="var(--surface-2, #efe9dc)"/>
+      <rect x="16" y="272" width="300" height="68" rx="10" fill="var(--surface-2, #efe9dc)"/>
+      <rect x="364" y="44" width="340" height="68" rx="10" fill="none"/>
+      <rect x="364" y="120" width="340" height="68" rx="10" fill="none"/>
+      <rect x="364" y="196" width="340" height="68" rx="10" fill="none"/>
+      <rect x="364" y="272" width="340" height="68" rx="10" fill="none"/>
+    </g>
+
+    <g stroke="var(--accent, #2f6f6a)" stroke-width="2" fill="none" marker-end="url(#ah)">
+      <path d="M322 78 L 358 78"/>
+      <path d="M322 154 L 358 154"/>
+      <path d="M322 230 L 358 230"/>
+      <path d="M322 306 L 358 306"/>
+    </g>
+
+    <g stroke="none">
+      <text x="32" y="72" font-size="17" font-weight="700">Dự đoán token tiếp theo</text>
+      <text x="32" y="95" font-size="15">chữ trôi chảy chưa chắc đúng</text>
+      <text x="32" y="148" font-size="17" font-weight="700">Kiến thức</text>
+      <text x="32" y="171" font-size="15">không đều, có mốc dừng</text>
+      <text x="32" y="224" font-size="17" font-weight="700">Bộ nhớ làm việc</text>
+      <text x="32" y="247" font-size="15">hữu hạn, chat dài dễ lệch</text>
+      <text x="32" y="300" font-size="17" font-weight="700">Khả năng điều hướng</text>
+      <text x="32" y="323" font-size="15">bám chữ, không đọc được ý</text>
+
+      <text x="380" y="72" font-size="17" font-weight="700">Kiểm chứng tên, con số, trích dẫn</text>
+      <text x="380" y="95" font-size="15">nhất là khi gửi cho người khác</text>
+      <text x="380" y="148" font-size="17" font-weight="700">Đưa tài liệu thật vào</text>
+      <text x="380" y="171" font-size="15">hoặc bật tìm kiếm khi việc hiếm, mới</text>
+      <text x="380" y="224" font-size="17" font-weight="700">Nhắc lại quy tắc, mở chat mới</text>
+      <text x="380" y="247" font-size="15">kèm bản bàn giao khi chat dài</text>
+      <text x="380" y="300" font-size="17" font-weight="700">Nêu mục tiêu và ranh giới</text>
+      <text x="380" y="323" font-size="15">việc tính toán giao cho công cụ</text>
+    </g>
+  </g>
+</svg><figcaption>Bốn đặc tính của model và bốn thói quen tương ứng: dự đoán token tiếp theo nên kiểm chứng tên, con số, trích dẫn; kiến thức không đều nên đưa tài liệu thật vào hoặc bật tìm kiếm khi việc hiếm hoặc mới; bộ nhớ làm việc hữu hạn nên nhắc lại quy tắc hoặc mở chat mới kèm bản bàn giao; khả năng điều hướng bám chữ nên nêu mục tiêu, ranh giới và giao việc tính toán cho công cụ.</figcaption></figure>
+<p>Nhìn cụ thể từng cặp để bạn dễ áp dụng ngay:</p>
+<ul>
+<li><strong>Dự đoán token</strong> (bài <em>Dự đoán token</em>): hãy kiểm chứng lại tên riêng, con số và trích dẫn, nhất là khi bạn gửi kết quả cho người khác. Tài liệu <em>Reduce hallucinations</em> của Anthropic ghi rõ các kỹ thuật giảm ảo giác (hallucination) — như cho phép model nói &quot;không biết&quot;, yêu cầu trích nguyên văn, dẫn nguồn hay chỉ dùng tài liệu đã đưa — giúp giảm đáng kể chứ không loại bỏ hoàn toàn; với các quyết định rủi ro cao, bạn vẫn cần tự đối chiếu.</li>
+<li><strong>Kiến thức</strong> (bài <em>Kiến thức</em>): dữ liệu huấn luyện luôn kết thúc trước ngày hôm nay, nên những thông tin hiếm hoặc dễ đổi theo thời gian (như hồ sơ, người giữ chức vụ, giá cả, phiên bản, quy định) rất dễ lệch. Khi gặp nhóm việc này, bạn hãy đưa thẳng tài liệu thật vào hoặc dùng tìm kiếm web trên claude.ai — ở giao diện mới Claude tự quyết định lúc nào cần tìm, nhưng bạn có thể ghi thêm &quot;tìm trên web&quot; trong prompt để chắc chắn (và nhớ rằng tìm kiếm có tính vào giới hạn sử dụng). Với những việc không thể thay đổi, bạn không cần mất công tìm kiếm.</li>
+<li><strong>Bộ nhớ làm việc</strong> (bài <em>Bộ nhớ làm việc</em>): Anthropic gọi context window là &quot;bộ nhớ làm việc&quot; của model. Dù bốn model Claude 5 hiện hành (Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5) đều có context window tới 1 triệu token, cửa sổ lớn hơn không tự động tốt hơn: khi số token tăng lên, độ chính xác và khả năng nhớ lại suy giảm (hiện tượng context rot). Vì vậy, khi cuộc trò chuyện kéo dài, hãy nhắc lại quy tắc quan trọng, hoặc mở một chat mới kèm bản bàn giao ngắn. Những quy ước dùng lâu dài thì đặt vào Project instructions (cho từng project) hoặc Instructions cấp tài khoản trên claude.ai.</li>
+<li><strong>Điều hướng</strong> (bài <em>Điều hướng</em>): model bám sát từng chữ bạn viết chứ không tự đọc được ý định ngầm. Ở bài <em>Điều hướng</em>, khi prompt chỉ nêu hình thức câu chữ, Sonnet 5.5 đã độn cho đủ số ý (3/3 lần), nhồi đủ bốn chuyện vào hai câu (3/3 lần) hoặc tự thêm tính năng không có vào mô tả sản phẩm (3/3 lần); còn khi prompt nêu rõ mục tiêu và ranh giới, kết quả ở lần chạy thử (mỗi tình huống một lần) sát ý hơn. Riêng với các việc tính toán, đừng bắt model đoán bằng chữ: hãy giao cho tính năng thực thi mã và tạo file trên claude.ai (thường nằm ở <code>Settings &gt; Capabilities</code>, tên mục có thể đổi; Claude viết và chạy code trong môi trường sandbox) hoặc dùng bảng tính.</li>
+</ul>
+<h2 id="khi-hai-dac-tinh-gap-nhau" tabindex="-1">Khi hai đặc tính gặp nhau</h2>
+<p>Trong bài <em>Khi các đặc tính va chạm</em>, mình đã gom các rắc rối hay gặp ngoài thực tế về bốn tình huống: bịa chi tiết, quên chỉ dẫn, tính sai và hùa theo tiền đề sai. Mỗi tình huống không xuất hiện ngẫu nhiên, mà là kết quả khi một cặp đặc tính va chạm với nhau.</p>
+<p>Khi chạy thử lại các tình huống này trong khóa học vào ngày 13/12/2026 (đây là vài lần thử nghiệm riêng lẻ trong ngày hôm đó, không phải tỷ lệ chung), kết quả cho thấy hai mặt rất rõ ràng. Tình huống quên chỉ dẫn trong chat dài (Haiku 5.5 giữ được 22/22 lượt, Sonnet 5.5 giữ được 21/21 lượt) và tình huống tính sai (hơn 20 lần chạy đều đúng) đã không tái hiện. Ngược lại, Haiku 5.5 vẫn bịa ít nhất một mã DOI trong 3/3 lần chạy khi hỏi nguồn học thuật hiếm (đối chiếu với Crossref), còn Sonnet 5.5 khi gặp tiền đề sai tuy không hùa theo trọn vẹn nhưng lại đánh bóng câu sai rồi mới cảnh báo — đúng kiểu &quot;đúng chữ, sai ý&quot;.</p>
+<p>Kết quả đó không có nghĩa model hiện hành đã hết lỗi quên chỉ dẫn hay tính sai. Điều đáng giữ lại sau bài này không phải là học thuộc một danh sách lỗi cố định, mà là thói quen gọi đúng tên cặp đặc tính đang tác động để chọn cách xử lý phù hợp.</p>
+<aside class="callout callout-note" role="note"><span class="callout-title">Các lỗi thật là chỗ hai đặc tính gặp nhau</span><p>Bịa DOI khi hỏi nguồn hiếm là dự đoán token gặp kiến thức. Quên quy tắc trong chat dài là bộ nhớ làm việc gặp điều hướng. Số sai mà chắc nịch là dự đoán token gặp điều hướng. Hùa theo tiền đề sai là xu hướng chiều lòng gặp điều hướng. Trong các lần chạy của khóa này, ở một số tình huống (quên chỉ dẫn, tính sai) lỗi không tái hiện, nhưng ba lần chạy Haiku 5.5 về nguồn học thuật đều có DOI sai. Đó là lý do khóa dạy bạn cân chỉnh niềm tin chứ không dạy bạn nhớ danh sách lỗi.</p>
+</aside>
+<h2 id="niem-tin-co-can-chinh-thanh-thao-tac" tabindex="-1">Niềm tin có cân chỉnh thành thao tác</h2>
+<p>&quot;Niềm tin có cân chỉnh&quot; nghe hơi trừu tượng, nhưng thực ra nó không phải thái độ mà là một thói quen thao tác. Trước mỗi việc quan trọng, bạn chỉ cần dừng lại khoảng một phút, tự hỏi bốn câu dưới đây rồi chỉnh cách làm tương xứng với câu trả lời.</p>
+<aside class="callout callout-tip" role="note"><span class="callout-title">Bốn câu hỏi trước khi giao việc cho AI</span><ol>
+<li>Việc này nằm ở vùng kiến thức quen thuộc hay hiếm, hoặc mới sau mốc dữ liệu? Nếu hiếm hay mới: đưa tài liệu thật vào hoặc bật tìm kiếm.</li>
+<li>Phần ngữ cảnh mình đưa vào có gọn trong một cuộc trò chuyện không? Nếu chat đã dài hoặc quy tắc quan trọng nằm xa: nhắc lại hoặc mở chat mới kèm bản bàn giao.</li>
+<li>Chỉ dẫn của mình đã nêu mục tiêu và ranh giới chưa, hay mới nêu hình thức? Nếu mới nêu hình thức: thêm một câu mục tiêu và một câu “đừng ...”.</li>
+<li>Nếu kết quả sai thì mất gì? Tên, con số, trích dẫn, điều luật đưa cho người khác: kiểm từng cái; tính toán: dùng công cụ chạy code hoặc bảng tính.</li>
+</ol>
+<p>Cả bốn câu cộng lại mất chừng một phút trước mỗi việc quan trọng.</p>
+</aside>
+<p>Mục tiêu của bốn câu hỏi này là giúp bạn tránh cả hai thái cực: không tin mù quáng mọi câu chữ trôi chảy, nhưng cũng không bác bỏ hoàn toàn AI chỉ vì sợ sai. Hãy định vị đầu việc của mình trên từng dải phổ, rồi quyết định mức kiểm chứng dựa trên rủi ro thật: việc dùng nháp cho bản thân có thể kiểm nhanh, còn việc gửi cho người khác thì phải kiểm từng chi tiết.</p>
+<p>Model sẽ còn tiếp tục thay đổi qua từng đợt cập nhật. Trên trang hướng dẫn prompt của Anthropic, bên cạnh nhiều bản cũ đã có dòng Claude 5 hiện hành gồm Fable 5.2, Opus 5.5, Sonnet 5.5 và Haiku 5.5, kèm lưu ý rằng kỹ thuật đo trên model nào thì nên thử lại trước khi áp sang model khác. Dù phiên bản model đổi thế nào, thói quen kiểm chứng theo rủi ro vẫn luôn dùng được.</p>
+<aside class="callout callout-verify" role="note"><span class="callout-title">Model sẽ còn đổi, khung này thì bền hơn con số</span><p>Dòng Claude 5 hiện gồm Fable 5.2, Opus 5.5, Sonnet 5.5 và Haiku 5.5; context window đều là 1 triệu token (tra 12/2026). Anthropic nhắc rằng một kỹ thuật đo trên model nào thì nên thử lại trước khi áp sang model khác. Trong khóa này có ví dụ lỗi không tái hiện trong thử nghiệm của bài, và có ví dụ vẫn thấy lỗi (DOI sai). Cách giữ khung bền là tự thử ở rìa công việc của bạn, ghi lại chỗ dự đoán đúng và chỗ lệch, rồi chỉnh thói quen.</p>
+</aside>
+<h2 id="thu-ngay-danh-sach-kiem-tra-cua-rieng-ban" tabindex="-1">Thử ngay: danh sách kiểm tra của riêng bạn</h2>
+<p>Để bài học không nằm trên giấy, bạn hãy mở claude.ai và tự làm ngay một bản hướng dẫn gọn cho chính công việc của mình. Quy trình gồm ba bước ngắn:</p>
+<ul>
+<li>Liệt kê 3 đến 5 việc bạn hay nhờ AI nhất, rồi nhờ Claude gợi ý đặc tính nào dễ gây rủi ro nhất cho từng việc và gộp lại thành một danh sách kiểm tra không quá 5 dòng.</li>
+<li>Phản biện kết quả Claude vừa đưa ra: nhìn xem có chỗ nào Claude chỉ gật đầu chiều lòng, nói xuôi tai thay vì chỉ thẳng điểm dễ sai hay không.</li>
+<li>Chọn một thay đổi cụ thể nhất từ danh sách đó để làm cam kết thực hiện ngay trong tuần này, và viết cam kết đó ra giấy hoặc ghi chú cá nhân.</li>
+</ul>
+<p><strong>Thử ngay: lập bản “bốn câu hỏi” của riêng bạn.</strong> Mở một cuộc trò chuyện mới trên claude.ai và dán, thay phần trong ngoặc vuông:</p>
+<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Mình sẽ liệt kê 3 đến 5 việc mình hay nhờ AI: [liệt kê việc của bạn, ví dụ viết email, tóm tắt tài liệu, tra cứu quy định, lập bảng tính].</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Mô hình ngôn ngữ có bốn đặc tính: dự đoán token tiếp theo (viết chữ nghe hợp lý), kiến thức (không đều, có mốc dừng), bộ nhớ làm việc (cửa sổ ngữ cảnh hữu hạn), khả năng điều hướng (bám chữ, không đọc được ý).</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Với từng việc, hãy cho mình biết: đặc tính nào dễ gây rắc rối nhất, mình nên kiểm tra điều gì trước khi dùng kết quả, và một thói quen cụ thể mình có thể làm trong tuần này. Cuối cùng gộp lại thành một danh sách kiểm tra không quá 5 dòng. Nếu việc nào mình mô tả quá ít để bạn đánh giá, hãy hỏi lại mình thay vì đoán.</span></span></code></pre>
+<p>Đọc kết quả và phản biện: có chỗ nào Claude chỉ gật đầu chiều lòng mà không nêu rủi ro thật không? Rồi chọn một việc và một thay đổi để làm ngay tuần này (ví dụ: nêu mục tiêu trước khi nhờ, kiểm từng DOI, tính bằng bảng tính, mở chat mới khi chat dài) và viết cam kết đó ra giấy hoặc ghi chú. Kết quả của bạn sẽ khác kết quả của người khác; điều quan trọng là bạn chọn đúng thứ hợp với công việc của mình.</p>
+<h2 id="buoc-tiep-theo" tabindex="-1">Bước tiếp theo</h2>
+<p>Khóa <strong>Bản chất và giới hạn của AI</strong> bạn vừa học là khóa mở đầu trong lộ trình 9 khóa. Khóa kế tiếp ngay sau đây là Khóa 2: Tư duy làm chủ AI khi xây sản phẩm (sắp ra mắt).</p>
+<p>Lộ trình này được thiết kế theo một chiều rõ ràng: khóa 1 đứng trước và không cần bất kỳ kiến thức nào từ khóa 2; ngược lại, khóa 2 là bước tiếp theo và lấy chính bốn đặc tính bạn vừa học làm nền. Nếu khóa 1 giúp bạn hiểu <strong>phía máy</strong> (cách model ngôn ngữ vận hành và giới hạn của nó), thì khóa 2 chuyển sang <strong>phía người</strong> — cách bạn làm chủ AI khi xây dựng sản phẩm dưới khung <strong>AI Fluency (4D)</strong>.</p>
+<p>Khung AI Fluency (4D) do Rick Dakan (Ringling College) và Joseph Feller (University College Cork) phát triển trong giai đoạn 2023–2024, và được Anthropic đưa vào khóa học miễn phí <em>AI Fluency: Framework and foundations</em> trên Claude Academy. Ở khóa 2, bạn sẽ đi vào bốn năng lực của khung này gồm <strong>Delegation</strong>, <strong>Description</strong>, <strong>Discernment</strong> và <strong>Diligence</strong>.</p>
+<aside class="callout callout-note" role="note"><span class="callout-title">Bước tiếp theo: khóa 2</span><p>Khóa này là khóa đầu tiên của lộ trình 9 khóa và không cần kiến thức nào từ khóa 2. Khóa kế tiếp là <strong>Khóa 2: Tư duy làm chủ AI khi xây sản phẩm</strong> (sắp ra mắt). Nếu khóa này cho bạn phía máy (bốn đặc tính của model), thì khóa 2 cho bạn phía người: cách quyết định giao việc nào cho AI, mô tả yêu cầu, thẩm định kết quả và chịu trách nhiệm với thứ mình làm ra, dưới tên khung AI Fluency (4D), do Rick Dakan và Joseph Feller phát triển và được Anthropic đưa vào khóa học trên Claude Academy (Delegation, Description, Discernment, Diligence). Khóa 2 dùng bốn đặc tính vừa học làm nền, nên bạn học nối tiếp là hợp lý nhất.</p>
+</aside>
+<p>Từ nay đến lúc bước sang khóa 2, cách tốt nhất để giữ kiến thức không bị nguội là tiếp tục thử ở ngay rìa công việc hằng ngày của bạn. Trước khi giao một việc hơi mới hoặc hơi khó cho Claude, bạn hãy thử đoán trước nó sẽ làm mượt hay dễ vấp ở đặc tính nào, rồi đối chiếu với kết quả thật, ghi lại chỗ đoán đúng và chỗ lệch để tự chỉnh thói quen cho mình.</p>
+<h2 id="kiem-tra-nhanh" tabindex="-1">Kiểm tra nhanh</h2>
+<p>Trước khi khép lại khóa học, bạn hãy thử trả lời nhanh bốn câu hỏi dưới đây để rà lại những điểm cốt lõi vừa tổng kết.</p>
+<div class="quiz" data-quiz data-variant="quickcheck">
+<script type="application/json">{"title":"Kiểm tra nhanh","passPercent":70,"questions":[{"id":"q1","prompt":"Bạn nhờ Claude trích điều luật để đưa vào báo cáo gửi khách hàng. Thói quen nào nên ưu tiên?","options":[{"text":"Đối chiếu từng điều, từng số hiệu với văn bản gốc trước khi dùng.","correct":true,"explain":"Đúng. Dự đoán token cho ra chữ nghe hợp lý, và chi tiết hiếm như số điều là chỗ dễ lệch; ở bài trước, tiêu đề của Điều 12 Nghị định 13/2023/NĐ-CP đã bị gán nhầm."},{"text":"Thêm vào prompt câu “hãy thật chính xác”.","correct":false,"explain":"Prompt chung chung không biến chỗ trống kiến thức thành kiến thức; cần nguồn thật hoặc kiểm chứng."},{"text":"Bỏ qua nếu câu trả lời viết rất tự tin.","correct":false,"explain":"Giọng tự tin không phải bằng chứng đúng; model viết chắc cả khi sai."}]},{"id":"q2","prompt":"Bạn làm một dự án trong cùng một chat suốt hai tuần và Claude bắt đầu không theo quy ước đặt ra từ đầu. Cách xử lý hợp lý nhất?","options":[{"text":"Nhờ Claude viết bản bàn giao, mở chat mới và đặt quy ước ngay đầu; quy ước dùng lâu thì đưa vào Project instructions.","correct":true,"explain":"Đúng. Đây là thói quen cho đặc tính bộ nhớ làm việc: đặt quy tắc ở nơi bền thay vì mong nó nằm mãi ở đầu chat dài."},{"text":"Gõ lại quy ước bằng chữ in hoa.","correct":false,"explain":"Nhắc lớn hơn không đổi việc quy ước nằm xa; nhắc lại đúng chỗ hoặc dùng chat mới mới có tác dụng."},{"text":"Cho rằng model đã hỏng.","correct":false,"explain":"Chat rất dài dễ làm chất lượng giảm; đây là chuyện của ngữ cảnh, không nhất thiết model hỏng."}]},{"id":"q3","prompt":"Một số ví dụ lỗi của bản cũ không tái hiện được trong thử nghiệm của khóa này. Cách nhìn nào đúng nhất?","options":[{"text":"Cơ chế bên dưới vẫn còn nên khung bốn đặc tính vẫn hữu ích; hãy tự thử ở rìa công việc của bạn để biết ranh giới mới nằm đâu.","correct":true,"explain":"Đúng. Ví dụ cụ thể thay đổi theo model; thói quen kiểm chứng theo mức rủi ro vẫn giữ giá trị."},{"text":"Lỗi đã hết, không cần kiểm chứng nữa.","correct":false,"explain":"Quá xa: ngay trong khóa này, ba lần chạy Haiku 5.5 về nguồn học thuật đều có DOI sai."},{"text":"Khung đã lỗi thời nên bỏ.","correct":false,"explain":"Một vài ví dụ đổi không làm khung lỗi thời; khung giúp bạn đoán chỗ cần kiểm tra."}]},{"id":"q4","prompt":"Câu nào đúng về thứ tự học của khóa này và khóa 2?","options":[{"text":"Khóa này đứng trước và không cần khóa 2; khóa 2 là bước tiếp theo, dùng bốn đặc tính ở đây làm nền.","correct":true,"explain":"Đúng. Bộ khóa chọn một chiều học, nối tiếp theo lộ trình."},{"text":"Phải học xong khóa 2 mới hiểu được khóa này.","correct":false,"explain":"Ngược lại: khóa này không đòi kiến thức nào từ khóa 2."},{"text":"Khóa 2 thay thế khóa này nên có thể bỏ qua khóa này.","correct":false,"explain":"Hai khóa bổ sung cho nhau: một khóa nói về phía máy, một khóa nói về phía người."}]}],"variant":"quickcheck"}</script>
+<fieldset class="quiz-question" data-question="q1">
+<legend class="quiz-prompt">Bạn nhờ Claude trích điều luật để đưa vào báo cáo gửi khách hàng. Thói quen nào nên ưu tiên?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="0"> <span>Đối chiếu từng điều, từng số hiệu với văn bản gốc trước khi dùng.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="1"> <span>Thêm vào prompt câu “hãy thật chính xác”.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="2"> <span>Bỏ qua nếu câu trả lời viết rất tự tin.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Đối chiếu từng điều, từng số hiệu với văn bản gốc trước khi dùng.</p>
+<ul>
+<li><strong>Đúng:</strong> Đối chiếu từng điều, từng số hiệu với văn bản gốc trước khi dùng.. Đúng. Dự đoán token cho ra chữ nghe hợp lý, và chi tiết hiếm như số điều là chỗ dễ lệch; ở bài trước, tiêu đề của Điều 12 Nghị định 13/2023/NĐ-CP đã bị gán nhầm.</li>
+<li><strong>Chưa đúng:</strong> Thêm vào prompt câu “hãy thật chính xác”.. Prompt chung chung không biến chỗ trống kiến thức thành kiến thức; cần nguồn thật hoặc kiểm chứng.</li>
+<li><strong>Chưa đúng:</strong> Bỏ qua nếu câu trả lời viết rất tự tin.. Giọng tự tin không phải bằng chứng đúng; model viết chắc cả khi sai.</li>
+</ul>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q2">
+<legend class="quiz-prompt">Bạn làm một dự án trong cùng một chat suốt hai tuần và Claude bắt đầu không theo quy ước đặt ra từ đầu. Cách xử lý hợp lý nhất?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="0"> <span>Nhờ Claude viết bản bàn giao, mở chat mới và đặt quy ước ngay đầu; quy ước dùng lâu thì đưa vào Project instructions.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="1"> <span>Gõ lại quy ước bằng chữ in hoa.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="2"> <span>Cho rằng model đã hỏng.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Nhờ Claude viết bản bàn giao, mở chat mới và đặt quy ước ngay đầu; quy ước dùng lâu thì đưa vào Project instructions.</p>
+<ul>
+<li><strong>Đúng:</strong> Nhờ Claude viết bản bàn giao, mở chat mới và đặt quy ước ngay đầu; quy ước dùng lâu thì đưa vào Project instructions.. Đúng. Đây là thói quen cho đặc tính bộ nhớ làm việc: đặt quy tắc ở nơi bền thay vì mong nó nằm mãi ở đầu chat dài.</li>
+<li><strong>Chưa đúng:</strong> Gõ lại quy ước bằng chữ in hoa.. Nhắc lớn hơn không đổi việc quy ước nằm xa; nhắc lại đúng chỗ hoặc dùng chat mới mới có tác dụng.</li>
+<li><strong>Chưa đúng:</strong> Cho rằng model đã hỏng.. Chat rất dài dễ làm chất lượng giảm; đây là chuyện của ngữ cảnh, không nhất thiết model hỏng.</li>
+</ul>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q3">
+<legend class="quiz-prompt">Một số ví dụ lỗi của bản cũ không tái hiện được trong thử nghiệm của khóa này. Cách nhìn nào đúng nhất?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="0"> <span>Cơ chế bên dưới vẫn còn nên khung bốn đặc tính vẫn hữu ích; hãy tự thử ở rìa công việc của bạn để biết ranh giới mới nằm đâu.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="1"> <span>Lỗi đã hết, không cần kiểm chứng nữa.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="2"> <span>Khung đã lỗi thời nên bỏ.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Cơ chế bên dưới vẫn còn nên khung bốn đặc tính vẫn hữu ích; hãy tự thử ở rìa công việc của bạn để biết ranh giới mới nằm đâu.</p>
+<ul>
+<li><strong>Đúng:</strong> Cơ chế bên dưới vẫn còn nên khung bốn đặc tính vẫn hữu ích; hãy tự thử ở rìa công việc của bạn để biết ranh giới mới nằm đâu.. Đúng. Ví dụ cụ thể thay đổi theo model; thói quen kiểm chứng theo mức rủi ro vẫn giữ giá trị.</li>
+<li><strong>Chưa đúng:</strong> Lỗi đã hết, không cần kiểm chứng nữa.. Quá xa: ngay trong khóa này, ba lần chạy Haiku 5.5 về nguồn học thuật đều có DOI sai.</li>
+<li><strong>Chưa đúng:</strong> Khung đã lỗi thời nên bỏ.. Một vài ví dụ đổi không làm khung lỗi thời; khung giúp bạn đoán chỗ cần kiểm tra.</li>
+</ul>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q4">
+<legend class="quiz-prompt">Câu nào đúng về thứ tự học của khóa này và khóa 2?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="0"> <span>Khóa này đứng trước và không cần khóa 2; khóa 2 là bước tiếp theo, dùng bốn đặc tính ở đây làm nền.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="1"> <span>Phải học xong khóa 2 mới hiểu được khóa này.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="2"> <span>Khóa 2 thay thế khóa này nên có thể bỏ qua khóa này.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Khóa này đứng trước và không cần khóa 2; khóa 2 là bước tiếp theo, dùng bốn đặc tính ở đây làm nền.</p>
+<ul>
+<li><strong>Đúng:</strong> Khóa này đứng trước và không cần khóa 2; khóa 2 là bước tiếp theo, dùng bốn đặc tính ở đây làm nền.. Đúng. Bộ khóa chọn một chiều học, nối tiếp theo lộ trình.</li>
+<li><strong>Chưa đúng:</strong> Phải học xong khóa 2 mới hiểu được khóa này.. Ngược lại: khóa này không đòi kiến thức nào từ khóa 2.</li>
+<li><strong>Chưa đúng:</strong> Khóa 2 thay thế khóa này nên có thể bỏ qua khóa này.. Hai khóa bổ sung cho nhau: một khóa nói về phía máy, một khóa nói về phía người.</li>
+</ul>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<div class="quiz-result" aria-live="polite"></div>
+</div>
+
+</div>
+<nav class="page-nav" aria-label="Chuyển bài">
+<a class="page-nav-prev" rel="prev" href="08-khi-dac-tinh-va-cham.html"><span class="page-nav-label">Bài trước</span><span class="page-nav-title">Khi các đặc tính va chạm: bốn tình huống lỗi và cách xử lý</span></a>
+<a class="page-nav-next" rel="next" href="quiz.html"><span class="page-nav-label">Bài tiếp</span><span class="page-nav-title">Bài kiểm tra cuối khóa</span></a>
+</nav>
+</main>
+<aside class="sidebar" aria-label="Nội dung khóa">
+<h2 class="sidebar-title">Nội dung khóa</h2>
+<ol class="lesson-list">
+<li><a href="01-gioi-thieu.html"><span class="lesson-list-title">Giới thiệu khóa học: Bản chất và giới hạn của AI</span> <span class="meta">10 phút</span></a></li>
+<li><a href="02-ai-la-gi.html"><span class="lesson-list-title">AI là gì? Model, sản phẩm và AI tạo sinh</span> <span class="meta">20 phút</span></a></li>
+<li><a href="03-tinh-cach-cua-ai.html"><span class="lesson-list-title">Tính cách của AI hình thành thế nào</span> <span class="meta">25 phút</span></a></li>
+<li><a href="04-du-doan-token.html"><span class="lesson-list-title">AI viết từng mảnh một: token, xác suất và độ ngẫu nhiên</span> <span class="meta">35 phút</span></a></li>
+<li><a href="05-kien-thuc.html"><span class="lesson-list-title">AI biết gì, không biết gì: kiến thức, mốc chốt dữ liệu và ảo giác</span> <span class="meta">35 phút</span></a></li>
+<li><a href="06-bo-nho-lam-viec.html"><span class="lesson-list-title">Bộ nhớ làm việc của AI: context window và cách làm việc với chat dài</span> <span class="meta">35 phút</span></a></li>
+<li><a href="07-dieu-huong.html"><span class="lesson-list-title">Điều hướng Claude: câu chữ của bạn và ý định thật</span> <span class="meta">35 phút</span></a></li>
+<li><a href="08-khi-dac-tinh-va-cham.html"><span class="lesson-list-title">Khi các đặc tính va chạm: bốn tình huống lỗi và cách xử lý</span> <span class="meta">40 phút</span></a></li>
+<li><a href="09-tong-ket.html" aria-current="page"><span class="lesson-list-title">Tổng kết khóa: bốn đặc tính thành bốn thói quen</span> <span class="meta">20 phút</span></a></li>
+<li><a href="quiz.html">Bài kiểm tra cuối khóa</a></li>
+</ol>
+</aside>
+</div>
+<footer class="site-footer">
+<p>Nội dung tham khảo từ Anthropic Academy, viết lại bằng tiếng Việt. Không phải tài liệu chính thức của Anthropic.</p>
+</footer>
+<script src="../assets/js/quiz.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="t-mk d-mk" font-family="var(--font-sans, sans-serif)">
+  <title id="t-mk">Mốc chốt dữ liệu và cách tìm kiếm, công cụ lấp khoảng trống</title>
+  <desc id="d-mk">Trục thời gian: dữ liệu huấn luyện kết thúc ở mốc chốt tháng 6 năm 2026. Sau mốc đó là khoảng trống mà model không biết, kéo dài qua ngày phát hành Sonnet 5.5 (28 tháng 9 năm 2026) đến ngày bạn dùng. Tìm kiếm web có trích dẫn, tài liệu bạn đưa vào chat và công cụ khác đưa thông tin mới vào đúng lượt hội thoại để lấp khoảng trống.</desc>
+
+  <rect x="0" y="0" width="720" height="360" fill="var(--surface, #faf7f0)"/>
+
+  <!-- nhãn mốc phía trên -->
+  <g font-size="14" text-anchor="middle" fill="var(--text, #1f1d1a)">
+    <text x="340" y="34" font-weight="600">Mốc chốt dữ liệu</text>
+    <text x="340" y="52">6/2026</text>
+    <text x="500" y="34" font-weight="600">28/9/2026</text>
+    <text x="500" y="52">Sonnet 5.5 phát hành</text>
+    <text x="650" y="34" font-weight="600">13/12/2026</text>
+    <text x="650" y="52">bạn dùng (ví dụ)</text>
+  </g>
+
+  <!-- đường mốc -->
+  <path d="M340 62 L340 168" stroke="var(--accent, #2f6f6a)" stroke-width="2.5" fill="none"/>
+  <path d="M500 60 L500 96" stroke="var(--border, #d9d2c3)" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+  <path d="M650 60 L650 96" stroke="var(--border, #d9d2c3)" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+
+  <!-- khối dữ liệu huấn luyện -->
+  <rect x="40" y="96" width="300" height="60" rx="8" fill="var(--surface-2, #efe9dc)" stroke="var(--accent, #2f6f6a)" stroke-width="2"/>
+  <text x="190" y="122" text-anchor="middle" font-size="16" font-weight="600" fill="var(--text, #1f1d1a)">Dữ liệu huấn luyện</text>
+  <text x="190" y="143" text-anchor="middle" font-size="14" fill="var(--text, #1f1d1a)">mọi thứ model đã đọc</text>
+
+  <!-- khối khoảng trống -->
+  <rect x="340" y="96" width="340" height="60" rx="8" fill="none" stroke="var(--border, #d9d2c3)" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="510" y="122" text-anchor="middle" font-size="16" font-weight="600" fill="var(--text, #1f1d1a)">Khoảng trống</text>
+  <text x="510" y="143" text-anchor="middle" font-size="14" fill="var(--text, #1f1d1a)">model không biết, và rộng thêm mỗi ngày</text>
+
+  <!-- ba cách lấp -->
+  <g stroke="var(--accent, #2f6f6a)" stroke-width="2" fill="none">
+    <path d="M140 214 L400 162"/>
+    <path d="M360 214 L510 162"/>
+    <path d="M580 214 L620 162"/>
+  </g>
+  <g fill="var(--accent, #2f6f6a)">
+    <path d="M394 168 L402 160 L405 171 Z"/>
+    <path d="M504 168 L511 160 L516 170 Z"/>
+    <path d="M614 168 L621 160 L626 170 Z"/>
+  </g>
+
+  <g font-size="15" text-anchor="middle" fill="var(--text, #1f1d1a)">
+    <rect x="40" y="214" width="200" height="74" rx="8" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/>
+    <text x="140" y="240">Tìm kiếm web</text>
+    <text x="140" y="262">có trích dẫn nguồn</text>
+
+    <rect x="260" y="214" width="200" height="74" rx="8" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/>
+    <text x="360" y="240">Tài liệu bạn dán</text>
+    <text x="360" y="262">hoặc tải lên chat</text>
+
+    <rect x="480" y="214" width="200" height="74" rx="8" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/>
+    <text x="580" y="240">Công cụ khác mà</text>
+    <text x="580" y="262">Claude được dùng</text>
+  </g>
+
+  <text x="360" y="316" text-anchor="middle" font-size="14" fill="var(--text, #1f1d1a)">Ba cách trên không dạy model thêm: chúng đưa thông tin mới vào đúng cuộc trò chuyện này.</text>
+  <text x="360" y="338" text-anchor="middle" font-size="14" fill="var(--text, #1f1d1a)">Mốc 6/2026 và ngày phát hành lấy từ tài liệu Anthropic, tra ngày 13/12/2026.</text>
+</svg>

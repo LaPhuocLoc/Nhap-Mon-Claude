@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="t d">
+  <title id="t">Bốn đặc tính của AI và bốn thói quen tương ứng</title>
+  <desc id="d">Bốn hàng, mỗi hàng nối một đặc tính của model với một thói quen thực tế. Dự đoán token tiếp theo dẫn tới thói quen kiểm chứng tên, con số, trích dẫn. Kiến thức dẫn tới đưa tài liệu thật vào hoặc bật tìm kiếm. Bộ nhớ làm việc dẫn tới nhắc lại quy tắc hoặc mở chat mới kèm bản bàn giao. Khả năng điều hướng dẫn tới nêu mục tiêu và ranh giới, giao việc tính toán cho công cụ.</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--accent, #2f6f6a)"/>
+    </marker>
+  </defs>
+  <g font-family="var(--font-sans, sans-serif)" fill="var(--text, #1f1d1a)">
+    <text x="16" y="28" font-size="15" font-weight="700" fill="var(--accent, #2f6f6a)">BỐN ĐẶC TÍNH CỦA MODEL</text>
+    <text x="364" y="28" font-size="15" font-weight="700" fill="var(--accent, #2f6f6a)">THÓI QUEN CỦA BẠN</text>
+
+    <g stroke="var(--border, #d9d2c3)" stroke-width="1.5">
+      <rect x="16" y="44" width="300" height="68" rx="10" fill="var(--surface-2, #efe9dc)"/>
+      <rect x="16" y="120" width="300" height="68" rx="10" fill="var(--surface-2, #efe9dc)"/>
+      <rect x="16" y="196" width="300" height="68" rx="10" fill="var(--surface-2, #efe9dc)"/>
+      <rect x="16" y="272" width="300" height="68" rx="10" fill="var(--surface-2, #efe9dc)"/>
+      <rect x="364" y="44" width="340" height="68" rx="10" fill="none"/>
+      <rect x="364" y="120" width="340" height="68" rx="10" fill="none"/>
+      <rect x="364" y="196" width="340" height="68" rx="10" fill="none"/>
+      <rect x="364" y="272" width="340" height="68" rx="10" fill="none"/>
+    </g>
+
+    <g stroke="var(--accent, #2f6f6a)" stroke-width="2" fill="none" marker-end="url(#ah)">
+      <path d="M322 78 L 358 78"/>
+      <path d="M322 154 L 358 154"/>
+      <path d="M322 230 L 358 230"/>
+      <path d="M322 306 L 358 306"/>
+    </g>
+
+    <g stroke="none">
+      <text x="32" y="72" font-size="17" font-weight="700">Dự đoán token tiếp theo</text>
+      <text x="32" y="95" font-size="15">chữ trôi chảy chưa chắc đúng</text>
+      <text x="32" y="148" font-size="17" font-weight="700">Kiến thức</text>
+      <text x="32" y="171" font-size="15">không đều, có mốc dừng</text>
+      <text x="32" y="224" font-size="17" font-weight="700">Bộ nhớ làm việc</text>
+      <text x="32" y="247" font-size="15">hữu hạn, chat dài dễ lệch</text>
+      <text x="32" y="300" font-size="17" font-weight="700">Khả năng điều hướng</text>
+      <text x="32" y="323" font-size="15">bám chữ, không đọc được ý</text>
+
+      <text x="380" y="72" font-size="17" font-weight="700">Kiểm chứng tên, con số, trích dẫn</text>
+      <text x="380" y="95" font-size="15">nhất là khi gửi cho người khác</text>
+      <text x="380" y="148" font-size="17" font-weight="700">Đưa tài liệu thật vào</text>
+      <text x="380" y="171" font-size="15">hoặc bật tìm kiếm khi việc hiếm, mới</text>
+      <text x="380" y="224" font-size="17" font-weight="700">Nhắc lại quy tắc, mở chat mới</text>
+      <text x="380" y="247" font-size="15">kèm bản bàn giao khi chat dài</text>
+      <text x="380" y="300" font-size="17" font-weight="700">Nêu mục tiêu và ranh giới</text>
+      <text x="380" y="323" font-size="15">việc tính toán giao cho công cụ</text>
+    </g>
+  </g>
+</svg>
