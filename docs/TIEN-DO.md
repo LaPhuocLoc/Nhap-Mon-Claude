@@ -1,6 +1,6 @@
 # Tiến độ dự án (tạm dừng ngày 13/12/2026)
 
-Nhánh làm việc: `lam-lai-huong-c`. Thiết kế: [2026-12-13-lam-lai-khoa-hoc-design.md](2026-12-13-lam-lai-khoa-hoc-design.md). Lộ trình: [superpowers/plans/2026-12-13-lo-trinh-tong.md](superpowers/plans/2026-12-13-lo-trinh-tong.md).
+Nhánh: `main` (bản mới đã gộp vào main ngày 13/12/2026). Thiết kế: [2026-12-13-lam-lai-khoa-hoc-design.md](2026-12-13-lam-lai-khoa-hoc-design.md). Lộ trình: [superpowers/plans/2026-12-13-lo-trinh-tong.md](superpowers/plans/2026-12-13-lo-trinh-tong.md).
 
 ## Quyết định của tác giả (đã chốt)
 
