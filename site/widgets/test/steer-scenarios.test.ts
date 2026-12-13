@@ -109,6 +109,37 @@ describe('steer-scenarios', () => {
     expect(r.querySelector('.steer-title')!.textContent).toBe(s07.scenarios[2]!.title);
   });
 
+  it('ignores arrow keys pressed with Alt, Ctrl or Meta (browser and screen-reader shortcuts)', () => {
+    const r = widgetRoot('steer-scenarios', s07);
+    mount(r);
+    tabs(r)[0]!.focus();
+    for (const mod of ['altKey', 'ctrlKey', 'metaKey'] as const) {
+      for (const k of ['ArrowRight', 'ArrowLeft', 'Home', 'End']) {
+        const ev = new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true, [mod]: true });
+        tabs(r)[0]!.dispatchEvent(ev);
+        expect(selected(r), `${mod}+${k}`).toBe(0);
+        expect(ev.defaultPrevented, `${mod}+${k}`).toBe(false);
+      }
+    }
+    key(tabs(r)[0]!, 'ArrowRight');
+    expect(selected(r)).toBe(1);
+  });
+
+  it('tab names carry the scenario title and start with the visible label', () => {
+    for (const cfg of [s07, s08]) {
+      const r = widgetRoot('steer-scenarios', cfg);
+      mount(r);
+      tabs(r).forEach((t, i) => {
+        const name = t.getAttribute('aria-label')!;
+        expect(name.startsWith(`${t.textContent}: `), name).toBe(true);
+        // the title without its own numbering ("Tình huống 1:" / "1.") follows the visible label
+        const bare = cfg.scenarios[i]!.title.replace(/^\s*(?:tình huống\s*\d+\s*[:.]|\d+\s*[.:)])\s*/i, '');
+        expect(name).toBe(`Tình huống ${i + 1}: ${bare}`);
+        expect(name).not.toMatch(/Tình huống \d+: Tình huống/);
+      });
+    }
+  });
+
   it('mounts the real lesson-08 config; long answers scroll in a box that can be expanded', () => {
     const r = widgetRoot('steer-scenarios', s08);
     mount(r);

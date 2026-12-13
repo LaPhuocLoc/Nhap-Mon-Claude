@@ -3,7 +3,8 @@
  *
  * Hợp đồng class (build ở Task 3–5, widget ở Task 8 dùng đúng các tên này):
  *   Bố cục   .skip-link, .site-header > .site-header-inner > .site-title + .breadcrumb,
- *            .page > (.sidebar + main.main), .lesson-list (a[aria-current="page"]),
+ *            .page(.page-with-sidebar) > (main.main + .sidebar), .lesson-list > li > a
+ *            (> .lesson-list-title + .meta; a[aria-current="page"] là bài đang mở),
  *            .toc, .prose, .page-nav > a.page-nav-prev / a.page-nav-next
  *            (bên trong: .page-nav-label, .page-nav-title), .site-footer, .meta
  *   Khối     aside.callout.callout-{note|tip|warning|security|verify} > .callout-title
@@ -134,13 +135,18 @@
 
 @media (min-width: 60rem) {
   .page {
-    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
     gap: var(--space-8);
     padding-inline: var(--space-5);
   }
 
+  /* Chỉ trang có danh sách bài mới chia hai cột; trang chủ giữ một cột rộng. */
+  .page-with-sidebar {
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  }
+
+  /* Danh sách bài sang cột hẹp bên trái: đứng trước .main (order 0) trong lưới. */
   .sidebar {
-    order: 0;
+    order: -1;
     position: sticky;
     top: var(--space-5);
     align-self: start;
@@ -185,8 +191,14 @@
   background: var(--accent-soft);
 }
 
+/* Số phút nằm trong chính ô của bài, canh phải; ô đang mở tô cả tên lẫn số phút. */
+.lesson-list-title {
+  min-width: 0;
+}
+
 .lesson-list .meta {
   flex: none;
+  font-weight: var(--fw-regular);
 }
 
 /* Mục lục trong bài (từ h2) */

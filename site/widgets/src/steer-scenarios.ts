@@ -11,6 +11,10 @@ const CLAMP_LINES = 14;
 type Step = { label: string; prompt?: string; response?: string; note?: string };
 type Scenario = { title: string; steps: Step[] };
 
+/** "Tình huống 1: …" / "1. …" -> "…": the tab already shows "Tình huống N". */
+const bareTitle = (title: string): string =>
+  title.replace(/^\s*(?:tình huống\s*\d+\s*[:.]|\d+\s*[.:)])\s*/i, '');
+
 function parse(raw: unknown): Scenario[] | string {
   if (!isObj(raw) || !Array.isArray(raw.scenarios) || raw.scenarios.length === 0) {
     return '"scenarios" phải là mảng có ít nhất 1 tình huống';
@@ -63,6 +67,8 @@ export function mount(root: HTMLElement): void {
         'aria-controls': panelId,
         'aria-selected': 'false',
         tabindex: -1,
+        // Accessible name starts with the visible label (WCAG 2.5.3), then the scenario title.
+        'aria-label': `Tình huống ${i + 1}: ${bareTitle(sc.title)}`,
         title: sc.title,
       },
       `Tình huống ${i + 1}`,
@@ -72,6 +78,7 @@ export function mount(root: HTMLElement): void {
   });
   const tablist = h('div', { role: 'tablist', class: 'steer-tabs', 'aria-label': 'Chọn tình huống' }, ...tabs);
   tablist.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return; // leave browser and screen-reader shortcuts alone
     const last = tabs.length - 1;
     const to =
       e.key === 'ArrowRight' ? (current === last ? 0 : current + 1)

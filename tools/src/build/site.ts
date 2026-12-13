@@ -61,7 +61,7 @@ function courseBody(c: Course, all: Course[], pageFile: string, outDir: string, 
   const lessons = c.lessons
     .map((l) => {
       const href = relPath(pageFile, join(outDir, c.slug, `${l.slug}.html`));
-      return `<li><a href="${escapeHtml(href)}">${escapeHtml(l.title)}</a> <span class="meta">${l.minutes} phút</span></li>`;
+      return `<li><a href="${escapeHtml(href)}"><span class="lesson-list-title">${escapeHtml(l.title)}</span> <span class="meta">${l.minutes} phút</span></a></li>`;
     })
     .join('\n');
   parts.push(`<h2 id="cac-bai">Các bài</h2>\n<ol class="lesson-list">\n${lessons}\n</ol>`);

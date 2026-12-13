@@ -59,6 +59,26 @@ describe('buildSite', () => {
     expect(a).toContain('Bài tiếp');
   });
 
+  it('uses the two-column page grid only on pages that have the lesson list', () => {
+    expect(read('index.html')).toContain('<div class="page">');
+    expect(read('index.html')).not.toContain('class="sidebar"');
+    for (const p of ['99-demo/01-a.html', '99-demo/index.html']) {
+      expect(read(p), p).toContain('<div class="page page-with-sidebar">');
+      expect(read(p), p).toContain('class="sidebar"');
+    }
+  });
+
+  it('keeps each lesson\'s minutes inside its own link box (sidebar and course page)', () => {
+    const item = /<li><a href="01-a\.html"[^>]*><span class="lesson-list-title">Bài một<\/span> <span class="meta">5 phút<\/span><\/a><\/li>/;
+    const a = read('99-demo/01-a.html');
+    expect(a).toMatch(item);
+    expect(a).toMatch(/<a href="01-a\.html" aria-current="page">/);
+    expect(read('99-demo/index.html')).toMatch(item);
+    // no minutes left dangling after a link, where they read as the next item's
+    expect(a).not.toMatch(/<\/a> <span class="meta">/);
+    expect(read('99-demo/index.html')).not.toMatch(/<\/a> <span class="meta">/);
+  });
+
   it('has the exact source footer on every page', () => {
     const text =
       'Nội dung tham khảo từ Anthropic Academy, viết lại bằng tiếng Việt. Không phải tài liệu chính thức của Anthropic.';

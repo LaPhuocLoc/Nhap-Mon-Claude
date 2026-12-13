@@ -2,7 +2,7 @@
 // which); step 2 writes from `start`, one sampled word at a time, with a temperature slider.
 // Config: {"messages": [str], "start": str, "maxWords": int}
 import { type Choice, type Counts, distribution, sample, stats, tokenize, train } from './lib/markov-core.js';
-import { autoMount, button, eyebrow, fail, h, isObj, isText, isTextList, num, pct, readConfig, uid } from './lib/dom.js';
+import { autoMount, button, eyebrow, fail, focus, h, isObj, isText, isTextList, num, pct, readConfig, uid } from './lib/dom.js';
 
 const NAME = 'markov';
 
@@ -73,7 +73,7 @@ export function mount(root: HTMLElement, opts: Options = {}): void {
   // ---------- Bước 1: huấn luyện ----------
   const msgItems = cfg.messages.map((m) => h('li', null, m));
   const msgList = h('ol', { class: 'markov-messages' }, ...msgItems);
-  const statsLine = h('p', { class: 'markov-stats', 'aria-live': 'polite' });
+  const statsLine = h('p', { class: 'markov-stats', 'aria-live': 'polite', tabindex: -1 });
   const addOne = button('Thêm tin nhắn tiếp theo', 'btn btn-primary');
   const addAll = button('Thêm tất cả');
   const reTrain = button('Học lại từ đầu', 'btn', { hidden: true });
@@ -82,6 +82,8 @@ export function mount(root: HTMLElement, opts: Options = {}): void {
 
   // ---------- Bước 2: sinh câu ----------
   const sentence = h('p', { class: 'markov-sentence' });
+  // Focus target when the control a keyboard user pressed disappears: the sentence the machine wrote.
+  const sentenceBox = h('div', { class: 'markov-sentence-box', tabindex: -1 }, sentence);
   const nextIntro = h('p', { class: 'markov-next-intro' });
   const nextList = h('div', { class: 'markov-next' });
   const range = h('input', { type: 'range', id: `${id}-t`, min: 0, max: 2, step: 0.1, value: 1 });
@@ -146,7 +148,11 @@ export function mount(root: HTMLElement, opts: Options = {}): void {
       );
     } else {
       nextIntro.textContent = `Sau «${last()}», ở temperature ${num(temperature, 1)}, máy chấm điểm các từ như sau. Bấm một từ để tự chọn, hoặc để máy bốc thăm:`;
-      nextList.replaceChildren(bars(d, undefined, (w) => append([w], `Bạn chọn «${w}».`)));
+      nextList.replaceChildren(
+        bars(d, undefined, (w) =>
+          rescue(() => append([w], `Bạn chọn «${w}».`), () => nextList.querySelector('button') ?? sentenceBox),
+        ),
+      );
     }
     const stuck = full() || d.length === 0;
     pickBtn.disabled = runBtn.disabled = stuck;
@@ -188,6 +194,20 @@ export function mount(root: HTMLElement, opts: Options = {}): void {
     renderWriting();
   }
 
+  /**
+   * Run `action`; if it removed, disabled or hid the control that had focus inside the widget,
+   * move focus to `to()` so keyboard users are not dropped to <body>.
+   */
+  function rescue(action: () => void, to: () => HTMLElement): void {
+    const had = document.activeElement;
+    const inside = had instanceof HTMLElement && ui.contains(had);
+    action();
+    if (!inside) return;
+    const gone = !had.isConnected || (had as HTMLButtonElement).disabled === true || had.closest('[hidden]') !== null;
+    if (gone) focus(to());
+  }
+  const toTable = (): HTMLElement => (wordSelect.disabled ? statsLine : wordSelect);
+
   function setTrained(n: number): void {
     trained = Math.max(0, Math.min(total, n));
     counts = train(cfg.messages.slice(0, trained));
@@ -195,14 +215,19 @@ export function mount(root: HTMLElement, opts: Options = {}): void {
     renderWriting();
   }
 
-  addOne.addEventListener('click', () => setTrained(trained + 1));
-  addAll.addEventListener('click', () => setTrained(total));
-  reTrain.addEventListener('click', () => {
-    words = [cfg.start];
-    fresh = 0;
-    status.textContent = '';
-    setTrained(0);
-  });
+  addOne.addEventListener('click', () => rescue(() => setTrained(trained + 1), toTable));
+  addAll.addEventListener('click', () => rescue(() => setTrained(total), toTable));
+  reTrain.addEventListener('click', () =>
+    rescue(
+      () => {
+        words = [cfg.start];
+        fresh = 0;
+        status.textContent = '';
+        setTrained(0);
+      },
+      () => addOne,
+    ),
+  );
   wordSelect.addEventListener('change', () => {
     shownWord = wordSelect.value;
     renderTraining();
@@ -213,8 +238,8 @@ export function mount(root: HTMLElement, opts: Options = {}): void {
     hint.textContent = tempHint(temperature);
     renderWriting();
   });
-  pickBtn.addEventListener('click', pickOne);
-  runBtn.addEventListener('click', runToEnd);
+  pickBtn.addEventListener('click', () => rescue(pickOne, () => sentenceBox));
+  runBtn.addEventListener('click', () => rescue(runToEnd, () => sentenceBox));
   resetBtn.addEventListener('click', () => {
     words = [cfg.start];
     fresh = 0;
@@ -243,7 +268,7 @@ export function mount(root: HTMLElement, opts: Options = {}): void {
     'section',
     { class: 'wg-section markov-write', 'aria-labelledby': `${id}-s2` },
     h('p', { class: 'wg-step-title', id: `${id}-s2` }, h('span', { class: 'wg-step-num' }, 'Bước 2'), 'Sinh câu'),
-    h('div', { class: 'markov-sentence-box' }, sentence),
+    sentenceBox,
     nextIntro,
     nextList,
     h(

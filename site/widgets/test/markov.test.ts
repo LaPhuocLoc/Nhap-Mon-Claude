@@ -131,6 +131,42 @@ describe('markov: bước 2, sinh câu', () => {
     expect(sentence(r)).toBe('mình đến');
   });
 
+  it('never drops keyboard focus to <body> when the focused control is replaced, disabled or hidden', () => {
+    const r = widgetRoot('markov', real);
+    mount(r, { rnd: () => 0 });
+    const press = (b: HTMLElement): void => {
+      b.focus();
+      expect(document.activeElement).toBe(b);
+      b.click();
+      expect(document.activeElement).not.toBe(document.body);
+      expect(r.contains(document.activeElement)).toBe(true);
+    };
+    // "Thêm tất cả" disables itself: focus moves on to the count table's word picker.
+    press(btn(r, 'Thêm tất cả'));
+    expect(document.activeElement).toBe(r.querySelector('select.markov-word'));
+    // A candidate bar is replaced by the next word's candidates: focus lands on the new first candidate.
+    press(r.querySelector<HTMLButtonElement>('.markov-next button')!);
+    expect(document.activeElement).toBe(r.querySelector('.markov-next button'));
+    expect(sentence(r)).toBe('mình nghĩ');
+    // "Viết tiếp đến hết" ends disabled: focus goes to the sentence it wrote.
+    press(btn(r, 'Viết tiếp đến hết'));
+    expect(document.activeElement).toBe(r.querySelector('.markov-sentence-box'));
+    // "Chọn từ kế tiếp" on the last allowed word, then disabled: same.
+    click(btn(r, 'Làm lại'));
+    for (let i = 0; i < 6; i++) click(btn(r, 'Chọn từ kế tiếp'));
+    press(btn(r, 'Chọn từ kế tiếp'));
+    expect(btn(r, 'Chọn từ kế tiếp').disabled).toBe(true);
+    expect(document.activeElement).toBe(r.querySelector('.markov-sentence-box'));
+    // The last candidate pick that ends the sentence also lands on the sentence.
+    click(btn(r, 'Làm lại'));
+    for (let i = 0; i < 6; i++) click(btn(r, 'Chọn từ kế tiếp'));
+    press(r.querySelector<HTMLButtonElement>('.markov-next button')!);
+    expect(document.activeElement).toBe(r.querySelector('.markov-sentence-box'));
+    // "Học lại từ đầu" hides itself: focus returns to "Thêm tin nhắn tiếp theo".
+    press(btn(r, 'Học lại từ đầu'));
+    expect(document.activeElement).toBe(btn(r, 'Thêm tin nhắn tiếp theo'));
+  });
+
   it('keeps the fallback on an invalid config', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const r = widgetRoot('markov', { messages: [], start: 'mình' });

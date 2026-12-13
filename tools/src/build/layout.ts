@@ -43,7 +43,7 @@ function sidebar(o: PageOptions): string {
     .map((l) => {
       const href = relPath(o.pageFile, join(o.outDir, course.slug, `${l.slug}.html`));
       const current = lesson && lesson.slug === l.slug ? ' aria-current="page"' : '';
-      return `<li><a href="${escapeHtml(href)}"${current}>${escapeHtml(l.title)}</a> <span class="meta">${l.minutes} phút</span></li>`;
+      return `<li><a href="${escapeHtml(href)}"${current}><span class="lesson-list-title">${escapeHtml(l.title)}</span> <span class="meta">${l.minutes} phút</span></a></li>`;
     })
     .join('\n');
   const quiz =
@@ -107,6 +107,7 @@ export function renderPage(o: PageOptions): string {
   const meta = o.lesson
     ? `<p class="meta">${o.lesson.minutes} phút · Kiểm tra lần cuối ${escapeHtml(o.lesson.verified)}</p>`
     : '';
+  const side = sidebar(o);
 
   return `<!DOCTYPE html>
 <html lang="vi">
@@ -124,7 +125,7 @@ ${css}
 ${breadcrumb(o)}
 </div>
 </header>
-<div class="page">
+<div class="${side ? 'page page-with-sidebar' : 'page'}">
 <main class="main" id="noi-dung">
 <h1>${escapeHtml(o.title)}</h1>
 ${meta}
@@ -134,7 +135,7 @@ ${o.bodyHtml}
 </div>
 ${pageNav(o)}
 </main>
-${sidebar(o)}
+${side}
 </div>
 <footer class="site-footer">
 <p>${FOOTER_TEXT}</p>

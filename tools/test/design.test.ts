@@ -144,6 +144,52 @@ describe('design css', () => {
   });
 });
 
+describe('page layout (components.css)', () => {
+  const css = readDesign('components.css');
+  /** Declarations of `selector { … }` inside `@media (<media>)`, or at top level when media is null. */
+  const decls = (selector: string, media: string | null): Record<string, string> => {
+    let scope = css;
+    if (media) {
+      const at = css.indexOf(`@media (${media})`);
+      expect(at, media).toBeGreaterThanOrEqual(0);
+      let depth = 0;
+      let end = css.indexOf('{', at);
+      for (let i = end; i < css.length; i++) {
+        if (css[i] === '{') depth++;
+        else if (css[i] === '}' && --depth === 0) {
+          end = i;
+          break;
+        }
+      }
+      scope = css.slice(css.indexOf('{', at) + 1, end);
+    }
+    const out: Record<string, string> = {};
+    const esc = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    // Top-level rules start at column 0; rules inside the media block are indented.
+    const indent = media ? '[ \\t]+' : '';
+    for (const m of scope.matchAll(new RegExp(`(?:^|\\n)${indent}${esc}\\s*\\{([^}]*)\\}`, 'g'))) {
+      for (const d of m[1]!.matchAll(/([a-z-]+)\s*:\s*([^;]+);/g)) out[d[1]!] = d[2]!.trim();
+    }
+    return out;
+  };
+  const order = (d: Record<string, string>): number => Number(d.order ?? 0);
+
+  it('desktop: the lesson list takes the narrow first column, the lesson the wide second one', () => {
+    const page = decls('.page-with-sidebar', 'min-width: 60rem');
+    expect(page['grid-template-columns']).toMatch(/^var\(--sidebar-w\)\s+minmax\(0,\s*1fr\)$/);
+    // Pages without a lesson list (home) keep one full-width column.
+    expect(decls('.page', 'min-width: 60rem')['grid-template-columns']).toBeUndefined();
+    expect(decls('.page', null)['grid-template-columns']).toBe('minmax(0, 1fr)');
+    const side = order({ ...decls('.sidebar', null), ...decls('.sidebar', 'min-width: 60rem') });
+    const main = order({ ...decls('.main', null), ...decls('.main', 'min-width: 60rem') });
+    expect(side).toBeLessThan(main);
+  });
+
+  it('narrow screens: the lesson comes first, the lesson list after it', () => {
+    expect(order(decls('.sidebar', null))).toBeGreaterThan(order(decls('.main', null)));
+  });
+});
+
 describe('STYLESHEETS', () => {
   it('links every design stylesheet in cascade order, widgets last', () => {
     expect([...STYLESHEETS]).toEqual([
