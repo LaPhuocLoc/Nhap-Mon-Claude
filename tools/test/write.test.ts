@@ -92,6 +92,16 @@ describe('block fidelity and malformed placeholders', () => {
     const e = err(() => mergeDraft('## A\n`{{BLOCK:x}}`\n', one));
     expect(e.message).toContain('không nằm riêng một dòng: x');
   });
+  it('names the draft file and the lines of each problem', () => {
+    const e = err(() => mergeDraft('## A\n{{BLOCK:x}}\n\nVăn.\n{{BLOCK:x}}\n{{ BLOCK:y }}\n', one, 'courses/c/_work/01-a/draft.md'));
+    expect(e.problems).toContain('courses/c/_work/01-a/draft.md:2, 5: placeholder bị lặp 2 lần: x');
+    expect(e.problems).toContain('courses/c/_work/01-a/draft.md:6: placeholder bị sửa dạng: {{ BLOCK:y }}');
+    const missing = err(() => mergeDraft('## A\n', one, 'courses/c/_work/01-a/draft.md'));
+    expect(missing.problems).toEqual(['courses/c/_work/01-a/draft.md: thiếu placeholder: x']);
+    expect(err(() => parseBlocks('x\n<!-- BLOCK:a -->\nA\n', 'courses/c/_work/01-a/blocks.md')).message).toContain(
+      'courses/c/_work/01-a/blocks.md:2: block "a" không có <!-- /BLOCK -->',
+    );
+  });
   it('parseBlocks rejects unclosed / stray / nested markers naming the id', () => {
     expect(err(() => parseBlocks('<!-- BLOCK:a -->\nA\n')).message).toContain('"a"');
     expect(err(() => parseBlocks('<!-- BLOCK:a -->\nA\n<!-- BLOCK:b -->\nB\n<!-- /BLOCK -->')).message).toContain('"a"');
@@ -191,5 +201,20 @@ describe('CLI logic', () => {
     expect(out).not.toMatch(/^# /m);
     expect(out).toContain('print(1)');
     expect(existsSync(join(site, 'courses/c/lessons/02-b.md'))).toBe(false);
+    expect(r[1]!.message).toContain('courses/c/_work/02-b/draft.md: thiếu placeholder: code-two');
+  });
+
+  it('merge refuses to overwrite an existing (possibly hand-edited) lesson unless --force', async () => {
+    const site = mk(['01-a']);
+    writeFileSync(join(site, 'courses/c/_work/01-a/draft.md'), good);
+    const lessonFile = join(site, 'courses/c/lessons/01-a.md');
+    expect((await runWrite('merge', 'c', '01-a', { site }))[0]!.ok).toBe(true);
+    writeFileSync(lessonFile, 'đã biên tập tay\n');
+    const again = await runWrite('merge', 'c', '01-a', { site });
+    expect(again[0]!.ok).toBe(false);
+    expect(again[0]!.message).toContain('lessons/01-a.md đã tồn tại (dùng --force để ghi đè)');
+    expect(readFileSync(lessonFile, 'utf8')).toBe('đã biên tập tay\n');
+    expect((await runWrite('merge', 'c', '01-a', { site, force: true }))[0]!.ok).toBe(true);
+    expect(readFileSync(lessonFile, 'utf8')).toContain('print(1)');
   });
 });

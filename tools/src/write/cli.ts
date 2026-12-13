@@ -1,7 +1,8 @@
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE_DIR } from '../paths.js';
+import { readSource } from '../text.js';
 import { type AgyRunner, buildAgyPrompt, spawnAgy } from './agy.js';
 import { MergeError, mergeDraft, parseBlocks, splitFrontmatter } from './blocks.js';
 
@@ -27,8 +28,8 @@ export async function draftLesson(
     if (existsSync(target) && !force) {
       return { lesson, ok: false, message: 'draft.md đã tồn tại (dùng --force để ghi đè)' };
     }
-    const outline = readFileSync(join(dir, 'outline.md'), 'utf8');
-    const facts = readFileSync(join(dir, 'facts.md'), 'utf8');
+    const outline = readSource(join(dir, 'outline.md'));
+    const facts = readSource(join(dir, 'facts.md'));
     const out = await run(buildAgyPrompt(outline, facts));
     if (!out.trim()) throw new Error('agy trả về rỗng');
     writeFileSync(target, out.trim() + '\n');
@@ -38,16 +39,24 @@ export async function draftLesson(
   }
 }
 
-export function mergeLesson(site: string, course: string, lesson: string): Result {
+/**
+ * Writes lessons/<lesson>.md from outline frontmatter + draft + blocks. A lesson that already
+ * exists has usually been edited by hand since the last merge, so it is kept unless `force`.
+ */
+export function mergeLesson(site: string, course: string, lesson: string, force = false): Result {
   try {
     const dir = workDir(site, course, lesson);
-    const outline = readFileSync(join(dir, 'outline.md'), 'utf8');
-    const blocks = parseBlocks(readFileSync(join(dir, 'blocks.md'), 'utf8'));
-    const draft = readFileSync(join(dir, 'draft.md'), 'utf8');
-    const { front } = splitFrontmatter(outline);
-    if (!front) throw new Error('outline.md thiếu frontmatter');
-    const body = mergeDraft(draft, blocks);
+    const name = (f: string): string => relative(site, join(dir, f)).split(sep).join('/');
     const outFile = join(site, 'courses', course, 'lessons', `${lesson}.md`);
+    if (existsSync(outFile) && !force) {
+      return { lesson, ok: false, message: `lessons/${lesson}.md đã tồn tại (dùng --force để ghi đè)` };
+    }
+    const outline = readSource(join(dir, 'outline.md'));
+    const blocks = parseBlocks(readSource(join(dir, 'blocks.md')), name('blocks.md'));
+    const draft = readSource(join(dir, 'draft.md'));
+    const { front } = splitFrontmatter(outline);
+    if (!front) throw new Error(`${name('outline.md')}: thiếu frontmatter`);
+    const body = mergeDraft(draft, blocks, name('draft.md'));
     mkdirSync(dirname(outFile), { recursive: true });
     writeFileSync(outFile, `${front}\n${body}`);
     return { lesson, ok: true, message: `đã ghi lessons/${lesson}.md` };
@@ -78,7 +87,7 @@ export async function runWrite(
   if (mode === 'draft') {
     return pool(lessons, 3, (l) => draftLesson(site, course, l, opts.run ?? spawnAgy, opts.force));
   }
-  if (mode === 'merge') return lessons.map((l) => mergeLesson(site, course, l));
+  if (mode === 'merge') return lessons.map((l) => mergeLesson(site, course, l, opts.force));
   throw new Error(`Chế độ không hợp lệ: ${mode} (draft|merge)`);
 }
 
