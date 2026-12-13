@@ -13,20 +13,20 @@ Trong toàn bộ bài này, mình dùng lệnh cho macOS làm chính; nếu dùn
 >
 > Nhãn cạnh tên hệ điều hành cho biết lệnh trong tab đã được kiểm thử ở đâu: `✓ <ngày>` là chạy thật trên máy của mình vào ngày đó, `✓ CI` là chạy trong CI, `chưa kiểm thử` là chưa chạy. Với trang này, lệnh cài đặt được chép nguyên văn từ tài liệu chính thức nên mình để `chưa kiểm thử`. Chỉ các lệnh kiểm tra phiên bản ở mục cuối được chạy thật trên macOS.
 
-Mọi lệnh cài đặt nằm trong các khối bên dưới, không nằm trong phần chữ, để bạn sao chép cho chính xác.
+Mọi lệnh cài đặt nằm trong khung mã hoặc tab ở các mục sau, không nằm trong phần chữ, để bạn sao chép cho chính xác.
 
 ## Bạn cần gì cho từng khóa
 
 Nếu bạn đang học khóa 1 đến khóa 3, bạn chưa cần cài bất kỳ công cụ nào trên trang này. Ba khóa đầu chỉ dùng trực tiếp trên web `claude.ai` (gói Free vẫn học được, dù một số tính năng có thể khác nhau tùy gói).
 
-Từ khóa 4 đến khóa 7, bạn cần gói trả phí từ Pro trở lên (Pro, Max, Ultra, Team, Enterprise, hoặc tài khoản Console), vì gói Free không có Claude Code. Ngoài việc cài các công cụ ở dưới, bạn không cần tạo hay nạp thêm API key cho các khóa này.
+Từ khóa 4 đến khóa 7, bạn cần gói trả phí từ Pro trở lên (Pro, Max, Ultra, Team hoặc Enterprise), vì gói Free không có Claude Code. Ngoài việc cài các công cụ ở dưới, bạn không cần tạo hay nạp thêm API key cho các khóa này.
 
 Đến khóa 8, API key mới xuất hiện như một lựa chọn thêm, chỉ dùng khi bạn muốn chạy phần thực hành gọi API.
 
 | Khóa | Bạn cần | Cài trên máy |
 | --- | --- | --- |
 | 1 đến 3 | Tài khoản claude.ai; gói Free học được, tính năng có thể khác theo gói | Không cần cài gì |
-| 4 đến 7 (sắp ra mắt) | Gói Claude Pro trở lên và Claude Code; không cần API key | Git, Node.js từ 22, pnpm, Claude Code (VS Code là tùy chọn) |
+| 4 đến 7 (sắp ra mắt) | Gói Claude Pro trở lên và Claude Code; không cần API key | Git, Node.js 22 hoặc 24, pnpm, Claude Code (VS Code là tùy chọn) |
 | 8 (sắp ra mắt) | Như khóa 4 đến 7; API key là tùy chọn, chỉ cần nếu bạn muốn chạy phần thực hành gọi API | Như khóa 4 đến 7 |
 
 Trước khi cài, bạn kiểm tra nhanh xem máy có đáp ứng yêu cầu tối thiểu dưới đây không.
@@ -43,10 +43,15 @@ Trước khi cài, bạn kiểm tra nhanh xem máy có đáp ứng yêu cầu t�
 Trước khi cài Claude Code, bạn cần ba công cụ nền:
 
 - **Git**: dùng để tải về và theo dõi các thay đổi của bộ code thực hành.
-- **Node.js**: môi trường để chạy ứng dụng web trên máy của bạn. Khóa học dùng bản LTS (phiên bản hỗ trợ dài hạn) từ 22 trở lên.
+- **Node.js**: môi trường để chạy ứng dụng web trên máy của bạn. Khóa học dùng Node 22 hoặc 24 (bản LTS, tức phiên bản hỗ trợ dài hạn).
 - **pnpm**: công cụ tải và quản lý các thư viện đi kèm của ứng dụng.
 
 Hãy cài Node.js trước pnpm. Trên Windows, pnpm được cài thông qua npm (đi kèm khi bạn cài Node.js), vì Windows Defender đôi khi chặn bản cài chạy độc lập. Bạn không cần cài thêm Python hay công cụ biên dịch C/C++.
+
+> [!WARNING]
+> **Chọn đúng bản Node.js**
+>
+> Trang https://nodejs.org/en/download hiện mặc định hiển thị một bản LTS mới hơn (vào ngày 13/12/2026 là v26.15.0). Khóa học được kiểm thử trên Node 22, nên hãy chọn Node 22 hoặc 24 từ trang tải thay vì bản mặc định.
 
 Một lưu ý hay bị quên: cài xong mỗi công cụ, hãy đóng cửa sổ terminal cũ và mở cửa sổ mới, để máy nhận đường dẫn của công cụ vừa cài.
 
@@ -58,9 +63,11 @@ Một lưu ý hay bị quên: cài xong mỗi công cụ, hãy đóng cửa sổ
 xcode-select --install
 ```
 
+Lệnh này mở một hộp thoại của macOS, bạn cần xác nhận cài đặt trong hộp thoại đó.
+
 Nếu bạn đã dùng Homebrew, `brew install git` cũng được.
 
-**Node.js.** Mở https://nodejs.org/en/download, chọn bản LTS (từ 22 trở lên), tải bộ cài cho macOS và chạy nó.
+**Node.js.** Mở https://nodejs.org/en/download, chọn Node 22 hoặc 24 (bản LTS), tải bộ cài cho macOS và chạy nó.
 
 **pnpm.** Cài sau khi Node.js xong:
 
@@ -80,15 +87,17 @@ Mở PowerShell (không cần chạy bằng quyền Administrator).
 winget install --id Git.Git -e --source winget
 ```
 
-Gói winget này không do dự án Git for Windows duy trì, nên có thể không phải bản mới nhất. Nếu muốn bản mới nhất, tải bộ cài từ https://git-scm.com/install/windows. Khi cài, chọn "Add to PATH".
+Gói winget này không do dự án Git for Windows duy trì, nên có thể không phải bản mới nhất. Nếu muốn bản mới nhất, tải bộ cài từ https://git-scm.com/install/windows. Khi cài, giữ nguyên các lựa chọn mặc định và đảm bảo Git được thêm vào PATH ("Add to PATH").
 
-**Node.js.** Mở https://nodejs.org/en/download, chọn bản LTS (từ 22 trở lên), tải bộ cài Windows Installer (`.msi`) và chạy nó.
+**Node.js.** Mở https://nodejs.org/en/download, chọn Node 22 hoặc 24 (bản LTS), tải bộ cài Windows Installer (`.msi`) và chạy nó.
 
 **pnpm.** Cài bằng npm, vì tài liệu của pnpm khuyên cách này trên Windows (Windows Defender đôi khi chặn bản cài chạy độc lập):
 
 ```powershell
 npm install -g pnpm@latest
 ```
+
+**Lưu ý trước khi chạy lệnh trên.** Trên máy Windows mới, chạy `npm` trong PowerShell thường báo `running scripts is disabled on this system`. Hãy chạy trước lệnh `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`, hoặc dùng `npm.cmd install -g pnpm@latest` thay cho lệnh trên. Các lệnh `pnpm ...` về sau cũng cần chính sách này (hoặc gọi `pnpm.cmd`). Chi tiết ở mục [PowerShell chặn script](#powershell-chan-script-loi-dau-tien-tren-windows).
 
 Sau đó mở cửa sổ PowerShell mới.
 
@@ -147,7 +156,7 @@ Sau khi cài, mở PowerShell mới và chạy `code --version` để kiểm tra
 
 ## Kiểm tra mọi thứ đã cài xong
 
-Mở một cửa sổ terminal mới và chạy bốn lệnh kiểm tra phiên bản cho Claude Code, Node.js, pnpm và Git. Cả bốn lệnh phải in ra số phiên bản, không báo lỗi không tìm thấy lệnh, và Node.js phải từ bản 22 trở lên.
+Mở một cửa sổ terminal mới và chạy bốn lệnh kiểm tra phiên bản cho Claude Code, Node.js, pnpm và Git. Cả bốn lệnh phải in ra số phiên bản, không báo lỗi không tìm thấy lệnh, và Node.js phải là bản 22 hoặc 24.
 
 Kết quả trên macOS dưới đây là output mình chạy thật ngày 13/12/2026. Số phiên bản trên máy bạn có thể khác. Phần Windows chưa được kiểm thử.
 
@@ -184,7 +193,7 @@ pnpm -v
 git --version
 ```
 
-Kết quả mong đợi: mỗi lệnh in ra một số phiên bản, với `claude --version` có dạng `2.1.211 (Claude Code)` (số có thể khác).
+Kết quả mong đợi: mỗi lệnh in ra một số phiên bản, với `claude --version` có dạng `2.1.339 (Claude Code)` (số có thể khác).
 
 ## Khi gặp lỗi
 
@@ -194,7 +203,7 @@ Có bốn nhóm lỗi hay gặp khi cài. Bạn tìm đúng triệu chứng máy
 
 Triệu chứng: bạn gõ lệnh kiểm tra nhưng terminal báo `command not found: claude` (trên macOS) hoặc `'claude' is not recognized` (trên Windows).
 
-Nghĩa là thư mục chứa công cụ vừa cài chưa nằm trong danh sách đường dẫn (PATH) của cửa sổ terminal hiện tại. Việc đầu tiên: đóng cửa sổ đó và mở một terminal mới. Nếu vẫn chưa được, làm theo khối bên dưới.
+Nghĩa là thư mục chứa công cụ vừa cài chưa nằm trong danh sách đường dẫn (PATH) của cửa sổ terminal hiện tại. Việc đầu tiên: đóng cửa sổ đó và mở một terminal mới. Nếu vẫn chưa được, làm theo các bước bên dưới.
 
 **macOS** (chưa kiểm thử)
 
@@ -244,11 +253,11 @@ $currentPath = [Environment]::GetEnvironmentVariable('PATH', 'User')
 
 Nếu terminal của bạn nằm bên trong một trình soạn thảo (ví dụ VS Code), nó lấy PATH từ trình soạn thảo đó: hãy thoát hẳn và mở lại trình soạn thảo.
 
-### PowerShell chặn script khi chạy pnpm
+### PowerShell chặn script: lỗi đầu tiên trên Windows
 
-Triệu chứng: khi chạy `pnpm` (hoặc `npm`), PowerShell báo `running scripts is disabled on this system`.
+Triệu chứng: khi chạy `npm` hoặc `pnpm`, PowerShell báo `running scripts is disabled on this system`.
 
-Lỗi này chỉ có trên Windows. Chính sách thực thi (execution policy) của PowerShell đang chặn các file script `.ps1`, mà npm tạo ra làm launcher cho các lệnh cài qua npm. Chính sách này không ảnh hưởng tới bộ cài Claude Code ở trên. Bạn có hai cách xử lý trong khối bên dưới.
+Lỗi này chỉ có trên Windows, và trên máy mới bạn nên chờ gặp nó ngay ở bước cài pnpm, không phải trường hợp hiếm. Chính sách thực thi (execution policy) của PowerShell đang chặn các file script `.ps1`, mà npm tạo ra làm launcher cho các lệnh cài qua npm. Chính sách này không ảnh hưởng tới bộ cài Claude Code ở trên. Bạn có hai cách xử lý, ngay bên dưới. Cả `npm` lẫn mọi lệnh `pnpm ...` sau này đều cần chính sách này, nên cách đầu (đổi chính sách một lần) tiện hơn.
 
 ```powershell
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
@@ -262,7 +271,7 @@ Cách khác không đổi chính sách: gọi bản `.cmd` của lệnh, ví d�
 
 Triệu chứng: bạn làm đúng các bước nhưng bộ cài hoặc Claude Code không kết nối ra ngoài được khi đang dùng mạng công ty có proxy hoặc tường lửa.
 
-Claude Code đọc các biến môi trường proxy chuẩn như `HTTPS_PROXY`, `HTTP_PROXY` và `NO_PROXY`. Nếu mạng công ty dùng chứng chỉ CA riêng hoặc chặn một số địa chỉ, bạn cần khai báo thêm như trong khối bên dưới.
+Claude Code đọc các biến môi trường proxy chuẩn như `HTTPS_PROXY`, `HTTP_PROXY` và `NO_PROXY`. Nếu mạng công ty dùng chứng chỉ CA riêng hoặc chặn một số địa chỉ, bạn cần khai báo thêm như ví dụ bên dưới.
 
 **macOS** (chưa kiểm thử)
 
@@ -286,11 +295,11 @@ Trong PowerShell, đặt biến cho phiên hiện tại:
 $env:HTTPS_PROXY = "http://proxy.example.com:8080"
 ```
 
-Viết địa chỉ proxy dưới dạng URL đầy đủ, có `http://`. Claude Code không hỗ trợ proxy SOCKS. Nếu proxy của công ty chặn mạng, nhờ IT cho phép các địa chỉ `api.anthropic.com`, `claude.ai`, `platform.claude.com` và `downloads.claude.ai` (bộ cài và cập nhật dùng địa chỉ cuối). Để xem cấu hình có được nạp không, gõ `/status` trong Claude Code.
+Viết địa chỉ proxy dưới dạng URL đầy đủ, có `http://`. Claude Code không hỗ trợ proxy SOCKS. Nếu proxy của công ty chặn mạng, nhờ IT cho phép các địa chỉ `api.anthropic.com`, `claude.ai`, `platform.claude.com` và `downloads.claude.ai` (bộ cài và cập nhật dùng địa chỉ cuối). Nếu công ty dùng đăng nhập một lần (SSO), thêm `sso.claude.com`. Danh sách đầy đủ nằm ở https://code.claude.com/docs/en/network-config. Để xem cấu hình có được nạp không, gõ `/status` trong Claude Code.
 
 ### Đăng nhập không được
 
-Triệu chứng: bạn chạy `claude` nhưng trình duyệt không tự mở, mã đăng nhập bị báo thiếu, hoặc đăng nhập xong lại gặp lỗi `403`. Các cách xử lý nằm trong khối bên dưới.
+Triệu chứng: bạn chạy `claude` nhưng trình duyệt không tự mở, mã đăng nhập bị báo thiếu, hoặc đăng nhập xong lại gặp lỗi `403`. Các cách xử lý ở ngay dưới đây.
 
 - Trình duyệt không tự mở: nhấn `c` để chép đường dẫn đăng nhập, rồi dán vào trình duyệt.
 - Báo "That doesn't look like the full code": chép toàn bộ mã đăng nhập từ trình duyệt, kể cả dấu `#` ở giữa, rồi dán lại.
@@ -299,7 +308,7 @@ Triệu chứng: bạn chạy `claude` nhưng trình duyệt không tự mở, m
 
 ## Nguồn
 
-Mình lấy các lệnh trên trang này từ tài liệu chính thức vào ngày 13/12/2026. Tài liệu có thể đổi theo thời gian; nếu thấy khác với trang này, hãy làm theo tài liệu chính thức.
+Các lệnh trên trang này lấy từ tài liệu chính thức. Tài liệu có thể đổi theo thời gian; nếu thấy khác với trang này, hãy làm theo tài liệu chính thức.
 
 > [!IMPORTANT]
 > **Nguồn và ngày tra**
