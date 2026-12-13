@@ -28,7 +28,7 @@ Khi mở claude.ai lên, bạn không chỉ có một "Claude" duy nhất mà c�
 - **Sonnet 5.5**: là sự kết hợp cân bằng giữa tốc độ và năng lực cho các công việc có phạm vi rõ ràng.
 - **Haiku 5.5**: sinh ra cho những việc khối lượng lớn cần phản hồi nhanh như phân loại, trích xuất dữ liệu hay điều hướng yêu cầu.
 
-Dù khác nhau về vai trò, cả bốn model đều có hai điểm chung quan trọng (theo tài liệu chính thức tra ngày 13/12/2026): **context window 1 triệu token** (với đầu ra tối đa 128 nghìn token) và **mốc kiến thức đáng tin đến tháng 6/2026**. Về độ trễ tương đối trong dòng hiện hành, tài liệu xếp Haiku 5.5 nhanh nhất, Sonnet 5.5 nhanh, còn Opus 5.5 và Fable 5.2 ở mức vừa — tất nhiên tốc độ thực tế còn tùy thuộc độ dài prompt, độ dài câu trả lời và mức effort bạn chọn.
+Dù khác nhau về vai trò, cả bốn model đều có hai điểm chung quan trọng (theo tài liệu chính thức tra ngày 13/12/2026): **context window 1 triệu token** (lượng chữ tối đa Claude xử lý cùng lúc trong một cuộc trò chuyện; với đầu ra tối đa 128 nghìn token) và **mốc kiến thức đáng tin đến tháng 6/2026**. Về độ trễ tương đối trong dòng hiện hành, tài liệu xếp Haiku 5.5 nhanh nhất, Sonnet 5.5 nhanh, còn Opus 5.5 và Fable 5.2 ở mức vừa — tất nhiên tốc độ thực tế còn tùy thuộc độ dài prompt, độ dài câu trả lời và mức effort bạn chọn.
 
 Không phải gói tài khoản nào cũng mở sẵn cả bốn model. Theo tài liệu chính thức tra ngày 13/12/2026:
 
@@ -131,47 +131,16 @@ Hiểu về hạn mức rồi, bạn cũng cần phân biệt **"chi phí trên 
 
 Nghe qua thì có vẻ chọn model nhỏ là tiết kiệm nhất, nhưng thực tế không đơn giản như vậy:
 
-- Ở những việc **đơn giản, rõ ràng**, model nhỏ như Haiku 5.5 hay Sonnet 5.5 sẽ rẻ hơn rất nhiều mà chất lượng vẫn ổn.
+- Ở những việc **đơn giản, rõ ràng**, model nhỏ như Haiku 5.5 hay Sonnet 5.5 thường rẻ hơn nhiều mà vẫn đủ dùng.
 - Ở những việc **khó hoặc mơ hồ**, một model mạnh hơn (như Opus 5.5 trên gói trả phí, hoặc Sonnet 5.5 so với Haiku 5.5 trên gói Free) tuy có đơn giá mỗi token cao hơn, nhưng có thể giúp bạn giải quyết xong trong ít lượt trao đổi hơn, nên tổng chi phí hay mức tốn hạn mức cho cả tác vụ đó có khi lại thấp hơn.
-
-Để bạn dễ hình dung con số, hãy xem ước lượng riêng phần chi phí token đầu ra (output) khi mình chạy thử Việc B (so sánh hai báo giá in ấn) với đơn giá API tham khảo tra ngày 13/12/2026:
-
-- **Haiku 5.5**: xuất ra 1.053 token, ước lượng chi phí phần output ở mức khởi điểm khoảng **$0,0005**.
-- **Sonnet 5.5**: xuất ra 553 token, ước lượng chi phí phần output khoảng **$0,0055**.
-- **Opus 5.5**: xuất ra 718 token, ước lượng chi phí phần output khoảng **$0,0144**.
-- **Fable 5.2**: xuất ra 714 token, ước lượng chi phí phần output khoảng **$0,0286**.
-
-(Các con số trên mới tính phần token đầu ra, chưa tính token đầu vào.)
 
 ::: callout note Hai lớp chi phí: trên mỗi token và trên mỗi tác vụ
 Đơn giá API tham khảo (mỗi triệu token output, tra ngày 13/12/2026): Fable 5.2 là 40 đô la, Opus 5.5 là 20 đô la, Sonnet 5.5 là 10 đô la, Haiku 5.5 từ 0,50 đô la. Nghĩa là mỗi token của Fable đắt gấp đôi Opus và gấp bốn Sonnet. Bạn dùng claude.ai nên không trả theo token, nhưng tỉ lệ này phản ánh model nào "ngốn" hạn mức nhanh hơn trên cùng một khối lượng. Mình tính thử cho ví dụ chạy thật ở việc B: nhân số token output với đơn giá thì ra khoảng 0,0005 đô la cho Haiku (1053 token), 0,0055 cho Sonnet (553 token), 0,0144 cho Opus (718 token) và 0,0286 cho Fable (714 token). Đây là phép tính của mình từ giá công bố, chưa tính token input, không phải hóa đơn. Điều nó cho thấy: ở một việc đơn giản, model nhỏ dùng nhiều token hơn vẫn rẻ hơn. Còn câu "model mạnh có thể rẻ hơn trên mỗi tác vụ" của Anthropic chỉ đúng khi model mạnh hơn xong việc khó trong ít lượt hơn; ví dụ chỉ một lượt này không chứng minh được điều đó. Bạn tự kiểm bằng cách đếm số lượt chỉnh ở mục "Thử ngay".
 :::
 
-**Một cảnh báo quan trọng**: ví dụ so sánh ở trên chỉ chạy trong đúng **một lượt** hỏi-đáp, nên nó **không** chứng minh được việc "model mạnh rẻ hơn nhờ ít lượt hơn". Nó chỉ cho thấy một model nhỏ dù viết nhiều token hơn vẫn có thể tốn ít chi phí hơn ở việc đơn giản. Còn với việc khó cần sửa qua lại nhiều lần, bạn phải tự đếm số lượt trên chính công việc của mình mới kết luận được.
-
 ## Ví dụ chạy thật: cùng một prompt, nhiều model
 
-Để bạn nhìn thấy các model phản ứng ra sao trước cùng một yêu cầu, mình đã chạy thử hai tình huống thực tế vào ngày 13/12/2026 ở mức effort mặc định qua dòng lệnh (mỗi cấu hình chạy một lần duy nhất, riêng Haiku 5.5 ở Việc A được chạy ba lần; lưu ý mức mặc định của công cụ dòng lệnh chưa chắc giống hệt mặc định trên giao diện claude.ai).
-
-**Việc A — Đầu ra rõ ràng (phân loại 6 email)**
-
-Mình đưa 6 email ngắn của khách hàng và yêu cầu Claude xếp mỗi email vào đúng một trong ba nhóm: `"Hóa đơn"`, `"Khiếu nại"`, hoặc `"Hỏi thông tin"`, chỉ trả về danh sách, không giải thích. Trong đó, email số 1 (*"Anh chị cho em xin bản scan hóa đơn tháng 10 để bên em làm quyết toán."*) hơi có chỗ giao thoa giữa xin thông tin và chuyện hóa đơn; theo đáp án mình coi là hợp lý thì email 1 nên vào nhóm `"Hóa đơn"`.
-
-Kết quả ở các lần chạy của mình như sau:
-
-- **Sonnet 5.5** (1.130 ms) và **Opus 5.5** (1.483 ms): ở lần chạy này, cả hai đều xếp khớp toàn bộ 6 email ngay.
-- **Haiku 5.5**: trong ba lần thử của mình, **lần 1** (1.109 ms) xếp email số 1 sang `"Hỏi thông tin"` (khác với đáp án của mình), còn **lần 2** (2.015 ms) và **lần 3** (1.956 ms) lại xếp đúng cả 6 email. Một chi tiết thú vị là ở lần 1 Haiku không dùng token suy nghĩ (`thinking_tokens = 0`), còn ở lần 2 và lần 3 có dùng lần lượt 180 và 152 token suy nghĩ. Mình kể lại đúng hiện tượng ở ba lần thử này để bạn thấy sự biến thiên tự nhiên giữa các lần chạy cùng một model — đây không phải kết luận về nguyên nhân hay đánh giá cố định về Haiku 5.5.
-
-**Việc B — Cần cân nhắc giả định (so sánh hai báo giá in ấn)**
-
-Mình yêu cầu Claude so sánh hai báo giá in 500 bộ tài liệu đào tạo nội bộ: **Báo giá A** là 48.000 đồng/bộ đã gồm VAT 8%, phí giao 300.000 đồng, giao 7 ngày; **Báo giá B** là 44.000 đồng/bộ chưa gồm VAT 10%, miễn phí giao, giao 5 ngày. Yêu cầu tính tổng chi phí, nêu giả định, chọn phương án và trả lời dưới 150 từ.
-
-Ở lần chạy này, cả bốn model đều tính đúng tổng chi phí (A là 24.300.000 đồng, B là 24.200.000 đồng), giữ câu trả lời ngắn gọn và đều khuyên chọn **Báo giá B**. Điểm khác nhau nằm ở chi tiết các giả định mà mỗi model tự đặt ra:
-
-- **Haiku 5.5** (5.271 ms; 1.053 token output, gồm 603 token thinking): nêu 4 giả định về thuế trên phí giao hàng, không phát sinh thêm chi phí và chất lượng tương đương; chưa nhắc tới trường hợp công ty có được khấu trừ VAT đầu vào hay không.
-- **Sonnet 5.5** (4.409 ms; 553 token output, 0 token thinking): nêu 4 giả định, có tính luôn trường hợp công ty được khấu trừ VAT (khi đó giá chưa VAT của A khoảng 22,5 triệu đồng, còn B là 22 triệu đồng).
-- **Opus 5.5** (6.961 ms; 718 token output, 255 token thinking): nêu 5 giả định, bao gồm cả khấu trừ VAT đầu vào, việc xuất hóa đơn và nhắc kiểm tra quy cách in cũng như phí ẩn.
-- **Fable 5.2** (6.868 ms; 714 token output, 330 token thinking): nêu 4 giả định, đề cập khấu trừ VAT và chú ý thêm chi tiết hai nhà in đang áp hai mức thuế suất khác nhau (8% và 10%) cho cùng một loại hàng để bạn hỏi lại cho chắc.
+Để bạn nhìn thấy các model phản ứng ra sao trước cùng một yêu cầu, mình đã chạy thử hai tình huống thực tế vào ngày 13/12/2026: việc A là phân loại 6 email (đầu ra rõ ràng), việc B là so sánh hai báo giá in (cần đặt giả định). Mình chạy qua dòng lệnh ở mức effort mặc định của công cụ, mà mức này chưa chắc giống hệt mặc định trên giao diện claude.ai.
 
 Ví dụ chạy thật (ngày 13/12/2026, qua dòng lệnh Claude Code với `--tools ""`, prompt kiểu chat, không đặt effort nên mỗi model ở mức mặc định của công cụ). Mỗi cấu hình chạy một lần, riêng Haiku ở việc A chạy ba lần. Thời gian là con số công cụ báo cho đúng lần chạy đó.
 
@@ -276,11 +245,6 @@ Bảng tóm tắt (một lần chạy mỗi cấu hình, riêng việc A của H
 
 Đừng đọc bảng này như bảng xếp hạng. Tài liệu của Anthropic xếp Haiku nhanh nhất, nhưng ở lần chạy việc B này Sonnet lại xong trước Haiku, và Haiku dùng 603 token suy nghĩ; với một lần chạy, bài chưa kết luận nguyên nhân. Tài liệu cũng nói độ trễ thật phụ thuộc độ dài prompt, độ dài câu trả lời và effort.
 
-Khi đọc bảng so sánh này, bạn cần giữ thái độ thật thận trọng:
-
-- Ở lần chạy Việc B này, **Sonnet 5.5** (4,4 giây) xong trước **Haiku 5.5** (5,3 giây, với 603 token thinking), còn **Opus 5.5** (7,0 giây) và **Fable 5.2** (6,9 giây) chênh nhau rất ít. Vì đây chỉ là **một lần chạy duy nhất** cho mỗi cấu hình, chúng ta không kết luận nguyên nhân và càng không lấy thời gian hay độ dài câu trả lời ở đây để xếp hạng model.
-- Như tài liệu chính thức đã lưu ý, độ trễ thực tế luôn phụ thuộc vào độ dài prompt, độ dài câu trả lời và mức effort tại thời điểm bạn chạy.
-
 ::: widget predict-reveal
 Câu hỏi dự đoán: mỗi tuần bạn phân loại 300 email khách hàng vào ba nhóm cố định; bạn chọn model nào để bắt đầu?
 {"question": "Mỗi tuần bạn phải phân loại khoảng 300 email khách hàng vào ba nhóm cố định (Hóa đơn, Khiếu nại, Hỏi thông tin). Bạn bắt đầu với model nào?", "choices": ["Fable 5.2, vì việc nào quan trọng cũng nên dùng model mạnh nhất", "Haiku 5.5 hoặc Sonnet 5.5, rồi kiểm tra một mẫu kết quả", "Opus 5.5 ở effort Max cho chắc"], "answerIndex": 1, "explain": "Việc có ba nhóm cố định, đầu ra rõ ràng và làm hàng loạt đúng là chỗ Anthropic mô tả cho Haiku 5.5 (phân loại, trích xuất, định tuyến), còn Sonnet 5.5 là lựa chọn an toàn nếu bạn muốn chắc hơn. Fable và Opus ở effort cao tốn nhiều hạn mức hơn mà việc có khuôn cố định thường chưa cần đến chúng; hãy kiểm tra một mẫu để biết chắc. Ví dụ chạy thật ở bài cho thấy vì sao vẫn phải kiểm tra một mẫu: ở một trong ba lần thử, Haiku xếp sai email mơ hồ số 1 so với đáp án của mình, còn hai lần sau thì đúng. Nếu mẫu kiểm tra có nhiều lỗi, hãy tăng effort trước, rồi mới lên model lớn hơn."}
@@ -288,13 +252,7 @@ Câu hỏi dự đoán: mỗi tuần bạn phân loại 300 email khách hàng v
 
 ## Thử ngay
 
-Cách nhanh nhất để hiểu model nào hợp với công việc của bạn là chạy thử ngay trên hai việc thật trong tuần này:
-
-1. **Chọn hai việc có thật của bạn**: một việc gọn gàng, yêu cầu và đầu ra đã rõ ràng (như phân loại hoặc trích xuất thông tin theo mẫu); và một việc dài hơn hoặc còn nhiều điểm mở, cần đặt giả định.
-2. **Chạy cả hai ở mức effort mặc định trên hai model có trong menu của bạn**:
-   - Nếu bạn dùng gói **Free**: thử trên **Haiku 5.5** và **Sonnet 5.5**.
-   - Nếu bạn dùng gói **trả phí** (Pro, Max, Ultra, Team...): thử trên **Opus 5.5** và **Sonnet 5.5** (nếu gói có Fable 5.2 và bạn muốn thử thêm cho việc khó số 2 thì có thể chạy thêm, nhớ để ý hạn mức hoặc usage credits).
-3. **Ghi lại vào bảng theo dõi**: tên việc, model, mức effort, số lượt bạn phải chỉnh sửa thêm để ra được kết quả dùng được, thời gian bạn cảm nhận, và vài dòng ghi chú xem mình ưng phương án nào hơn.
+Cách nhanh nhất để hiểu model nào hợp với công việc của bạn là chạy thử ngay trên hai việc thật trong tuần này: một việc gọn gàng, đầu ra rõ ràng, và một việc dài hơn hoặc còn nhiều điểm mở.
 
 **Việc cần chuẩn bị.** Chọn hai việc thật của bạn (hoặc dùng việc B ở trên làm việc gọn, và một việc dài do bạn tự chọn). Trước khi chạy, viết một dòng "thế nào là đạt" cho mỗi việc.
 

@@ -1,5 +1,5 @@
-<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t1">
-  <title id="t1">Ma trận gợi ý model theo thời gian làm việc và độ rõ ràng của đầu ra</title>
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mt-t1">
+  <title id="mt-t1">Ma trận gợi ý model theo thời gian làm việc và độ rõ ràng của đầu ra</title>
   <g font-family="var(--font-sans, sans-serif)" fill="var(--text, #1f1d1a)">
     <text x="190" y="26" font-size="14" font-weight="700">Rõ ràng, kiểm được</text>
     <text x="360" y="26" font-size="14" font-weight="700">Vài hướng đi</text>

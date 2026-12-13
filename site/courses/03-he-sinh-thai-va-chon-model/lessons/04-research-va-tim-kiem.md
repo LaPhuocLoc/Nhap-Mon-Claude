@@ -44,7 +44,7 @@ Một mẹo chọn rất nhanh: bạn tự hỏi *"Câu này trả lời đượ
 **Research** chỉ dành cho các gói trả phí (Pro, Max, Ultra, Team, Enterprise) trên web, Claude Desktop và Claude Mobile; gói Free không có tính năng này.
 
 - **Ở giao diện cũ:** Bạn cần bật tìm kiếm web trước, rồi bấm dấu `+` (tên mục có thể khác) ở góc dưới bên trái khung chat và chọn `Research` (tên mục có thể khác). Lúc này dưới khung chat sẽ hiện chỉ báo màu xanh (bấm lại để tắt; trên di động nếu không thấy thì bấm `More` (tên mục có thể khác)).
-- **Ở trải nghiệm mới** (giao diện gộp Chat và Cowork, một khi đã chuyển thì không quay lại giao diện cũ được; với Team và Enterprise chỉ áp dụng khi đã bật `Chat and Cowork unified` (tên mục có thể khác)): Không có công tắc tìm kiếm web, Claude tự tìm khi thấy cần. Để mở Research, bạn gõ `/deep-research` (tên mục có thể khác) hoặc bấm dấu `+` (tên mục có thể khác) dưới ô nhập rồi chọn `Research` (tên mục có thể khác). Nếu bạn không thấy công tắc tìm kiếm web trên màn hình, bạn cứ yên tâm là mình đang ở trải nghiệm mới, không cần loay hoay đi tìm nút bật.
+- **Ở trải nghiệm mới** (giao diện gộp Chat và Cowork, một khi đã chuyển thì không quay lại giao diện cũ được; với Team và Enterprise chỉ áp dụng khi đã bật `Chat and Cowork unified` (tên mục có thể khác)): Không có công tắc tìm kiếm web, Claude tự tìm khi thấy cần. Để mở Research, bạn gõ `/deep-research` (tên mục có thể khác) hoặc bấm dấu `+` (tên mục có thể khác) dưới ô nhập rồi chọn `Research` (tên mục có thể khác). Nếu bạn không thấy công tắc tìm kiếm web trên màn hình, thì nhiều khả năng bạn đang ở trải nghiệm mới, không cần loay hoay đi tìm nút bật.
 
 Về cách vận hành bên trong, Research sẽ chạy nhiều lượt tìm kiếm nối tiếp nhau, lượt sau dựa trên kết quả của lượt trước để khám phá nhiều hướng. Dù bạn đang chọn model nào cho khung chat, bên trong Research luôn chạy bằng Claude Opus 5.5 và dự phòng bằng Claude Opus 4.8. Ở gói Team hoặc Enterprise, nếu quản trị viên (admin) tắt cả Opus 5.5 lẫn Opus 4.8 đối với vai trò của bạn thì Research sẽ không chạy được. Lưu ý thêm là Research tính vào cùng giới hạn hội thoại thông thường, nhưng vì đọc nhiều nguồn nên nó có thể tiêu hết hạn mức nhanh hơn chat thường.
 
@@ -97,8 +97,8 @@ Model rẻ nhất là Claude Haiku 5.5, giá input là $0.10 mỗi triệu token
 
 Nhìn vào hai câu trả lời trên, có hai điểm bạn nên để ý kỹ:
 
-- **Bên không có tìm kiếm:** Claude nói thẳng giới hạn kiến thức của nó chỉ đến khoảng tháng 6/2026, đưa ra mức giá cũ của thế hệ 4.5 (Haiku 4.5 khoảng 1 USD, Sonnet 4.5 khoảng 3 USD, Opus 4.5 khoảng 5 USD mỗi triệu token input — những con số này khớp với bảng giá hiện hành cho các model cũ đó), đồng thời cảnh báo thông tin có thể đã lỗi thời và khuyên bạn tự xem trang giá chính thức. Tuy vậy, nó hoàn toàn không biết đến bốn model mới hiện hành và chỉ nêu ba dòng Haiku, Sonnet, Opus.
-- **Bên có tìm kiếm:** Claude liệt kê đúng bốn model mới nhất trên API (Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5), chỉ ra model rẻ nhất là Claude Haiku 5.5 ($0.10 mỗi triệu token input cho prompt tới 100.000 token và $0.50 cho prompt dài hơn) kèm link nguồn. Mình đã tự tay mở hai trang tài liệu chính thức đó và đối chiếu vào ngày 13/12/2026: toàn bộ thông tin đều khớp.
+- **Bên không có tìm kiếm:** Claude nói thẳng giới hạn kiến thức của nó chỉ đến khoảng tháng 6/2026, đưa ra mức giá cũ của thế hệ 4.5 (Haiku 4.5 khoảng 1 USD, Sonnet 4.5 khoảng 3 USD, Opus 4.5 khoảng 5 USD mỗi triệu token input — đây là giá của các model cũ, không phải của bốn model hiện hành), đồng thời cảnh báo thông tin có thể đã lỗi thời và khuyên bạn tự xem trang giá chính thức. Tuy vậy, nó không nhắc đến bốn model hiện hành và chỉ nêu ba dòng Haiku, Sonnet, Opus.
+- **Bên có tìm kiếm:** Claude liệt kê đúng bốn model mới nhất trên API (Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5), chỉ ra model rẻ nhất là Claude Haiku 5.5 ($0.10 mỗi triệu token input cho prompt tới 100.000 token và $0.50 cho prompt dài hơn) kèm link nguồn. Mình đã tự tay mở hai trang tài liệu chính thức đó và đối chiếu vào ngày 13/12/2026: bốn model, ID và giá nêu ở đây đều khớp.
 
 Bạn cũng cần nhìn ví dụ này một cách chừng mực: mình chỉ chạy một lần mỗi bên. Trong đúng lần chạy này, model chọn cách nói rõ giới hạn thay vì đoán bừa — nhưng đừng từ một lần chạy này mà kết luận rằng model mới hiếm khi đoán bừa. Bên không có tìm kiếm vẫn không biết bốn model hiện hành, nên nếu bạn đọc lướt và bỏ qua lời cảnh báo của nó, bạn sẽ dùng nhầm số liệu cũ. Thêm nữa, vì bên có tìm kiếm được dặn thêm yêu cầu ghi nguồn URL nên hai lần chạy không phải một phép so sánh công bằng hoàn toàn.
 
@@ -136,7 +136,7 @@ Còn nếu nguồn thông tin là các file và tài liệu nội bộ đã kế
 
 Bây giờ bạn mở `claude.ai` của mình lên và làm thử hai bài thực hành nhỏ sau:
 
-- **Phép thử A (dành cho mọi gói):** Nếu giao diện của bạn có công tắc, hãy bật `Web search` (tên mục có thể khác); nếu đang ở trải nghiệm mới không có công tắc thì bạn cứ hỏi trực tiếp. Hãy dùng đúng câu hỏi ví dụ về các model Claude đang bán qua API và giá của model rẻ nhất, rồi tự mở trang chính thức của Anthropic ra đối chiếu. Ghi lại tên các model bạn thấy và kết quả khớp hay lệch ở điểm nào.
+- **Phép thử A (dành cho mọi gói):** hỏi Claude một câu có tìm kiếm về các model Claude đang bán qua API, rồi tự mở trang chính thức của Anthropic ra đối chiếu.
 
 Bước 1. Mở một chat mới trên claude.ai. Nếu có công tắc, bật "Web search": bấm dấu "+" ở góc dưới bên trái rồi chọn Web search (tên mục có thể khác; ở trải nghiệm mới có thể không có công tắc, Claude tự tìm khi cần).
 
@@ -150,7 +150,7 @@ Bước 3. Mở trang platform.claude.com/docs/en/models/overview và đối chi
 
 Bước 4. Ghi lại: model bạn đang dùng, có bật tìm kiếm hay không, và tỉ lệ thông tin khớp.
 
-- **Phép thử B (dành cho các gói trả phí):** Chọn một câu hỏi thật từ công việc của bạn (loại câu cần gom thông tin từ nhiều nguồn) và chạy `Research` (tên mục có thể khác). Khi nhận được báo cáo, hãy chọn ra ba ý quan trọng nhất, tự kiểm theo quy trình năm bước ở trên rồi ghi lại có bao nhiêu ý đúng hoàn toàn, đúng một phần, hoặc bị sai.
+- **Phép thử B (dành cho các gói trả phí):** chạy `Research` (tên mục có thể khác) cho một câu hỏi thật từ công việc của bạn, rồi tự kiểm báo cáo theo quy trình năm bước ở trên.
 
 Chỉ làm bước này nếu bạn có gói trả phí (Pro trở lên); Free xem phần cuối của bài.
 

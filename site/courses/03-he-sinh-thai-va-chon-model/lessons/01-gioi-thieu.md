@@ -6,7 +6,7 @@ verified: 2026-12-13
 
 ## Học xong bài này bạn làm được gì
 
-Chào mừng bạn đến với bài mở đầu của khóa 3. Ở hai khóa trước, mình đã cùng nhau tìm hiểu cách AI tạo văn bản và cách đặt câu hỏi; sang khóa này, mình sẽ đi thẳng vào công cụ bạn dùng hằng ngày là Claude.
+Chào mừng bạn đến với bài mở đầu của khóa 3. Ở hai khóa trước, mình đã cùng nhau tìm hiểu bản chất và giới hạn của AI, rồi đến tư duy làm chủ AI; sang khóa này, mình sẽ đi thẳng vào công cụ bạn dùng hằng ngày là Claude.
 
 Học xong bài này, bạn sẽ:
 - Gọi tên đúng ba "cửa vào" của Claude (`claude.ai`, Claude Code, Claude API) và nói được mỗi cửa dùng cho việc gì.
@@ -39,7 +39,7 @@ Ngoài ba cửa chính trên, Help Center của Claude còn nhắc tới **Claud
 - **Sonnet 5.5** (ID: `claude-sonnet-5-5`): kết hợp tốt nhất giữa tốc độ và trí tuệ; tốc độ phản hồi nhanh.
 - **Haiku 5.5** (ID: `claude-haiku-5-5`): dành cho các tác vụ khối lượng lớn, nhạy cảm về độ trễ như phân loại, trích xuất và điều hướng; tốc độ phản hồi nhanh nhất.
 
-Cả bốn model đều có context window 1M token và mốc kiến thức đáng tin cậy đến tháng 6/2026. Ở đây mình mới liệt kê tên gọi, ID và vai trò để bạn nhận mặt; còn cách chọn model nào cho việc nào sẽ học ở phần cuối khóa.
+Cả bốn model đều có chung hai thông số bạn sẽ hay gặp: context window (lượng nội dung model xem được cùng lúc trong một cuộc trò chuyện) và mốc kiến thức; con số cụ thể nằm ngay dưới bảng. Ở đây mình mới liệt kê tên gọi, ID và vai trò để bạn nhận mặt; còn cách chọn model nào cho việc nào sẽ học ở phần cuối khóa.
 
 | Model | API ID | Docs mô tả (tóm tắt) |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ Cả bốn model đều có context window 1 triệu token và mốc kiến th�
 
 Vì sao chuyện phân biệt cửa vào lại quan trọng? Vì cùng một model nhưng đặt ở mỗi chỗ đứng lại có năng lực và công cụ đi kèm khác nhau. Khi dùng trong `claude.ai`, bạn có sẵn Projects, Artifacts và Memory; còn nếu gọi qua Claude API, những thứ đó không tự có mà bạn phải tự dựng. Ngược lại, Claude Code có quyền đọc và sửa trực tiếp file trên máy của bạn, điều mà khung chat thông thường trên `claude.ai` không có.
 
-Một điểm nữa bạn nên lưu ý là giao diện của `claude.ai` đang thay đổi. Trải nghiệm mới gộp `Chat` và `Cowork` (tên mục có thể khác) thành một điểm vào duy nhất để Claude tự quyết định cần dùng công cụ nào, đồng thời trả về các việc lớn như nghiên cứu, báo cáo, bảng tính hay bài trình bày dưới dạng file chỉnh sửa được. Giao diện này đang triển khai theo đợt (trên các gói Pro, Max, Ultra và trên Team, Enterprise khi quản trị viên bật), nên nút bấm trên màn hình của bạn có thể khác với ảnh minh họa trong bài.
+Một điểm nữa bạn nên lưu ý là giao diện của `claude.ai` đang thay đổi. Trải nghiệm mới gộp `Chat` và `Cowork` (tên mục có thể khác) thành một điểm vào duy nhất để Claude tự quyết định cần dùng tool nào, đồng thời trả về các việc lớn như nghiên cứu, báo cáo, bảng tính hay bài trình bày dưới dạng file chỉnh sửa được. Giao diện này đang triển khai theo đợt (trên các gói Pro, Max, Ultra và trên Team, Enterprise khi quản trị viên bật), nên nút bấm trên màn hình của bạn có thể khác với ảnh minh họa trong bài.
 
 ::: callout note Giao diện có thể khác ảnh trong bài
 Theo Help Center (tra ngày 13/12/2026), Anthropic đang triển khai theo đợt một trải nghiệm mới gộp Chat và Cowork thành một điểm vào, nên hai tài khoản cùng gói vẫn có thể thấy hai giao diện khác nhau. Vì vậy khi bài nhắc tên một nút hay một mục cài đặt, hãy tìm theo ý nghĩa của nó (tên mục có thể khác).
@@ -62,7 +62,7 @@ Theo Help Center (tra ngày 13/12/2026), Anthropic đang triển khai theo đợ
 
 Trên `claude.ai` hiện có sáu tên gói: **Free, Pro, Max, Ultra, Team và Enterprise**. Trong suốt khóa 1 đến khóa 3, bạn chỉ cần tài khoản `claude.ai` gói Free là học được; ở bài nào có tính năng chỉ mở trên gói trả phí, mình sẽ nói rõ ngay trong bài đó. Từ khóa 4 (học về Claude Code) mới cần gói trả phí từ Pro trở lên.
 
-Với gói Free, bạn vẫn dùng được hầu hết tính năng cốt lõi của khóa này: tìm kiếm web, Memory, Artifacts, tạo file, chạy code, tối đa 5 project, cùng hai model Sonnet và Haiku (giới hạn lượt dùng tính theo mỗi 5 giờ và theo tuần). Hai thứ chính mà gói Free **không có** so với gói Pro là **Research** và **Claude Code**; ngoài ra, gói Pro mới mở thêm model Opus và model Fable (tính theo usage credit).
+Với gói Free, bạn vẫn dùng được hầu hết tính năng cốt lõi của khóa này: tìm kiếm web, Memory, Artifacts, tạo file, chạy code, tối đa 5 project, cùng hai model Sonnet và Haiku (giới hạn lượt dùng tính theo mỗi 5 giờ và theo tuần). Hai thứ chính mà gói Free **không có** so với gói Pro là **Research** và **Claude Code**; ngoài ra, gói Pro mới mở thêm model Opus, còn model Fable thì tính theo usage credit.
 
 | | Free | Pro trở lên (Pro, Max, Ultra) |
 | --- | --- | --- |
@@ -96,11 +96,7 @@ Nguyên tắc xuyên suốt cả khóa là: giao diện thay đổi rất nhanh,
 
 ## Thử ngay: kiểm kê tài khoản của bạn
 
-Trước khi sang bài 2, bạn hãy tự kiểm tra một lượt tài khoản `claude.ai` mình đang có:
-
-1. Mở `claude.ai`, tìm **bộ chọn model** (tên mục có thể khác) và ghi lại những model bạn nhìn thấy (danh sách này phụ thuộc vào gói bạn đang dùng).
-2. Mở phần **Settings** (tên mục có thể khác), tìm vào mục **Capabilities** (tên mục có thể khác) và ghi lại các công tắc tính năng đang hiển thị, ví dụ như tạo file hay Memory.
-3. Hỏi Claude một câu nhỏ để làm quen bằng prompt mẫu ngay trong khung thực hành bên dưới.
+Trước khi sang bài 2, bạn hãy tự kiểm tra một lượt tài khoản `claude.ai` mình đang có theo bốn bước dưới đây. Danh sách model bạn thấy ở bước 1 sẽ phụ thuộc vào gói bạn đang dùng.
 
 Bước 1. Mở claude.ai và đăng nhập. Tìm bộ chọn model (thường ở gần ô nhập; tên mục có thể khác). Ghi lại tên các model bạn thấy.
 
@@ -114,7 +110,7 @@ Mình mới học về hệ sinh thái Claude. Hãy giải thích ngắn gọn, 
 
 Bước 4. Đối chiếu câu trả lời với bản đồ trong bài. Có chỗ nào Claude nói khác bản đồ không? Nếu có, bạn tin nguồn nào hơn và vì sao?
 
-Làm xong bước này, bạn sẽ có sẵn một "bản đồ tài khoản của mình" để tiện đối chiếu khi đi qua các bài tiếp theo.
+Làm xong bốn bước trên, bạn sẽ có sẵn một "bản đồ tài khoản của mình" để tiện đối chiếu khi đi qua các bài tiếp theo.
 
 ## Kiểm tra nhanh
 

@@ -6,7 +6,7 @@ verified: 2026-12-13
 
 ## Học xong bài này bạn làm được gì
 
-Ở khóa 1, bài 06 "Bộ nhớ làm việc", mình và bạn đã làm quen với khái niệm context window và thói quen nhờ Claude viết bản bàn giao khi cuộc trò chuyện kéo dài. Bài này sẽ không lặp lại phần đó mà đi thẳng vào cách claude.ai tự xử lý hội thoại dài, khi nào bạn nên chủ động can thiệp và cần bấm vào đâu trên giao diện.
+Ở khóa 1, bài 06 "Bộ nhớ làm việc", mình và bạn đã làm quen với khái niệm context window (lượng nội dung Claude xem được cùng lúc trong một cuộc trò chuyện) và thói quen nhờ Claude viết bản bàn giao khi cuộc trò chuyện kéo dài. Bài này sẽ không lặp lại phần đó mà đi thẳng vào cách claude.ai tự xử lý hội thoại dài, khi nào bạn nên chủ động can thiệp và cần bấm vào đâu trên giao diện.
 
 Học xong bài này, bạn sẽ:
 
@@ -36,7 +36,7 @@ Cơ chế tự tóm tắt giúp bạn đi tiếp được trong một chat dài,
 
 Còn với gói Free thì sao? Trang trợ giúp chính thức của Help Center (tra ngày 13/12/2026) không nêu con số context window hay hành vi tự quản lý ngữ cảnh cho gói Free. Vì vậy, mình và bạn không nên tự suy đoán hay giả định gói Free sẽ hoạt động giống như các gói trả phí.
 
-Một điểm nữa bạn cần nhớ rõ: "chứa được nhiều" hoàn toàn khác với "nhớ chính xác mọi chi tiết". Ngay cả khi dung lượng lớn, việc nhồi quá nhiều lượt trao đổi vào một chỗ vẫn có thể làm câu trả lời kém sắc bén hơn; nếu muốn ôn lại lý do, bạn có thể xem lại khóa 1, bài 06 "Bộ nhớ làm việc".
+Một điểm nữa bạn cần nhớ rõ: "chứa được nhiều" khác với "nhớ chính xác mọi chi tiết". Dung lượng lớn không có nghĩa là Claude giữ chính xác từng chi tiết trong đó; nếu muốn ôn lại lý do, bạn có thể xem lại khóa 1, bài 06 "Bộ nhớ làm việc".
 
 ::: widget predict-reveal
 Câu hỏi dự đoán: gói trả phí, code execution bật, chat gần chạm giới hạn; điều gì xảy ra theo Help Center?
@@ -79,13 +79,7 @@ Chọn nơi đặt thông tin: dùng một lần thì dán vào chat; dùng lạ
 | Quy trình nhiều bước có khuôn và script (báo cáo tuần xuất file) | Skill (bài 06 của khóa này) | Skill đóng gói hướng dẫn, nạp khi việc khớp mô tả |
 | Việc cần Claude "quên" ngay sau khi xong | Chat Incognito hoặc tắt Memory cho chat đó | Incognito không vào lịch sử hay memory (ở Team và Enterprise, chat Incognito vẫn nằm trong dữ liệu xuất chuẩn và theo chính sách lưu giữ của tổ chức) |
 
-Để bạn dễ chọn nhanh khi bắt đầu một việc mới, mình tóm gọn lại thành 5 trường hợp (lưu ý đây là **đề xuất của khóa học**, vì Help Center không so sánh trực tiếp giữa việc dùng Project với việc dán file vào chat, và cũng không đưa ra con số dung lượng file cụ thể):
-
-- **Dùng một lần rồi thôi:** Dán thẳng nội dung hoặc file vào ô chat.
-- **Dùng lại qua nhiều chat cho một việc hoặc một dự án:** Đặt tài liệu vào kho kiến thức của Project (`Project knowledge`).
-- **Quy tắc ngắn về vai trò, giọng văn, định dạng cho dự án đó:** Ghi vào phần hướng dẫn của Project (`Project instructions`).
-- **Thông tin chung về bạn áp dụng cho nhiều việc khác nhau:** Để ở `Memory`.
-- **Quy trình có khuôn sẵn và kèm script:** Đóng gói thành `Skill` (sẽ gặp ở bài 06 của khóa này).
+Bảng và sơ đồ trên là **đề xuất của khóa học**: Help Center không so sánh trực tiếp việc dùng Project với việc dán file vào chat, và cũng không đưa ra con số dung lượng file cụ thể.
 
 Một lưu ý nhỏ về giao diện: theo Help Center, tra ngày 13/12/2026, tính năng Projects hiện có phiên bản mới (beta) đang được triển khai dần — trong phiên bản mới này, một project là một cuộc trò chuyện và có thể chạy các luồng song song trên cloud. Bài học này mô tả theo giao diện Projects cổ điển, nên khi bạn mở claude.ai trên máy mình, giao diện thực tế có thể khác bài một chút.
 
@@ -112,13 +106,7 @@ Xem định kỳ những gì Claude đã lưu và xóa điều bạn không mu�
 
 ## Thử ngay: kiểm tra sức khỏe tài khoản
 
-Đọc lý thuyết xong, bạn hãy mở tài khoản claude.ai thật của mình lên và làm thử năm việc nhỏ dưới đây, rồi ghi lại những gì bạn quan sát được (nhớ là tùy gói bạn đang dùng và giao diện thực tế, tên mục có thể khác một chút):
-
-1. Mở `Settings > Usage` để xem bạn đang ở gói nào và mức sử dụng hiện tại hiển thị ra sao.
-2. Vào `Settings > Your Claude`, bấm `"Manage"` cạnh `"Your memory"` để đọc thử xem Claude đang nhớ những chủ đề gì về bạn và dọn bớt một dòng nếu thấy không cần thiết.
-3. Mở một cuộc trò chuyện mới, bấm nút `"+"` trước khi gõ tin nhắn đầu tiên để tìm công tắc tắt `"Memory"`.
-4. Nếu bạn dùng gói trả phí, kiểm tra trong `Settings > Your Claude` xem mục `"Search and reference chats"` đang bật hay tắt.
-5. Quay ra ngoài Project, tìm biểu tượng hình bóng ma ở góc trên bên phải để mở thử một chat Incognito và nhận diện giao diện của nó.
+Đọc lý thuyết xong, bạn hãy mở tài khoản claude.ai thật của mình lên và làm thử năm việc nhỏ dưới đây, rồi ghi lại những gì bạn quan sát được (tùy gói bạn đang dùng và giao diện thực tế, tên mục có thể khác một chút).
 
 Làm lần lượt, ghi mỗi bước một dòng "mình thấy gì":
 

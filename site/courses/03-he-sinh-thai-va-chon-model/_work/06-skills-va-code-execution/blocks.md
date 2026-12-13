@@ -83,7 +83,7 @@ Hai dòng này trùng cả ngày, hạng mục và số tiền. Có thể đó l
 
 Haiku 5.5 không có tool cũng cho đúng toàn bộ số liệu. Cả ba đều đúng, mỗi cấu hình mình chỉ chạy một lần.
 
-Hai điều đáng để ý. Thứ nhất, ở cỡ dữ liệu này model mới hiếm khi sai phép cộng, nên đừng coi code execution là thứ "cứu" mọi phép tính. Nó đáng giá hơn ở chỗ khác: tạo file Excel hay Word để tải về, xử lý file lớn (đến 30 MB), và để lại đoạn code đã chạy cho bạn kiểm lại. Thứ hai, cả hai câu trả lời đều tự nhắc rằng hai dòng trùng có thể là hai khoản chi thật. Model chỉ làm đúng việc bạn nhờ; quyết định bỏ dòng nào vẫn là của bạn.
+Hai điều đáng để ý. Thứ nhất, ở cỡ dữ liệu này, cả ba lần chạy của mình đều cộng đúng, nên đừng coi code execution là thứ "cứu" mọi phép tính. Nó đáng giá hơn ở chỗ khác: tạo file Excel hay Word để tải về, xử lý file lớn (đến 30 MB), và để lại đoạn code đã chạy cho bạn kiểm lại. Thứ hai, cả hai câu trả lời đều tự nhắc rằng hai dòng trùng có thể là hai khoản chi thật. Model chỉ làm đúng việc bạn nhờ; quyết định bỏ dòng nào vẫn là của bạn.
 <!-- /BLOCK -->
 
 <!-- BLOCK:callout-skill-plans -->
@@ -175,7 +175,7 @@ Mở file Excel và kiểm tra: tổng ở sheet 2 có khớp 42.625.000 không?
 - id: q2
   prompt: "Trong ví dụ chạy thật của bài, Sonnet 5.5 và Haiku 5.5 không có tool vẫn cộng đúng file chi tiêu 40 dòng. Rút ra nào hợp lý nhất?"
   options:
-    - { text: "Ở cỡ dữ liệu nhỏ này model mới hiếm khi sai phép cộng; code execution vẫn đáng dùng khi cần file tải về, dữ liệu lớn hoặc muốn kiểm lại đoạn code đã chạy.", correct: true, explain: "Đây là một lần chạy trên 40 dòng, nên bài không khái quát hơn; nhưng nó cho thấy giá trị của code execution nằm ở chỗ khác ngoài việc 'cứu phép cộng'." }
+    - { text: "Ở cỡ dữ liệu nhỏ này, các lần chạy của mình đều cộng đúng; code execution vẫn đáng dùng khi cần file tải về, dữ liệu lớn hoặc muốn kiểm lại đoạn code đã chạy.", correct: true, explain: "Đây là một lần chạy trên 40 dòng, nên bài không khái quát hơn; nhưng nó cho thấy giá trị của code execution nằm ở chỗ khác ngoài việc 'cứu phép cộng'." }
     - { text: "Code execution vô dụng, không bao giờ cần.", correct: false, explain: "Một ví dụ nhỏ không chứng minh điều đó. Tạo file .xlsx, .docx, .pptx, .pdf và xử lý file lớn vẫn cần môi trường chạy code." }
     - { text: "Mọi con số Claude đưa ra đều đúng nên không cần kiểm tra.", correct: false, explain: "Bài vẫn yêu cầu bạn đối chiếu đáp án chuẩn; Claude còn nhắc rằng hai dòng trùng có thể là hai khoản chi thật, tức quyết định cuối cùng là của bạn." }
 - id: q3

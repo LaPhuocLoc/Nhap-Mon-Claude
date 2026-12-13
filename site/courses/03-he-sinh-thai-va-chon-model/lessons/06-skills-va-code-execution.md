@@ -22,7 +22,7 @@ Câu hỏi dự đoán: đội bạn muốn mọi báo cáo tuần có cùng m�
 
 ## Hai khái niệm, hai việc khác nhau
 
-Nhiều người mới hay nhầm lẫn rằng hễ Claude tạo ra file là đang dùng Skill, hoặc Skill chỉ là một tính năng chạy code. Thực tế đây là hai phần tách biệt nhưng phối hợp với nhau:
+Dễ nhầm rằng hễ Claude tạo ra file là đang dùng Skill, hoặc Skill chỉ là một tính năng chạy code. Thực tế đây là hai phần tách biệt nhưng phối hợp với nhau:
 
 - **Code execution:** là một môi trường tính toán cô lập (sandbox) ngay bên trong `claude.ai`. Khi cần tính toán, xử lý dữ liệu hay xuất file, Claude tự viết và chạy code trong môi trường đó rồi trả kết quả cho bạn. Bạn hoàn toàn không cần biết lập trình.
 - **Skill:** là một thư mục chứa hướng dẫn, script và tài nguyên chuyên biệt. Khi bạn đưa ra một yêu cầu phù hợp, Claude tự chọn skill liên quan và chỉ nạp đúng phần cần dùng để làm tốt việc đó.
@@ -42,7 +42,7 @@ Khi tính năng này được bật, bạn có thể tải lên các file dữ l
 
 - **Trên web, ứng dụng máy tính và điện thoại (gói Free, Pro, Max, Ultra):** bạn vào `Settings > Capabilities` (tên mục có thể khác), tìm mục `"Enable file creation"` hoặc `"Code execution and file creation"` (tên mục có thể khác). Ở giao diện Settings mới, mục này mang tên `"Create and edit files"` (tên mục có thể khác). Trên các gói Free, Pro, Max và Ultra, tính năng này mặc định được bật sẵn.
 - **Trên gói Team và Enterprise:** quản trị viên quản lý ở `Organization settings > Capabilities` (tên mục có thể khác). Gói Team mặc định bật sẵn (chủ sở hữu tổ chức có thể tắt); gói Enterprise mặc định bật cho tổ chức mới nhưng quyền truy cập mạng của sandbox lại tắt mặc định.
-- **So sánh nhanh theo gói:** ở gói Free, bạn có sẵn Code execution và tạo file cùng với Skills (chưa có Research và Claude Code); từ gói Pro, Max, Ultra trở lên thì có đầy đủ tất cả.
+- **So sánh nhanh theo gói:** ở gói Free, bạn có sẵn Code execution và tạo file cùng với Skills (chưa có Research và Claude Code); ở các gói Pro, Max, Ultra thì có đủ cả bốn mục này.
 
 Về giới hạn dung lượng, tính năng tạo và sửa file cho phép tối đa **30 MB mỗi file**, áp dụng cho cả lúc tải lên lẫn tải xuống. Lưu ý là giới hạn 30 MB này chỉ áp dụng cho tính năng tạo/sửa file (file gửi tới hoặc lưu từ ứng dụng kết nối sẽ có giới hạn khác, và bạn không nên suy rộng con số 30 MB này sang dung lượng project knowledge của Projects).
 
@@ -70,17 +70,11 @@ File này do mình tạo bằng script Python gồm **40 dòng** chi tiêu thán
 - **Tổng cộng ban đầu:** 43.989.000 đồng
 - **Tổng cộng sau khi bỏ 2 dòng trùng:** 42.625.000 đồng (hai dòng trùng cộng lại là 1.364.000 đồng)
 
-Mình gửi cùng một prompt cho cả ba lần chạy:
-
-```text
-Đây là file chi_tieu.csv (chi tiêu tháng 11, đơn vị đồng). Hãy trả lời ngắn gọn: (1) tổng chi theo từng hạng mục và tổng cộng; (2) có dòng nào trùng hoàn toàn không, nếu có thì nêu dòng nào; (3) tổng cộng sau khi bỏ dòng trùng.
-```
-
-Mình chạy thử ba cấu hình khác nhau (trong thư mục tạm mới, mỗi cấu hình một lần):
+Mình chạy thử ba cấu hình khác nhau với cùng một prompt (trong thư mục tạm mới, mỗi cấu hình một lần):
 
 1. **Haiku 5.5, không có tool** (dán thẳng nội dung CSV dưới prompt): trả lời đúng toàn bộ số liệu và tìm đúng 2 dòng trùng chỉ trong 1 lượt (khoảng 8 giây).
 2. **Sonnet 5.5, không có tool** (dán thẳng nội dung CSV dưới prompt): cũng trả lời đúng toàn bộ trong 1 lượt (khoảng 9 giây), còn nhắc thêm rằng hai dòng trùng có thể là hai khoản chi thật giống nhau nên cần đối chiếu lại với chứng từ.
-3. **Sonnet 5.5, có tool Bash** (đọc file `chi_tieu.csv` trong thư mục làm việc): Claude tự chạy lệnh qua 4 lượt (cũng khoảng 8–9 giây) và ra đúng toàn bộ số liệu lẫn 2 dòng trùng, kèm lời nhắc kiểm tra chứng từ tương tự.
+3. **Sonnet 5.5, có tool Bash** (đọc file `chi_tieu.csv` trong thư mục làm việc): Claude tự chạy lệnh qua 4 lượt (cũng khoảng 8–9 giây) và ra đúng toàn bộ số liệu lẫn 2 dòng trùng, kèm lưu ý đối chiếu chứng từ tương tự.
 
 Ví dụ chạy thật (ngày 13/12/2026, qua dòng lệnh Claude Code, không phải sandbox của claude.ai). Dữ liệu là file `chi_tieu.csv` 40 dòng do mình sinh bằng script, cố ý có 2 dòng trùng hoàn toàn. Đáp án chuẩn tính bằng script: tổng 43.989.000 đồng, sau khi bỏ 2 dòng trùng còn 42.625.000 đồng.
 
@@ -141,9 +135,9 @@ Hai dòng này trùng cả ngày, hạng mục và số tiền. Có thể đó l
 
 Haiku 5.5 không có tool cũng cho đúng toàn bộ số liệu. Cả ba đều đúng, mỗi cấu hình mình chỉ chạy một lần.
 
-Hai điều đáng để ý. Thứ nhất, ở cỡ dữ liệu này model mới hiếm khi sai phép cộng, nên đừng coi code execution là thứ "cứu" mọi phép tính. Nó đáng giá hơn ở chỗ khác: tạo file Excel hay Word để tải về, xử lý file lớn (đến 30 MB), và để lại đoạn code đã chạy cho bạn kiểm lại. Thứ hai, cả hai câu trả lời đều tự nhắc rằng hai dòng trùng có thể là hai khoản chi thật. Model chỉ làm đúng việc bạn nhờ; quyết định bỏ dòng nào vẫn là của bạn.
+Hai điều đáng để ý. Thứ nhất, ở cỡ dữ liệu này, cả ba lần chạy của mình đều cộng đúng, nên đừng coi code execution là thứ "cứu" mọi phép tính. Nó đáng giá hơn ở chỗ khác: tạo file Excel hay Word để tải về, xử lý file lớn (đến 30 MB), và để lại đoạn code đã chạy cho bạn kiểm lại. Thứ hai, cả hai câu trả lời đều tự nhắc rằng hai dòng trùng có thể là hai khoản chi thật. Model chỉ làm đúng việc bạn nhờ; quyết định bỏ dòng nào vẫn là của bạn.
 
-Điều mình muốn nói thẳng từ ví dụ này là: với bảng dữ liệu cỡ 40 dòng, các model mới có thể tự cộng đúng ngay cả khi không có tool. Tuy nhiên, không phải vì thế mà code execution trở nên thừa. Bạn vẫn rất cần dùng code execution khi:
+Điều mình muốn nói thẳng từ ví dụ này là: với bảng dữ liệu cỡ 40 dòng, cả Haiku 5.5 lẫn Sonnet 5.5 đều cộng đúng ngay cả khi không có tool. Tuy nhiên, không phải vì thế mà code execution trở nên thừa. Bạn vẫn rất cần dùng code execution khi:
 
 - Cần xuất ra một file thật (`.xlsx`, `.docx`, `.pptx`, `.pdf`) để tải về sử dụng.
 - Xử lý file lớn hơn nhiều (tính năng này hỗ trợ tới 30 MB).
@@ -154,12 +148,12 @@ Cũng cần nói rõ giới hạn của phép thử này: mình chạy qua Claud
 
 ## Skill: dạy Claude một quy trình
 
-Skill giúp Claude làm tốt những công việc chuyên biệt theo một bộ hướng dẫn có sẵn. Hiện có ba nhóm chính:
+Skill giúp Claude làm tốt những công việc chuyên biệt theo một bộ hướng dẫn có sẵn. Hiện có hai nhóm chính:
 
 - **Skill dựng sẵn của Anthropic:** phục vụ tạo tài liệu Excel, Word, PowerPoint và PDF. Claude sẽ tự kích hoạt chúng khi yêu cầu của bạn khớp. Ví dụ, nếu bạn nhờ làm một bản trình bày về kết quả quý 3, skill PowerPoint sẽ tự động vào việc (miễn là đang bật). Ngoài ra còn có skill của các đối tác như Notion, Figma, Atlassian để dùng cùng connector.
-- **Skill tùy chỉnh:** là skill do bạn hoặc tổ chức tự tạo. Cấu trúc của một skill tùy chỉnh là một thư mục chứa ít nhất một file hướng dẫn tên `SKILL.md` (không phân biệt chữ hoa thường), mở đầu bằng phần frontmatter YAML có hai mục bắt buộc là `name` và `description`, kèm theo hướng dẫn bằng Markdown và có thể đính kèm script chạy được. Phần `description` phải nói rõ skill làm gì và khi nào dùng, vì Claude dựa vào đây để quyết định có gọi skill hay không. Khi đóng gói để tải lên, bạn nén thành file ZIP với thư mục skill nằm ở cấp gốc (không lồng trong thư mục con).
+- **Skill tùy chỉnh:** là skill do bạn hoặc tổ chức tự tạo. Cấu trúc của một skill tùy chỉnh là một thư mục chứa ít nhất một file hướng dẫn tên `SKILL.md`, mở đầu bằng phần frontmatter YAML có hai mục bắt buộc là `name` và `description`, kèm theo hướng dẫn bằng Markdown và có thể đính kèm script chạy được. Phần `description` phải nói rõ skill làm gì và khi nào dùng, vì Claude dựa vào đây để quyết định có gọi skill hay không. Khi đóng gói để tải lên, bạn nén thành file ZIP với thư mục skill nằm ở cấp gốc (không lồng trong thư mục con).
 
-Nhiều bạn lo rằng cài nhiều skill sẽ làm đầy bộ nhớ trò chuyện (context window), nhưng thực tế không phải vậy nhờ cơ chế nạp từng tầng:
+Cài nhiều skill không làm đầy ngay bộ nhớ làm việc của Claude trong một cuộc trò chuyện (context window), nhờ cơ chế nạp từng tầng:
 
 - **Tầng 1 (metadata):** tên (`name`) và mô tả (`description`) của mỗi skill luôn nằm sẵn trong hướng dẫn hệ thống, chỉ tốn cỡ 100 token cho mỗi skill.
 - **Tầng 2 (phần thân):** nội dung của file `SKILL.md` (dưới 5 nghìn token) chỉ được nạp khi yêu cầu của bạn khớp với mô tả.
@@ -167,9 +161,7 @@ Nhiều bạn lo rằng cài nhiều skill sẽ làm đầy bộ nhớ trò chuy
 
 Để bật hoặc tắt từng skill trên `claude.ai`, bạn vào `Customize > Skills` (tên mục có thể khác) và gạt công tắc cạnh tên skill — skill nào tắt thì Claude sẽ không dùng. Trên gói Team và Enterprise, quản trị viên sẽ bật skill cho tổ chức tại `Organization settings > Plugins & skills` (tên mục có thể khác).
 
-Một điểm bạn cần lưu ý: giao diện hiện không mô tả dấu hiệu nào trên màn hình để báo là skill đang chạy. Nếu thấy Claude chưa dùng skill bạn muốn, hãy kiểm tra lại xem skill đã bật chưa, phần mô tả đã nói rõ khi nào dùng chưa, hoặc gọi thẳng tên skill ngay trong câu yêu cầu (chẳng hạn nhắc Claude dùng đúng tên skill đó để tạo bản trình bày).
-
-Về quyền tải skill tùy chỉnh theo gói: Theo Help Center, gói Free cũng tải skill riêng lên được; tài liệu cho nhà phát triển ghi từ Pro trở lên. Nếu không thấy mục này, hãy kiểm tra lại gói.
+Một điểm bạn cần lưu ý: Help Center không mô tả dấu hiệu nào trên màn hình để báo là skill đang chạy. Nếu thấy Claude chưa dùng skill bạn muốn, hãy kiểm tra lại xem skill đã bật chưa, phần mô tả đã nói rõ khi nào dùng chưa, hoặc gọi thẳng tên skill ngay trong câu yêu cầu (chẳng hạn nhắc Claude dùng đúng tên skill đó để tạo bản trình bày).
 
 ::: callout verify Skill có trên gói nào? Hai trang chính thức nói hơi khác nhau
 Tra ngày 13/12/2026. Help Center ghi Skills có trên các gói Free, Pro, Max, Ultra, Team và Enterprise, với điều kiện đã bật code execution; trang giá của Claude cũng ghi Skills "Yes" cho gói Free. Theo Help Center, gói Free cũng tải skill riêng lên được; tài liệu cho nhà phát triển ghi từ Pro trở lên. Nếu không thấy mục này, hãy kiểm tra lại gói. Skill dựng sẵn (tạo Excel, Word, PowerPoint, PDF) thì dùng được ở mọi gói. Bạn xem trực tiếp ở Customize > Skills (tên mục có thể khác). Với Team và Enterprise, quản trị viên bật skill ở Organization settings > Plugins & skills.
@@ -177,7 +169,7 @@ Tra ngày 13/12/2026. Help Center ghi Skills có trên các gói Free, Pro, Max,
 
 Skill tùy chỉnh không tự đồng bộ giữa các nơi dùng (skill tải lên `claude.ai` phải tải riêng cho API, còn skill của `Claude Code` là file trên máy); việc tự viết và thiết kế skill chuyên sâu sẽ có ở khóa 7 "Agent Skills" (sắp ra mắt), nên trong bài này bạn chỉ cần nắm skill là gì và cách dùng an toàn.
 
-Khi dùng skill, Help Center nhấn mạnh bạn chỉ nên cài skill từ các nguồn đáng tin cậy (những skill do bạn tự tạo hoặc nhận từ Anthropic). Với skill từ nguồn kém tin cậy — kể cả do đồng nghiệp chia sẻ — bạn cần xem lại kỹ trước khi bật, đọc các file đi kèm như script, code phụ thuộc hay ảnh, và cảnh giác với các chỉ dẫn kết nối tới mạng không tin cậy. Rủi ro lớn nhất là *prompt injection* (chèn chỉ dẫn khiến Claude bị điều khiển để thực hiện hành động ngoài ý muốn) và rò rỉ dữ liệu, hoặc skill yêu cầu cài thêm package hay phần mềm bên thứ ba. Trên gói Enterprise, tổ chức có thể bật tính năng quét skill để kiểm tra thêm.
+Khi dùng skill, Help Center và tài liệu cho nhà phát triển nhấn mạnh bạn chỉ nên cài skill từ các nguồn đáng tin cậy (những skill do bạn tự tạo hoặc nhận từ Anthropic). Với skill từ nguồn kém tin cậy — kể cả do đồng nghiệp chia sẻ — bạn cần xem lại kỹ trước khi bật, đọc các file đi kèm như script, code phụ thuộc hay ảnh, và cảnh giác với các chỉ dẫn kết nối tới mạng không tin cậy. Rủi ro chính là *prompt injection* (chèn chỉ dẫn khiến Claude bị điều khiển để thực hiện hành động ngoài ý muốn) và rò rỉ dữ liệu, hoặc skill yêu cầu cài thêm package hay phần mềm bên thứ ba. Trên gói Enterprise, tổ chức có thể bật tính năng quét skill để kiểm tra thêm.
 
 ::: callout security Skill giống như phần mềm: chỉ cài từ nguồn bạn tin
 Skill gồm hướng dẫn và có thể kèm script, nên một skill xấu có thể khiến Claude làm điều bạn không định làm hoặc làm lộ dữ liệu. Help Center khuyên chỉ cài skill từ nguồn đáng tin, kể cả khi skill do đồng nghiệp gửi thì cũng nên xem lại trước khi bật: đọc các file đi kèm, đặc biệt là script, và cảnh giác với chỉ dẫn kết nối tới mạng lạ. Skill do Anthropic cung cấp hoặc do bạn tự viết là điểm khởi đầu ít rủi ro nhất.
@@ -185,12 +177,7 @@ Skill gồm hướng dẫn và có thể kèm script, nên một skill xấu có
 
 ## Thử ngay
 
-Bạn hãy dành vài phút thực hành theo 3 bước dưới đây trên `claude.ai` (gói Free làm được đầy đủ):
-
-- **Bước 1:** Vào `Settings > Capabilities` (tên mục có thể khác) kiểm tra xem mục `"Code execution and file creation"` hay `"Create and edit files"` (tên mục có thể khác) đã bật chưa. Sau đó vào `Customize > Skills` (tên mục có thể khác) để xem danh sách các skill đang có trên tài khoản của bạn.
-- **Bước 2:** Lưu dữ liệu CSV mẫu của bài thành file trên máy, tải lên `claude.ai` rồi gửi câu prompt mẫu ở phần ví dụ trên. Nhận kết quả xong, bạn tự đối chiếu từng con số và 2 dòng trùng với đáp án chuẩn đã có sẵn.
-- **Bước 3:** Nhờ Claude tạo thêm một file Excel (`.xlsx`) có bảng tổng hợp chi tiêu theo từng hạng mục để tải về. Mở file Excel đó ra, kiểm tra lại các con số xem có khớp không, đồng thời ghi chú lại xem trong lúc làm Claude có nhắc gì tới việc chạy code hay không.
-- **Việc không làm:** Tuyệt đối không cài thử các skill từ nguồn lạ chỉ để xem thử cho biết.
+Bạn hãy dành vài phút thực hành trên `claude.ai` (gói Free làm được đầy đủ). Trước khi bắt đầu, vào `Settings > Capabilities` (tên mục có thể khác) kiểm tra xem mục `"Code execution and file creation"` hay `"Create and edit files"` (tên mục có thể khác) đã bật chưa; sau đó vào `Customize > Skills` (tên mục có thể khác) để xem danh sách skill đang có trên tài khoản của bạn. Trong cả bài thực hành, tuyệt đối không cài thử skill từ nguồn lạ chỉ để xem cho biết.
 
 **Bước 1: chuẩn bị file.** Chép đoạn dưới đây vào một trình soạn văn bản đơn giản (Notepad, TextEdit ở chế độ văn bản thuần) và lưu thành `chi_tieu.csv`, mã hóa UTF-8 để giữ dấu tiếng Việt. Nếu không lưu được file, bạn có thể dán thẳng vào chat, nhưng khi đó Claude không coi nó là file tải lên.
 
@@ -270,7 +257,7 @@ Bạn làm nhanh bài kiểm tra nhỏ dưới đây để chốt lại những 
 - id: q2
   prompt: "Trong ví dụ chạy thật của bài, Sonnet 5.5 và Haiku 5.5 không có tool vẫn cộng đúng file chi tiêu 40 dòng. Rút ra nào hợp lý nhất?"
   options:
-    - { text: "Ở cỡ dữ liệu nhỏ này model mới hiếm khi sai phép cộng; code execution vẫn đáng dùng khi cần file tải về, dữ liệu lớn hoặc muốn kiểm lại đoạn code đã chạy.", correct: true, explain: "Đây là một lần chạy trên 40 dòng, nên bài không khái quát hơn; nhưng nó cho thấy giá trị của code execution nằm ở chỗ khác ngoài việc 'cứu phép cộng'." }
+    - { text: "Ở cỡ dữ liệu nhỏ này, các lần chạy của mình đều cộng đúng; code execution vẫn đáng dùng khi cần file tải về, dữ liệu lớn hoặc muốn kiểm lại đoạn code đã chạy.", correct: true, explain: "Đây là một lần chạy trên 40 dòng, nên bài không khái quát hơn; nhưng nó cho thấy giá trị của code execution nằm ở chỗ khác ngoài việc 'cứu phép cộng'." }
     - { text: "Code execution vô dụng, không bao giờ cần.", correct: false, explain: "Một ví dụ nhỏ không chứng minh điều đó. Tạo file .xlsx, .docx, .pptx, .pdf và xử lý file lớn vẫn cần môi trường chạy code." }
     - { text: "Mọi con số Claude đưa ra đều đúng nên không cần kiểm tra.", correct: false, explain: "Bài vẫn yêu cầu bạn đối chiếu đáp án chuẩn; Claude còn nhắc rằng hai dòng trùng có thể là hai khoản chi thật, tức quyết định cuối cùng là của bạn." }
 - id: q3

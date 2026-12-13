@@ -15,7 +15,7 @@ Trong bài này, mình sẽ cùng bạn gỡ rối ba khái niệm dễ nhầm n
 
 ## Chat và Projects: hai nơi để bắt đầu một việc
 
-Khi mở `claude.ai`, điểm bắt đầu mặc định luôn là **Chat**. Đây là một cuộc trò chuyện tự do, hợp với những câu hỏi lẻ, viết bản nháp nhanh hoặc thử một prompt mới. Các cuộc trò chuyện của bạn được lưu lại trong lịch sử (ví dụ dưới mục `Recents (tên mục có thể khác)`). Nếu dùng gói trả phí (Pro, Max, Ultra, Team, Enterprise), bạn có thêm tính năng `"Search and reference chats" (tên mục có thể khác)` để Claude tìm lại thông tin từ các chat cũ (riêng chat Incognito sẽ không bao giờ bị tìm). Ngoài ra, `Memory (tên mục có thể khác)` — được bật mặc định ở các gói Free, Pro, Max, Ultra — cũng giúp mang thông tin từ chat này sang chat khác (mình sẽ đi sâu phần này ở bài 05).
+Khi mở `claude.ai`, điểm bắt đầu mặc định là **Chat**. Đây là một cuộc trò chuyện tự do, hợp với những câu hỏi lẻ, viết bản nháp nhanh hoặc thử một prompt mới. Các cuộc trò chuyện của bạn được lưu lại trong lịch sử (ví dụ dưới mục `Recents (tên mục có thể khác)`). Nếu dùng gói trả phí (Pro, Max, Ultra, Team, Enterprise), bạn có thêm tính năng `"Search and reference chats" (tên mục có thể khác)` để Claude tìm lại thông tin từ các chat cũ (riêng chat Incognito sẽ không bao giờ bị tìm). Ngoài ra, `Memory (tên mục có thể khác)` — được bật mặc định ở các gói Free, Pro, Max, Ultra — cũng giúp mang thông tin từ chat này sang chat khác (mình sẽ đi sâu phần này ở bài 05).
 
 Dấu hiệu cho thấy Chat thông thường đã "hết sức" là khi tuần nào bạn cũng phải mở một chat mới rồi lại copy-paste đúng đoạn bối cảnh cũ vào từ đầu.
 
@@ -38,7 +38,7 @@ Trong một Project, có hai phần bạn tự thiết lập một lần để d
 
 Theo Help Center, tra ngày 13/12/2026. Tên nút trên giao diện (ví dụ "Set project instructions", "Save instructions") có thể khác.
 
-Một điều quan trọng bạn cần biết là **Project không tự động mang context từ chat này sang chat khác** nếu bạn không đưa thông tin đó vào `knowledge`. Mỗi cuộc trò chuyện mới trong Project vẫn bắt đầu mới, chỉ có `instructions` và `knowledge` là luôn đi theo cùng (bạn sẽ thấy rõ điều này qua ví dụ chạy thử ở phần sau).
+Một điều quan trọng bạn cần biết là **Project không tự động mang context từ chat này sang chat khác** nếu bạn không đưa thông tin đó vào `knowledge`. Mỗi cuộc trò chuyện mới trong Project vẫn bắt đầu mới, chỉ có `instructions` và `knowledge` là đi theo cùng (bạn sẽ thấy tác dụng của hai phần này qua ví dụ chạy thử ở phần sau).
 
 Với các gói trả phí, khi lượng `knowledge` tải lên nhiều gần chạm giới hạn context window, Claude sẽ tự động bật chế độ RAG để mở rộng sức chứa của Project (có thể tới 10 lần). Gói Free thì không có tính năng RAG này.
 
@@ -65,7 +65,7 @@ Theo Help Center (tra ngày 13/12/2026), artifact là bất cứ thứ gì Claud
 Hai kiểu Artifact bạn sẽ gặp nhiều nhất là:
 
 - **Chat artifact:** Claude tự động tạo ra khi phần nội dung đủ đáng kể (thường hơn 15 dòng), tách biệt và dùng lại được.
-- **Template artifact:** Tạo bắt đầu từ các mẫu có sẵn như `Docs (tên mục có thể khác)`, `Slides (tên mục có thể khác)`, `Design (tên mục có thể khác)` (ba loại này có trên mọi gói, kể cả Free); `Data (tên mục có thể khác)` (chỉ có ở gói trả phí); và `Motion (tên mục có thể khác)` (đang beta, chỉ có ở Team/Enterprise).
+- **Template artifact:** Bạn bắt đầu từ các mẫu có sẵn như `Docs (tên mục có thể khác)`, `Slides (tên mục có thể khác)`, `Design (tên mục có thể khác)` (ba loại này có trên mọi gói, kể cả Free); `Data (tên mục có thể khác)` (chỉ có ở gói trả phí); và `Motion (tên mục có thể khác)` (đang beta, chỉ có ở Team/Enterprise).
 
 | Kiểu artifact | Bắt đầu thế nào | Ví dụ |
 | --- | --- | --- |
@@ -77,11 +77,7 @@ Xuất file theo từng loại: Docs ra Word, PDF, Markdown, HTML hoặc Google 
 
 Khi muốn chỉnh sửa Artifact, bạn có thể nhắn yêu cầu cho Claude ngay trong chat, hoặc bôi đen trực tiếp một đoạn trong tài liệu rồi bấm `"Edit with Claude" (tên mục có thể khác)`. Mỗi lần Claude sửa sẽ được lưu thành một phiên bản mới. Nếu bạn thấy nút `"Undo" (tên mục có thể khác)`, đó là một phần của tính năng `"inline beta"` nên tùy tài khoản có thể chưa xuất hiện.
 
-Mặc định, mọi Artifact bạn tạo ra đều ở chế độ riêng tư. Khi cần xuất file ra ngoài, định dạng xuất sẽ tùy theo từng loại Artifact:
-
-- **Docs:** Xuất được ra Word, PDF, Markdown, HTML hoặc Google Docs.
-- **Slides (bộ slide):** Xuất được ra PowerPoint hoặc PDF.
-- **MP4:** Chỉ dùng để xuất cho animation (`Motion`).
+Mặc định, mọi Artifact bạn tạo ra đều ở chế độ riêng tư. Khi cần xuất file ra ngoài, định dạng xuất tùy theo từng loại Artifact, như ghi chú ngay dưới bảng ở trên.
 
 Ngược lại, bạn **không cần** đến Artifact khi chỉ muốn một câu trả lời ngắn gọn để trao đổi tiếp ngay trong khung chat.
 
@@ -89,7 +85,7 @@ Ngược lại, bạn **không cần** đến Artifact khi chỉ muốn một c�
 
 Để bạn dễ hình dung tác dụng của việc thiết lập sẵn `instructions` và `knowledge`, mình đã chạy thử cùng một tin nhắn ngắn hỏi về tiến độ của ba công việc giả định: Việc A đã xong, Việc B đang làm nhưng trễ 3 ngày, và Việc C chưa bắt đầu.
 
-Mình chia làm hai điều kiện: một bên không cấu hình gì (giống như mở Chat trống rồi hỏi ngay), bên kia giả lập một "Project" có sẵn `instructions` (yêu cầu trả lời tiếng Việt, đúng 3 mục *Đã xong*, *Đang làm*, *Rủi ro*, mỗi mục tối đa 2 gạch đầu dòng, không lời mở đầu hay kết luận) và một quy ước rủi ro (ba nhãn Thấp, Vừa, Cao; việc trễ quá 2 ngày so với kế hoạch tính là rủi ro Cao). Mỗi bên được chạy thử nhiều lần, và bảng đối chiếu dưới đây trích 2 lần chạy của mỗi bên.
+Mình chia làm hai điều kiện: một bên không cấu hình gì (giống như mở Chat trống rồi hỏi ngay), bên kia giả lập một "Project" có sẵn `instructions` (yêu cầu trả lời tiếng Việt, đúng 3 mục *Đã xong*, *Đang làm*, *Rủi ro*, mỗi mục tối đa 2 gạch đầu dòng, không lời mở đầu hay kết luận) và một quy ước rủi ro (ba nhãn Thấp, Vừa, Cao; việc trễ quá 2 ngày so với kế hoạch tính là rủi ro Cao). Mỗi bên được chạy thử ba lần, và bảng đối chiếu dưới đây trích 2 lần chạy của mỗi bên.
 
 **Lưu ý quan trọng trước khi xem:** Đây là kết quả mô phỏng chạy bằng công cụ dòng lệnh Claude Code (`claude -p`) thông qua system prompt, **không phải** chạy trực tiếp trên giao diện `claude.ai`. Hệ thống `claude.ai` nạp Project theo cơ chế riêng của nó, nên ví dụ này chỉ minh họa ý tưởng *"thiết lập một lần, dùng cho mọi lần"*, chứ không chứng minh cơ chế hoạt động bên trong của `claude.ai`.
 
@@ -100,7 +96,7 @@ So sánh hai điều kiện cho cùng một tin nhắn ngắn về tiến độ 
 
 Nhìn vào các lần chạy thử này, bạn sẽ thấy hai điểm khác biệt rất rõ:
 
-- **Bên Chat:** Dù chỉ nhận một tin nhắn ngắn, Claude tự thêm nhiều mục ngoài yêu cầu (4 đến 5 mục có tiêu đề), kẻ bảng kèm biểu tượng, tự viết thêm phần kế hoạch tuần tới, phần đề xuất hỗ trợ và kết thúc bằng lời mời bạn bổ sung thông tin. Bố cục giữa các lần chạy cũng thay đổi.
+- **Bên Chat:** Trong các lần chạy này, dù chỉ nhận một tin nhắn ngắn, Claude tự thêm nhiều mục ngoài yêu cầu (4 đến 5 mục có tiêu đề), kẻ bảng kèm biểu tượng, tự viết thêm phần kế hoạch tuần tới, phần đề xuất hỗ trợ và kết thúc bằng lời mời bạn bổ sung thông tin. Bố cục giữa các lần chạy cũng thay đổi.
 - **Bên Project:** Trong các lần chạy này, đầu ra giữ đúng 3 mục, không mở đầu hay kết luận, mỗi mục tối đa 2 gạch đầu dòng, và Việc B (trễ 3 ngày) đều được gắn mức rủi ro **Cao** theo đúng quy ước đã đặt trước.
 
 Từ ví dụ này, có hai điều bạn **không nên** rút ra:
@@ -117,7 +113,7 @@ Từ ví dụ này, có hai điều bạn **không nên** rút ra:
 Mỗi khi sắp giao một việc mới cho Claude, bạn chỉ cần tự hỏi nhanh ba câu sau:
 
 1. **Việc này làm một lần hay lặp lại?** Nếu chỉ làm một lần cho xong, hãy bắt đầu ngay bằng **Chat**.
-2. **Nếu việc lặp lại, bối cảnh nền có giống nhau và định dạng đầu ra có cố định không?** Theo **quy tắc của khóa học** (đây là kinh nghiệm hướng dẫn của khóa học, không phải quy tắc chính thức của Anthropic), nếu đúng từ **2 trong 3 điều** — *công việc lặp lại, bối cảnh nền ổn định, định dạng đầu ra nhất quán* — thì bạn rất nên lập một **Project**.
+2. **Nếu việc lặp lại, bối cảnh nền có giống nhau và định dạng đầu ra có cố định không?** Theo **quy tắc của khóa học** (đây là kinh nghiệm hướng dẫn của khóa học, không phải quy tắc chính thức của Anthropic), nếu đúng từ **2 trong 3 điều** — *công việc lặp lại, bối cảnh nền ổn định, định dạng đầu ra nhất quán* — thì bạn nên lập một **Project**.
 3. **Kết quả cuối cùng có cần mở ra dùng ngay như một sản phẩm (trang tài liệu, bảng, slide...) để xem hoặc gửi cho người khác không?** Nếu có, hãy nhờ Claude tạo một **Artifact** ngay trong cuộc trò chuyện đó, dù là Chat thường hay chat bên trong Project.
 
 ::: figure diagrams/chon-diem-bat-dau.svg
@@ -134,13 +130,7 @@ Hãy tạo Project khi việc của bạn có từ hai trong ba đặc điểm s
 
 Phần giao diện trên `claude.ai` là phần bạn tự tay làm thử trên tài khoản của mình. Bạn làm lần lượt theo hai phần dưới đây nhé.
 
-**Phần A — Dựng một Project (gói Free làm được):**
-
-1. Chọn một việc bạn hay lặp lại hằng tuần.
-2. Vào mục `Projects (tên mục có thể khác)` trên `claude.ai`, bấm `"+ New Project" (tên mục có thể khác)` (nhớ tắt `"Project coordinator" (tên mục có thể khác)` nếu thấy để dùng bản cổ điển).
-3. Bấm `"Set project instructions" (tên mục có thể khác)`, điền hướng dẫn theo mẫu phù hợp với việc của bạn rồi bấm `"Save instructions" (tên mục có thể khác)`.
-4. Bấm nút `+ (tên mục có thể khác)` để tải lên một file knowledge ngắn.
-5. Gửi cùng một tin nhắn yêu cầu ở hai nơi: một lần trong Project vừa tạo, và một lần trong một Chat thường mới. Ghi lại số lần bạn phải nhắn nhắc thêm để Claude ra đúng ý.
+**Phần A — Dựng một Project (gói Free làm được):** chọn một việc bạn hay lặp lại hằng tuần, dựng Project cổ điển cho việc đó, rồi so sánh với một Chat thường.
 
 Bước 1. Chọn một việc bạn lặp lại thường xuyên (ví dụ báo cáo tuần, email trả lời khách, tóm tắt họp). Viết ra: mỗi lần bạn phải nhắc lại gì cho Claude?
 
@@ -163,11 +153,7 @@ Bước 6. Ghi vào bảng: số lần bạn phải bổ sung thông tin thêm �
 | Số lần phải nhắc thêm | | |
 | Kết quả dùng được ngay không | | |
 
-**Phần B — Tạo và sửa một Artifact:**
-
-1. Kiểm tra `Settings (tên mục có thể khác)` > `Capabilities (tên mục có thể khác)` và bật `"Create and edit files" (tên mục có thể khác)` nếu bạn chưa bật.
-2. Nhờ Claude tạo một Artifact dạng bảng theo dõi cho công việc bạn vừa chọn.
-3. Sửa Artifact đó hai lần (bằng cách nhắn trong chat hoặc bôi đen một đoạn rồi bấm `"Edit with Claude" (tên mục có thể khác)`), và thử bấm `"Undo" (tên mục có thể khác)` nếu tài khoản của bạn đã có nút này (đây là tính năng beta nên có thể chưa hiện ở mọi người).
+**Phần B — Tạo và sửa một Artifact:** bật tính năng cần thiết, nhờ Claude tạo một Artifact dạng bảng theo dõi cho công việc bạn vừa chọn, rồi sửa hai lần. Nút `"Undo" (tên mục có thể khác)` thuộc tính năng beta nên có thể chưa hiện ở tài khoản của bạn.
 
 Bước 1. Mở Settings, mục Capabilities (tên mục có thể khác) và bật "Create and edit files" nếu chưa bật.
 
