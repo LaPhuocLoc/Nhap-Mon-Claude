@@ -157,7 +157,8 @@ registerComponent({
         throw new Error(`${where}: widget "${name}" có JSON cấu hình không hợp lệ: ${(err as Error).message}`);
       }
     }
-    config = config.replace(/<\/(script)/gi, '<\\/$1').replace(/<!--/g, '<\\!--');
+    // \u003c is a valid JSON escape: covers `</script` and `<!--` and round-trips via JSON.parse.
+    config = config.replace(/</g, '\\u003c');
     env.ctx.widgets.add(name);
     const fb = md.render(fallback.trim() || DEFAULT_FALLBACK, { toc: [], ctx: env.ctx } satisfies RenderEnv);
     return `<div class="widget" data-widget="${name}"><script type="application/json">${config}</script><div class="widget-fallback">${fb}</div></div>\n`;

@@ -77,15 +77,25 @@ describe('figure', () => {
   });
 });
 
+const embedded = (html: string): unknown => {
+  const m = /<script type="application\/json">([\s\S]*?)<\/script>/.exec(html);
+  return JSON.parse(m![1]!);
+};
+
 describe('widget', () => {
+  it('round-trips a <!-- string through JSON.parse', async () => {
+    const html = await renderMarkdown('::: widget demo\nfb\n\n{"c": "x <!-- y </SCRIPT> z"}\n:::\n', ctx);
+    expect(html).not.toContain('<!-- y');
+    expect(embedded(html)).toEqual({ c: 'x <!-- y </SCRIPT> z' });
+  });
   const src = '::: widget markov\nBảng chuyển trạng thái, đọc được khi tắt JS.\n\n{"a": 1, "s": "</script>"}\n:::\n';
   it('renders fallback, config, and registers the widget', async () => {
     const c = mkCtx();
     const html = await renderMarkdown(src, c);
     expect(html).toContain('<div class="widget" data-widget="markov">');
     expect(html).toContain('<script type="application/json">');
-    expect(html).toContain('<\\/script');
     expect(html).not.toContain('"</script>"');
+    expect(embedded(html)).toEqual({ a: 1, s: '</script>' });
     expect(html).toMatch(/<div class="widget-fallback">[\s\S]*Bảng chuyển trạng thái[\s\S]*<\/div>/);
     expect(c.widgets.has('markov')).toBe(true);
   });
