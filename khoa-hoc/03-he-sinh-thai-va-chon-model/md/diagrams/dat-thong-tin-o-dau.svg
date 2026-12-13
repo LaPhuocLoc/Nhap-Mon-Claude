@@ -1,0 +1,47 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t1">
+  <title id="t1">Chọn nơi đặt thông tin: dán vào chat, Project knowledge, Project instructions, Memory, hoặc Skill</title>
+  <g font-family="var(--font-sans, sans-serif)" fill="var(--text, #1f1d1a)">
+    <rect x="240" y="16" width="240" height="52" rx="26" fill="var(--accent, #2f6f6a)"/>
+    <text x="360" y="40" font-size="16" font-weight="700" text-anchor="middle" fill="#ffffff">Thông tin này dùng</text>
+    <text x="360" y="58" font-size="16" font-weight="700" text-anchor="middle" fill="#ffffff">cho việc gì?</text>
+    <g stroke="var(--accent, #2f6f6a)" stroke-width="2" fill="none">
+      <path d="M360 68 L360 90"/>
+      <path d="M70 90 L650 90"/>
+      <path d="M70 90 L70 120"/><path d="M215 90 L215 120"/><path d="M360 90 L360 120"/><path d="M505 90 L505 120"/><path d="M650 90 L650 120"/>
+    </g>
+    <g fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5">
+      <rect x="10" y="120" width="130" height="190" rx="10"/>
+      <rect x="150" y="120" width="130" height="190" rx="10"/>
+      <rect x="290" y="120" width="140" height="190" rx="10"/>
+      <rect x="440" y="120" width="130" height="190" rx="10"/>
+      <rect x="580" y="120" width="130" height="190" rx="10"/>
+    </g>
+    <g font-size="14">
+      <text x="22" y="146" font-weight="700">Một lần</text>
+      <text x="22" y="170">Việc hôm nay,</text><text x="22" y="188">dùng xong bỏ</text>
+      <text x="22" y="230" font-weight="700" fill="var(--accent, #2f6f6a)">Dán vào chat</text>
+      <text x="22" y="250" opacity="0.8">hoặc Incognito</text>
+
+      <text x="162" y="146" font-weight="700">Nhiều chat,</text><text x="162" y="164" font-weight="700">một dự án</text>
+      <text x="162" y="188">Bộ tài liệu</text><text x="162" y="206">dùng lại</text>
+      <text x="162" y="250" font-weight="700" fill="var(--accent, #2f6f6a)">Project</text>
+      <text x="162" y="270" font-weight="700" fill="var(--accent, #2f6f6a)">knowledge</text>
+
+      <text x="302" y="146" font-weight="700">Quy tắc ngắn</text>
+      <text x="302" y="170">Vai trò, giọng</text><text x="302" y="188">văn, định dạng</text>
+      <text x="302" y="250" font-weight="700" fill="var(--accent, #2f6f6a)">Project</text>
+      <text x="302" y="270" font-weight="700" fill="var(--accent, #2f6f6a)">instructions</text>
+
+      <text x="452" y="146" font-weight="700">Về bạn nói chung</text>
+      <text x="452" y="170">Nghề nghiệp,</text><text x="452" y="188">cách trình bày</text>
+      <text x="452" y="250" font-weight="700" fill="var(--accent, #2f6f6a)">Memory</text>
+      <text x="452" y="270" opacity="0.8">(xem, sửa được)</text>
+
+      <text x="592" y="146" font-weight="700">Quy trình có</text><text x="592" y="164" font-weight="700">khuôn, script</text>
+      <text x="592" y="188">Báo cáo tuần</text><text x="592" y="206">xuất file</text>
+      <text x="592" y="250" font-weight="700" fill="var(--accent, #2f6f6a)">Skill</text>
+      <text x="592" y="270" opacity="0.8">(bài 06)</text>
+    </g>
+    <text x="20" y="340" font-size="14" opacity="0.85">Đây là đề xuất của khóa học, dựa trên các trang Help Center tra ngày 13/12/2026.</text>
+  </g>
+</svg>

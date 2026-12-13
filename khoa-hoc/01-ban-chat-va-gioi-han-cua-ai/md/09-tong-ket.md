@@ -93,7 +93,7 @@ Với từng việc, hãy cho mình biết: đặc tính nào dễ gây rắc r�
 
 ## Bước tiếp theo
 
-Khóa **Bản chất và giới hạn của AI** bạn vừa học là khóa mở đầu trong lộ trình 9 khóa. Khóa kế tiếp ngay sau đây là Khóa 2: Tư duy làm chủ AI khi xây sản phẩm (sắp ra mắt).
+Khóa **Bản chất và giới hạn của AI** bạn vừa học là khóa mở đầu trong lộ trình 9 khóa. Khóa kế tiếp ngay sau đây là [Khóa 2: Tư duy làm chủ AI khi xây sản phẩm](../../02-tu-duy-lam-chu-ai/md/01-gioi-thieu.md).
 
 Lộ trình này được thiết kế theo một chiều rõ ràng: khóa 1 đứng trước và không cần bất kỳ kiến thức nào từ khóa 2; ngược lại, khóa 2 là bước tiếp theo và lấy chính bốn đặc tính bạn vừa học làm nền. Nếu khóa 1 giúp bạn hiểu **phía máy** (cách model ngôn ngữ vận hành và giới hạn của nó), thì khóa 2 chuyển sang **phía người** — cách bạn làm chủ AI khi xây dựng sản phẩm dưới khung **AI Fluency (4D)**.
 
@@ -102,7 +102,7 @@ Khung AI Fluency (4D) do Rick Dakan (Ringling College) và Joseph Feller (Univer
 > [!NOTE]
 > **Bước tiếp theo: khóa 2**
 >
-> Khóa này là khóa đầu tiên của lộ trình 9 khóa và không cần kiến thức nào từ khóa 2. Khóa kế tiếp là **Khóa 2: Tư duy làm chủ AI khi xây sản phẩm** (sắp ra mắt). Nếu khóa này cho bạn phía máy (bốn đặc tính của model), thì khóa 2 cho bạn phía người: cách quyết định giao việc nào cho AI, mô tả yêu cầu, thẩm định kết quả và chịu trách nhiệm với thứ mình làm ra, dưới tên khung AI Fluency (4D), do Rick Dakan và Joseph Feller phát triển và được Anthropic đưa vào khóa học trên Claude Academy (Delegation, Description, Discernment, Diligence). Khóa 2 dùng bốn đặc tính vừa học làm nền, nên bạn học nối tiếp là hợp lý nhất.
+> Khóa này là khóa đầu tiên của lộ trình 9 khóa và không cần kiến thức nào từ khóa 2. Khóa kế tiếp là **[Khóa 2: Tư duy làm chủ AI khi xây sản phẩm](../../02-tu-duy-lam-chu-ai/md/01-gioi-thieu.md)**. Nếu khóa này cho bạn phía máy (bốn đặc tính của model), thì khóa 2 cho bạn phía người: cách quyết định giao việc nào cho AI, mô tả yêu cầu, thẩm định kết quả và chịu trách nhiệm với thứ mình làm ra, dưới tên khung AI Fluency (4D), do Rick Dakan và Joseph Feller phát triển và được Anthropic đưa vào khóa học trên Claude Academy (Delegation, Description, Discernment, Diligence). Khóa 2 dùng bốn đặc tính vừa học làm nền, nên bạn học nối tiếp là hợp lý nhất.
 
 Từ nay đến lúc bước sang khóa 2, cách tốt nhất để giữ kiến thức không bị nguội là tiếp tục thử ở ngay rìa công việc hằng ngày của bạn. Trước khi giao một việc hơi mới hoặc hơi khó cho Claude, bạn hãy thử đoán trước nó sẽ làm mượt hay dễ vấp ở đặc tính nào, rồi đối chiếu với kết quả thật, ghi lại chỗ đoán đúng và chỗ lệch để tự chỉnh thói quen cho mình.
 

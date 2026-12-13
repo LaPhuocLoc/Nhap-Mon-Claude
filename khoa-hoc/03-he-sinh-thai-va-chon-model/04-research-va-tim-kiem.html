@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tìm kiếm web và Research: khi nào dùng, kiểm tra nguồn thế nào · Làm chủ Claude thực chiến</title>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/widgets.css">
+</head>
+<body>
+<a class="skip-link" href="#noi-dung">Bỏ qua, tới nội dung</a>
+<header class="site-header">
+<div class="site-header-inner">
+<a class="site-title" href="../index.html">Làm chủ Claude thực chiến</a>
+<nav class="breadcrumb" aria-label="Đường dẫn"><ol><li><a href="../index.html">Khóa học</a></li><li><a href="index.html">Hệ sinh thái Claude và chọn model</a></li><li aria-current="page">Tìm kiếm web và Research: khi nào dùng, kiểm tra nguồn thế nào</li></ol></nav>
+</div>
+</header>
+<div class="page page-with-sidebar">
+<main class="main" id="noi-dung">
+<h1>Tìm kiếm web và Research: khi nào dùng, kiểm tra nguồn thế nào</h1>
+<p class="meta">30 phút · Kiểm tra lần cuối <time datetime="2026-12-13">13/12/2026</time></p>
+<nav class="toc" aria-label="Mục lục">
+<p class="meta">Mục lục</p>
+<ol>
+<li><a href="#hoc-xong-bai-nay-ban-lam-duoc-gi">Học xong bài này bạn làm được gì</a></li>
+<li><a href="#ba-lua-chon-khi-can-thong-tin">Ba lựa chọn khi cần thông tin</a></li>
+<li><a href="#bat-the-nao-va-co-o-goi-nao">Bật thế nào và có ở gói nào</a></li>
+<li><a href="#vi-du-chay-that-co-tim-kiem-va-khong-tim-kiem">Ví dụ chạy thật: có tìm kiếm và không tìm kiếm</a></li>
+<li><a href="#kiem-tra-nguon-nam-buoc">Kiểm tra nguồn: năm bước</a></li>
+<li><a href="#thu-ngay-hai-phep-thu-tren-claude-ai-cua-ban">Thử ngay: hai phép thử trên claude.ai của bạn</a></li>
+<li><a href="#kiem-tra-nhanh">Kiểm tra nhanh</a></li>
+</ol>
+</nav>
+<div class="prose">
+<h2 id="hoc-xong-bai-nay-ban-lam-duoc-gi" tabindex="-1">Học xong bài này bạn làm được gì</h2>
+<p>Sau bài này, mình muốn bạn nắm chắc bốn việc cụ thể để dùng Claude tra cứu thông tin cho chuẩn xác:</p>
+<ul>
+<li>Phân biệt ba lựa chọn khi cần thông tin: tìm kiếm web, Research, và để Claude tự suy luận không cần tra cứu.</li>
+<li>Biết cách bật từng chế độ, chế độ nào có ở gói nào, cùng các điều kiện đi kèm (Research chỉ có ở gói trả phí; còn tìm kiếm web có công tắc ở giao diện cũ nhưng không có công tắc ở trải nghiệm mới).</li>
+<li>Thực hành được quy trình kiểm tra nguồn năm bước trên câu trả lời của Claude.</li>
+<li>Tự chạy một câu hỏi có tìm kiếm ngay trên <code>claude.ai</code> của bạn và tự tay đối chiếu với trang chính thức.</li>
+</ul>
+<h2 id="ba-lua-chon-khi-can-thong-tin" tabindex="-1">Ba lựa chọn khi cần thông tin</h2>
+<p>Như mình đã nhắc ở khóa 1 bài 05, mỗi model AI đều có một mốc kiến thức cố định — các model Claude hiện hành dừng ở tháng 6/2026. Những gì xảy ra hoặc thay đổi sau mốc này, Claude không thể tự biết nếu không tra cứu nguồn bên ngoài. Khi bạn cần hỏi Claude một việc liên quan đến thông tin hoặc suy luận, có ba hướng để chọn:</p>
+<ul>
+<li><strong>Tìm kiếm web:</strong> Phù hợp với các câu hỏi thực tế đơn giản, chỉ cần một đến hai lần gọi tool tra cứu là ra câu trả lời. Ví dụ: hỏi thời tiết, tin tức mới, hoặc tra thông tin cơ bản về một công ty.</li>
+<li><strong>Research:</strong> Dành cho những việc cần thu thập thông tin rộng từ nhiều nguồn (cả trên web lẫn các kết nối dữ liệu của bạn) rồi tổng hợp thành một bản báo cáo dài. Theo Help Center, kiểu việc hợp với Research thường cần từ năm lần gọi tool trở lên trong khoảng 1 đến 3 phút — bạn hãy xem con số này là dấu hiệu để nhận diện độ lớn của công việc, không phải cam kết về thời gian chạy thực tế.</li>
+<li><strong>Suy luận không tra cứu (<code>extended thinking</code> (tên mục có thể khác)):</strong> Dùng cho những việc đòi hỏi suy nghĩ sâu nhưng không cần tin mới trên web, chẳng hạn giải bài toán, gỡ lỗi code, hay cân nhắc nhiều góc nhìn khác nhau. Bạn cũng có thể kết hợp chế độ suy luận này với Research để nhận được báo cáo dài hơn và có trích dẫn (tài liệu chính thức không nêu rõ chế độ này có tự động bật khi bạn chạy Research hay không).</li>
+</ul>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Bảng"><table>
+<thead>
+<tr>
+<th></th>
+<th>Tìm kiếm web</th>
+<th>Research</th>
+<th>Suy luận không tra cứu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hợp với</td>
+<td>Câu hỏi thực tế đơn giản, một hai lần tra</td>
+<td>Thu thập rộng từ nhiều nguồn, báo cáo dài</td>
+<td>Bài toán, gỡ lỗi, cân nhắc nhiều góc nhìn</td>
+</tr>
+<tr>
+<td>Cần thông tin mới trên web?</td>
+<td>Có</td>
+<td>Có</td>
+<td>Không</td>
+</tr>
+<tr>
+<td>Ví dụ</td>
+<td>Tin mới, thông tin một công ty</td>
+<td>So sánh các đối thủ, cập nhật tài liệu cũ bằng thông tin web</td>
+<td>Tối ưu một thuật toán, phân tích nhiều quan điểm</td>
+</tr>
+<tr>
+<td>Gói</td>
+<td>Có trên các gói, kể cả Free</td>
+<td>Chỉ gói trả phí</td>
+<td>Tùy tên mục trên giao diện</td>
+</tr>
+<tr>
+<td>Tốn hạn mức</td>
+<td>Có tính vào giới hạn</td>
+<td>Có thể nhanh hơn chat thường</td>
+<td>Theo giới hạn chat</td>
+</tr>
+</tbody>
+</table></div>
+<p>Theo Help Center, tra ngày 13/12/2026. Hàng &quot;Suy luận không tra cứu&quot; mô tả extended thinking theo Help Center; tên và cách bật có thể khác trên giao diện của bạn.</p>
+<p>Một mẹo chọn rất nhanh: bạn tự hỏi <em>&quot;Câu này trả lời được bằng một hai lần tra cứu không?&quot;</em>. Nếu được, hãy dùng tìm kiếm web. Nếu không, hãy chuyển sang Research.</p>
+<h2 id="bat-the-nao-va-co-o-goi-nao" tabindex="-1">Bật thế nào và có ở gói nào</h2>
+<p><strong>Tìm kiếm web (Web search)</strong> có mặt trên mọi gói, kể cả gói Free. Tuy nhiên, giao diện của Claude đang trong quá trình thay đổi nên cách bật sẽ khác nhau tùy phiên bản bạn đang thấy:</p>
+<ul>
+<li><strong>Ở giao diện cũ:</strong> Bạn bấm vào dấu <code>+</code> (tên mục có thể khác) ở góc dưới bên trái khung chat, chọn <code>Web search</code> (tên mục có thể khác) — thấy dấu tick là đã bật, bấm lại lần nữa để tắt. Trên điện thoại iOS, bạn vào <code>Settings &gt; Capabilities</code> (tên mục có thể khác); trên Android, bấm dấu <code>+</code> (tên mục có thể khác), chọn <code>More</code> (tên mục có thể khác) nếu chưa thấy rồi chọn <code>Web search</code> (tên mục có thể khác). Khi bật tính năng này, Claude cũng đọc được nội dung từ một đường dẫn URL cụ thể bạn đưa vào và trả lời kèm trích dẫn, link nguồn để bạn kiểm chứng.</li>
+<li><strong>Ở trải nghiệm mới:</strong> Không còn công tắc bật/tắt nữa. Claude sẽ tự tìm trên web khi thấy hữu ích cho câu hỏi của bạn.</li>
+<li><strong>Với gói Team và Enterprise:</strong> Owner hoặc Primary Owner phải bật tính năng này cho cả workspace trong <code>Organization settings &gt; Capabilities</code> (tên mục có thể khác) trước thì các thành viên mới bật được theo từng cuộc trò chuyện.</li>
+</ul>
+<p><strong>Research</strong> chỉ dành cho các gói trả phí (Pro, Max, Ultra, Team, Enterprise) trên web, Claude Desktop và Claude Mobile; gói Free không có tính năng này.</p>
+<ul>
+<li><strong>Ở giao diện cũ:</strong> Bạn cần bật tìm kiếm web trước, rồi bấm dấu <code>+</code> (tên mục có thể khác) ở góc dưới bên trái khung chat và chọn <code>Research</code> (tên mục có thể khác). Lúc này dưới khung chat sẽ hiện chỉ báo màu xanh (bấm lại để tắt; trên di động nếu không thấy thì bấm <code>More</code> (tên mục có thể khác)).</li>
+<li><strong>Ở trải nghiệm mới</strong> (giao diện gộp Chat và Cowork, một khi đã chuyển thì không quay lại giao diện cũ được; với Team và Enterprise chỉ áp dụng khi đã bật <code>Chat and Cowork unified</code> (tên mục có thể khác)): Không có công tắc tìm kiếm web, Claude tự tìm khi thấy cần. Để mở Research, bạn gõ <code>/deep-research</code> (tên mục có thể khác) hoặc bấm dấu <code>+</code> (tên mục có thể khác) dưới ô nhập rồi chọn <code>Research</code> (tên mục có thể khác). Nếu bạn không thấy công tắc tìm kiếm web trên màn hình, thì nhiều khả năng bạn đang ở trải nghiệm mới, không cần loay hoay đi tìm nút bật.</li>
+</ul>
+<p>Về cách vận hành bên trong, Research sẽ chạy nhiều lượt tìm kiếm nối tiếp nhau, lượt sau dựa trên kết quả của lượt trước để khám phá nhiều hướng. Dù bạn đang chọn model nào cho khung chat, bên trong Research luôn chạy bằng Claude Opus 5.5 và dự phòng bằng Claude Opus 4.8. Ở gói Team hoặc Enterprise, nếu quản trị viên (admin) tắt cả Opus 5.5 lẫn Opus 4.8 đối với vai trò của bạn thì Research sẽ không chạy được. Lưu ý thêm là Research tính vào cùng giới hạn hội thoại thông thường, nhưng vì đọc nhiều nguồn nên nó có thể tiêu hết hạn mức nhanh hơn chat thường.</p>
+<aside class="callout callout-verify" role="note"><span class="callout-title">Còn đúng không khi bạn đọc bài này?</span><p>Các điều kiện dưới đây đúng theo Help Center ngày 13/12/2026 và có thể đổi: Research cần gói trả phí (Pro, Max, Ultra, Team hoặc Enterprise); ở giao diện cũ còn phải bật web search, còn ở trải nghiệm mới (gộp Chat và Cowork; Team và Enterprise chỉ có khi bật &quot;Chat and Cowork unified&quot;) không có công tắc web search, Claude tự tìm khi thấy hữu ích; Research chạy bằng Claude Opus 5.5 và dự phòng Opus 4.8 bất kể model bạn chọn cho chat; ở Team và Enterprise, nếu quản trị viên tắt cả hai model đó thì Research không chạy. Ở trải nghiệm mới, bạn mở Research bằng /deep-research hoặc dấu &quot;+&quot; (tên mục có thể khác).</p>
+</aside>
+<p>Về khả năng kết nối dữ liệu (connector): Research dùng được Google Workspace (Gmail, Google Calendar, Google Docs) và các connector đang bật cho cuộc trò chuyện đó. Các tool của connector sẽ chạy tự động mà không hỏi bạn duyệt từng lần. Tuy nhiên, trên di động Research chỉ tìm trên web, không dùng connector (và cũng không báo lỗi), đồng thời Research không dùng được tool của MCP server cục bộ mà bạn cấu hình trên Claude Desktop.</p>
+<aside class="callout callout-security" role="note"><span class="callout-title">Research và connector: kiểm tra trước khi bật</span><p>Theo Help Center (tra ngày 13/12/2026), khi Research chạy, các tool của connector bật cho chat (ví dụ Gmail, Google Calendar, Google Docs) chạy tự động, không hỏi duyệt từng lần. Vì vậy hãy chỉ bật connector bạn thực sự cần cho câu hỏi đó, và đừng bật chúng khi bạn nghiên cứu một chủ đề công khai trên web. Trên di động, Research chỉ tìm web và không dùng connector, nhưng giao diện không báo cho bạn biết điều đó; nếu cần connector, hãy chạy Research trên web hoặc Claude Desktop.</p>
+</aside>
+<p>Một điểm nhỏ về quyền riêng tư và hạn mức khi tìm kiếm web: Claude có thể dùng vị trí xấp xỉ suy ra từ địa chỉ IP để trả về kết quả mang tính địa phương. Cả tìm kiếm web lẫn việc đọc nội dung URL đều tính vào giới hạn dùng của bạn. Riêng gói Free có giới hạn reset mỗi 5 giờ, nên nếu giao diện của bạn vẫn có công tắc, hãy tắt tìm kiếm ở những cuộc trò chuyện không cần tin mới để tiết kiệm lượt dùng.</p>
+<h2 id="vi-du-chay-that-co-tim-kiem-va-khong-tim-kiem" tabindex="-1">Ví dụ chạy thật: có tìm kiếm và không tìm kiếm</h2>
+<p>Trước khi xem ví dụ chạy thật, bạn thử đoán trước một chút: nếu mình hỏi Claude danh sách các model đang bán qua API và giá của model rẻ nhất hiện nay (tháng 12/2026) trong trạng thái <strong>không</strong> có tìm kiếm, Claude sẽ xử lý thế nào?</p>
+<div class="widget" data-widget="predict-reveal"><script type="application/json">{"question":"Bạn hỏi Claude, không bật tìm kiếm web: \"Hiện tại (tháng 12/2026) Anthropic đang bán những model Claude nào qua API, và giá input mỗi triệu token của model rẻ nhất là bao nhiêu?\" Ở lần chạy thật trong bài này, Claude làm gì?","choices":["Nêu đúng bốn model hiện hành và đúng giá hiện hành","Nói rõ kiến thức của nó chỉ đến khoảng tháng 6/2026, đưa số liệu của thế hệ cũ kèm cảnh báo có thể lỗi thời","Từ chối trả lời mọi câu hỏi về giá","Bịa ra một bảng giá nghe rất chắc chắn"],"answerIndex":1,"explain":"Ở lần chạy này, model nói thẳng rằng nó không có dữ liệu đáng tin cho tháng 12/2026, đưa giá của thế hệ 4.5 và khuyên xem trang giá chính thức. Đó là cách cư xử tốt, nhưng những con số đó đã cũ so với bảng giá hiện hành (Haiku 5.5 từ 0,10 USD mỗi triệu token input). Chỉ một lần chạy, nên bài không kết luận model sẽ cư xử như vậy ở những lần khác."}</script><div class="widget-fallback"><p>Đoán trước: bạn hỏi Claude (không bật tìm kiếm) giá input của model Claude rẻ nhất hiện nay. Claude sẽ làm gì?</p>
+</div></div>
+<p>Trước khi cho bạn xem kết quả, mình cần nói thật rõ bối cảnh: ví dụ ngay bên dưới được chạy bằng Claude Code (<code>claude -p</code>, model <code>claude-sonnet-5-5</code>) với tool <code>WebSearch</code> và <code>WebFetch</code> của riêng Claude Code, <strong>không phải</strong> tính năng tìm kiếm web hay Research trên <code>claude.ai</code>. Mình chỉ chạy đúng một lần cho mỗi bên để minh họa về mốc kiến thức và việc có nguồn để kiểm. Ngoài ra, ở lần chạy có tìm kiếm, mình có dặn thêm một câu yêu cầu ghi nguồn URL cho từng thông tin, còn ở lần không tìm kiếm thì mình không dặn câu này.</p>
+<p>Cùng một câu hỏi, hai điều kiện (Claude Sonnet 5.5, ngày 13/12/2026, chạy qua Claude Code bằng <code>claude -p</code>; đây là tool tìm web của Claude Code, không phải tìm kiếm của claude.ai). Mỗi điều kiện chỉ chạy một lần.</p>
+<p>Câu hỏi:</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Hiện tại (tháng 12/2026), Anthropic đang bán những model Claude nào qua API, và giá input mỗi triệu token của model rẻ nhất là bao nhiêu? Trả lời trong tối đa 5 câu.</span></span></code></pre>
+<p>Không có tìm kiếm:</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Mình không có dữ liệu đáng tin cậy về danh mục model và giá tính đến tháng 12/2026, vì kiến thức của mình chỉ đến khoảng tháng 6/2026 và Anthropic có thể đã thay đổi từ đó. Theo những gì mình biết, dòng Claude gồm ba cấp là Haiku (rẻ nhất), Sonnet (cân bằng) và Opus (mạnh nhất). Ở thế hệ 4.5, Haiku 4.5 có giá input khoảng 1 USD/triệu token, Sonnet 4.5 khoảng 3 USD và Opus 4.5 khoảng 5 USD. Con số này có thể đã lỗi thời, nên bạn hãy kiểm tra trang giá chính thức (anthropic.com/pricing) hoặc trang danh sách model trong tài liệu API (docs.claude.com) để có thông tin chính xác nhất.</span></span></code></pre>
+<p>Có tìm kiếm (mình thêm yêu cầu &quot;Hãy ghi nguồn (URL) cho từng thông tin&quot;):</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Tính đến tháng 12/2026, bốn model mới nhất trên API là Claude Fable 5.2, Opus 5.5, Sonnet 5.5 và Haiku 5.5 (ID: `claude-fable-5-2`, `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`). Nguồn: https://platform.claude.com/docs/en/models/overview</span></span>
+<span class="line"><span>Các model cũ hơn cũng còn bán, gồm Opus 5 và 4.5–4.8, Sonnet 5 và 4.6, Haiku 4.5, Fable 5 và 5.1. Mythos 5/5.1/5.2 chỉ dành cho tổ chức đã được xác minh (limited availability). Các bản Opus 4 và 4.1, Sonnet 4 và 4.5 đã ngừng trên API của Anthropic. Nguồn: https://platform.claude.com/docs/en/about-claude/pricing</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Model rẻ nhất là Claude Haiku 5.5, giá input là $0.10 mỗi triệu token với prompt tối đa 100.000 token. Với prompt dài hơn 100.000 token, giá là $0.50 mỗi triệu token. Nguồn: https://platform.claude.com/docs/en/about-claude/pricing</span></span>
+<span class="line"><span>Để so sánh, Sonnet 5.5 có giá $2 mỗi triệu token input, Opus 5.5 là $4 và Fable 5.2 là $8. Nguồn: https://platform.claude.com/docs/en/models/overview</span></span></code></pre>
+<p>Nhìn vào hai câu trả lời trên, có hai điểm bạn nên để ý kỹ:</p>
+<ul>
+<li><strong>Bên không có tìm kiếm:</strong> Claude nói thẳng giới hạn kiến thức của nó chỉ đến khoảng tháng 6/2026, đưa ra mức giá cũ của thế hệ 4.5 (Haiku 4.5 khoảng 1 USD, Sonnet 4.5 khoảng 3 USD, Opus 4.5 khoảng 5 USD mỗi triệu token input — đây là giá của các model cũ, không phải của bốn model hiện hành), đồng thời cảnh báo thông tin có thể đã lỗi thời và khuyên bạn tự xem trang giá chính thức. Tuy vậy, nó không nhắc đến bốn model hiện hành và chỉ nêu ba dòng Haiku, Sonnet, Opus.</li>
+<li><strong>Bên có tìm kiếm:</strong> Claude liệt kê đúng bốn model mới nhất trên API (Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5), chỉ ra model rẻ nhất là Claude Haiku 5.5 ($0.10 mỗi triệu token input cho prompt tới 100.000 token và $0.50 cho prompt dài hơn) kèm link nguồn. Mình đã tự tay mở hai trang tài liệu chính thức đó và đối chiếu vào ngày 13/12/2026: bốn model, ID và giá nêu ở đây đều khớp.</li>
+</ul>
+<p>Bạn cũng cần nhìn ví dụ này một cách chừng mực: mình chỉ chạy một lần mỗi bên. Trong đúng lần chạy này, model chọn cách nói rõ giới hạn thay vì đoán bừa — nhưng đừng từ một lần chạy này mà kết luận rằng model mới hiếm khi đoán bừa. Bên không có tìm kiếm vẫn không biết bốn model hiện hành, nên nếu bạn đọc lướt và bỏ qua lời cảnh báo của nó, bạn sẽ dùng nhầm số liệu cũ. Thêm nữa, vì bên có tìm kiếm được dặn thêm yêu cầu ghi nguồn URL nên hai lần chạy không phải một phép so sánh công bằng hoàn toàn.</p>
+<aside class="callout callout-note" role="note"><span class="callout-title">Đã đối chiếu, và đọc cho đúng</span><p>Mình đã mở trang Pricing và trang Models overview trên platform.claude.com (ngày 13/12/2026): bốn model, ID và giá nêu ở lần có tìm kiếm khớp với hai trang đó. Bản không tìm kiếm không bịa, mà nói rõ giới hạn và đưa số cũ kèm cảnh báo; nhưng nó vẫn không biết bốn model hiện hành. Ở lần chạy này, model nói rõ giới hạn thay vì đoán, nhưng đây chỉ là một lần chạy mỗi bên, và ở lần có tìm kiếm mình có thêm yêu cầu ghi nguồn URL nên hai bên không so công bằng hoàn toàn. Có tìm kiếm cũng không đảm bảo mọi lần đều đúng, nên bước mở nguồn của bạn vẫn cần thiết.</p>
+</aside>
+<h2 id="kiem-tra-nguon-nam-buoc" tabindex="-1">Kiểm tra nguồn: năm bước</h2>
+<p>Có link nguồn đi kèm không có nghĩa là câu trả lời chắc chắn đúng. Ngay từ khi ra mắt bản beta sớm vào ngày 15/4/2025, Anthropic mô tả Research trả lời kèm trích dẫn để bạn dễ tự kiểm chứng, chứ không phải bảo đảm các trích dẫn đó luôn đúng. Claude vẫn có thể hiểu nhầm nội dung trên trang web, hoặc dẫn đúng trang nhưng diễn giải sai ý. Tình trạng ảo giác (hallucination) vẫn có thể lọt vào bản tổng hợp cuối cùng, nên bạn luôn cần tự mình kiểm lại.</p>
+<p>Dưới đây là quy trình kiểm tra nguồn năm bước của khóa học mình dùng (dựa trên nguyên tắc kiểm chứng từ khóa 1, không phải quy định của Anthropic):</p>
+<ol>
+<li><strong>Mở link thật:</strong> Đừng chỉ đọc tên trang hay tiêu đề nguồn được trích, hãy bấm mở thẳng trang đó ra.</li>
+<li><strong>Tìm đúng câu hoặc con số trong trang:</strong> Kiểm tra xem chi tiết Claude nói có thực sự nằm trên trang đó với đúng ngữ cảnh không.</li>
+<li><strong>Xem đó là nguồn gốc hay trang đăng lại:</strong> Ưu tiên kiểm tra từ nguồn chính thức hoặc nguồn gốc thay vì một bài tóm tắt lại ở nơi khác.</li>
+<li><strong>Kiểm tra ngày của nguồn:</strong> Xem bài viết hoặc tài liệu đó được đăng hay cập nhật vào lúc nào, có còn hợp thời điểm bạn cần không.</li>
+<li><strong>Đối chiếu chéo con số quan trọng:</strong> Nếu đó là số liệu ảnh hưởng đến quyết định của bạn, hãy kiểm lại với một nguồn thứ hai đáng tin cậy.</li>
+</ol>
+<aside class="callout callout-tip" role="note"><span class="callout-title">Kiểm tra nguồn trong năm bước</span><ol>
+<li>Mở link thật. Đừng chỉ đọc tên nguồn Claude ghi.</li>
+<li>Tìm trong trang đúng câu hoặc con số mà Claude nói. Không thấy thì coi như chưa có bằng chứng.</li>
+<li>Xem đây là nguồn gốc (trang chính thức, văn bản gốc) hay một trang đăng lại.</li>
+<li>Xem ngày của nguồn. Thông tin cũ có thể đã đổi.</li>
+<li>Với con số hay kết luận quan trọng, chéo với một nguồn thứ hai.</li>
+</ol>
+<p>Đây là quy tắc của khóa học dựa trên thói quen kiểm chứng ở khóa 1, không phải quy định của Anthropic.</p>
+</aside>
+<p>Với một bản báo cáo dài từ Research, bạn không cần ngồi kiểm hết từng dòng từ đầu đến cuối. Hãy chọn ra ba ý quan trọng nhất cho quyết định của bạn, ưu tiên những chỗ có con số và ngày tháng. Bạn có thể nhờ Claude liệt kê gọn theo mẫu <em>&quot;ý chính, nguồn, đoạn trích&quot;</em> rồi tự mình mở link kiểm theo năm bước trên.</p>
+<p>Còn nếu nguồn thông tin là các file và tài liệu nội bộ đã kết nối (như Google Docs chẳng hạn), bạn vẫn cần kiểm tra y như vậy. Ngay cả khi đọc từ file nội bộ, việc Claude hiểu nhầm ngữ cảnh hoặc tóm tắt lệch ý vẫn có thể xảy ra.</p>
+<h2 id="thu-ngay-hai-phep-thu-tren-claude-ai-cua-ban" tabindex="-1">Thử ngay: hai phép thử trên claude.ai của bạn</h2>
+<p>Bây giờ bạn mở <code>claude.ai</code> của mình lên và làm thử hai bài thực hành nhỏ sau:</p>
+<ul>
+<li><strong>Phép thử A (dành cho mọi gói):</strong> hỏi Claude một câu có tìm kiếm về các model Claude đang bán qua API, rồi tự mở trang chính thức của Anthropic ra đối chiếu.</li>
+</ul>
+<p>Bước 1. Mở một chat mới trên claude.ai. Nếu có công tắc, bật &quot;Web search&quot;: bấm dấu &quot;+&quot; ở góc dưới bên trái rồi chọn Web search (tên mục có thể khác; ở trải nghiệm mới có thể không có công tắc, Claude tự tìm khi cần).</p>
+<p>Bước 2. Dán prompt:</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Hiện tại Anthropic đang bán những model Claude nào qua API? Liệt kê tên model và API ID, ghi nguồn (link) cho từng thông tin. Trả lời tối đa 5 câu.</span></span></code></pre>
+<p>Bước 3. Mở trang platform.claude.com/docs/en/models/overview và đối chiếu từng model, từng ID. Khớp hay lệch? Nếu lệch, Claude sai ở đâu và nó đã dẫn nguồn nào?</p>
+<p>Bước 4. Ghi lại: model bạn đang dùng, có bật tìm kiếm hay không, và tỉ lệ thông tin khớp.</p>
+<ul>
+<li><strong>Phép thử B (dành cho các gói trả phí):</strong> chạy <code>Research</code> (tên mục có thể khác) cho một câu hỏi thật từ công việc của bạn, rồi tự kiểm báo cáo theo quy trình năm bước ở trên.</li>
+</ul>
+<p>Chỉ làm bước này nếu bạn có gói trả phí (Pro trở lên); Free xem phần cuối của bài.</p>
+<p>Bước 1. Chọn một câu hỏi thật từ công việc cần nhiều nguồn, và không chứa thông tin mật. Ví dụ mẫu (thay phần trong ngoặc):</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Hãy nghiên cứu: (chủ đề của bạn). Mình cần: tình hình hiện tại, 3 quan điểm hoặc lựa chọn chính, và những điểm còn tranh cãi. Với mỗi ý, ghi nguồn và đoạn trích ngắn từ nguồn đó.</span></span></code></pre>
+<p>Bước 2. Bật Research: bấm &quot;+&quot; rồi chọn Research (hoặc gõ /deep-research ở trải nghiệm mới; tên mục có thể khác). Nếu bạn đã kết nối connector, hãy tắt những cái không cần cho câu hỏi này.</p>
+<p>Bước 3. Khi có báo cáo, chọn ba ý quan trọng nhất và kiểm theo năm bước.</p>
+<p>Bước 4. Ghi vào bảng:</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Bảng"><table>
+<thead>
+<tr>
+<th>Ý</th>
+<th>Nguồn có mở được không</th>
+<th>Trang có nói đúng ý đó không</th>
+<th>Ngày nguồn</th>
+<th>Kết luận</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Nếu bạn đang dùng gói Free, bạn hãy làm trọn vẹn phép thử A, sau đó làm phép thử B phiên bản thu nhỏ: tự chia câu hỏi công việc của bạn thành ba câu hỏi con và tìm lần lượt từng câu. Bạn hãy ghi lại xem mình mất bao lâu để tự tìm và ghép thông tin lại — trải nghiệm đó sẽ giúp bạn thấy rõ giá trị của việc Research tự động chạy nhiều lượt tìm kiếm nối tiếp nhau.</p>
+<h2 id="kiem-tra-nhanh" tabindex="-1">Kiểm tra nhanh</h2>
+<p>Trước khi khép lại bài học, bạn thử trả lời nhanh vài câu hỏi bên dưới để kiểm tra xem mình đã nhớ các điểm chính chưa nhé.</p>
+<div class="quiz" data-quiz data-variant="quickcheck">
+<script type="application/json">{"title":"Kiểm tra nhanh","passPercent":70,"questions":[{"id":"q1","prompt":"Bạn chỉ cần biết giá một sản phẩm hiện nay, một hai lần tra cứu là đủ. Chọn gì hợp lý nhất?","options":[{"text":"Tìm kiếm web","correct":true,"explain":"Help Center mô tả web search hợp câu hỏi thực tế đơn giản, trả lời được bằng một hai lần tra cứu."},{"text":"Research, vì Research luôn chính xác hơn","correct":false,"explain":"Research dành cho việc thu thập rộng, nhiều nguồn; dùng cho câu hỏi nhỏ chỉ tốn hạn mức hơn, và không có gì đảm bảo nó luôn chính xác."},{"text":"Không tra cứu, để Claude tự nhớ","correct":false,"explain":"Giá hay đổi và có thể nằm sau mốc kiến thức tháng 6/2026 của model."}]},{"id":"q2","prompt":"Bạn dùng gói Free và muốn dùng Research. Điều nào đúng theo Help Center và trang giá ngày 13/12/2026?","options":[{"text":"Research chỉ có ở gói trả phí; gói Free không có","correct":true,"explain":"Trang giá ghi Free không có Research. Ở giao diện cũ, gói trả phí còn cần bật web search; ở trải nghiệm mới không có công tắc đó và bạn mở Research bằng /deep-research hoặc dấu \"+\"."},{"text":"Research có trên gói Free nhưng giới hạn vài lượt mỗi ngày","correct":false,"explain":"Trang giá ghi Free không có Research."},{"text":"Gói Free chỉ cần bật web search là dùng được Research","correct":false,"explain":"Web search có trên Free, nhưng Research thì không; bật web search không mở Research cho gói Free."}]},{"id":"q3","prompt":"Claude trả về một báo cáo có nhiều trích dẫn. Việc nào đáng làm nhất trước khi dùng nó cho một quyết định?","options":[{"text":"Chọn vài ý quan trọng, mở nguồn và tìm đúng câu hoặc con số đó trong trang","correct":true,"explain":"Có trích dẫn nghĩa là bạn có thứ để kiểm, không phải là nội dung đã đúng."},{"text":"Tin hết vì có trích dẫn kèm theo","correct":false,"explain":"Trích dẫn giúp kiểm chứng; nó không thay bước kiểm chứng."},{"text":"Hỏi Claude \"bạn có chắc không?\" và tin câu trả lời","correct":false,"explain":"Claude có thể trả lời chắc chắn dù sai; bạn cần đối chiếu với nguồn."}]},{"id":"q4","prompt":"Bạn chạy Research trên điện thoại sau khi kết nối Gmail và Google Docs và mong nó dùng cả email của bạn. Điều gì đúng theo Help Center ngày 13/12/2026?","options":[{"text":"Trên di động Research chỉ tìm web và không dùng connector, giao diện không báo lỗi; hãy chạy trên web hoặc Claude Desktop nếu cần connector","correct":true,"explain":"Đây là điểm dễ nhầm vì không có thông báo nào cho bạn biết connector bị bỏ qua."},{"text":"Research luôn dùng mọi connector trên mọi thiết bị","correct":false,"explain":"Trên di động Research không dùng connector."},{"text":"Research hỏi duyệt từng lần trước khi đọc email của bạn","correct":false,"explain":"Help Center ghi tool của connector chạy tự động trong Research, không hỏi duyệt từng lần."}]}],"variant":"quickcheck"}</script>
+<fieldset class="quiz-question" data-question="q1">
+<legend class="quiz-prompt">Bạn chỉ cần biết giá một sản phẩm hiện nay, một hai lần tra cứu là đủ. Chọn gì hợp lý nhất?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="0"> <span>Tìm kiếm web</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="1"> <span>Research, vì Research luôn chính xác hơn</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="2"> <span>Không tra cứu, để Claude tự nhớ</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Tìm kiếm web</p>
+<dl class="quiz-answers">
+<dt>Tìm kiếm web</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Help Center mô tả web search hợp câu hỏi thực tế đơn giản, trả lời được bằng một hai lần tra cứu.</dd>
+<dt>Research, vì Research luôn chính xác hơn</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Research dành cho việc thu thập rộng, nhiều nguồn; dùng cho câu hỏi nhỏ chỉ tốn hạn mức hơn, và không có gì đảm bảo nó luôn chính xác.</dd>
+<dt>Không tra cứu, để Claude tự nhớ</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Giá hay đổi và có thể nằm sau mốc kiến thức tháng 6/2026 của model.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q2">
+<legend class="quiz-prompt">Bạn dùng gói Free và muốn dùng Research. Điều nào đúng theo Help Center và trang giá ngày 13/12/2026?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="0"> <span>Research chỉ có ở gói trả phí; gói Free không có</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="1"> <span>Research có trên gói Free nhưng giới hạn vài lượt mỗi ngày</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="2"> <span>Gói Free chỉ cần bật web search là dùng được Research</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Research chỉ có ở gói trả phí; gói Free không có</p>
+<dl class="quiz-answers">
+<dt>Research chỉ có ở gói trả phí; gói Free không có</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Trang giá ghi Free không có Research. Ở giao diện cũ, gói trả phí còn cần bật web search; ở trải nghiệm mới không có công tắc đó và bạn mở Research bằng /deep-research hoặc dấu &quot;+&quot;.</dd>
+<dt>Research có trên gói Free nhưng giới hạn vài lượt mỗi ngày</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Trang giá ghi Free không có Research.</dd>
+<dt>Gói Free chỉ cần bật web search là dùng được Research</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Web search có trên Free, nhưng Research thì không; bật web search không mở Research cho gói Free.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q3">
+<legend class="quiz-prompt">Claude trả về một báo cáo có nhiều trích dẫn. Việc nào đáng làm nhất trước khi dùng nó cho một quyết định?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="0"> <span>Chọn vài ý quan trọng, mở nguồn và tìm đúng câu hoặc con số đó trong trang</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="1"> <span>Tin hết vì có trích dẫn kèm theo</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="2"> <span>Hỏi Claude &quot;bạn có chắc không?&quot; và tin câu trả lời</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Chọn vài ý quan trọng, mở nguồn và tìm đúng câu hoặc con số đó trong trang</p>
+<dl class="quiz-answers">
+<dt>Chọn vài ý quan trọng, mở nguồn và tìm đúng câu hoặc con số đó trong trang</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Có trích dẫn nghĩa là bạn có thứ để kiểm, không phải là nội dung đã đúng.</dd>
+<dt>Tin hết vì có trích dẫn kèm theo</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Trích dẫn giúp kiểm chứng; nó không thay bước kiểm chứng.</dd>
+<dt>Hỏi Claude &quot;bạn có chắc không?&quot; và tin câu trả lời</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Claude có thể trả lời chắc chắn dù sai; bạn cần đối chiếu với nguồn.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q4">
+<legend class="quiz-prompt">Bạn chạy Research trên điện thoại sau khi kết nối Gmail và Google Docs và mong nó dùng cả email của bạn. Điều gì đúng theo Help Center ngày 13/12/2026?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="0"> <span>Trên di động Research chỉ tìm web và không dùng connector, giao diện không báo lỗi; hãy chạy trên web hoặc Claude Desktop nếu cần connector</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="1"> <span>Research luôn dùng mọi connector trên mọi thiết bị</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="2"> <span>Research hỏi duyệt từng lần trước khi đọc email của bạn</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Trên di động Research chỉ tìm web và không dùng connector, giao diện không báo lỗi; hãy chạy trên web hoặc Claude Desktop nếu cần connector</p>
+<dl class="quiz-answers">
+<dt>Trên di động Research chỉ tìm web và không dùng connector, giao diện không báo lỗi; hãy chạy trên web hoặc Claude Desktop nếu cần connector</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Đây là điểm dễ nhầm vì không có thông báo nào cho bạn biết connector bị bỏ qua.</dd>
+<dt>Research luôn dùng mọi connector trên mọi thiết bị</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Trên di động Research không dùng connector.</dd>
+<dt>Research hỏi duyệt từng lần trước khi đọc email của bạn</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Help Center ghi tool của connector chạy tự động trong Research, không hỏi duyệt từng lần.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<div class="quiz-result" aria-live="polite"></div>
+</div>
+
+</div>
+<nav class="page-nav" aria-label="Chuyển bài">
+<a class="page-nav-prev" rel="prev" href="03-chat-projects-artifacts.html"><span class="page-nav-label">Bài trước</span><span class="page-nav-title">Chat, Projects và Artifacts: chọn nơi bắt đầu cho từng việc</span></a>
+<a class="page-nav-next" rel="next" href="05-memory.html"><span class="page-nav-label">Bài tiếp</span><span class="page-nav-title">Memory trên claude.ai: hoạt động thế nào và bạn kiểm soát ra sao</span></a>
+</nav>
+</main>
+<aside class="sidebar" aria-label="Nội dung khóa">
+<h2 class="sidebar-title">Nội dung khóa</h2>
+<ol class="lesson-list">
+<li><a href="01-gioi-thieu.html"><span class="lesson-list-title">Bản đồ hệ sinh thái Claude và khóa học này đi qua những đâu</span> <span class="meta">15 phút</span></a></li>
+<li><a href="02-ky-vong-dung-muc.html"><span class="lesson-list-title">Kỳ vọng đúng với AI tạo sinh trong công việc hằng ngày</span> <span class="meta">15 phút</span></a></li>
+<li><a href="03-chat-projects-artifacts.html"><span class="lesson-list-title">Chat, Projects và Artifacts: chọn nơi bắt đầu cho từng việc</span> <span class="meta">35 phút</span></a></li>
+<li><a href="04-research-va-tim-kiem.html" aria-current="page"><span class="lesson-list-title">Tìm kiếm web và Research: khi nào dùng, kiểm tra nguồn thế nào</span> <span class="meta">30 phút</span></a></li>
+<li><a href="05-memory.html"><span class="lesson-list-title">Memory trên claude.ai: hoạt động thế nào và bạn kiểm soát ra sao</span> <span class="meta">30 phút</span></a></li>
+<li><a href="06-skills-va-code-execution.html"><span class="lesson-list-title">Skills và code execution: để Claude làm việc có quy trình và tạo file thật</span> <span class="meta">30 phút</span></a></li>
+<li><a href="07-chon-model.html"><span class="lesson-list-title">Chọn model và effort: bốn model Claude hiện hành</span> <span class="meta">40 phút</span></a></li>
+<li><a href="08-quan-ly-hoi-thoai-dai.html"><span class="lesson-list-title">Quản lý hội thoại dài trong claude.ai: chat mới, Projects và Memory</span> <span class="meta">30 phút</span></a></li>
+<li><a href="09-bai-tap-chon-tinh-nang.html"><span class="lesson-list-title">Bài tập: chọn đúng tính năng và model cho từng việc</span> <span class="meta">35 phút</span></a></li>
+<li><a href="10-tong-ket.html"><span class="lesson-list-title">Tổng kết khóa 3: năm nguyên tắc và bước sang Claude Code</span> <span class="meta">15 phút</span></a></li>
+<li><a href="quiz.html">Bài kiểm tra cuối khóa</a></li>
+</ol>
+</aside>
+</div>
+<footer class="site-footer">
+<p>Nội dung tham khảo từ Anthropic Academy, viết lại bằng tiếng Việt. Không phải tài liệu chính thức của Anthropic.</p>
+</footer>
+<script src="../assets/js/predict-reveal.js" defer></script>
+<script src="../assets/js/quiz.js" defer></script>
+</body>
+</html>

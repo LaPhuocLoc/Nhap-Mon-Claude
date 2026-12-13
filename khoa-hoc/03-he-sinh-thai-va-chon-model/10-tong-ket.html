@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tổng kết khóa 3: năm nguyên tắc và bước sang Claude Code · Làm chủ Claude thực chiến</title>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/widgets.css">
+</head>
+<body>
+<a class="skip-link" href="#noi-dung">Bỏ qua, tới nội dung</a>
+<header class="site-header">
+<div class="site-header-inner">
+<a class="site-title" href="../index.html">Làm chủ Claude thực chiến</a>
+<nav class="breadcrumb" aria-label="Đường dẫn"><ol><li><a href="../index.html">Khóa học</a></li><li><a href="index.html">Hệ sinh thái Claude và chọn model</a></li><li aria-current="page">Tổng kết khóa 3: năm nguyên tắc và bước sang Claude Code</li></ol></nav>
+</div>
+</header>
+<div class="page page-with-sidebar">
+<main class="main" id="noi-dung">
+<h1>Tổng kết khóa 3: năm nguyên tắc và bước sang Claude Code</h1>
+<p class="meta">15 phút · Kiểm tra lần cuối <time datetime="2026-12-13">13/12/2026</time></p>
+<nav class="toc" aria-label="Mục lục">
+<p class="meta">Mục lục</p>
+<ol>
+<li><a href="#hoc-xong-bai-nay-ban-lam-duoc-gi">Học xong bài này bạn làm được gì</a></li>
+<li><a href="#nam-nguyen-tac">Năm nguyên tắc</a></li>
+<li><a href="#bang-nho-nhanh-cua-ban">Bảng nhớ nhanh của bạn</a></li>
+<li><a href="#khoa-4-claude-code-nhap-mon-sap-ra-mat">Khóa 4: Claude Code nhập môn (sắp ra mắt)</a></li>
+<li><a href="#kiem-tra-nhanh">Kiểm tra nhanh</a></li>
+</ol>
+</nav>
+<div class="prose">
+<p>Mình và bạn đã đi hết chín bài của khóa 3 &quot;Hệ sinh thái Claude và chọn model&quot;. Trước khi khép lại khóa học này, mình sẽ cùng bạn gom lại những điểm cốt lõi nhất để bạn dùng được ngay và chuẩn bị bước sang khóa tiếp theo.</p>
+<h2 id="hoc-xong-bai-nay-ban-lam-duoc-gi" tabindex="-1">Học xong bài này bạn làm được gì</h2>
+<ul>
+<li>Nhắc lại năm nguyên tắc xuyên suốt khóa và gắn mỗi nguyên tắc với đúng bài đã học từ bài 01 đến bài 09.</li>
+<li>Tự điền được một &quot;bảng nhớ nhanh&quot; cho riêng bạn gồm ba việc lặp lại hằng ngày, điểm bắt đầu, cách chọn model và cách kiểm tra kết quả.</li>
+<li>Biết trước khóa 4 &quot;Claude Code nhập môn&quot; (sắp ra mắt) cần gì từ bạn, đặc biệt là việc chuẩn bị một gói trả phí từ Pro trở lên.</li>
+</ul>
+<figure class="figure"><svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t1">
+  <title id="t1">Năm nguyên tắc xuyên suốt khóa 3: điểm bắt đầu, lớp tính năng, model và effort, ngữ cảnh, và kiểm tra kết quả</title>
+  <g font-family="var(--font-sans, sans-serif)" fill="var(--text, #1f1d1a)">
+    <g fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5">
+      <rect x="16" y="14" width="688" height="60" rx="10"/>
+      <rect x="16" y="82" width="688" height="60" rx="10"/>
+      <rect x="16" y="150" width="688" height="60" rx="10"/>
+      <rect x="16" y="218" width="688" height="60" rx="10"/>
+      <rect x="16" y="286" width="688" height="60" rx="10"/>
+    </g>
+    <g fill="var(--accent, #2f6f6a)">
+      <circle cx="52" cy="44" r="18"/><circle cx="52" cy="112" r="18"/><circle cx="52" cy="180" r="18"/><circle cx="52" cy="248" r="18"/><circle cx="52" cy="316" r="18"/>
+    </g>
+    <g font-size="17" font-weight="700" text-anchor="middle" fill="#ffffff">
+      <text x="52" y="50">1</text><text x="52" y="118">2</text><text x="52" y="186">3</text><text x="52" y="254">4</text><text x="52" y="322">5</text>
+    </g>
+    <g font-size="16" font-weight="700">
+      <text x="86" y="40">Chọn điểm bắt đầu trước khi viết prompt</text>
+      <text x="86" y="108">Thêm lớp tính năng chỉ khi việc cần</text>
+      <text x="86" y="176">Model và effort là sự đánh đổi</text>
+      <text x="86" y="244">Ngữ cảnh là ngân sách có hạn</text>
+      <text x="86" y="312">Kết quả khác nhau giữa các lần: luôn kiểm tra</text>
+    </g>
+    <g font-size="14" opacity="0.8">
+      <text x="86" y="60">Chat, Project, Artifact, Research (bài 03, 04)</text>
+      <text x="86" y="128">Code execution, Skill, Memory (bài 05, 06, 09)</text>
+      <text x="86" y="196">Chỉnh effort trước, model sau; thử trên việc của bạn (bài 07)</text>
+      <text x="86" y="264">Một việc một chat, đặt thông tin đúng nơi (bài 08)</text>
+      <text x="86" y="332">Cấu hình sẵn chưa bảo đảm giống hệt: vẫn kiểm tra (bài 02, 06, 07)</text>
+    </g>
+  </g>
+</svg><figcaption>Năm nguyên tắc xuyên suốt khóa 3, mỗi nguyên tắc gắn với các bài đã học: chọn điểm bắt đầu, thêm lớp tính năng khi cần, chọn model và effort, coi ngữ cảnh là ngân sách, và luôn kiểm tra kết quả.</figcaption></figure>
+<h2 id="nam-nguyen-tac" tabindex="-1">Năm nguyên tắc</h2>
+<ul>
+<li><strong>Một: chọn điểm bắt đầu trước khi viết prompt (bài 03, bài 04, bài 09).</strong> Việc làm một lần thì mở Chat. Việc lặp lại với ngữ cảnh ổn định (có kho kiến thức và hướng dẫn riêng) thì đưa vào Project. Sản phẩm cần gửi cho người khác xem hoặc dùng lại thì tạo Artifact. Câu hỏi cần thông tin mới từ nhiều nguồn thì dùng Research — tính năng dành cho gói trả phí; ở giao diện cũ cần bật web search, còn ở trải nghiệm mới không có công tắc đó và bạn mở Research bằng <code>/deep-research</code> hoặc nút <code>+</code> (theo tài liệu tra ngày 13/12/2026).</li>
+<li><strong>Hai: thêm lớp tính năng chỉ khi việc thật sự cần (bài 05, bài 06, bài 09).</strong> Dùng code execution khi cần tính toán trên file hoặc xuất file Excel, Word, PowerPoint, PDF (có ở cả gói Free, tối đa 30 MB mỗi file theo tài liệu tra ngày 13/12/2026); dùng Skill cho quy trình lặp lại theo khuôn; dùng Memory cho những thông tin chung về bạn. Ở ví dụ chạy thật của bài 06 với file chi tiêu 40 dòng, model vẫn cộng đúng ngay cả khi không bật tool — điều đó gợi ý rằng giá trị của code execution nằm ở việc xử lý file thật, dữ liệu lớn và kiểm tra lại được, chứ không phải để &quot;cứu&quot; phép cộng. Bài 09 cũng đã nhắc bạn tránh &quot;dùng quá tay&quot;.</li>
+<li><strong>Ba: model và mức effort là sự đánh đổi giữa năng lực, tốc độ và hạn mức (bài 07).</strong> Theo tài liệu tra ngày 13/12/2026, bốn model hiện hành gồm Fable 5.2, Opus 5.5, Sonnet 5.5 và Haiku 5.5. Bạn cứ bắt đầu theo gói và mặc định sẵn có: dùng Opus 5.5 nếu gói có hỗ trợ và đang là mặc định; dùng Sonnet 5.5 nếu mặc định là Sonnet hoặc bạn đang dùng gói Free; chọn Haiku 5.5 cho việc đơn giản, khối lượng lớn; và chuyển sang Fable 5.2 khi Opus ở mức effort cao vẫn chưa đạt. Hãy chỉnh effort trước rồi mới đổi model, mỗi lần chỉ đổi một thiết lập và thử trực tiếp trên công việc của chính bạn.</li>
+<li><strong>Bốn: ngữ cảnh là một ngân sách có hạn (bài 08, khóa 1 bài 06).</strong> Trên claude.ai gói trả phí, cả bốn model hiện hành đều có context window (lượng nội dung Claude xem được cùng lúc trong một cuộc trò chuyện) là 1 triệu token; ở gói trả phí có code execution, Claude tự tóm tắt phần cũ khi cuộc trò chuyện gần chạm giới hạn, nhưng chat dài kích hoạt cơ chế này sẽ tốn nhiều hạn mức hơn (theo tài liệu tra ngày 13/12/2026). Vì vậy, hãy giữ nguyên tắc mỗi việc một chat, đặt thông tin đúng chỗ (dán vào chat, Project knowledge, Project instructions ngắn, Memory hoặc Skill), và mở chat mới kèm bản bàn giao (như đã học ở khóa 1 bài 06) khi cần.</li>
+<li><strong>Năm: kết quả khác nhau giữa các lần chạy, nên kiểm tra là một phần của quy trình (bài 02, bài 06, bài 07).</strong> Dù bạn đã cài sẵn Project, Skill hay Memory, kết quả cũng không được bảo đảm giống hệt nhau ở mỗi lần chạy. Trong các ví dụ chạy thật của chính khóa này: ở bài 02, cùng một cấu hình chạy 3 lần cho ra 3 bản chữ khác nhau; ở bài 06, dù tính đúng, Claude vẫn nhắc quyết định bỏ dòng trùng thuộc về người dùng; còn ở bài 07, Haiku 5.5 xếp sai một email mơ hồ ở 1 trong 3 lần thử.</li>
+</ul>
+<aside class="callout callout-tip" role="note"><span class="callout-title">Bằng chứng từ chính khóa này, và lời cảnh báo kèm theo</span><p>Ở bài 06, Sonnet và Haiku không có tool vẫn cộng đúng file chi tiêu 40 dòng, và Claude còn nhắc rằng quyết định bỏ hai dòng trùng là của bạn. Ở bài 07, trong ba lần thử, Haiku xếp sai một email mơ hồ ở lần đầu rồi đúng ở hai lần sau. Ở bài 02, cùng một cấu hình chạy ba lần cho ba bản chữ khác nhau. Đó chỉ là vài lần chạy, không phải thống kê và không phải quy luật. Điều bài giữ lại là một lý do thực tế: trong các lần chạy này, kết quả đúng khung nhưng chi tiết vẫn có lần khác, nên mình giữ bước kiểm tra trong quy trình của bạn.</p>
+</aside>
+<h2 id="bang-nho-nhanh-cua-ban" tabindex="-1">Bảng nhớ nhanh của bạn</h2>
+<p>Thay vì phải nhớ hết mọi quy tắc trong đầu, bạn chỉ cần gói gọn lại thành một bảng một trang cho riêng mình. Bạn chọn ra ba việc lặp lại nhiều nhất của bản thân, rồi điền các mục sau cho mỗi việc: tên việc, điểm bắt đầu (Chat, Project, Artifact hay Research), lớp tính năng cần thêm (code execution, Skill hay không thêm gì), model cùng mức effort dự kiến dùng, cách bạn tự kiểm tra lại đầu ra, và khi nào bạn mở chat mới.</p>
+<p>Bạn hãy lưu bảng này thành một ghi chú riêng để tiện mở xem trước khi bắt tay vào việc. Tên model và quyền lợi các gói thay đổi khá nhanh, nên mỗi khi gói bạn đang dùng hoặc danh sách model có cập nhật, bạn nhớ mở bảng ra chỉnh lại cho khớp nhé.</p>
+<p>Mở một ghi chú mới và chép mẫu bên dưới. Điền cho ba việc lặp lại trong công việc thật của bạn. Nếu việc nào bạn chưa chắc, hãy chọn phương án ít tốn công hơn (Chat) và ghi chú &quot;thử một tuần rồi xem lại&quot;.</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Việc 1: ...</span></span>
+<span class="line"><span>- Điểm bắt đầu: Chat / Project / Artifact / Research</span></span>
+<span class="line"><span>- Thêm gì: code execution / Skill / không</span></span>
+<span class="line"><span>- Model và effort: ... (gói Free: Sonnet 5.5 hoặc Haiku 5.5)</span></span>
+<span class="line"><span>- Cách kiểm trước khi dùng: ...</span></span>
+<span class="line"><span>- Khi nào mở chat mới: ...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Việc 2: ...</span></span>
+<span class="line"><span>Việc 3: ...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Ngày xem lại bảng này: ...</span></span></code></pre>
+<p>Nhắc nhanh để điền: gói Free không có Research, Opus và Fable; gói Free có tối đa 5 Project; code execution và tạo file có ở mọi gói; Skill dựng sẵn dùng được ở mọi gói (theo Help Center, gói Free cũng tải skill riêng lên được; tài liệu cho nhà phát triển ghi từ Pro trở lên, nếu không thấy mục này hãy kiểm tra lại gói); Research và Claude Code cần gói trả phí. Thông tin theo tài liệu tra ngày 13/12/2026, hãy kiểm tra lại menu và trang giá khi dùng.</p>
+<h2 id="khoa-4-claude-code-nhap-mon-sap-ra-mat" tabindex="-1">Khóa 4: Claude Code nhập môn (sắp ra mắt)</h2>
+<p>Nếu ở khóa 3 bạn làm việc chủ yếu trên giao diện web, thì sang khóa 4 &quot;Claude Code nhập môn&quot; (sắp ra mắt), bạn sẽ làm quen với Claude Code — công cụ làm việc trực tiếp với file và code ngay trên máy của bạn (đã được nhắc qua ở bài 01). Khóa 4 dạy từ đầu nên bạn không cần biết lập trình trước.</p>
+<p>Trong môi trường của khóa 3 này, bạn dùng gói Free vẫn học trọn vẹn được đến hết khóa. Tuy nhiên, để bước sang khóa 4, điều kiện duy nhất bạn cần chuẩn bị từ bây giờ là một gói trả phí từ Pro trở lên. Theo bài hỗ trợ của Claude tra ngày 13/12/2026, Claude Code dùng được với các gói cá nhân Pro, Max và Ultra (gói Team và Enterprise có hướng dẫn riêng), còn theo trang giá của Claude tra cùng ngày 13/12/2026 thì gói Free không có Claude Code. Vì giá gói thay đổi thường xuyên nên bài không nêu con số cụ thể; bạn xem trực tiếp trên trang giá của Claude, còn cách cài đặt Claude Code và các bước thiết lập khác sẽ được hướng dẫn ở khóa 4.</p>
+<p>Một tin vui là Claude.ai, Claude Code và Claude Desktop dùng chung một hạn mức sử dụng (theo tài liệu tra ngày 13/12/2026). Nhờ vậy, những kinh nghiệm về hạn mức bạn đã học ở bài 07 và bài 08 có thể mang sang khóa 4 dùng tiếp. Sản phẩm thực hành xuyên suốt của bạn từ khóa 4 đến khóa 8 (sắp ra mắt) là web app <code>pocket-ledger</code> — ứng dụng quản lý chi tiêu cá nhân bằng VND, nối tiếp bản mô tả (brief) bạn đã viết từ khóa 2.</p>
+<aside class="callout callout-note" role="note"><span class="callout-title">Chuẩn bị cho khóa 4 (sắp ra mắt)</span><p>Khóa 4 &quot;Claude Code nhập môn&quot; cần một gói trả phí từ Pro trở lên (theo trang giá của Claude tra ngày 13/12/2026, gói Free không có Claude Code). Bạn không cần biết lập trình trước khi học. Khóa 4 sẽ hướng dẫn cài đặt và những thứ cần chuẩn bị. Sản phẩm bạn sẽ dựng là <code>pocket-ledger</code>, một web app quản lý chi tiêu cá nhân bằng đồng Việt Nam, và sẽ mở rộng ở các khóa sau. Khóa 4 chưa phát hành, nên bạn chưa thể đăng ký học; hãy xem lại lộ trình khi khóa ra mắt.</p>
+</aside>
+<p>Sau khóa 4, các khóa tiếp theo gồm:</p>
+<ul>
+<li>Khóa 5: Claude Code thực chiến (sắp ra mắt)</li>
+<li>Khóa 6: MCP (sắp ra mắt)</li>
+<li>Khóa 7: Agent Skills (sắp ra mắt)</li>
+<li>Khóa 8: Xây ứng dụng với Claude API (sắp ra mắt)</li>
+<li>Khóa 9: Triển khai Claude trong doanh nghiệp (sắp ra mắt)</li>
+</ul>
+<h2 id="kiem-tra-nhanh" tabindex="-1">Kiểm tra nhanh</h2>
+<p>Trước khi khép lại khóa 3, bạn làm nhanh phần kiểm tra dưới đây để chắc mình đã nắm vững năm nguyên tắc cốt lõi nhé.</p>
+<div class="quiz" data-quiz data-variant="quickcheck">
+<script type="application/json">{"title":"Kiểm tra nhanh","passPercent":70,"questions":[{"id":"q1","prompt":"Mỗi tuần bạn soạn cùng một loại báo cáo theo một khuôn, dùng bảng số liệu mới. Theo nguyên tắc 1 và 2, cách làm hợp lý nhất?","options":[{"text":"Project giữ khuôn và quy tắc; thêm code execution cho phần tính toán và xuất file; thêm Skill nếu muốn file đúng khuôn mỗi lần.","correct":true,"explain":"Việc lặp lại cần Project, có tính toán và file cần code execution, Skill là bước nâng cấp."},{"text":"Mỗi tuần mở chat mới và dán lại toàn bộ khuôn.","correct":false,"explain":"Làm được nhưng tốn công và dễ lệch; đó là dấu hiệu để chuyển sang Project."},{"text":"Dùng Research, vì việc nào lặp lại cũng cần Research.","correct":false,"explain":"Research dành cho thông tin mới từ nhiều nguồn, không phải việc xử lý số liệu của bạn."}]},{"id":"q2","prompt":"Nguyên tắc 3: bạn dùng gói Pro, menu có Opus 5.5 là mặc định, và Claude hay bỏ sót chỉ dẫn ở một việc dài. Bước đầu tiên hợp lý?","options":[{"text":"Tăng effort ở model hiện tại, kiểm tra lại, rồi mới cân nhắc Fable 5.2 nếu vẫn chưa đạt.","correct":true,"explain":"Chỉnh effort trước, model sau, và mỗi lần chỉ đổi một thiết lập."},{"text":"Đổi ngay sang Haiku 5.5 cho nhanh.","correct":false,"explain":"Hạ model không giải quyết việc bỏ sót chỉ dẫn."},{"text":"Mở chat mới và dán lại toàn bộ, không đổi gì khác.","correct":false,"explain":"Mở chat mới hợp khi chat đã quá dài hoặc chuyển sang việc khác (bài 08); còn bỏ sót chỉ dẫn ở một việc dài trước hết gợi ý tăng effort."}]},{"id":"q3","prompt":"Nguyên tắc 5. Cách nào phản ánh đúng nhất việc dùng Claude cho việc có hậu quả?","options":[{"text":"Cấu hình tốt (Project, Skill, Memory) có thể đưa kết quả về đúng khung hơn, nhưng vẫn kiểm tra trước khi dùng vì mỗi lần chạy có thể khác.","correct":true,"explain":"Các ví dụ chạy thật của khóa chỉ là vài lần chạy, không phải quy luật, nhưng đủ để nhắc rằng đúng khung chưa có nghĩa là giống hệt hay đã đúng chi tiết."},{"text":"Khi đã có Project và Skill thì không cần kiểm tra nữa.","correct":false,"explain":"Trong các lần chạy của khóa này, cấu hình sẵn vẫn không làm mọi chi tiết giống nhau hay đúng, nên kiểm tra vẫn cần."},{"text":"Chạy ba lần thấy đúng nghĩa là model luôn đúng.","correct":false,"explain":"Ba lần chạy không phải thống kê."}]},{"id":"q4","prompt":"Bạn dùng gói Free và muốn học tiếp khóa 4 (sắp ra mắt). Điều gì cần chuẩn bị?","options":[{"text":"Một gói trả phí từ Pro trở lên, vì gói Free không có Claude Code theo trang giá tra ngày 13/12/2026.","correct":true,"explain":"Khóa 1 đến 3 học được bằng Free, nhưng khóa 4 trở đi cần Pro trở lên."},{"text":"Không cần gì, Free có Claude Code.","correct":false,"explain":"Trang giá ghi Free không có Claude Code."},{"text":"Phải biết lập trình thành thạo.","correct":false,"explain":"Khóa 4 dạy từ đầu và không đòi biết lập trình trước."}]}],"variant":"quickcheck"}</script>
+<fieldset class="quiz-question" data-question="q1">
+<legend class="quiz-prompt">Mỗi tuần bạn soạn cùng một loại báo cáo theo một khuôn, dùng bảng số liệu mới. Theo nguyên tắc 1 và 2, cách làm hợp lý nhất?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="0"> <span>Project giữ khuôn và quy tắc; thêm code execution cho phần tính toán và xuất file; thêm Skill nếu muốn file đúng khuôn mỗi lần.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="1"> <span>Mỗi tuần mở chat mới và dán lại toàn bộ khuôn.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="2"> <span>Dùng Research, vì việc nào lặp lại cũng cần Research.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Project giữ khuôn và quy tắc; thêm code execution cho phần tính toán và xuất file; thêm Skill nếu muốn file đúng khuôn mỗi lần.</p>
+<dl class="quiz-answers">
+<dt>Project giữ khuôn và quy tắc; thêm code execution cho phần tính toán và xuất file; thêm Skill nếu muốn file đúng khuôn mỗi lần.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Việc lặp lại cần Project, có tính toán và file cần code execution, Skill là bước nâng cấp.</dd>
+<dt>Mỗi tuần mở chat mới và dán lại toàn bộ khuôn.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Làm được nhưng tốn công và dễ lệch; đó là dấu hiệu để chuyển sang Project.</dd>
+<dt>Dùng Research, vì việc nào lặp lại cũng cần Research.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Research dành cho thông tin mới từ nhiều nguồn, không phải việc xử lý số liệu của bạn.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q2">
+<legend class="quiz-prompt">Nguyên tắc 3: bạn dùng gói Pro, menu có Opus 5.5 là mặc định, và Claude hay bỏ sót chỉ dẫn ở một việc dài. Bước đầu tiên hợp lý?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="0"> <span>Tăng effort ở model hiện tại, kiểm tra lại, rồi mới cân nhắc Fable 5.2 nếu vẫn chưa đạt.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="1"> <span>Đổi ngay sang Haiku 5.5 cho nhanh.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="2"> <span>Mở chat mới và dán lại toàn bộ, không đổi gì khác.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Tăng effort ở model hiện tại, kiểm tra lại, rồi mới cân nhắc Fable 5.2 nếu vẫn chưa đạt.</p>
+<dl class="quiz-answers">
+<dt>Tăng effort ở model hiện tại, kiểm tra lại, rồi mới cân nhắc Fable 5.2 nếu vẫn chưa đạt.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Chỉnh effort trước, model sau, và mỗi lần chỉ đổi một thiết lập.</dd>
+<dt>Đổi ngay sang Haiku 5.5 cho nhanh.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Hạ model không giải quyết việc bỏ sót chỉ dẫn.</dd>
+<dt>Mở chat mới và dán lại toàn bộ, không đổi gì khác.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Mở chat mới hợp khi chat đã quá dài hoặc chuyển sang việc khác (bài 08); còn bỏ sót chỉ dẫn ở một việc dài trước hết gợi ý tăng effort.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q3">
+<legend class="quiz-prompt">Nguyên tắc 5. Cách nào phản ánh đúng nhất việc dùng Claude cho việc có hậu quả?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="0"> <span>Cấu hình tốt (Project, Skill, Memory) có thể đưa kết quả về đúng khung hơn, nhưng vẫn kiểm tra trước khi dùng vì mỗi lần chạy có thể khác.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="1"> <span>Khi đã có Project và Skill thì không cần kiểm tra nữa.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="2"> <span>Chạy ba lần thấy đúng nghĩa là model luôn đúng.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Cấu hình tốt (Project, Skill, Memory) có thể đưa kết quả về đúng khung hơn, nhưng vẫn kiểm tra trước khi dùng vì mỗi lần chạy có thể khác.</p>
+<dl class="quiz-answers">
+<dt>Cấu hình tốt (Project, Skill, Memory) có thể đưa kết quả về đúng khung hơn, nhưng vẫn kiểm tra trước khi dùng vì mỗi lần chạy có thể khác.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Các ví dụ chạy thật của khóa chỉ là vài lần chạy, không phải quy luật, nhưng đủ để nhắc rằng đúng khung chưa có nghĩa là giống hệt hay đã đúng chi tiết.</dd>
+<dt>Khi đã có Project và Skill thì không cần kiểm tra nữa.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Trong các lần chạy của khóa này, cấu hình sẵn vẫn không làm mọi chi tiết giống nhau hay đúng, nên kiểm tra vẫn cần.</dd>
+<dt>Chạy ba lần thấy đúng nghĩa là model luôn đúng.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Ba lần chạy không phải thống kê.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q4">
+<legend class="quiz-prompt">Bạn dùng gói Free và muốn học tiếp khóa 4 (sắp ra mắt). Điều gì cần chuẩn bị?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="0"> <span>Một gói trả phí từ Pro trở lên, vì gói Free không có Claude Code theo trang giá tra ngày 13/12/2026.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="1"> <span>Không cần gì, Free có Claude Code.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="2"> <span>Phải biết lập trình thành thạo.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Một gói trả phí từ Pro trở lên, vì gói Free không có Claude Code theo trang giá tra ngày 13/12/2026.</p>
+<dl class="quiz-answers">
+<dt>Một gói trả phí từ Pro trở lên, vì gói Free không có Claude Code theo trang giá tra ngày 13/12/2026.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Khóa 1 đến 3 học được bằng Free, nhưng khóa 4 trở đi cần Pro trở lên.</dd>
+<dt>Không cần gì, Free có Claude Code.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Trang giá ghi Free không có Claude Code.</dd>
+<dt>Phải biết lập trình thành thạo.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Khóa 4 dạy từ đầu và không đòi biết lập trình trước.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<div class="quiz-result" aria-live="polite"></div>
+</div>
+
+</div>
+<nav class="page-nav" aria-label="Chuyển bài">
+<a class="page-nav-prev" rel="prev" href="09-bai-tap-chon-tinh-nang.html"><span class="page-nav-label">Bài trước</span><span class="page-nav-title">Bài tập: chọn đúng tính năng và model cho từng việc</span></a>
+<a class="page-nav-next" rel="next" href="quiz.html"><span class="page-nav-label">Bài tiếp</span><span class="page-nav-title">Bài kiểm tra cuối khóa</span></a>
+</nav>
+</main>
+<aside class="sidebar" aria-label="Nội dung khóa">
+<h2 class="sidebar-title">Nội dung khóa</h2>
+<ol class="lesson-list">
+<li><a href="01-gioi-thieu.html"><span class="lesson-list-title">Bản đồ hệ sinh thái Claude và khóa học này đi qua những đâu</span> <span class="meta">15 phút</span></a></li>
+<li><a href="02-ky-vong-dung-muc.html"><span class="lesson-list-title">Kỳ vọng đúng với AI tạo sinh trong công việc hằng ngày</span> <span class="meta">15 phút</span></a></li>
+<li><a href="03-chat-projects-artifacts.html"><span class="lesson-list-title">Chat, Projects và Artifacts: chọn nơi bắt đầu cho từng việc</span> <span class="meta">35 phút</span></a></li>
+<li><a href="04-research-va-tim-kiem.html"><span class="lesson-list-title">Tìm kiếm web và Research: khi nào dùng, kiểm tra nguồn thế nào</span> <span class="meta">30 phút</span></a></li>
+<li><a href="05-memory.html"><span class="lesson-list-title">Memory trên claude.ai: hoạt động thế nào và bạn kiểm soát ra sao</span> <span class="meta">30 phút</span></a></li>
+<li><a href="06-skills-va-code-execution.html"><span class="lesson-list-title">Skills và code execution: để Claude làm việc có quy trình và tạo file thật</span> <span class="meta">30 phút</span></a></li>
+<li><a href="07-chon-model.html"><span class="lesson-list-title">Chọn model và effort: bốn model Claude hiện hành</span> <span class="meta">40 phút</span></a></li>
+<li><a href="08-quan-ly-hoi-thoai-dai.html"><span class="lesson-list-title">Quản lý hội thoại dài trong claude.ai: chat mới, Projects và Memory</span> <span class="meta">30 phút</span></a></li>
+<li><a href="09-bai-tap-chon-tinh-nang.html"><span class="lesson-list-title">Bài tập: chọn đúng tính năng và model cho từng việc</span> <span class="meta">35 phút</span></a></li>
+<li><a href="10-tong-ket.html" aria-current="page"><span class="lesson-list-title">Tổng kết khóa 3: năm nguyên tắc và bước sang Claude Code</span> <span class="meta">15 phút</span></a></li>
+<li><a href="quiz.html">Bài kiểm tra cuối khóa</a></li>
+</ol>
+</aside>
+</div>
+<footer class="site-footer">
+<p>Nội dung tham khảo từ Anthropic Academy, viết lại bằng tiếng Việt. Không phải tài liệu chính thức của Anthropic.</p>
+</footer>
+<script src="../assets/js/quiz.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t1">
+  <title id="t1">Bản đồ hệ sinh thái Claude: claude.ai, Claude Code và Claude API cùng dùng một họ model Claude</title>
+  <g font-family="var(--font-sans, sans-serif)" fill="var(--text, #1f1d1a)">
+    <!-- box 1: claude.ai (highlight) -->
+    <rect x="20" y="20" width="220" height="200" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--accent, #2f6f6a)" stroke-width="3"/>
+    <text x="36" y="52" font-size="19" font-weight="700">claude.ai</text>
+    <text x="36" y="78" font-size="15">Web, Desktop, Mobile</text>
+    <text x="36" y="108" font-size="14" opacity="0.8">Chat, Projects, Artifacts</text>
+    <text x="36" y="128" font-size="14" opacity="0.8">Research, Memory</text>
+    <text x="36" y="158" font-size="14" opacity="0.8">Dùng bằng giao diện,</text>
+    <text x="36" y="178" font-size="14" opacity="0.8">không cần viết code</text>
+    <rect x="36" y="188" width="170" height="24" rx="12" fill="var(--accent, #2f6f6a)"/>
+    <text x="121" y="205" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">Khóa 1–3: bạn ở đây</text>
+
+    <!-- box 2: Claude Code -->
+    <rect x="250" y="20" width="220" height="200" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="266" y="52" font-size="19" font-weight="700">Claude Code</text>
+    <text x="266" y="78" font-size="15">Terminal, IDE, Desktop, web</text>
+    <text x="266" y="108" font-size="14" opacity="0.8">Làm việc trực tiếp với</text>
+    <text x="266" y="128" font-size="14" opacity="0.8">file và code của bạn</text>
+    <text x="266" y="158" font-size="14" opacity="0.8">Cần gói trả phí Pro</text>
+    <text x="266" y="178" font-size="14" opacity="0.8">trở lên</text>
+    <text x="266" y="205" font-size="14" font-weight="700">Khóa 4–5 (sắp ra mắt)</text>
+
+    <!-- box 3: API -->
+    <rect x="480" y="20" width="220" height="200" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="496" y="52" font-size="19" font-weight="700">Claude API</text>
+    <text x="496" y="78" font-size="15">Claude Platform, Console</text>
+    <text x="496" y="108" font-size="14" opacity="0.8">Gọi model từ chương</text>
+    <text x="496" y="128" font-size="14" opacity="0.8">trình của chính bạn</text>
+    <text x="496" y="158" font-size="14" opacity="0.8">Tính tiền theo token,</text>
+    <text x="496" y="178" font-size="14" opacity="0.8">có SDK</text>
+    <text x="496" y="205" font-size="14" font-weight="700">Khóa 8 (sắp ra mắt)</text>
+
+    <!-- connectors -->
+    <g stroke="var(--accent, #2f6f6a)" stroke-width="2" fill="none">
+      <path d="M130 220 L130 250"/>
+      <path d="M360 220 L360 250"/>
+      <path d="M590 220 L590 250"/>
+    </g>
+
+    <!-- model bar -->
+    <rect x="20" y="250" width="680" height="62" rx="12" fill="var(--accent, #2f6f6a)" stroke="var(--accent, #2f6f6a)"/>
+    <text x="360" y="276" font-size="16" font-weight="700" text-anchor="middle" fill="#ffffff">Cùng một họ model Claude</text>
+    <text x="360" y="300" font-size="15" text-anchor="middle" fill="#ffffff">Fable 5.2 · Opus 5.5 · Sonnet 5.5 · Haiku 5.5</text>
+
+    <text x="360" y="341" font-size="14" text-anchor="middle" opacity="0.75">Còn có Cowork và Claude in Chrome: khóa này không đi sâu</text>
+  </g>
+</svg>

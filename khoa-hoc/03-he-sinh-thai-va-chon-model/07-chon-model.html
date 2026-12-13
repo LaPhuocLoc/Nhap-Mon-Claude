@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chọn model và effort: bốn model Claude hiện hành · Làm chủ Claude thực chiến</title>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/widgets.css">
+</head>
+<body>
+<a class="skip-link" href="#noi-dung">Bỏ qua, tới nội dung</a>
+<header class="site-header">
+<div class="site-header-inner">
+<a class="site-title" href="../index.html">Làm chủ Claude thực chiến</a>
+<nav class="breadcrumb" aria-label="Đường dẫn"><ol><li><a href="../index.html">Khóa học</a></li><li><a href="index.html">Hệ sinh thái Claude và chọn model</a></li><li aria-current="page">Chọn model và effort: bốn model Claude hiện hành</li></ol></nav>
+</div>
+</header>
+<div class="page page-with-sidebar">
+<main class="main" id="noi-dung">
+<h1>Chọn model và effort: bốn model Claude hiện hành</h1>
+<p class="meta">40 phút · Kiểm tra lần cuối <time datetime="2026-12-13">13/12/2026</time></p>
+<nav class="toc" aria-label="Mục lục">
+<p class="meta">Mục lục</p>
+<ol>
+<li><a href="#hoc-xong-bai-nay-ban-lam-duoc-gi">Học xong bài này bạn làm được gì</a></li>
+<li><a href="#bon-model-va-hai-nut-chinh">Bốn model và hai nút chỉnh</a></li>
+<li><a href="#nen-bat-dau-tu-model-nao">Nên bắt đầu từ model nào</a></li>
+<li><a href="#han-muc-su-dung-va-chi-phi-tren-moi-tac-vu">Hạn mức sử dụng và chi phí trên mỗi tác vụ</a></li>
+<li><a href="#vi-du-chay-that-cung-mot-prompt-nhieu-model">Ví dụ chạy thật: cùng một prompt, nhiều model</a></li>
+<li><a href="#thu-ngay">Thử ngay</a></li>
+<li><a href="#kiem-tra-nhanh">Kiểm tra nhanh</a></li>
+</ol>
+</nav>
+<div class="prose">
+<h2 id="hoc-xong-bai-nay-ban-lam-duoc-gi" tabindex="-1">Học xong bài này bạn làm được gì</h2>
+<p>Sau bài này, bạn sẽ nắm được những điểm thực tế nhất để chọn đúng phiên bản Claude cho từng công việc hằng ngày:</p>
+<ul>
+<li>Nêu được vai trò của bốn model hiện hành (Fable 5.2, Opus 5.5, Sonnet 5.5 và Haiku 5.5) và biết gói của bạn đang có những model nào.</li>
+<li>Phân biệt được hai nút chỉnh (<strong>model</strong> và <strong>effort</strong>), biết cần chỉnh nút nào trước và nhận ra dấu hiệu khi nào nên tăng hoặc giảm effort.</li>
+<li>Có một quy tắc bắt đầu rõ ràng theo gói bạn đang dùng, đồng thời hiểu vì sao lời khuyên &quot;bắt đầu từ Opus&quot; và &quot;bắt đầu từ Sonnet&quot; thực chất không mâu thuẫn nhau.</li>
+<li>Hiểu cách hạn mức sử dụng hoạt động và khái niệm &quot;chi phí trên mỗi tác vụ&quot; để không chọn model chỉ dựa vào đơn giá.</li>
+<li>Tự chạy thử cùng một prompt trên hai đến ba model có trong menu của mình và ghi lại kết quả để tự đánh giá.</li>
+</ul>
+<div class="widget" data-widget="predict-reveal"><script type="application/json">{"question":"Bạn giao Claude một việc dài. Claude có đủ tài liệu nhưng bỏ sót vài chỉ dẫn của bạn và kết thúc sớm. Bạn nên chỉnh gì trước?","choices":["Đổi ngay sang model mạnh nhất","Tăng effort, giữ nguyên model","Giảm effort cho đỡ tốn hạn mức"],"answerIndex":1,"explain":"Theo hướng dẫn của Anthropic tra ngày 13/12/2026, dấu hiệu bỏ sót chỉ dẫn hoặc kết thúc sớm là lúc tăng effort; chỉnh effort trước, model sau, và chỉ đổi một thiết lập mỗi lần để biết cái nào tạo ra khác biệt. Nếu đã tăng effort mà Claude đã có đủ ngữ cảnh vẫn chưa đạt, việc đổi sang model mạnh hơn là bước kế tiếp hợp lý (đây là gợi ý của khóa, cùng hướng với lời khuyên chọn model lớn hơn khi việc thật sự khó). Giảm effort là hướng ngược lại, dành cho lúc câu trả lời dài dòng mà chất lượng không tăng."}</script><div class="widget-fallback"><p>Câu hỏi dự đoán: Claude bỏ sót vài chỉ dẫn trong một việc dài; nên chỉnh effort hay đổi model trước?</p>
+</div></div>
+<h2 id="bon-model-va-hai-nut-chinh" tabindex="-1">Bốn model và hai nút chỉnh</h2>
+<p>Khi mở claude.ai lên, bạn không chỉ có một &quot;Claude&quot; duy nhất mà có thể chọn giữa nhiều phiên bản khác nhau — gọi là <strong>model</strong>. Theo tài liệu chính thức tra ngày 13/12/2026, Claude có bốn model hiện hành, mỗi cái đảm nhận một thế mạnh riêng:</p>
+<ul>
+<li><strong>Fable 5.2</strong>: dành cho những việc đòi hỏi suy luận hóc búa và các tác vụ nhiều bước kéo dài.</li>
+<li><strong>Opus 5.5</strong>: phù hợp với công việc tri thức phức tạp và lập trình nhiều bước dài.</li>
+<li><strong>Sonnet 5.5</strong>: là sự kết hợp cân bằng giữa tốc độ và năng lực cho các công việc có phạm vi rõ ràng.</li>
+<li><strong>Haiku 5.5</strong>: sinh ra cho những việc khối lượng lớn cần phản hồi nhanh như phân loại, trích xuất dữ liệu hay điều hướng yêu cầu.</li>
+</ul>
+<p>Dù khác nhau về vai trò, cả bốn model đều có hai điểm chung quan trọng (theo tài liệu chính thức tra ngày 13/12/2026): <strong>context window 1 triệu token</strong> (lượng chữ tối đa Claude xử lý cùng lúc trong một cuộc trò chuyện; với đầu ra tối đa 128 nghìn token) và <strong>mốc kiến thức đáng tin đến tháng 6/2026</strong>. Về độ trễ tương đối trong dòng hiện hành, tài liệu xếp Haiku 5.5 nhanh nhất, Sonnet 5.5 nhanh, còn Opus 5.5 và Fable 5.2 ở mức vừa — tất nhiên tốc độ thực tế còn tùy thuộc độ dài prompt, độ dài câu trả lời và mức effort bạn chọn.</p>
+<p>Không phải gói tài khoản nào cũng mở sẵn cả bốn model. Theo tài liệu chính thức tra ngày 13/12/2026:</p>
+<ul>
+<li><strong>Gói Free</strong> có <strong>Sonnet 5.5</strong> và <strong>Haiku 5.5</strong> (không có Opus và Fable).</li>
+<li><strong>Gói Pro</strong> có <strong>Opus 5.5</strong>, <strong>Sonnet 5.5</strong> và <strong>Haiku 5.5</strong>; còn <strong>Fable 5.2</strong> dùng qua usage credits (hình thức trả thêm theo mức dùng ngoài hạn mức gói).</li>
+<li><strong>Gói Max</strong>, <strong>Ultra</strong>, cùng ghế premium của <strong>Team</strong> và <strong>Enterprise</strong> có cả bốn model, trong đó Fable 5.2 được dùng tối đa 50% hạn mức tuần không mất thêm phí (hết mức này bạn có thể dùng tiếp bằng usage credits hoặc đổi sang model khác; với ghế standard của Team/Enterprise thì Fable dùng qua usage credits).</li>
+</ul>
+<figure class="figure"><svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t1">
+  <title id="t1">Bốn model Claude hiện hành: Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5, với vai trò, độ trễ tương đối và gói có model đó</title>
+  <g font-family="var(--font-sans, sans-serif)" fill="var(--text, #1f1d1a)">
+    <text x="20" y="28" font-size="16" font-weight="700">Bốn model hiện hành (tra ngày 13/12/2026)</text>
+
+    <rect x="20" y="44" width="162" height="250" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="36" y="72" font-size="18" font-weight="700">Fable 5.2</text>
+    <text x="36" y="100" font-size="14">Việc hóc búa,</text>
+    <text x="36" y="118" font-size="14">suy luận sâu, dài</text>
+    <text x="36" y="154" font-size="14" opacity="0.75">Độ trễ: vừa</text>
+    <text x="36" y="190" font-size="14">Có từ gói Pro</text>
+    <text x="36" y="208" font-size="14">(Pro: usage credits)</text>
+    <text x="36" y="244" font-size="14" opacity="0.75">Không có ở Free</text>
+
+    <rect x="192" y="44" width="162" height="250" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="208" y="72" font-size="18" font-weight="700">Opus 5.5</text>
+    <text x="208" y="100" font-size="14">Việc phức tạp,</text>
+    <text x="208" y="118" font-size="14">công việc tri thức</text>
+    <text x="208" y="154" font-size="14" opacity="0.75">Độ trễ: vừa</text>
+    <text x="208" y="190" font-size="14">Có từ gói Pro</text>
+    <text x="208" y="244" font-size="14" opacity="0.75">Không có ở Free</text>
+
+    <rect x="364" y="44" width="162" height="250" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--accent, #2f6f6a)" stroke-width="2.5"/>
+    <text x="380" y="72" font-size="18" font-weight="700">Sonnet 5.5</text>
+    <text x="380" y="100" font-size="14">Cân bằng tốc độ</text>
+    <text x="380" y="118" font-size="14">và năng lực</text>
+    <text x="380" y="154" font-size="14" opacity="0.75">Độ trễ: nhanh</text>
+    <text x="380" y="190" font-size="14">Có ở mọi gói,</text>
+    <text x="380" y="208" font-size="14">kể cả Free</text>
+
+    <rect x="536" y="44" width="162" height="250" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--accent, #2f6f6a)" stroke-width="2.5"/>
+    <text x="552" y="72" font-size="18" font-weight="700">Haiku 5.5</text>
+    <text x="552" y="100" font-size="14">Việc lượng lớn,</text>
+    <text x="552" y="118" font-size="14">cần nhanh, rẻ</text>
+    <text x="552" y="154" font-size="14" opacity="0.75">Độ trễ: nhanh nhất</text>
+    <text x="552" y="190" font-size="14">Có ở mọi gói,</text>
+    <text x="552" y="208" font-size="14">kể cả Free</text>
+
+    <text x="20" y="326" font-size="14" opacity="0.85">Viền xanh: model có trên gói Free. Cả bốn có context window 1 triệu token.</text>
+    <text x="20" y="346" font-size="14" opacity="0.85">Mức "có từ gói Pro" dựa trên trang giá; xem menu trên tài khoản của bạn.</text>
+  </g>
+</svg><figcaption>Bốn model Claude hiện hành theo tài liệu tra ngày 13/12/2026: mỗi model một vai, độ trễ tương đối, và gói nào có trong claude.ai. Fable 5.2 và Opus 5.5 không có ở gói Free.</figcaption></figure>
+<aside class="callout callout-note" role="note"><span class="callout-title">Bốn model hiện hành (tra ngày 13/12/2026)</span><p>Theo tài liệu của Anthropic, mô tả chính thức và độ trễ tương đối của bốn model là: Fable 5.2, dành cho việc suy luận đòi hỏi cao và việc dài (độ trễ vừa); Opus 5.5, dành cho lập trình và công việc tri thức chạy lâu (độ trễ vừa); Sonnet 5.5, &quot;sự kết hợp tốt nhất giữa tốc độ và trí thông minh&quot; (nhanh); Haiku 5.5, dành cho việc khối lượng lớn cần độ trễ thấp như phân loại, trích xuất, định tuyến (nhanh nhất). Cả bốn có context window 1 triệu token, và thông tin đáng tin đến khoảng tháng 6/2026. Độ trễ thật còn phụ thuộc độ dài prompt, độ dài câu trả lời và effort. Tên và phiên bản model đổi nhanh; hãy nhìn menu model cạnh nút gửi trên tài khoản của bạn (tên mục có thể khác). Nguồn: platform.claude.com, trang &quot;Models overview&quot;.</p>
+</aside>
+<p>Bên cạnh việc chọn model, bạn còn có một nút chỉnh thứ hai rất quan trọng là <strong>effort</strong>. Nếu <strong>model</strong> quyết định năng lực nền của Claude, thì <strong>effort</strong> quyết định Claude sẽ dồn sức suy nghĩ và làm kỹ đến đâu trước khi trả lời bạn.</p>
+<p>Trên claude.ai, bạn có thể chỉnh effort ngay tại chỗ chọn model: trên máy tính bạn bấm vào tên model cạnh nút gửi rồi chọn mục <strong>Effort</strong>; trên điện thoại bạn bấm vào tên model trong ô nhập rồi chọn <strong>Effort</strong>. Các mức gồm <strong>Low</strong>, <strong>Medium</strong>, <strong>High</strong>, <strong>Extra high</strong> và <strong>Max</strong> (tùy model mà menu sẽ hiện những mức phù hợp, và mỗi model đều có sẵn một mức khuyến nghị được đánh dấu <strong>Default</strong>).</p>
+<p>Tăng hay giảm effort sẽ đổi trải nghiệm của bạn khá trực tiếp:</p>
+<ul>
+<li><strong>Effort cao hơn</strong> (như High, Extra high, Max): Claude xử lý kỹ lưỡng hơn, nhưng sẽ mất nhiều thời gian chờ hơn, dùng nhiều token hơn và tốn hạn mức hơn.</li>
+<li><strong>Effort thấp hơn</strong> (như Low, Medium): câu trả lời gọn hơn, nhanh hơn và ít tốn hạn mức hơn (thường đủ cho các việc đơn giản, nhưng bạn vẫn nên kiểm tra lại vì việc hạ effort có thể làm giảm bớt năng lực xử lý).</li>
+</ul>
+<p>Làm sao biết mình đang để effort bị lệch? Nếu effort <strong>quá thấp</strong>, Claude dễ bỏ sót chỉ dẫn của bạn hoặc kết thúc sớm khi công việc dài chưa hoàn tất. Nếu effort <strong>quá cao</strong>, câu trả lời dễ trở nên dài dòng mà chất lượng lại không tăng thêm. Khi effort khớp đúng với công việc, việc sẽ xong gọn trong một vài lượt và thời gian chờ tương xứng với độ khó của bài toán.</p>
+<p>Một chi tiết dễ gây nhầm lẫn là công tắc <strong>Thinking</strong> (hoặc <strong>Extended</strong>) nằm ngay dưới mục Effort trong menu. Đây là thiết lập riêng, không phải nút effort. Với hai model thuộc nhóm luôn suy nghĩ là <strong>Fable 5.2</strong> và <strong>Opus 5.5</strong>, công tắc này sẽ không hiện ra vì bạn không thể tắt thinking; nếu muốn Claude suy nghĩ gọn lại ở hai model này, bạn chỉ cần hạ mức effort xuống. Còn với <strong>Sonnet 5.5</strong> và <strong>Haiku 5.5</strong>, thinking hoạt động ở chế độ thích ứng. (Ngoài ra, nếu bạn dùng tài khoản Enterprise, quản trị viên có thể tắt bớt một số model hoặc mức effort tùy theo vai trò.)</p>
+<aside class="callout callout-note" role="note"><span class="callout-title">Effort trong claude.ai (tra ngày 13/12/2026)</span><p>Bấm tên model cạnh nút gửi, rồi chọn &quot;Effort&quot; (tên mục có thể khác). Các mức: Low và Medium cho việc thường ngày, giúp dùng được lâu hơn trong hạn mức; High là mức cân bằng tốt giữa chất lượng và tốc độ; Extra high dành cho việc lập trình và tác vụ dài, chỉ hiện ở một số model; Max là kỹ lưỡng nhất. Mỗi model có một mức khuyến nghị được đánh dấu &quot;Default&quot; trong menu, và danh sách mức hiện ra có thể khác nhau tùy model. Anthropic gợi ý dùng mức mặc định cho phần lớn việc, thử thêm một mức thấp hơn trên việc quen thuộc rồi so tốc độ, độ đầy đủ và lượng bạn phải sửa. Dấu hiệu effort quá thấp: Claude bỏ sót chỉ dẫn hoặc dừng sớm. Dấu hiệu effort quá cao: câu trả lời dài hơn mà chất lượng không tăng. Công tắc &quot;Thinking&quot; là thiết lập riêng; trên Fable 5.2 và Opus 5.5, Claude luôn suy nghĩ nên không có công tắc, và muốn giảm thì hạ effort.</p>
+</aside>
+<p>Tin vui là bạn không bị khóa cứng lựa chọn từ đầu đến cuối: bạn có thể đổi model hoặc đổi effort ngay giữa cuộc trò chuyện, và thay đổi sẽ được áp dụng ngay từ câu trả lời kế tiếp của Claude.</p>
+<h2 id="nen-bat-dau-tu-model-nao" tabindex="-1">Nên bắt đầu từ model nào</h2>
+<p>Nếu từng tìm hiểu về Claude, có thể bạn đã thấy chỗ khuyên nên bắt đầu từ Sonnet, chỗ lại khuyên bắt đầu từ Opus. Thực ra hai lời khuyên này không mâu thuẫn nhau, mà phụ thuộc vào gói bạn đang dùng, mặc định của tài khoản và ưu tiên công việc của bạn.</p>
+<p>Theo tài liệu chính thức tra ngày 13/12/2026, bạn chỉ cần nhớ quy tắc bắt đầu gọn trong bốn trường hợp sau:</p>
+<ol>
+<li><strong>Menu của bạn có Opus và đang đặt Opus làm mặc định</strong> (theo Claude Academy, Opus là mặc định trên gói Pro, Max, Ultra và Team — tuy nhiên bạn hãy nhìn thẳng vào menu tài khoản của mình để kiểm tra): bắt đầu với <strong>Opus 5.5</strong> ở effort mặc định.</li>
+<li><strong>Mặc định trong menu của bạn là Sonnet, hoặc bạn đang dùng gói Free</strong> (chỉ có Sonnet 5.5 và Haiku 5.5): bắt đầu với <strong>Sonnet 5.5</strong> ở effort mặc định.</li>
+<li><strong>Việc của bạn đơn giản, khối lượng lớn và cần tốc độ nhanh</strong> (như phân loại hay trích xuất): chọn <strong>Haiku 5.5</strong>.</li>
+<li><strong>Bạn đã thử Opus 5.5 ở mức effort cao mà kết quả vẫn chưa đạt</strong>: hãy thử chuyển sang <strong>Fable 5.2</strong> nếu gói của bạn cho phép. (Nếu bạn dùng gói Free và không có Opus hay Fable, phương án của bạn là tăng mức effort của Sonnet 5.5 lên cao hơn.)</li>
+</ol>
+<p>Khi kết quả chưa vừa ý, thứ tự chỉnh tốt nhất là: <strong>ở mức mặc định trước → đổi mức effort → rồi mới đổi model</strong>. Tài liệu chính thức nhấn mạnh việc chỉnh effort thường hiệu quả hơn là vội chuyển sang model khác. Cụ thể, bạn tăng effort lên nếu thấy Claude làm thiếu bước hoặc chưa kỹ; chỉ khi bạn đã đưa đủ ngữ cảnh và việc thật sự hóc búa mà vẫn sai thì mới lên model mạnh hơn. Ngược lại, nếu thấy model mặc định xử lý quá nhẹ nhàng, hoặc muốn tiết kiệm hạn mức, bạn hãy hạ effort trước rồi mới cân nhắc chuyển xuống model nhỏ hơn cho các việc mang tính cơ học, từng bước rõ ràng.</p>
+<aside class="callout callout-tip" role="note"><span class="callout-title">Bắt đầu từ model nào? Câu trả lời hiện hành, tra ngày 13/12/2026</span><p>Bạn có thể từng đọc nơi khuyên &quot;bắt đầu từ Sonnet&quot; và nơi khác khuyên &quot;bắt đầu từ Opus&quot;. Hướng dẫn hiện hành của Anthropic không mâu thuẫn, nó phụ thuộc gói và mặc định của bạn:</p>
+<ul>
+<li>Nếu menu của bạn có Opus và Opus là model mặc định (theo Claude Academy, đó là mặc định trên Pro, Max, Ultra và Team; trang này không ghi ngày nên hãy nhìn menu của bạn): bắt đầu với Opus 5.5 ở effort mặc định.</li>
+<li>Nếu mặc định của bạn là Sonnet, hoặc bạn dùng gói Free (chỉ có Sonnet và Haiku): bắt đầu với Sonnet 5.5.</li>
+<li>Việc đơn giản, khối lượng lớn, cần nhanh (phân loại, trích xuất): Haiku 5.5.</li>
+<li>Đã chỉnh effort mà Opus vẫn chưa đạt ở việc khó: thử cùng việc đó trên Fable 5.2 nếu gói cho phép, rồi so kết quả.</li>
+</ul>
+<p>Thứ tự chỉnh: giữ mặc định, đổi effort, rồi mới đổi model. Trên gói Free, thay &quot;lên Opus&quot; bằng &quot;tăng effort và chia việc thành các bước nhỏ&quot; vì gói Free không có Opus.</p>
+</aside>
+<p>Để dễ chọn điểm xuất phát trước khi bắt tay vào một việc cụ thể, bạn có thể tự trả lời hai câu hỏi gợi ý sau:</p>
+<ol>
+<li><strong>Nếu không có AI, bạn tự làm việc này mất bao lâu?</strong></li>
+<li><strong>Đầu ra đúng của việc này được xác định rõ ràng đến đâu</strong> (đã có khuôn mẫu cụ thể hay còn mở và cần nhiều suy xét)?</li>
+</ol>
+<p>Nói ngắn gọn, công việc càng mất nhiều thời gian và đầu ra càng mở, càng mơ hồ thì model lớn càng có giá trị, vì model lớn xử lý sự mơ hồ tốt hơn, còn model nhỏ làm tốt khi nhận được chỉ dẫn chính xác từng bước.</p>
+<figure class="figure"><svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mt-t1">
+  <title id="mt-t1">Ma trận gợi ý model theo thời gian làm việc và độ rõ ràng của đầu ra</title>
+  <g font-family="var(--font-sans, sans-serif)" fill="var(--text, #1f1d1a)">
+    <text x="190" y="26" font-size="14" font-weight="700">Rõ ràng, kiểm được</text>
+    <text x="360" y="26" font-size="14" font-weight="700">Vài hướng đi</text>
+    <text x="540" y="26" font-size="14" font-weight="700">Mở, cần phán đoán</text>
+
+    <text x="14" y="86" font-size="14" font-weight="700">Vài phút</text>
+    <text x="14" y="190" font-size="14" font-weight="700">Khoảng một giờ</text>
+    <text x="14" y="294" font-size="14" font-weight="700">Nửa ngày trở lên</text>
+
+    <g stroke="var(--border, #d9d2c3)" stroke-width="1.5">
+      <rect x="140" y="38" width="170" height="92" rx="10" fill="var(--surface-2, #efe9dc)"/>
+      <rect x="320" y="38" width="170" height="92" rx="10" fill="var(--surface-2, #efe9dc)"/>
+      <rect x="500" y="38" width="200" height="92" rx="10" fill="var(--surface-2, #efe9dc)"/>
+      <rect x="140" y="142" width="170" height="92" rx="10" fill="var(--surface-2, #efe9dc)"/>
+      <rect x="320" y="142" width="170" height="92" rx="10" fill="var(--surface-2, #efe9dc)"/>
+      <rect x="500" y="142" width="200" height="92" rx="10" fill="var(--surface-2, #efe9dc)"/>
+      <rect x="140" y="246" width="170" height="92" rx="10" fill="var(--surface-2, #efe9dc)"/>
+      <rect x="320" y="246" width="170" height="92" rx="10" fill="var(--surface-2, #efe9dc)"/>
+      <rect x="500" y="246" width="200" height="92" rx="10" fill="var(--surface-2, #efe9dc)"/>
+    </g>
+    <g font-size="15" font-weight="700" fill="var(--accent, #2f6f6a)">
+      <text x="152" y="82">Haiku hoặc</text><text x="152" y="102">Sonnet</text>
+      <text x="332" y="88">Sonnet</text>
+      <text x="512" y="88">Opus</text>
+      <text x="152" y="186">Sonnet</text>
+      <text x="332" y="186">Opus</text>
+      <text x="512" y="186">Opus</text>
+      <text x="152" y="290">Sonnet hoặc</text><text x="152" y="310">Opus</text>
+      <text x="332" y="294">Opus</text>
+      <text x="512" y="290">Opus</text>
+    </g>
+    <g font-size="14" opacity="0.8">
+      <text x="152" y="122">Free: Haiku/Sonnet</text>
+      <text x="332" y="122">Free: Sonnet</text>
+      <text x="512" y="108">Free: Sonnet, effort</text><text x="512" y="124">cao hơn, chia nhỏ</text>
+      <text x="152" y="226">Hàng loạt: Haiku</text>
+      <text x="332" y="212">Free: Sonnet</text>
+      <text x="512" y="204">Chưa đạt: thử Fable</text><text x="512" y="222">Free: Sonnet, chia nhỏ</text>
+      <text x="152" y="330">Free: Sonnet</text>
+      <text x="332" y="320">Free: Sonnet, chia nhỏ</text>
+      <text x="512" y="308">Chưa đạt: thử Fable</text><text x="512" y="326">Free: Sonnet, chia nhỏ</text>
+    </g>
+  </g>
+</svg><figcaption>Ma trận gợi ý khởi điểm: hàng là thời gian bạn mất nếu không có AI, cột là mức rõ ràng của đầu ra; mỗi ô là model nên thử trước. Đây là gợi ý của khóa học, không phải bảng chính thức của Anthropic.</figcaption></figure>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Bảng"><table>
+<thead>
+<tr>
+<th>Nếu không có AI bạn mất</th>
+<th>Đầu ra rõ ràng (có khuôn, kiểm được)</th>
+<th>Có vài hướng đi</th>
+<th>Mở, cần phán đoán</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vài phút</td>
+<td>Haiku 5.5 hoặc Sonnet 5.5</td>
+<td>Sonnet 5.5</td>
+<td>Opus 5.5 (Free: Sonnet 5.5, effort cao hơn)</td>
+</tr>
+<tr>
+<td>Khoảng một giờ</td>
+<td>Sonnet 5.5; Haiku 5.5 nếu làm hàng loạt</td>
+<td>Opus 5.5 (Free: Sonnet 5.5)</td>
+<td>Opus 5.5; chưa đạt thì thử Fable 5.2 (Free: Sonnet 5.5, chia nhỏ việc)</td>
+</tr>
+<tr>
+<td>Nửa ngày trở lên</td>
+<td>Sonnet 5.5 hoặc Opus 5.5</td>
+<td>Opus 5.5 (Free: Sonnet 5.5, chia nhỏ việc)</td>
+<td>Opus 5.5, rồi Fable 5.2 nếu chưa đạt (Free: Sonnet 5.5, chia nhỏ việc)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ví dụ cho từng ô: tách 40 địa chỉ email khỏi một đoạn văn (vài phút, rõ ràng); phân loại 300 email theo ba nhóm (một giờ, rõ ràng, hàng loạt); soạn bản tóm tắt một trang từ ba báo cáo (một giờ, vài hướng đi); phân tích một thị trường mới chưa có khuôn (nửa ngày, mở). Đây là ví dụ của người soạn, không phải số đo.</p>
+<p>Mình muốn nói rõ để bạn khỏi hiểu nhầm: ma trận 3×3 ở trên là gợi ý khởi điểm do khóa học xây dựng để bạn dễ hình dung, không phải bảng quy định chính thức. Cách đáng tin nhất để chọn đúng model vẫn là tự chạy thử trên việc của chính bạn như ở phần &quot;Thử ngay&quot; bên dưới.</p>
+<h2 id="han-muc-su-dung-va-chi-phi-tren-moi-tac-vu" tabindex="-1">Hạn mức sử dụng và chi phí trên mỗi tác vụ</h2>
+<p>Dù không phải lập trình viên hay không trả tiền theo từng dòng chữ, bạn vẫn nên hiểu cách Claude tính hạn mức để không bị gián đoạn giữa chừng khi đang làm việc. Theo tài liệu chính thức tra ngày 13/12/2026, hạn mức trên các gói hoạt động như sau:</p>
+<ul>
+<li><strong>Giới hạn phiên 5 giờ</strong>: đồng hồ 5 giờ bắt đầu đếm từ tin nhắn đầu tiên của bạn trong phiên và sẽ đặt lại sau 5 giờ (riêng gói Ultra không có giới hạn 5 giờ với tài khoản đã xác minh). Bạn có thể xem mức đã dùng tại <strong>Settings &gt; Usage</strong>, mục <strong>Current session</strong>.</li>
+<li><strong>Giới hạn tuần chung</strong>: áp dụng chung cho mọi model và đặt lại vào một giờ cố định của tài khoản. Một số gói (Max, Ultra, ghế premium của Team/Enterprise) còn có giới hạn tuần riêng cho Fable là tối đa 50% tổng hạn mức tuần. Về độ rộng của hạn mức giữa các gói: Pro nhiều hơn Free, Max gấp 5 lần mức dùng của Pro, và Ultra gấp 10 lần mức dùng tuần của Pro (tài liệu chính thức không đưa con số tin nhắn cụ thể cho từng gói).</li>
+<li><strong>Dùng chung giữa các ứng dụng</strong>: nếu bạn dùng cả <strong>claude.ai</strong>, <strong>Claude Code</strong> và <strong>Claude Desktop</strong> trên cùng một tài khoản, tất cả đều trừ vào chung một hạn mức. Khi cần làm tiếp lúc gần hết hạn mức, người dùng gói trả phí có thể dùng usage credits thay vì dừng lại.</li>
+</ul>
+<aside class="callout callout-note" role="note"><span class="callout-title">Hạn mức theo gói (tra ngày 13/12/2026)</span><p>Theo trang giá và Help Center của Claude, hạn mức gồm giới hạn phiên đặt lại sau mỗi 5 giờ và giới hạn tuần; claude.ai, Claude Code và Claude Desktop dùng chung một hạn mức. Gói Free: chỉ có Sonnet và Haiku (không có Opus và Fable), hạn mức giới hạn theo 5 giờ và theo tuần. Gói Pro: có thêm Opus, hạn mức nhiều hơn Free; Fable chạy bằng usage credits (không nằm trong hạn mức gói). Gói Max: có cả bốn model, trang giá ghi mức dùng gấp 5 lần Pro, và Fable dùng được tới 50% hạn mức tuần. Gói Ultra: có cả bốn model, mức dùng tuần gấp 10 lần Pro, tài khoản đã xác minh không có giới hạn 5 giờ, Fable cũng tới 50% hạn mức tuần. Một số gói có thêm giới hạn tuần riêng cho Fable. Các trang chính thức không đưa số tin nhắn cụ thể; xem mức dùng của bạn ở Settings &gt; Usage (tên mục có thể khác). Gói Team và Enterprise tính theo loại ghế: ghế standard dùng Fable bằng usage credits như Pro; ghế premium dùng được tới 50% hạn mức tuần như Max và Ultra (Enterprise theo lượng dùng tính giá API). Giá tiền các gói đổi thường xuyên nên bài không nêu.</p>
+</aside>
+<p>Theo tài liệu chính thức, có <strong>bốn thứ</strong> làm bạn tốn nhiều hạn mức hơn: <strong>độ dài và độ phức tạp của cuộc trò chuyện</strong>, <strong>các tính năng đang bật</strong>, <strong>model bạn chọn</strong>, và <strong>mức effort</strong>. Vì vậy, khi muốn tiết kiệm hạn mức, bạn có thể áp dụng bốn cách đơn giản sau:</p>
+<ul>
+<li>Hạ <strong>effort</strong> xuống trước (hoặc tắt <strong>thinking</strong> nếu model cho phép, như ở Sonnet 5.5 và Haiku 5.5).</li>
+<li>Tắt <strong>connector</strong> và <strong>tìm kiếm web</strong> khi câu hỏi của bạn không cần dùng tới.</li>
+<li>Giữ hướng dẫn trong <strong>Project</strong> ngắn gọn và bỏ bớt những file không còn sử dụng.</li>
+<li>Mở một <strong>cuộc trò chuyện mới</strong> khi thấy đoạn chat đã dài hoặc sắp chạm giới hạn (vì cuộc trò chuyện quá dài sẽ kích hoạt cơ chế quản lý ngữ cảnh tự động, làm tốn nhiều hạn mức hơn).</li>
+</ul>
+<p>Hiểu về hạn mức rồi, bạn cũng cần phân biệt <strong>&quot;chi phí trên mỗi tác vụ&quot;</strong> với <strong>&quot;đơn giá mỗi token&quot;</strong>. Trên claude.ai bạn không trả tiền trực tiếp theo từng token, nhưng nguyên tắc tiêu hao tài nguyên thì giống nhau. Nếu nhìn vào bảng giá API tham khảo tra ngày 13/12/2026 để so <strong>tỉ lệ đơn giá</strong> giữa bốn model (lấy <strong>Sonnet 5.5</strong> làm mốc 1): <strong>Haiku 5.5</strong> có mức khởi điểm rẻ bằng khoảng <strong>1/20</strong>, <strong>Opus 5.5</strong> đắt gấp <strong>2 lần</strong>, và <strong>Fable 5.2</strong> đắt gấp <strong>4 lần</strong> Sonnet 5.5.</p>
+<p>Nghe qua thì có vẻ chọn model nhỏ là tiết kiệm nhất, nhưng thực tế không đơn giản như vậy:</p>
+<ul>
+<li>Ở những việc <strong>đơn giản, rõ ràng</strong>, model nhỏ như Haiku 5.5 hay Sonnet 5.5 thường rẻ hơn nhiều mà vẫn đủ dùng.</li>
+<li>Ở những việc <strong>khó hoặc mơ hồ</strong>, một model mạnh hơn (như Opus 5.5 trên gói trả phí, hoặc Sonnet 5.5 so với Haiku 5.5 trên gói Free) tuy có đơn giá mỗi token cao hơn, nhưng có thể giúp bạn giải quyết xong trong ít lượt trao đổi hơn, nên tổng chi phí hay mức tốn hạn mức cho cả tác vụ đó có khi lại thấp hơn.</li>
+</ul>
+<aside class="callout callout-note" role="note"><span class="callout-title">Hai lớp chi phí: trên mỗi token và trên mỗi tác vụ</span><p>Đơn giá API tham khảo (mỗi triệu token output, tra ngày 13/12/2026): Fable 5.2 là 40 đô la, Opus 5.5 là 20 đô la, Sonnet 5.5 là 10 đô la, Haiku 5.5 từ 0,50 đô la. Nghĩa là mỗi token của Fable đắt gấp đôi Opus và gấp bốn Sonnet. Bạn dùng claude.ai nên không trả theo token, nhưng tỉ lệ này phản ánh model nào &quot;ngốn&quot; hạn mức nhanh hơn trên cùng một khối lượng. Mình tính thử cho ví dụ chạy thật ở việc B: nhân số token output với đơn giá thì ra khoảng 0,0005 đô la cho Haiku (1053 token), 0,0055 cho Sonnet (553 token), 0,0144 cho Opus (718 token) và 0,0286 cho Fable (714 token). Đây là phép tính của mình từ giá công bố, chưa tính token input, không phải hóa đơn. Điều nó cho thấy: ở một việc đơn giản, model nhỏ dùng nhiều token hơn vẫn rẻ hơn. Còn câu &quot;model mạnh có thể rẻ hơn trên mỗi tác vụ&quot; của Anthropic chỉ đúng khi model mạnh hơn xong việc khó trong ít lượt hơn; ví dụ chỉ một lượt này không chứng minh được điều đó. Bạn tự kiểm bằng cách đếm số lượt chỉnh ở mục &quot;Thử ngay&quot;.</p>
+</aside>
+<h2 id="vi-du-chay-that-cung-mot-prompt-nhieu-model" tabindex="-1">Ví dụ chạy thật: cùng một prompt, nhiều model</h2>
+<p>Để bạn nhìn thấy các model phản ứng ra sao trước cùng một yêu cầu, mình đã chạy thử hai tình huống thực tế vào ngày 13/12/2026: việc A là phân loại 6 email (đầu ra rõ ràng), việc B là so sánh hai báo giá in (cần đặt giả định). Mình chạy qua dòng lệnh ở mức effort mặc định của công cụ, mà mức này chưa chắc giống hệt mặc định trên giao diện claude.ai.</p>
+<p>Ví dụ chạy thật (ngày 13/12/2026, qua dòng lệnh Claude Code với <code>--tools &quot;&quot;</code>, prompt kiểu chat, không đặt effort nên mỗi model ở mức mặc định của công cụ). Mỗi cấu hình chạy một lần, riêng Haiku ở việc A chạy ba lần. Thời gian là con số công cụ báo cho đúng lần chạy đó.</p>
+<p><strong>Việc A: đầu ra rõ ràng.</strong> Prompt:</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Phân loại 6 email sau vào đúng một nhóm: "Hóa đơn", "Khiếu nại", "Hỏi thông tin". Chỉ trả về danh sách theo dạng "số thứ tự: nhóm", không giải thích.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>1. Anh chị cho em xin bản scan hóa đơn tháng 10 để bên em làm quyết toán.</span></span>
+<span class="line"><span>2. Hàng giao tuần trước bị móp thùng và thiếu 2 bộ, bên mình yêu cầu đổi.</span></span>
+<span class="line"><span>3. Cho mình hỏi cửa hàng có nhận in theo mẫu riêng không, tối thiểu bao nhiêu bộ?</span></span>
+<span class="line"><span>4. Hóa đơn số 0048 ghi sai mã số thuế, nhờ bên chị xuất lại.</span></span>
+<span class="line"><span>5. Đơn hàng của tôi đã trễ 10 ngày mà chưa ai trả lời, tôi rất không hài lòng.</span></span>
+<span class="line"><span>6. Bên anh có làm việc vào thứ Bảy không ạ?</span></span></code></pre>
+<p>Haiku 5.5, lần 1 (1,1 giây):</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>1: Hỏi thông tin</span></span>
+<span class="line"><span>2: Khiếu nại</span></span>
+<span class="line"><span>3: Hỏi thông tin</span></span>
+<span class="line"><span>4: Hóa đơn</span></span>
+<span class="line"><span>5: Khiếu nại</span></span>
+<span class="line"><span>6: Hỏi thông tin</span></span></code></pre>
+<p>Haiku 5.5, lần 2 (2,0 giây) và lần 3 (2,0 giây) cho cùng một kết quả:</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>1: Hóa đơn</span></span>
+<span class="line"><span>2: Khiếu nại</span></span>
+<span class="line"><span>3: Hỏi thông tin</span></span>
+<span class="line"><span>4: Hóa đơn</span></span>
+<span class="line"><span>5: Khiếu nại</span></span>
+<span class="line"><span>6: Hỏi thông tin</span></span></code></pre>
+<p>Sonnet 5.5 (1,1 giây) và Opus 5.5 (1,5 giây), mỗi model một lần, cũng cho đúng kết quả như lần 2 của Haiku.</p>
+<p>Email số 1 hơi mơ hồ vì vừa là xin thông tin vừa nói về hóa đơn, và mình xếp nó vào &quot;Hóa đơn&quot;. Ở lần đầu, Haiku xếp nó vào &quot;Hỏi thông tin&quot;; hai lần sau thì khác. Mình không kết luận Haiku &quot;kém&quot; hay &quot;tốt&quot; từ ba lần thử: đây chỉ là biến thiên giữa các lần chạy, và lý do để bạn luôn kiểm lại một mẫu kết quả khi làm hàng loạt.</p>
+<p><strong>Việc B: cần đặt giả định.</strong> Prompt:</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Mình cần chọn một trong hai báo giá để in 500 bộ tài liệu đào tạo nội bộ.</span></span>
+<span class="line"><span>Báo giá A: 48.000 đồng/bộ, đã bao gồm VAT 8%, phí giao hàng 300.000 đồng, giao trong 7 ngày.</span></span>
+<span class="line"><span>Báo giá B: 44.000 đồng/bộ, chưa bao gồm VAT 10%, miễn phí giao hàng, giao trong 5 ngày.</span></span>
+<span class="line"><span>Tính tổng chi phí của mỗi báo giá, nêu rõ giả định nào bạn phải đặt ra, và cho biết mình nên chọn báo giá nào. Trả lời dưới 150 từ.</span></span></code></pre>
+<p>Đáp án chuẩn mình tính: A là 24.300.000 đồng, B là 24.200.000 đồng. Cả bốn model tính đúng hai con số này và cùng khuyên chọn B. Dưới đây là hai câu trả lời nguyên văn để bạn thấy chỗ khác nhau.</p>
+<p>Haiku 5.5 (5,3 giây; 1053 token output, trong đó khoảng 600 token là phần suy nghĩ):</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>**Tổng chi phí (500 bộ):**</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>- **Báo giá A:** 48.000 × 500 = 24.000.000 đồng (đã gồm VAT) + phí giao 300.000 = **24.300.000 đồng**</span></span>
+<span class="line"><span>- **Báo giá B:** 44.000 × 500 = 22.000.000 đồng + VAT 10% (2.200.000) = **24.200.000 đồng**, miễn phí giao hàng</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>**Giả định:**</span></span>
+<span class="line"><span>1. Giá A đã gồm VAT 8%, và phí giao 300.000 không chịu thêm thuế.</span></span>
+<span class="line"><span>2. VAT 10% của B tính trên toàn bộ 22.000.000 đồng.</span></span>
+<span class="line"><span>3. Không có phát sinh khác (phí thiết kế, giao nhiều điểm, chi phí tăng giá).</span></span>
+<span class="line"><span>4. Chất lượng in hai bên tương đương.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>**Nên chọn báo giá B.** Tổng chi phí thấp hơn 100.000 đồng và giao nhanh hơn 2 ngày. Nếu phí giao của A chưa gồm VAT, khoản chênh lệch còn lớn hơn một chút.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Trước khi chốt, bạn nên xác nhận với nhà cung cấp B rằng giá 44.000 chưa gồm VAT và không có phí phát sinh nào khác.</span></span></code></pre>
+<p>Opus 5.5 (7,0 giây; 718 token output, trong đó khoảng 255 token là phần suy nghĩ):</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span># Chọn báo giá B: rẻ hơn 100.000 đồng và giao sớm hơn 2 ngày</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>**Tổng chi phí cho 500 bộ**</span></span>
+<span class="line"><span>- **A:** 500 × 48.000 + 300.000 = **24.300.000 đồng**</span></span>
+<span class="line"><span>- **B:** 500 × 44.000 × 1,1 = **24.200.000 đồng**</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>**Giả định mình đặt ra**</span></span>
+<span class="line"><span>1. Phí giao 300.000 đồng của A là số tiền cuối cùng phải trả, không cộng thêm VAT.</span></span>
+<span class="line"><span>2. Hai bên in cùng quy cách: giấy, số trang, màu, đóng gáy.</span></span>
+<span class="line"><span>3. Không có phí ẩn như thiết kế hay phí làm bản in.</span></span>
+<span class="line"><span>4. Hai bên đều xuất hóa đơn VAT.</span></span>
+<span class="line"><span>5. Công ty bạn không khấu trừ VAT đầu vào. Nếu có khấu trừ thì so giá chưa VAT: A khoảng 22,5 triệu, B 22 triệu. B vẫn rẻ hơn.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>**Lưu ý:** Chênh lệch chỉ 100.000 đồng, nên hãy kiểm tra giả định 2 và 3 với cả hai nhà in trước khi chốt. Nếu chất lượng A tốt hơn rõ rệt thì khoản chênh này không đáng kể.</span></span></code></pre>
+<p>Sonnet 5.5 (4,4 giây; 553 token output) và Fable 5.2 (6,9 giây; 714 token output) cũng đều nêu trường hợp công ty được khấu trừ VAT; Haiku 5.5 thì không. Ở lần chạy này sự khác biệt giữa các model nằm ở độ đầy đủ của giả định chứ không phải ở phép tính, và đó là một lần chạy cho mỗi model.</p>
+<p>Bảng tóm tắt (một lần chạy mỗi cấu hình, riêng việc A của Haiku là ba lần):</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Bảng"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Việc A: thời gian</th>
+<th>Việc B: thời gian</th>
+<th>Việc B: token output (suy nghĩ)</th>
+<th>Việc B: có nêu trường hợp khấu trừ VAT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Haiku 5.5</td>
+<td>1,1 / 2,0 / 2,0 giây</td>
+<td>5,3 giây</td>
+<td>1053 (603)</td>
+<td>Không</td>
+</tr>
+<tr>
+<td>Sonnet 5.5</td>
+<td>1,1 giây</td>
+<td>4,4 giây</td>
+<td>553 (0)</td>
+<td>Có</td>
+</tr>
+<tr>
+<td>Opus 5.5</td>
+<td>1,5 giây</td>
+<td>7,0 giây</td>
+<td>718 (255)</td>
+<td>Có</td>
+</tr>
+<tr>
+<td>Fable 5.2</td>
+<td>không chạy</td>
+<td>6,9 giây</td>
+<td>714 (330)</td>
+<td>Có</td>
+</tr>
+</tbody>
+</table></div>
+<p>Đừng đọc bảng này như bảng xếp hạng. Tài liệu của Anthropic xếp Haiku nhanh nhất, nhưng ở lần chạy việc B này Sonnet lại xong trước Haiku, và Haiku dùng 603 token suy nghĩ; với một lần chạy, bài chưa kết luận nguyên nhân. Tài liệu cũng nói độ trễ thật phụ thuộc độ dài prompt, độ dài câu trả lời và effort.</p>
+<div class="widget" data-widget="predict-reveal"><script type="application/json">{"question":"Mỗi tuần bạn phải phân loại khoảng 300 email khách hàng vào ba nhóm cố định (Hóa đơn, Khiếu nại, Hỏi thông tin). Bạn bắt đầu với model nào?","choices":["Fable 5.2, vì việc nào quan trọng cũng nên dùng model mạnh nhất","Haiku 5.5 hoặc Sonnet 5.5, rồi kiểm tra một mẫu kết quả","Opus 5.5 ở effort Max cho chắc"],"answerIndex":1,"explain":"Việc có ba nhóm cố định, đầu ra rõ ràng và làm hàng loạt đúng là chỗ Anthropic mô tả cho Haiku 5.5 (phân loại, trích xuất, định tuyến), còn Sonnet 5.5 là lựa chọn an toàn nếu bạn muốn chắc hơn. Fable và Opus ở effort cao tốn nhiều hạn mức hơn mà việc có khuôn cố định thường chưa cần đến chúng; hãy kiểm tra một mẫu để biết chắc. Ví dụ chạy thật ở bài cho thấy vì sao vẫn phải kiểm tra một mẫu: ở một trong ba lần thử, Haiku xếp sai email mơ hồ số 1 so với đáp án của mình, còn hai lần sau thì đúng. Nếu mẫu kiểm tra có nhiều lỗi, hãy tăng effort trước, rồi mới lên model lớn hơn."}</script><div class="widget-fallback"><p>Câu hỏi dự đoán: mỗi tuần bạn phân loại 300 email khách hàng vào ba nhóm cố định; bạn chọn model nào để bắt đầu?</p>
+</div></div>
+<h2 id="thu-ngay" tabindex="-1">Thử ngay</h2>
+<p>Cách nhanh nhất để hiểu model nào hợp với công việc của bạn là chạy thử ngay trên hai việc thật trong tuần này: một việc gọn gàng, đầu ra rõ ràng, và một việc dài hơn hoặc còn nhiều điểm mở.</p>
+<p><strong>Việc cần chuẩn bị.</strong> Chọn hai việc thật của bạn (hoặc dùng việc B ở trên làm việc gọn, và một việc dài do bạn tự chọn). Trước khi chạy, viết một dòng &quot;thế nào là đạt&quot; cho mỗi việc.</p>
+<p><strong>Cách chạy.</strong> Mở chat mới cho từng lần chạy, cùng prompt, cùng file, ở effort mặc định. Gói Free: so Haiku 5.5 với Sonnet 5.5. Gói trả phí: so Opus 5.5 với Sonnet 5.5 (muốn thêm Fable 5.2 thì cân nhắc hạn mức của bạn trước). Chọn model ở tên model cạnh nút gửi (tên mục có thể khác).</p>
+<p><strong>Prompt mẫu cho việc gọn</strong> (dán nguyên):</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Mình cần chọn một trong hai báo giá để in 500 bộ tài liệu đào tạo nội bộ.</span></span>
+<span class="line"><span>Báo giá A: 48.000 đồng/bộ, đã bao gồm VAT 8%, phí giao hàng 300.000 đồng, giao trong 7 ngày.</span></span>
+<span class="line"><span>Báo giá B: 44.000 đồng/bộ, chưa bao gồm VAT 10%, miễn phí giao hàng, giao trong 5 ngày.</span></span>
+<span class="line"><span>Tính tổng chi phí của mỗi báo giá, nêu rõ giả định nào bạn phải đặt ra, và cho biết mình nên chọn báo giá nào. Trả lời dưới 150 từ.</span></span></code></pre>
+<p><strong>Bảng ghi chép</strong> (chép vào ghi chú của bạn):</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>| Việc | Model | Effort | Số lượt chỉnh để dùng được | Mất khoảng bao lâu | Ghi chú: sót gì, thừa gì |</span></span>
+<span class="line"><span>| ---- | ----- | ------ | -------------------------- | ------------------ | ------------------------ |</span></span></code></pre>
+<p><strong>Cách đọc kết quả.</strong> Nếu hai model đi tới đích với số lượt tương đương, giữ model nào bạn thấy tiết kiệm hơn cho dạng việc đó. Nếu một bên cần ít lượt hơn hoặc phát hiện ra chi tiết quan trọng hơn, chọn model đó cho dạng việc tương tự. Nhớ rằng lần chạy của bạn có thể khác mình, và mỗi lần chạy lại cũng có thể khác. Sau đó thử thêm: giữ nguyên model, hạ effort một mức, xem chất lượng có giữ được không. Mỗi lần chỉ đổi một thiết lập.</p>
+<h2 id="kiem-tra-nhanh" tabindex="-1">Kiểm tra nhanh</h2>
+<div class="quiz" data-quiz data-variant="quickcheck">
+<script type="application/json">{"title":"Kiểm tra nhanh","passPercent":70,"questions":[{"id":"q1","prompt":"Bạn dùng gói Free và cần soạn một email trả lời khách hàng, việc vài phút. Theo hướng dẫn hiện hành (tra ngày 13/12/2026), bạn nên bắt đầu thế nào?","options":[{"text":"Bắt đầu với Sonnet 5.5 ở mức effort mặc định; nếu chưa đạt thì tăng effort trước, và nếu việc đơn giản khối lượng lớn thì Haiku 5.5 cũng hợp.","correct":true,"explain":"Gói Free chỉ có Sonnet và Haiku, và hướng dẫn nói nếu mặc định của bạn là Sonnet thì cứ bắt đầu từ đó."},{"text":"Chọn Fable 5.2 vì là model mạnh nhất.","correct":false,"explain":"Theo trang giá và Help Center, Fable không có trên gói Free."},{"text":"Chọn Opus 5.5 vì tài liệu luôn khuyên bắt đầu từ Opus.","correct":false,"explain":"Opus cũng không có ở gói Free; và lời khuyên bắt đầu từ Opus áp dụng khi Opus có trong menu và là mặc định của bạn."}]},{"id":"q2","prompt":"Claude có đủ tài liệu nhưng bỏ sót vài chỉ dẫn và dừng sớm ở một việc dài. Bước đầu tiên hợp lý theo Anthropic là gì?","options":[{"text":"Tăng effort, giữ nguyên model, rồi kiểm tra lại.","correct":true,"explain":"Bỏ sót chỉ dẫn hoặc kết thúc sớm là dấu hiệu effort thấp; chỉnh effort trước, đổi model sau."},{"text":"Giảm effort cho Claude làm gọn hơn.","correct":false,"explain":"Giảm effort dành cho lúc câu trả lời dài dòng mà chất lượng không tăng."},{"text":"Đổi ngay sang Haiku 5.5 để chạy nhanh hơn.","correct":false,"explain":"Đổi sang model nhỏ hơn không giải quyết việc bỏ sót chỉ dẫn ở một việc dài."}]},{"id":"q3","prompt":"Vì sao Anthropic nói model mạnh hơn có thể có chi phí trên mỗi tác vụ thấp hơn dù đơn giá trên mỗi token cao hơn?","options":[{"text":"Ở việc khó, model mạnh thường xong trong ít lượt hơn, nên tổng token cả tác vụ có thể ít hơn; điều này cần tự kiểm trên việc của bạn.","correct":true,"explain":"Ở việc đơn giản thì model nhỏ rẻ hơn mà không mất chất lượng, nên không có quy tắc chung."},{"text":"Vì model mạnh luôn dùng ít token hơn model nhỏ ở mọi việc.","correct":false,"explain":"Ví dụ chạy thật của bài có trường hợp Haiku dùng nhiều token output hơn Sonnet, và cả ví dụ cũng chỉ là một lần chạy."},{"text":"Vì model mạnh miễn phí trên mọi gói.","correct":false,"explain":"Fable và Opus tiêu hao hạn mức nhiều hơn, và Fable còn chạy bằng usage credits trên một số gói."}]},{"id":"q4","prompt":"Theo Help Center (tra ngày 13/12/2026), điều nào đúng về Fable 5.2 trên gói Pro?","options":[{"text":"Có, nhưng không nằm trong hạn mức gói; dùng bằng usage credits.","correct":true,"explain":"Max và Ultra được dùng Fable tới 50% hạn mức tuần, còn Pro dùng usage credits."},{"text":"Không có Fable trên mọi gói trả phí.","correct":false,"explain":"Fable có trên Pro, Max, Ultra, Team và Enterprise, chỉ không có trên Free."},{"text":"Pro được dùng Fable tới 50% hạn mức tuần như Max.","correct":false,"explain":"Quyền 50% hạn mức tuần áp dụng cho Max, Ultra và ghế premium của Team; Pro dùng usage credits."}]},{"id":"q5","prompt":"Ở ví dụ chạy thật phân loại 6 email, Haiku xếp sai email số 1 ở lần đầu, nhưng đúng ở hai lần sau. Rút ra nào hợp lý nhất?","options":[{"text":"Kết quả có thể khác giữa các lần chạy, nên khi làm hàng loạt hãy kiểm tra một mẫu; ba lần thử chưa đủ để nói Haiku kém hay tốt.","correct":true,"explain":"Đây là biến thiên giữa các lần chạy trên một email mơ hồ."},{"text":"Haiku không dùng được cho việc phân loại.","correct":false,"explain":"Hai trong ba lần Haiku cho kết quả như đáp án, và tài liệu mô tả Haiku cho việc như phân loại."},{"text":"Chỉ cần chạy một lần là đủ vì máy tính luôn cho cùng kết quả.","correct":false,"explain":"Chính ví dụ cho thấy cùng prompt có thể ra kết quả khác nhau giữa các lần chạy."}]}],"variant":"quickcheck"}</script>
+<fieldset class="quiz-question" data-question="q1">
+<legend class="quiz-prompt">Bạn dùng gói Free và cần soạn một email trả lời khách hàng, việc vài phút. Theo hướng dẫn hiện hành (tra ngày 13/12/2026), bạn nên bắt đầu thế nào?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="0"> <span>Bắt đầu với Sonnet 5.5 ở mức effort mặc định; nếu chưa đạt thì tăng effort trước, và nếu việc đơn giản khối lượng lớn thì Haiku 5.5 cũng hợp.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="1"> <span>Chọn Fable 5.2 vì là model mạnh nhất.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="2"> <span>Chọn Opus 5.5 vì tài liệu luôn khuyên bắt đầu từ Opus.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Bắt đầu với Sonnet 5.5 ở mức effort mặc định; nếu chưa đạt thì tăng effort trước, và nếu việc đơn giản khối lượng lớn thì Haiku 5.5 cũng hợp.</p>
+<dl class="quiz-answers">
+<dt>Bắt đầu với Sonnet 5.5 ở mức effort mặc định; nếu chưa đạt thì tăng effort trước, và nếu việc đơn giản khối lượng lớn thì Haiku 5.5 cũng hợp.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Gói Free chỉ có Sonnet và Haiku, và hướng dẫn nói nếu mặc định của bạn là Sonnet thì cứ bắt đầu từ đó.</dd>
+<dt>Chọn Fable 5.2 vì là model mạnh nhất.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Theo trang giá và Help Center, Fable không có trên gói Free.</dd>
+<dt>Chọn Opus 5.5 vì tài liệu luôn khuyên bắt đầu từ Opus.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Opus cũng không có ở gói Free; và lời khuyên bắt đầu từ Opus áp dụng khi Opus có trong menu và là mặc định của bạn.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q2">
+<legend class="quiz-prompt">Claude có đủ tài liệu nhưng bỏ sót vài chỉ dẫn và dừng sớm ở một việc dài. Bước đầu tiên hợp lý theo Anthropic là gì?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="0"> <span>Tăng effort, giữ nguyên model, rồi kiểm tra lại.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="1"> <span>Giảm effort cho Claude làm gọn hơn.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="2"> <span>Đổi ngay sang Haiku 5.5 để chạy nhanh hơn.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Tăng effort, giữ nguyên model, rồi kiểm tra lại.</p>
+<dl class="quiz-answers">
+<dt>Tăng effort, giữ nguyên model, rồi kiểm tra lại.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Bỏ sót chỉ dẫn hoặc kết thúc sớm là dấu hiệu effort thấp; chỉnh effort trước, đổi model sau.</dd>
+<dt>Giảm effort cho Claude làm gọn hơn.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Giảm effort dành cho lúc câu trả lời dài dòng mà chất lượng không tăng.</dd>
+<dt>Đổi ngay sang Haiku 5.5 để chạy nhanh hơn.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Đổi sang model nhỏ hơn không giải quyết việc bỏ sót chỉ dẫn ở một việc dài.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q3">
+<legend class="quiz-prompt">Vì sao Anthropic nói model mạnh hơn có thể có chi phí trên mỗi tác vụ thấp hơn dù đơn giá trên mỗi token cao hơn?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="0"> <span>Ở việc khó, model mạnh thường xong trong ít lượt hơn, nên tổng token cả tác vụ có thể ít hơn; điều này cần tự kiểm trên việc của bạn.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="1"> <span>Vì model mạnh luôn dùng ít token hơn model nhỏ ở mọi việc.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="2"> <span>Vì model mạnh miễn phí trên mọi gói.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Ở việc khó, model mạnh thường xong trong ít lượt hơn, nên tổng token cả tác vụ có thể ít hơn; điều này cần tự kiểm trên việc của bạn.</p>
+<dl class="quiz-answers">
+<dt>Ở việc khó, model mạnh thường xong trong ít lượt hơn, nên tổng token cả tác vụ có thể ít hơn; điều này cần tự kiểm trên việc của bạn.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Ở việc đơn giản thì model nhỏ rẻ hơn mà không mất chất lượng, nên không có quy tắc chung.</dd>
+<dt>Vì model mạnh luôn dùng ít token hơn model nhỏ ở mọi việc.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Ví dụ chạy thật của bài có trường hợp Haiku dùng nhiều token output hơn Sonnet, và cả ví dụ cũng chỉ là một lần chạy.</dd>
+<dt>Vì model mạnh miễn phí trên mọi gói.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Fable và Opus tiêu hao hạn mức nhiều hơn, và Fable còn chạy bằng usage credits trên một số gói.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q4">
+<legend class="quiz-prompt">Theo Help Center (tra ngày 13/12/2026), điều nào đúng về Fable 5.2 trên gói Pro?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="0"> <span>Có, nhưng không nằm trong hạn mức gói; dùng bằng usage credits.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="1"> <span>Không có Fable trên mọi gói trả phí.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="2"> <span>Pro được dùng Fable tới 50% hạn mức tuần như Max.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Có, nhưng không nằm trong hạn mức gói; dùng bằng usage credits.</p>
+<dl class="quiz-answers">
+<dt>Có, nhưng không nằm trong hạn mức gói; dùng bằng usage credits.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Max và Ultra được dùng Fable tới 50% hạn mức tuần, còn Pro dùng usage credits.</dd>
+<dt>Không có Fable trên mọi gói trả phí.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Fable có trên Pro, Max, Ultra, Team và Enterprise, chỉ không có trên Free.</dd>
+<dt>Pro được dùng Fable tới 50% hạn mức tuần như Max.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Quyền 50% hạn mức tuần áp dụng cho Max, Ultra và ghế premium của Team; Pro dùng usage credits.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q5">
+<legend class="quiz-prompt">Ở ví dụ chạy thật phân loại 6 email, Haiku xếp sai email số 1 ở lần đầu, nhưng đúng ở hai lần sau. Rút ra nào hợp lý nhất?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q5" value="0"> <span>Kết quả có thể khác giữa các lần chạy, nên khi làm hàng loạt hãy kiểm tra một mẫu; ba lần thử chưa đủ để nói Haiku kém hay tốt.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q5" value="1"> <span>Haiku không dùng được cho việc phân loại.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q5" value="2"> <span>Chỉ cần chạy một lần là đủ vì máy tính luôn cho cùng kết quả.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Kết quả có thể khác giữa các lần chạy, nên khi làm hàng loạt hãy kiểm tra một mẫu; ba lần thử chưa đủ để nói Haiku kém hay tốt.</p>
+<dl class="quiz-answers">
+<dt>Kết quả có thể khác giữa các lần chạy, nên khi làm hàng loạt hãy kiểm tra một mẫu; ba lần thử chưa đủ để nói Haiku kém hay tốt.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Đây là biến thiên giữa các lần chạy trên một email mơ hồ.</dd>
+<dt>Haiku không dùng được cho việc phân loại.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Hai trong ba lần Haiku cho kết quả như đáp án, và tài liệu mô tả Haiku cho việc như phân loại.</dd>
+<dt>Chỉ cần chạy một lần là đủ vì máy tính luôn cho cùng kết quả.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Chính ví dụ cho thấy cùng prompt có thể ra kết quả khác nhau giữa các lần chạy.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<div class="quiz-result" aria-live="polite"></div>
+</div>
+
+</div>
+<nav class="page-nav" aria-label="Chuyển bài">
+<a class="page-nav-prev" rel="prev" href="06-skills-va-code-execution.html"><span class="page-nav-label">Bài trước</span><span class="page-nav-title">Skills và code execution: để Claude làm việc có quy trình và tạo file thật</span></a>
+<a class="page-nav-next" rel="next" href="08-quan-ly-hoi-thoai-dai.html"><span class="page-nav-label">Bài tiếp</span><span class="page-nav-title">Quản lý hội thoại dài trong claude.ai: chat mới, Projects và Memory</span></a>
+</nav>
+</main>
+<aside class="sidebar" aria-label="Nội dung khóa">
+<h2 class="sidebar-title">Nội dung khóa</h2>
+<ol class="lesson-list">
+<li><a href="01-gioi-thieu.html"><span class="lesson-list-title">Bản đồ hệ sinh thái Claude và khóa học này đi qua những đâu</span> <span class="meta">15 phút</span></a></li>
+<li><a href="02-ky-vong-dung-muc.html"><span class="lesson-list-title">Kỳ vọng đúng với AI tạo sinh trong công việc hằng ngày</span> <span class="meta">15 phút</span></a></li>
+<li><a href="03-chat-projects-artifacts.html"><span class="lesson-list-title">Chat, Projects và Artifacts: chọn nơi bắt đầu cho từng việc</span> <span class="meta">35 phút</span></a></li>
+<li><a href="04-research-va-tim-kiem.html"><span class="lesson-list-title">Tìm kiếm web và Research: khi nào dùng, kiểm tra nguồn thế nào</span> <span class="meta">30 phút</span></a></li>
+<li><a href="05-memory.html"><span class="lesson-list-title">Memory trên claude.ai: hoạt động thế nào và bạn kiểm soát ra sao</span> <span class="meta">30 phút</span></a></li>
+<li><a href="06-skills-va-code-execution.html"><span class="lesson-list-title">Skills và code execution: để Claude làm việc có quy trình và tạo file thật</span> <span class="meta">30 phút</span></a></li>
+<li><a href="07-chon-model.html" aria-current="page"><span class="lesson-list-title">Chọn model và effort: bốn model Claude hiện hành</span> <span class="meta">40 phút</span></a></li>
+<li><a href="08-quan-ly-hoi-thoai-dai.html"><span class="lesson-list-title">Quản lý hội thoại dài trong claude.ai: chat mới, Projects và Memory</span> <span class="meta">30 phút</span></a></li>
+<li><a href="09-bai-tap-chon-tinh-nang.html"><span class="lesson-list-title">Bài tập: chọn đúng tính năng và model cho từng việc</span> <span class="meta">35 phút</span></a></li>
+<li><a href="10-tong-ket.html"><span class="lesson-list-title">Tổng kết khóa 3: năm nguyên tắc và bước sang Claude Code</span> <span class="meta">15 phút</span></a></li>
+<li><a href="quiz.html">Bài kiểm tra cuối khóa</a></li>
+</ol>
+</aside>
+</div>
+<footer class="site-footer">
+<p>Nội dung tham khảo từ Anthropic Academy, viết lại bằng tiếng Việt. Không phải tài liệu chính thức của Anthropic.</p>
+</footer>
+<script src="../assets/js/predict-reveal.js" defer></script>
+<script src="../assets/js/quiz.js" defer></script>
+</body>
+</html>

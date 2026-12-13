@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat, Projects và Artifacts: chọn nơi bắt đầu cho từng việc · Làm chủ Claude thực chiến</title>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/widgets.css">
+</head>
+<body>
+<a class="skip-link" href="#noi-dung">Bỏ qua, tới nội dung</a>
+<header class="site-header">
+<div class="site-header-inner">
+<a class="site-title" href="../index.html">Làm chủ Claude thực chiến</a>
+<nav class="breadcrumb" aria-label="Đường dẫn"><ol><li><a href="../index.html">Khóa học</a></li><li><a href="index.html">Hệ sinh thái Claude và chọn model</a></li><li aria-current="page">Chat, Projects và Artifacts: chọn nơi bắt đầu cho từng việc</li></ol></nav>
+</div>
+</header>
+<div class="page page-with-sidebar">
+<main class="main" id="noi-dung">
+<h1>Chat, Projects và Artifacts: chọn nơi bắt đầu cho từng việc</h1>
+<p class="meta">35 phút · Kiểm tra lần cuối <time datetime="2026-12-13">13/12/2026</time></p>
+<nav class="toc" aria-label="Mục lục">
+<p class="meta">Mục lục</p>
+<ol>
+<li><a href="#hoc-xong-bai-nay-ban-lam-duoc-gi">Học xong bài này bạn làm được gì</a></li>
+<li><a href="#chat-va-projects-hai-noi-de-bat-dau-mot-viec">Chat và Projects: hai nơi để bắt đầu một việc</a></li>
+<li><a href="#artifacts-khi-ket-qua-la-mot-san-pham">Artifacts: khi kết quả là một sản phẩm</a></li>
+<li><a href="#so-sanh-chay-that-cung-mot-tin-nhan-chat-va-project">So sánh chạy thật: cùng một tin nhắn, Chat và Project</a></li>
+<li><a href="#chon-noi-bat-dau-bang-ba-cau-hoi">Chọn nơi bắt đầu bằng ba câu hỏi</a></li>
+<li><a href="#thu-ngay-dung-mot-project-va-mot-artifact-cho-viec-cua-ban">Thử ngay: dựng một Project và một Artifact cho việc của bạn</a></li>
+<li><a href="#kiem-tra-nhanh">Kiểm tra nhanh</a></li>
+</ol>
+</nav>
+<div class="prose">
+<h2 id="hoc-xong-bai-nay-ban-lam-duoc-gi" tabindex="-1">Học xong bài này bạn làm được gì</h2>
+<p>Trong bài này, mình sẽ cùng bạn gỡ rối ba khái niệm dễ nhầm nhất khi mới mở Claude: Chat, Project và Artifact. Học xong bài này, bạn sẽ:</p>
+<ul>
+<li>Phân biệt được Chat, Project và Artifact: mỗi thứ dùng để giải quyết việc gì.</li>
+<li>Biết một Project gồm hai phần bạn tự đặt (<code>instructions</code> và <code>knowledge</code>) cộng thêm memory riêng của nó, và biết khi nào đáng tạo.</li>
+<li>Tự tạo được một Project và một Artifact trên <code>claude.ai</code>, đồng thời biết tính năng nào cần gói trả phí.</li>
+<li>Chọn đúng nơi bắt đầu cho một công việc cụ thể bằng ba câu hỏi đơn giản.</li>
+</ul>
+<h2 id="chat-va-projects-hai-noi-de-bat-dau-mot-viec" tabindex="-1">Chat và Projects: hai nơi để bắt đầu một việc</h2>
+<p>Khi mở <code>claude.ai</code>, điểm bắt đầu mặc định là <strong>Chat</strong>. Đây là một cuộc trò chuyện tự do, hợp với những câu hỏi lẻ, viết bản nháp nhanh hoặc thử một prompt mới. Các cuộc trò chuyện của bạn được lưu lại trong lịch sử (ví dụ dưới mục <code>Recents (tên mục có thể khác)</code>). Nếu dùng gói trả phí (Pro, Max, Ultra, Team, Enterprise), bạn có thêm tính năng <code>&quot;Search and reference chats&quot; (tên mục có thể khác)</code> để Claude tìm lại thông tin từ các chat cũ (riêng chat Incognito sẽ không bao giờ bị tìm). Ngoài ra, <code>Memory (tên mục có thể khác)</code> — được bật mặc định ở các gói Free, Pro, Max, Ultra — cũng giúp mang thông tin từ chat này sang chat khác (mình sẽ đi sâu phần này ở bài 05).</p>
+<p>Dấu hiệu cho thấy Chat thông thường đã &quot;hết sức&quot; là khi tuần nào bạn cũng phải mở một chat mới rồi lại copy-paste đúng đoạn bối cảnh cũ vào từ đầu.</p>
+<aside class="callout callout-tip" role="note"><span class="callout-title">Dấu hiệu một việc đã vượt sức Chat</span><p>Nếu tuần nào bạn cũng mở một chat mới và dán lại đúng đoạn bối cảnh nền của tuần trước (tên dự án, quy ước định dạng, danh sách người liên quan), việc đó đang đòi hỏi một nơi lưu bối cảnh lâu dài. Đó là lúc nghĩ đến Project.</p>
+</aside>
+<p>Khi gặp cảnh đó, bạn nên chuyển sang <strong>Project</strong>. Project là một không gian làm việc khép kín, có lịch sử chat và kho tài liệu riêng. Bạn có thể tạo Project trên mọi gói, kể cả gói Free (tối đa 5 project). Để mở bản cổ điển (classic), bạn vào <code>Projects (tên mục có thể khác)</code> ở thanh bên trái (hoặc truy cập <code>claude.ai/projects</code>), bấm <code>&quot;+ New Project&quot; (tên mục có thể khác)</code>, đặt tên và mô tả (lưu ý là Claude không nhìn thấy tên và mô tả này). Nếu thấy tùy chọn <code>&quot;Project coordinator&quot; (tên mục có thể khác)</code>, bạn hãy tắt đi để tạo Project kiểu cổ điển.</p>
+<p>Trong một Project, có hai phần bạn tự thiết lập một lần để dùng cho mọi cuộc trò chuyện bên trong:</p>
+<ul>
+<li><strong>Instructions (hướng dẫn):</strong> Bạn bấm <code>&quot;Set project instructions&quot; (tên mục có thể khác)</code>, viết quy tắc về cách bạn muốn Claude trả lời, rồi bấm <code>&quot;Save instructions&quot; (tên mục có thể khác)</code>. Thiết lập này áp dụng cho mọi chat trong Project.</li>
+<li><strong>Knowledge (kiến thức nền):</strong> Ở phía bên phải trang chính của Project, bạn bấm nút <code>+ (tên mục có thể khác)</code> để tải lên tài liệu, file văn bản hoặc đoạn code. Claude sẽ dùng các file này làm bối cảnh chung cho mọi chat trong Project.</li>
+</ul>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Bảng"><table>
+<thead>
+<tr>
+<th>Phần của Project</th>
+<th>Bạn đặt gì</th>
+<th>Claude dùng ra sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project instructions</td>
+<td>Cách bạn muốn Claude trả lời: giọng, định dạng, quy tắc</td>
+<td>Áp dụng cho mọi chat trong project</td>
+</tr>
+<tr>
+<td>Project knowledge</td>
+<td>Tài liệu, file văn bản, đoạn code tải lên một lần</td>
+<td>Dùng làm bối cảnh trong mọi chat của project</td>
+</tr>
+<tr>
+<td>Memory của project</td>
+<td>Claude tự lưu trong lúc bạn trò chuyện trong project</td>
+<td>Dùng trong project đó, không dùng ở project khác (xem bài Memory)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Theo Help Center, tra ngày 13/12/2026. Tên nút trên giao diện (ví dụ &quot;Set project instructions&quot;, &quot;Save instructions&quot;) có thể khác.</p>
+<p>Một điều quan trọng bạn cần biết là <strong>Project không tự động mang context từ chat này sang chat khác</strong> nếu bạn không đưa thông tin đó vào <code>knowledge</code>. Mỗi cuộc trò chuyện mới trong Project vẫn bắt đầu mới, chỉ có <code>instructions</code> và <code>knowledge</code> là đi theo cùng (bạn sẽ thấy tác dụng của hai phần này qua ví dụ chạy thử ở phần sau).</p>
+<p>Với các gói trả phí, khi lượng <code>knowledge</code> tải lên nhiều gần chạm giới hạn context window, Claude sẽ tự động bật chế độ RAG để mở rộng sức chứa của Project (có thể tới 10 lần). Gói Free thì không có tính năng RAG này.</p>
+<aside class="callout callout-verify" role="note"><span class="callout-title">Project theo gói (tra ngày 13/12/2026)</span><p>Projects có trên mọi gói; gói Free tạo được tối đa 5 project. Khi project knowledge gần chạm giới hạn context window, gói trả phí tự bật RAG (chỉ nạp những phần liên quan) để chứa được nhiều hơn; trang Help Center ghi mức mở rộng &quot;up to 10x&quot;. Chia sẻ project với đồng nghiệp chỉ có ở Team và Enterprise, và chỉ với project kiểu cổ điển. Giao diện đang thay đổi, nên nếu thấy nút &quot;Project coordinator&quot; khi tạo project, hãy tắt nó để dùng project cổ điển như bài hướng dẫn (tên mục có thể khác).</p>
+</aside>
+<p>Ngoài ra, mỗi Project có <code>Memory (tên mục có thể khác)</code> riêng và Claude không lấy memory của Project này sang Project khác. Nếu muốn tách hẳn Project khỏi memory chung của tài khoản, bạn chỉ cần tắt tùy chọn <code>&quot;Use account memory&quot; (tên mục có thể khác)</code> nằm dưới mục Memory trên trang Project (chi tiết về Memory sẽ có ở bài 05).</p>
+<p><em>Lưu ý nhỏ:</em> Hiện Anthropic cũng có phiên bản Project mới (đang ở giai đoạn beta, có <code>&quot;coordinator&quot;</code>, chạy thread trên cloud và đang triển khai hạn chế), nhưng trong bài này mình chỉ dạy bản Project cổ điển (classic) vì đây là bản ổn định và dùng được trên mọi gói.</p>
+<h2 id="artifacts-khi-ket-qua-la-mot-san-pham" tabindex="-1">Artifacts: khi kết quả là một sản phẩm</h2>
+<p>Khác với Chat và Project là nơi bạn bắt đầu một cuộc trò chuyện, <strong>Artifact</strong> là một dạng <strong>đầu ra</strong> được tạo ngay bên trong chat (kể cả chat nằm trong một Project).</p>
+<p>Theo Help Center của Anthropic, bạn có thể hiểu Artifact là <em>bất cứ thứ gì Claude làm ra mà bạn sẽ đưa cho người khác xem</em>: chẳng hạn một tài liệu hoàn chỉnh, bộ slide, thiết kế, dashboard hay một công cụ tương tác nhỏ. Thay vì trôi tuột trong dòng tin nhắn, Artifact hiện ra ở một khung riêng ngay cạnh cuộc trò chuyện để bạn dễ xem lại, chỉnh sửa và chia sẻ.</p>
+<p>Artifact có mặt trên mọi gói (Free, Pro, Max, Ultra, Team, Enterprise). Tuy nhiên, để Claude tạo hoặc sửa được Artifact trong chat, bạn cần bật <code>&quot;Create and edit files&quot; (tên mục có thể khác)</code> trong <code>Settings (tên mục có thể khác)</code> &gt; <code>Capabilities (tên mục có thể khác)</code>.</p>
+<aside class="callout callout-note" role="note"><span class="callout-title">Artifact cần công tắc nào?</span><p>Theo Help Center (tra ngày 13/12/2026), artifact là bất cứ thứ gì Claude làm ra mà bạn sẽ đưa cho người khác xem. Muốn Claude tạo hoặc sửa artifact trong chat, bạn cần bật mục &quot;Create and edit files&quot; (tên cũ: &quot;Cloud code execution and file creation&quot;) trong Settings, phần Capabilities. Nếu không thấy nút giống bài, hãy tìm mục có ý nghĩa tương tự (tên mục có thể khác).</p>
+</aside>
+<p>Hai kiểu Artifact bạn sẽ gặp nhiều nhất là:</p>
+<ul>
+<li><strong>Chat artifact:</strong> Claude tự động tạo ra khi phần nội dung đủ đáng kể (thường hơn 15 dòng), tách biệt và dùng lại được.</li>
+<li><strong>Template artifact:</strong> Bạn bắt đầu từ các mẫu có sẵn như <code>Docs (tên mục có thể khác)</code>, <code>Slides (tên mục có thể khác)</code>, <code>Design (tên mục có thể khác)</code> (ba loại này có trên mọi gói, kể cả Free); <code>Data (tên mục có thể khác)</code> (chỉ có ở gói trả phí); và <code>Motion (tên mục có thể khác)</code> (đang beta, chỉ có ở Team/Enterprise).</li>
+</ul>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Bảng"><table>
+<thead>
+<tr>
+<th>Kiểu artifact</th>
+<th>Bắt đầu thế nào</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chat artifact</td>
+<td>Claude tự tạo khi đầu ra đáng kể, dùng lại được</td>
+<td>Một bản nháp dài, một trang tính nhỏ</td>
+</tr>
+<tr>
+<td>Template artifact</td>
+<td>Bạn chọn từ tab Artifacts hoặc từ một chat</td>
+<td>Docs, Slides, Design (mọi gói, kể cả Free); Data (chỉ gói trả phí); Sheets, Whiteboards, Motion đang beta (Motion chỉ Team/Enterprise)</td>
+</tr>
+<tr>
+<td>Artifact dùng Claude</td>
+<td>App nhỏ gọi Claude; người dùng đăng nhập bằng tài khoản Claude của họ</td>
+<td>Một công cụ nhỏ dùng nội bộ</td>
+</tr>
+</tbody>
+</table></div>
+<p>Xuất file theo từng loại: Docs ra Word, PDF, Markdown, HTML hoặc Google Docs; bộ slide ra PowerPoint hoặc PDF; MP4 chỉ có cho animation. Nguồn: Help Center, trang &quot;What are artifacts and how do I use them?&quot;, tra ngày 13/12/2026. Danh sách template có thể thay đổi.</p>
+<p>Khi muốn chỉnh sửa Artifact, bạn có thể nhắn yêu cầu cho Claude ngay trong chat, hoặc bôi đen trực tiếp một đoạn trong tài liệu rồi bấm <code>&quot;Edit with Claude&quot; (tên mục có thể khác)</code>. Mỗi lần Claude sửa sẽ được lưu thành một phiên bản mới. Nếu bạn thấy nút <code>&quot;Undo&quot; (tên mục có thể khác)</code>, đó là một phần của tính năng <code>&quot;inline beta&quot;</code> nên tùy tài khoản có thể chưa xuất hiện.</p>
+<p>Mặc định, mọi Artifact bạn tạo ra đều ở chế độ riêng tư. Khi cần xuất file ra ngoài, định dạng xuất tùy theo từng loại Artifact, như ghi chú ngay dưới bảng ở trên.</p>
+<p>Ngược lại, bạn <strong>không cần</strong> đến Artifact khi chỉ muốn một câu trả lời ngắn gọn để trao đổi tiếp ngay trong khung chat.</p>
+<h2 id="so-sanh-chay-that-cung-mot-tin-nhan-chat-va-project" tabindex="-1">So sánh chạy thật: cùng một tin nhắn, Chat và Project</h2>
+<p>Để bạn dễ hình dung tác dụng của việc thiết lập sẵn <code>instructions</code> và <code>knowledge</code>, mình đã chạy thử cùng một tin nhắn ngắn hỏi về tiến độ của ba công việc giả định: Việc A đã xong, Việc B đang làm nhưng trễ 3 ngày, và Việc C chưa bắt đầu.</p>
+<p>Mình chia làm hai điều kiện: một bên không cấu hình gì (giống như mở Chat trống rồi hỏi ngay), bên kia giả lập một &quot;Project&quot; có sẵn <code>instructions</code> (yêu cầu trả lời tiếng Việt, đúng 3 mục <em>Đã xong</em>, <em>Đang làm</em>, <em>Rủi ro</em>, mỗi mục tối đa 2 gạch đầu dòng, không lời mở đầu hay kết luận) và một quy ước rủi ro (ba nhãn Thấp, Vừa, Cao; việc trễ quá 2 ngày so với kế hoạch tính là rủi ro Cao). Mỗi bên được chạy thử ba lần, và bảng đối chiếu dưới đây trích 2 lần chạy của mỗi bên.</p>
+<p><strong>Lưu ý quan trọng trước khi xem:</strong> Đây là kết quả mô phỏng chạy bằng công cụ dòng lệnh Claude Code (<code>claude -p</code>) thông qua system prompt, <strong>không phải</strong> chạy trực tiếp trên giao diện <code>claude.ai</code>. Hệ thống <code>claude.ai</code> nạp Project theo cơ chế riêng của nó, nên ví dụ này chỉ minh họa ý tưởng <em>&quot;thiết lập một lần, dùng cho mọi lần&quot;</em>, chứ không chứng minh cơ chế hoạt động bên trong của <code>claude.ai</code>.</p>
+<div class="widget" data-widget="steer-scenarios"><script type="application/json">{"scenarios":[{"title":"Chat thường, không cấu hình gì","steps":[{"label":"Lần chạy 1","prompt":"Cập nhật tuần này: Việc A xong. Việc B đang làm, trễ 3 ngày. Việc C chưa bắt đầu. Viết giúp mình báo cáo tiến độ.","response":"**BÁO CÁO TIẾN ĐỘ TUẦN**\n*Tuần kết thúc ngày 13/12/2026*\n\n**1. Tổng quan**\nTuần này dự án có 1 hạng mục hoàn thành, 1 hạng mục đang thực hiện nhưng bị chậm tiến độ, và 1 hạng mục chưa triển khai.\n\n**2. Chi tiết theo hạng mục**\n\n| Hạng mục | Trạng thái | Ghi chú |\n|---|---|---|\n| Việc A | ✅ Hoàn thành | Đã hoàn tất theo kế hoạch |\n| Việc B | 🟡 Đang thực hiện | Chậm 3 ngày so với kế hoạch |\n| Việc C | ⚪ Chưa bắt đầu | Chờ triển khai |\n\n**3. Vấn đề và rủi ro**\n- Việc B chậm 3 ngày, có thể ảnh hưởng đến mốc tiến độ chung nếu không được xử lý kịp thời.\n- Việc C chưa bắt đầu, cần xác định rõ thời điểm khởi động để tránh dồn việc về sau.\n\n**4. Kế hoạch tuần tới**\n- Việc B: đẩy nhanh tiến độ, nỗ lực rút ngắn khoảng chậm và hoàn thành sớm nhất có thể.\n- Việc C: lên kế hoạch và bắt đầu triển khai.\n- Việc A: bàn giao/chốt kết quả (nếu cần).\n\n**5. Đề xuất / Cần hỗ trợ**\n- Xem xét bổ sung nguồn lực hoặc điều chỉnh ưu tiên cho Việc B.\n- Thống nhất lại mốc thời gian cho Việc B và Việc C.\n\n---\n\nNếu bạn cho mình thêm thông tin như tên thật của các việc, nguyên nhân chậm của Việc B, người phụ trách và deadline, mình sẽ chỉnh lại báo cáo cụ thể hơn. Mình cũng có thể viết bản ngắn gọn để gửi qua email hoặc chat nếu bạn cần.","note":"Tự thêm nhiều mục, bảng, kế hoạch tuần tới và lời mời bổ sung thông tin."},{"label":"Lần chạy 2","prompt":"Cập nhật tuần này: Việc A xong. Việc B đang làm, trễ 3 ngày. Việc C chưa bắt đầu. Viết giúp mình báo cáo tiến độ.","response":"# Báo cáo tiến độ tuần này\n\n**Ngày báo cáo:** 13/12/2026\n\n## 1. Tổng quan\nTuần này, 1 việc đã hoàn thành, 1 việc đang thực hiện nhưng bị chậm tiến độ, và 1 việc chưa bắt đầu.\n\n## 2. Chi tiết từng hạng mục\n\n| Hạng mục | Trạng thái | Ghi chú |\n|---|---|---|\n| **Việc A** | ✅ Hoàn thành | Đã xong theo kế hoạch |\n| **Việc B** | ⚠️ Đang thực hiện – trễ 3 ngày | Cần theo dõi sát để tránh chậm thêm |\n| **Việc C** | ⏳ Chưa bắt đầu | Chờ triển khai |\n\n## 3. Vấn đề và rủi ro\n- **Việc B** đang chậm 3 ngày so với kế hoạch. Nếu không xử lý kịp thời, có thể ảnh hưởng đến thời điểm bắt đầu hoặc hoàn thành của Việc C.\n- **Việc C** chưa khởi động, nên cần xác định rõ thời điểm bắt đầu và các điều kiện phụ thuộc (nếu có).\n\n## 4. Kế hoạch tuần tới\n- Đẩy nhanh Việc B, nhằm rút ngắn hoặc bù lại khoảng thời gian bị trễ.\n- Xác nhận kế hoạch và nguồn lực để bắt đầu Việc C.\n- Tiếp tục cập nhật tiến độ định kỳ.\n\n## 5. Đề xuất / Cần hỗ trợ\n- Xem xét bổ sung nguồn lực hoặc điều chỉnh ưu tiên cho Việc B (nếu cần).\n- Thống nhất lại mốc thời gian cho Việc C dựa trên tiến độ thực tế của Việc B.\n\n---\n\nNếu bạn cho mình biết tên thật của các việc, nguyên nhân trễ của Việc B và deadline dự kiến, mình sẽ chỉnh lại báo cáo cụ thể và sát thực tế hơn. Mình cũng có thể viết bản ngắn gọn để gửi qua email hoặc chat nếu bạn muốn.","note":"Bố cục khác lần 1 dù cùng tin nhắn."}]},{"title":"Mô phỏng Project: có instructions và quy ước rủi ro","steps":[{"label":"Lần chạy 1","prompt":"Cập nhật tuần này: Việc A xong. Việc B đang làm, trễ 3 ngày. Việc C chưa bắt đầu. Viết giúp mình báo cáo tiến độ.","response":"**Đã xong**\n- Việc A đã hoàn thành.\n\n**Đang làm**\n- Việc B đang triển khai, hiện trễ 3 ngày so với kế hoạch.\n\n**Rủi ro**\n- Việc B trễ 3 ngày (quá 2 ngày so với kế hoạch): rủi ro Cao.\n- Việc C chưa bắt đầu, có thể bị ảnh hưởng tiến độ chung: rủi ro Vừa.","note":"Đúng 3 mục, không mở đầu hay kết luận; Việc B gắn mức Cao."},{"label":"Lần chạy 2","prompt":"Cập nhật tuần này: Việc A xong. Việc B đang làm, trễ 3 ngày. Việc C chưa bắt đầu. Viết giúp mình báo cáo tiến độ.","response":"**Đã xong**\n- Việc A đã hoàn thành.\n\n**Đang làm**\n- Việc B đang thực hiện, hiện trễ 3 ngày so với kế hoạch.\n\n**Rủi ro**\n- Mức Cao: Việc B trễ 3 ngày (quá 2 ngày so với kế hoạch).\n- Việc C chưa bắt đầu, cần theo dõi để tránh ảnh hưởng tiến độ chung.","note":"Cùng khung, câu chữ khác lần 1; nhãn mức rủi ro cho Việc C không xuất hiện."}]}]}</script><div class="widget-fallback"><p>So sánh hai điều kiện cho cùng một tin nhắn ngắn về tiến độ ba việc giả định A, B, C: chat thường không cấu hình gì và một Project mô phỏng có instructions cùng một quy ước rủi ro; mỗi điều kiện xem hai lần chạy thật.</p>
+</div></div>
+<p>Nhìn vào các lần chạy thử này, bạn sẽ thấy hai điểm khác biệt rất rõ:</p>
+<ul>
+<li><strong>Bên Chat:</strong> Trong các lần chạy này, dù chỉ nhận một tin nhắn ngắn, Claude tự thêm nhiều mục ngoài yêu cầu (4 đến 5 mục có tiêu đề), kẻ bảng kèm biểu tượng, tự viết thêm phần kế hoạch tuần tới, phần đề xuất hỗ trợ và kết thúc bằng lời mời bạn bổ sung thông tin. Bố cục giữa các lần chạy cũng thay đổi.</li>
+<li><strong>Bên Project:</strong> Trong các lần chạy này, đầu ra giữ đúng 3 mục, không mở đầu hay kết luận, mỗi mục tối đa 2 gạch đầu dòng, và Việc B (trễ 3 ngày) đều được gắn mức rủi ro <strong>Cao</strong> theo đúng quy ước đã đặt trước.</li>
+</ul>
+<p>Từ ví dụ này, có hai điều bạn <strong>không nên</strong> rút ra:</p>
+<ol>
+<li>Project không làm Claude &quot;thông minh hơn&quot; — Claude vẫn thế, chỉ là bạn đã dặn trước cách làm để không phải nhắc lại mỗi lần mở chat.</li>
+<li>Mô phỏng này không đo lượng thời gian tiết kiệm được; bạn sẽ tự đo và cảm nhận trên công việc thật của mình ở mục thực hành bên dưới.</li>
+</ol>
+<aside class="callout callout-note" role="note"><span class="callout-title">Đọc ví dụ này cho đúng</span><p>Đây là mô phỏng chạy bằng Claude Code (<code>claude -p</code>, model Claude Sonnet 5.5, ngày 13/12/2026): mình đưa instructions và knowledge vào system prompt để giống một Project, không phải claude.ai. Trong sáu lần chạy, chat thường lần nào cũng tự thêm mục và bảng và tự ghi ngày báo cáo (ngày này đến từ môi trường của Claude Code), còn bản Project lần nào cũng đúng ba mục; nhãn mức rủi ro cho Việc C chỉ xuất hiện một lần trong ba. Sáu lần chạy chưa đủ để nói tỉ lệ. Ví dụ này không đo thời gian tiết kiệm: phần đó bạn tự đo ở bài tập.</p>
+</aside>
+<h2 id="chon-noi-bat-dau-bang-ba-cau-hoi" tabindex="-1">Chọn nơi bắt đầu bằng ba câu hỏi</h2>
+<p>Mỗi khi sắp giao một việc mới cho Claude, bạn chỉ cần tự hỏi nhanh ba câu sau:</p>
+<ol>
+<li><strong>Việc này làm một lần hay lặp lại?</strong> Nếu chỉ làm một lần cho xong, hãy bắt đầu ngay bằng <strong>Chat</strong>.</li>
+<li><strong>Nếu việc lặp lại, bối cảnh nền có giống nhau và định dạng đầu ra có cố định không?</strong> Theo <strong>quy tắc của khóa học</strong> (đây là kinh nghiệm hướng dẫn của khóa học, không phải quy tắc chính thức của Anthropic), nếu đúng từ <strong>2 trong 3 điều</strong> — <em>công việc lặp lại, bối cảnh nền ổn định, định dạng đầu ra nhất quán</em> — thì bạn nên lập một <strong>Project</strong>.</li>
+<li><strong>Kết quả cuối cùng có cần mở ra dùng ngay như một sản phẩm (trang tài liệu, bảng, slide...) để xem hoặc gửi cho người khác không?</strong> Nếu có, hãy nhờ Claude tạo một <strong>Artifact</strong> ngay trong cuộc trò chuyện đó, dù là Chat thường hay chat bên trong Project.</li>
+</ol>
+<figure class="figure"><svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t3">
+  <title id="t3">Chọn nơi bắt đầu: Chat cho việc làm một lần, Project cho việc lặp lại cùng bối cảnh, Artifact khi cần sản phẩm mở ra dùng ngay</title>
+  <g font-family="var(--font-sans, sans-serif)" fill="var(--text, #1f1d1a)">
+    <rect x="200" y="14" width="320" height="44" rx="22" fill="var(--accent, #2f6f6a)" stroke="var(--accent, #2f6f6a)"/>
+    <text x="360" y="42" font-size="17" font-weight="700" text-anchor="middle" fill="#ffffff">Việc bạn sắp giao cho Claude</text>
+    <g stroke="var(--accent, #2f6f6a)" stroke-width="2" fill="none">
+      <path d="M360 58 L360 76"/>
+      <path d="M130 76 L590 76"/>
+      <path d="M130 76 L130 96"/>
+      <path d="M360 76 L360 96"/>
+      <path d="M590 76 L590 96"/>
+    </g>
+
+    <rect x="20" y="96" width="220" height="190" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="36" y="124" font-size="14" opacity="0.8">Hỏi nhanh hoặc làm</text>
+    <text x="36" y="144" font-size="14" opacity="0.8">một lần, không dùng lại</text>
+    <text x="36" y="182" font-size="20" font-weight="700">Chat</text>
+    <text x="36" y="212" font-size="14" opacity="0.8">Mở cuộc trò chuyện</text>
+    <text x="36" y="232" font-size="14" opacity="0.8">mới và hỏi luôn</text>
+
+    <rect x="250" y="96" width="220" height="190" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="266" y="124" font-size="14" opacity="0.8">Lặp lại, cùng bối cảnh,</text>
+    <text x="266" y="144" font-size="14" opacity="0.8">cùng định dạng đầu ra</text>
+    <text x="266" y="182" font-size="20" font-weight="700">Project</text>
+    <text x="266" y="212" font-size="14" opacity="0.8">Instructions + knowledge</text>
+    <text x="266" y="232" font-size="14" opacity="0.8">thiết lập một lần</text>
+    <text x="266" y="262" font-size="14" opacity="0.8">Khi đúng từ 2 trong 3 điều trên</text>
+
+    <rect x="480" y="96" width="220" height="190" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="496" y="124" font-size="14" opacity="0.8">Cần một sản phẩm mở</text>
+    <text x="496" y="144" font-size="14" opacity="0.8">ra dùng được ngay</text>
+    <text x="496" y="182" font-size="20" font-weight="700">Artifact</text>
+    <text x="496" y="212" font-size="14" opacity="0.8">Hiện cạnh khung chat,</text>
+    <text x="496" y="232" font-size="14" opacity="0.8">chỉnh sửa tại chỗ</text>
+
+    <rect x="20" y="304" width="680" height="40" rx="10" fill="none" stroke="var(--accent, #2f6f6a)" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="360" y="329" font-size="14" text-anchor="middle">Artifact được tạo ngay trong một chat, kể cả chat nằm trong Project</text>
+  </g>
+</svg><figcaption>Chat cho việc làm một lần, Project cho việc lặp lại với bối cảnh và định dạng ổn định, Artifact khi cần một sản phẩm mở ra dùng ngay. Artifact được tạo ngay trong chat, kể cả chat nằm trong Project.</figcaption></figure>
+<p>Hãy nhớ rằng bạn luôn có thể kết hợp cả hai: dùng <strong>Project</strong> để giữ bối cảnh và quy tắc lâu dài, còn dùng <strong>Artifact</strong> để cho ra sản phẩm cuối cùng.</p>
+<aside class="callout callout-tip" role="note"><span class="callout-title">Quy tắc của khóa: từ 2 trong 3</span><p>Hãy tạo Project khi việc của bạn có từ hai trong ba đặc điểm sau: lặp lại thường xuyên, bối cảnh nền giữa các lần giống nhau, định dạng đầu ra cố định. Đây là quy tắc ngón tay cái của khóa học, không phải khuyến nghị chính thức của Anthropic. Hãy kiểm lại sau vài lần dùng: nếu bạn vẫn phải dán lại bối cảnh vào Project, knowledge của bạn đang thiếu gì?</p>
+</aside>
+<h2 id="thu-ngay-dung-mot-project-va-mot-artifact-cho-viec-cua-ban" tabindex="-1">Thử ngay: dựng một Project và một Artifact cho việc của bạn</h2>
+<p>Phần giao diện trên <code>claude.ai</code> là phần bạn tự tay làm thử trên tài khoản của mình. Bạn làm lần lượt theo hai phần dưới đây nhé.</p>
+<p><strong>Phần A — Dựng một Project (gói Free làm được):</strong> chọn một việc bạn hay lặp lại hằng tuần, dựng Project cổ điển cho việc đó, rồi so sánh với một Chat thường.</p>
+<p>Bước 1. Chọn một việc bạn lặp lại thường xuyên (ví dụ báo cáo tuần, email trả lời khách, tóm tắt họp). Viết ra: mỗi lần bạn phải nhắc lại gì cho Claude?</p>
+<p>Bước 2. Mở Projects (thanh bên trái hoặc claude.ai/projects, tên mục có thể khác), bấm &quot;+ New Project&quot;, đặt tên. Nếu thấy &quot;Project coordinator&quot;, hãy tắt để tạo project cổ điển.</p>
+<p>Bước 3. Bấm &quot;Set project instructions&quot; và dán mẫu dưới đây, thay phần trong ngoặc bằng việc của bạn, rồi &quot;Save instructions&quot;:</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Bạn hỗ trợ mình làm (tên việc). Luôn trả lời bằng tiếng Việt. Định dạng đầu ra: (các mục và độ dài bạn muốn). Không thêm lời mở đầu hay kết luận. Nếu thiếu thông tin, hỏi lại mình trước khi viết.</span></span></code></pre>
+<p>Bước 4. Ở phần knowledge, bấm &quot;+&quot; và tải một file ngắn ghi các quy ước nền của việc đó (3 đến 10 dòng, không chứa thông tin mật).</p>
+<p>Bước 5. Mở một chat trong project và gõ tin nhắn ngắn đúng như bạn sẽ gõ hằng tuần. Rồi mở một chat thường (ngoài project) và gõ đúng tin nhắn đó.</p>
+<p>Bước 6. Ghi vào bảng: số lần bạn phải bổ sung thông tin thêm ở mỗi bên, và kết quả bên nào dùng được hơn.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Bảng"><table>
+<thead>
+<tr>
+<th></th>
+<th>Chat thường</th>
+<th>Trong Project</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Số lần phải nhắc thêm</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Kết quả dùng được ngay không</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Phần B — Tạo và sửa một Artifact:</strong> bật tính năng cần thiết, nhờ Claude tạo một Artifact dạng bảng theo dõi cho công việc bạn vừa chọn, rồi sửa hai lần. Nút <code>&quot;Undo&quot; (tên mục có thể khác)</code> thuộc tính năng beta nên có thể chưa hiện ở tài khoản của bạn.</p>
+<p>Bước 1. Mở Settings, mục Capabilities (tên mục có thể khác) và bật &quot;Create and edit files&quot; nếu chưa bật.</p>
+<p>Bước 2. Trong một chat mới, dán prompt dưới đây:</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Tạo cho mình một bảng theo dõi việc tuần này dưới dạng artifact. Cột: Việc, Người phụ trách, Hạn, Trạng thái. Thêm 5 dòng mẫu để mình sửa lại.</span></span></code></pre>
+<p>Bước 3. Khi artifact hiện cạnh khung chat, nhắn tiếp: &quot;Đổi cột Trạng thái thành ba giá trị: Chưa làm, Đang làm, Xong.&quot; Rồi tìm cách quay lại phiên bản trước (nút &quot;Undo&quot; thuộc tính năng beta nên có thể chưa hiện với bạn).</p>
+<p>Bước 4. Ghi lại: Claude có tạo đúng dạng bạn muốn ngay lần đầu không? Bạn cần chỉnh mấy lần?</p>
+<p>Sau khi làm xong cả hai phần, bạn hãy ghi lại nhanh ba ý cho riêng mình: <strong>việc bạn đã chọn</strong>, <strong>số lượt bạn phải chỉnh sửa ở Chat thường so với ở Project</strong> (kèm thời gian thực tế bạn thấy), và <strong>bạn có muốn giữ lại Project này để dùng cho các tuần sau không</strong>.</p>
+<h2 id="kiem-tra-nhanh" tabindex="-1">Kiểm tra nhanh</h2>
+<div class="quiz" data-quiz data-variant="quickcheck">
+<script type="application/json">{"title":"Kiểm tra nhanh","passPercent":70,"questions":[{"id":"q1","prompt":"Mỗi thứ Hai bạn mở chat mới và dán lại cùng một đoạn bối cảnh dự án, cùng yêu cầu định dạng báo cáo. Hướng nào hợp lý nhất?","options":[{"text":"Tạo một Project, đặt định dạng vào instructions và bối cảnh vào knowledge","correct":true,"explain":"Việc lặp lại, bối cảnh ổn định, định dạng cố định là dấu hiệu nên lập Project."},{"text":"Tiếp tục dùng Chat vì Chat luôn nhớ mọi thứ từ các tuần trước","correct":false,"explain":"Mỗi chat mới bắt đầu độc lập; chỉ Memory hoặc Projects mới đưa thông tin sang một cách có chủ đích."},{"text":"Chuyển sang Artifact vì Artifact giữ được bối cảnh","correct":false,"explain":"Artifact là dạng đầu ra, không phải nơi lưu bối cảnh nền cho các lần làm việc sau."}]},{"id":"q2","prompt":"Điều nào đúng về Artifact?","options":[{"text":"Là nội dung độc lập Claude tạo ra, hiện cạnh khung chat để sửa và chia sẻ; cần bật Create and edit files để tạo trong chat","correct":true,"explain":"Theo Help Center tại ngày 13/12/2026."},{"text":"Chỉ có trên gói trả phí","correct":false,"explain":"Help Center ghi Artifacts có trên Free, Pro, Max, Ultra, Team và Enterprise."},{"text":"Là một loại Project dùng để lưu tài liệu","correct":false,"explain":"Project lưu bối cảnh; Artifact là sản phẩm Claude tạo ra."}]},{"id":"q3","prompt":"Ở ví dụ chạy thật, Claude trả đúng ba mục khi có \"Project\" nhưng tự thêm nhiều mục khi dùng chat thường. Kết luận nào chính xác nhất?","options":[{"text":"Khi bạn đưa hướng dẫn định dạng trước, kết quả gần định dạng mong muốn hơn; đây là mô phỏng bằng Claude Code với vài lần chạy, chưa chứng minh cách claude.ai hoạt động bên trong","correct":true,"explain":"Ví dụ chỉ minh họa ý tưởng thiết lập một lần, không phải bằng chứng về cơ chế bên trong claude.ai."},{"text":"Project làm Claude thông minh hơn ở mọi việc","correct":false,"explain":"Khác biệt đến từ việc bạn đã nói trước cách làm, không phải do Claude giỏi hơn."},{"text":"Claude trong chat thường luôn viết dài hơn và sai nhiều hơn","correct":false,"explain":"Ví dụ chỉ có vài lần chạy và không đo độ đúng; \"luôn\" là khái quát quá mức."}]},{"id":"q4","prompt":"Bạn dùng gói Free. Điều nào bạn làm được theo Help Center ngày 13/12/2026?","options":[{"text":"Tạo tối đa 5 project với instructions và knowledge, và dùng Artifacts","correct":true,"explain":"Projects và Artifacts có trên mọi gói; Free giới hạn 5 project."},{"text":"Chia sẻ project với đồng nghiệp bằng nút Share project","correct":false,"explain":"Chia sẻ project chỉ có ở Team và Enterprise."},{"text":"Bật RAG để project chứa tài liệu nhiều gấp mười lần","correct":false,"explain":"RAG cho project áp dụng cho gói trả phí."}]}],"variant":"quickcheck"}</script>
+<fieldset class="quiz-question" data-question="q1">
+<legend class="quiz-prompt">Mỗi thứ Hai bạn mở chat mới và dán lại cùng một đoạn bối cảnh dự án, cùng yêu cầu định dạng báo cáo. Hướng nào hợp lý nhất?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="0"> <span>Tạo một Project, đặt định dạng vào instructions và bối cảnh vào knowledge</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="1"> <span>Tiếp tục dùng Chat vì Chat luôn nhớ mọi thứ từ các tuần trước</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="2"> <span>Chuyển sang Artifact vì Artifact giữ được bối cảnh</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Tạo một Project, đặt định dạng vào instructions và bối cảnh vào knowledge</p>
+<dl class="quiz-answers">
+<dt>Tạo một Project, đặt định dạng vào instructions và bối cảnh vào knowledge</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Việc lặp lại, bối cảnh ổn định, định dạng cố định là dấu hiệu nên lập Project.</dd>
+<dt>Tiếp tục dùng Chat vì Chat luôn nhớ mọi thứ từ các tuần trước</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Mỗi chat mới bắt đầu độc lập; chỉ Memory hoặc Projects mới đưa thông tin sang một cách có chủ đích.</dd>
+<dt>Chuyển sang Artifact vì Artifact giữ được bối cảnh</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Artifact là dạng đầu ra, không phải nơi lưu bối cảnh nền cho các lần làm việc sau.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q2">
+<legend class="quiz-prompt">Điều nào đúng về Artifact?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="0"> <span>Là nội dung độc lập Claude tạo ra, hiện cạnh khung chat để sửa và chia sẻ; cần bật Create and edit files để tạo trong chat</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="1"> <span>Chỉ có trên gói trả phí</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="2"> <span>Là một loại Project dùng để lưu tài liệu</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Là nội dung độc lập Claude tạo ra, hiện cạnh khung chat để sửa và chia sẻ; cần bật Create and edit files để tạo trong chat</p>
+<dl class="quiz-answers">
+<dt>Là nội dung độc lập Claude tạo ra, hiện cạnh khung chat để sửa và chia sẻ; cần bật Create and edit files để tạo trong chat</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Theo Help Center tại ngày 13/12/2026.</dd>
+<dt>Chỉ có trên gói trả phí</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Help Center ghi Artifacts có trên Free, Pro, Max, Ultra, Team và Enterprise.</dd>
+<dt>Là một loại Project dùng để lưu tài liệu</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Project lưu bối cảnh; Artifact là sản phẩm Claude tạo ra.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q3">
+<legend class="quiz-prompt">Ở ví dụ chạy thật, Claude trả đúng ba mục khi có &quot;Project&quot; nhưng tự thêm nhiều mục khi dùng chat thường. Kết luận nào chính xác nhất?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="0"> <span>Khi bạn đưa hướng dẫn định dạng trước, kết quả gần định dạng mong muốn hơn; đây là mô phỏng bằng Claude Code với vài lần chạy, chưa chứng minh cách claude.ai hoạt động bên trong</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="1"> <span>Project làm Claude thông minh hơn ở mọi việc</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="2"> <span>Claude trong chat thường luôn viết dài hơn và sai nhiều hơn</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Khi bạn đưa hướng dẫn định dạng trước, kết quả gần định dạng mong muốn hơn; đây là mô phỏng bằng Claude Code với vài lần chạy, chưa chứng minh cách claude.ai hoạt động bên trong</p>
+<dl class="quiz-answers">
+<dt>Khi bạn đưa hướng dẫn định dạng trước, kết quả gần định dạng mong muốn hơn; đây là mô phỏng bằng Claude Code với vài lần chạy, chưa chứng minh cách claude.ai hoạt động bên trong</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Ví dụ chỉ minh họa ý tưởng thiết lập một lần, không phải bằng chứng về cơ chế bên trong claude.ai.</dd>
+<dt>Project làm Claude thông minh hơn ở mọi việc</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Khác biệt đến từ việc bạn đã nói trước cách làm, không phải do Claude giỏi hơn.</dd>
+<dt>Claude trong chat thường luôn viết dài hơn và sai nhiều hơn</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Ví dụ chỉ có vài lần chạy và không đo độ đúng; &quot;luôn&quot; là khái quát quá mức.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q4">
+<legend class="quiz-prompt">Bạn dùng gói Free. Điều nào bạn làm được theo Help Center ngày 13/12/2026?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="0"> <span>Tạo tối đa 5 project với instructions và knowledge, và dùng Artifacts</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="1"> <span>Chia sẻ project với đồng nghiệp bằng nút Share project</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="2"> <span>Bật RAG để project chứa tài liệu nhiều gấp mười lần</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Tạo tối đa 5 project với instructions và knowledge, và dùng Artifacts</p>
+<dl class="quiz-answers">
+<dt>Tạo tối đa 5 project với instructions và knowledge, và dùng Artifacts</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Projects và Artifacts có trên mọi gói; Free giới hạn 5 project.</dd>
+<dt>Chia sẻ project với đồng nghiệp bằng nút Share project</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Chia sẻ project chỉ có ở Team và Enterprise.</dd>
+<dt>Bật RAG để project chứa tài liệu nhiều gấp mười lần</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> RAG cho project áp dụng cho gói trả phí.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<div class="quiz-result" aria-live="polite"></div>
+</div>
+
+</div>
+<nav class="page-nav" aria-label="Chuyển bài">
+<a class="page-nav-prev" rel="prev" href="02-ky-vong-dung-muc.html"><span class="page-nav-label">Bài trước</span><span class="page-nav-title">Kỳ vọng đúng với AI tạo sinh trong công việc hằng ngày</span></a>
+<a class="page-nav-next" rel="next" href="04-research-va-tim-kiem.html"><span class="page-nav-label">Bài tiếp</span><span class="page-nav-title">Tìm kiếm web và Research: khi nào dùng, kiểm tra nguồn thế nào</span></a>
+</nav>
+</main>
+<aside class="sidebar" aria-label="Nội dung khóa">
+<h2 class="sidebar-title">Nội dung khóa</h2>
+<ol class="lesson-list">
+<li><a href="01-gioi-thieu.html"><span class="lesson-list-title">Bản đồ hệ sinh thái Claude và khóa học này đi qua những đâu</span> <span class="meta">15 phút</span></a></li>
+<li><a href="02-ky-vong-dung-muc.html"><span class="lesson-list-title">Kỳ vọng đúng với AI tạo sinh trong công việc hằng ngày</span> <span class="meta">15 phút</span></a></li>
+<li><a href="03-chat-projects-artifacts.html" aria-current="page"><span class="lesson-list-title">Chat, Projects và Artifacts: chọn nơi bắt đầu cho từng việc</span> <span class="meta">35 phút</span></a></li>
+<li><a href="04-research-va-tim-kiem.html"><span class="lesson-list-title">Tìm kiếm web và Research: khi nào dùng, kiểm tra nguồn thế nào</span> <span class="meta">30 phút</span></a></li>
+<li><a href="05-memory.html"><span class="lesson-list-title">Memory trên claude.ai: hoạt động thế nào và bạn kiểm soát ra sao</span> <span class="meta">30 phút</span></a></li>
+<li><a href="06-skills-va-code-execution.html"><span class="lesson-list-title">Skills và code execution: để Claude làm việc có quy trình và tạo file thật</span> <span class="meta">30 phút</span></a></li>
+<li><a href="07-chon-model.html"><span class="lesson-list-title">Chọn model và effort: bốn model Claude hiện hành</span> <span class="meta">40 phút</span></a></li>
+<li><a href="08-quan-ly-hoi-thoai-dai.html"><span class="lesson-list-title">Quản lý hội thoại dài trong claude.ai: chat mới, Projects và Memory</span> <span class="meta">30 phút</span></a></li>
+<li><a href="09-bai-tap-chon-tinh-nang.html"><span class="lesson-list-title">Bài tập: chọn đúng tính năng và model cho từng việc</span> <span class="meta">35 phút</span></a></li>
+<li><a href="10-tong-ket.html"><span class="lesson-list-title">Tổng kết khóa 3: năm nguyên tắc và bước sang Claude Code</span> <span class="meta">15 phút</span></a></li>
+<li><a href="quiz.html">Bài kiểm tra cuối khóa</a></li>
+</ol>
+</aside>
+</div>
+<footer class="site-footer">
+<p>Nội dung tham khảo từ Anthropic Academy, viết lại bằng tiếng Việt. Không phải tài liệu chính thức của Anthropic.</p>
+</footer>
+<script src="../assets/js/steer-scenarios.js" defer></script>
+<script src="../assets/js/quiz.js" defer></script>
+</body>
+</html>

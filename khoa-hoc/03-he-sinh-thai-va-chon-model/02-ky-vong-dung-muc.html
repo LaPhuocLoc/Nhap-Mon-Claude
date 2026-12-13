@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kỳ vọng đúng với AI tạo sinh trong công việc hằng ngày · Làm chủ Claude thực chiến</title>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/widgets.css">
+</head>
+<body>
+<a class="skip-link" href="#noi-dung">Bỏ qua, tới nội dung</a>
+<header class="site-header">
+<div class="site-header-inner">
+<a class="site-title" href="../index.html">Làm chủ Claude thực chiến</a>
+<nav class="breadcrumb" aria-label="Đường dẫn"><ol><li><a href="../index.html">Khóa học</a></li><li><a href="index.html">Hệ sinh thái Claude và chọn model</a></li><li aria-current="page">Kỳ vọng đúng với AI tạo sinh trong công việc hằng ngày</li></ol></nav>
+</div>
+</header>
+<div class="page page-with-sidebar">
+<main class="main" id="noi-dung">
+<h1>Kỳ vọng đúng với AI tạo sinh trong công việc hằng ngày</h1>
+<p class="meta">15 phút · Kiểm tra lần cuối <time datetime="2026-12-13">13/12/2026</time></p>
+<nav class="toc" aria-label="Mục lục">
+<p class="meta">Mục lục</p>
+<ol>
+<li><a href="#hoc-xong-bai-nay-ban-lam-duoc-gi">Học xong bài này bạn làm được gì</a></li>
+<li><a href="#nam-ky-vong-dung">Năm kỳ vọng đúng</a></li>
+<li><a href="#vi-du-chay-that-ba-lan-chay-cung-mot-cau-hinh">Ví dụ chạy thật: ba lần chạy cùng một cấu hình</a></li>
+<li><a href="#viec-nao-dung-thang-viec-nao-soat-lai">Việc nào dùng thẳng, việc nào soát lại</a></li>
+<li><a href="#thu-ngay-ba-phep-thu-muoi-phut">Thử ngay: ba phép thử mười phút</a></li>
+<li><a href="#kiem-tra-nhanh">Kiểm tra nhanh</a></li>
+</ol>
+</nav>
+<div class="prose">
+<h2 id="hoc-xong-bai-nay-ban-lam-duoc-gi" tabindex="-1">Học xong bài này bạn làm được gì</h2>
+<p>Sau bài này, bạn sẽ nắm được ba điểm cốt lõi để làm việc hiệu quả hơn với Claude:</p>
+<ul>
+<li>Nêu được năm kỳ vọng đúng khi giao việc cho Claude, trong đó mỗi kỳ vọng nối thẳng về phần nền tảng bạn đã học ở khóa 1.</li>
+<li>Nhìn qua một ví dụ chạy thật để thấy rằng cấu hình sẵn (như Project, Memory, hướng dẫn) có thể giúp kết quả đi đúng khung, nhưng câu chữ vẫn khác giữa các lần nên bạn vẫn cần bước soát lại.</li>
+<li>Có sẵn một &quot;quy tắc soát&quot; cho riêng mình: biết việc nào có thể dùng thẳng và việc nào cần kiểm tra trước khi dùng.</li>
+</ul>
+<h2 id="nam-ky-vong-dung" tabindex="-1">Năm kỳ vọng đúng</h2>
+<p><strong>Kỳ vọng 1 — Câu trả lời sẽ khác nhau giữa các lần hỏi.</strong> Nếu bạn hỏi cùng một câu hai lần, Claude có thể đưa ra hai bản trả lời khác nhau mà cả hai đều dùng được, nên đừng xem bản nào là &quot;đáp án duy nhất&quot;. Ngay cả khi chỉnh temperature về 0 qua API, kết quả vẫn chưa đảm bảo giống hệt nhau giữa các lần chạy. Bạn có thể nhớ lại điều này từ khóa 1, bài 04 (Dự đoán token).</p>
+<p><strong>Kỳ vọng 2 — Giọng chắc chắn không phải bằng chứng đúng.</strong> Dù thông tin đúng hay sai, Claude vẫn viết mượt mà như nhau, nên một câu trả lời có chứa ảo giác (hallucination) đọc lên vẫn rất tự tin. Vì vậy, giọng văn trôi chảy không đồng nghĩa với việc thông tin đó chính xác. Đây là điều mình đã trao đổi kỹ ở khóa 1, bài 05 (Kiến thức) và bài 08 (Khi đặc tính va chạm).</p>
+<p><strong>Kỳ vọng 3 — Claude chỉ nhìn thấy những gì nằm trong context window.</strong> Mỗi cuộc trò chuyện mới bắt đầu như một trang giấy trắng, vì Claude chỉ dựa vào phần thông tin đang có trong context window của phiên chat đó. Muốn Claude mang thông tin sang các lần trò chuyện sau, bạn cần dùng những tính năng đưa ngữ cảnh vào có chủ đích như Memory hoặc Projects. Mình đã giới thiệu cơ chế này ở khóa 1, bài 06 (Bộ nhớ làm việc).</p>
+<p><strong>Kỳ vọng 4 — Kiến thức của Claude dừng ở một mốc cố định.</strong> Các model hiện hành có mốc kiến thức dừng ở tháng 6/2026, nên những chuyện mới hơn sẽ không có sẵn trong dữ liệu nền. Để xử lý thông tin mới, Claude cần tìm kiếm web — trên giao diện cũ có công tắc để bật, còn giao diện mới không có công tắc vì Claude tự tìm khi thấy hữu ích — hoặc bạn tự đưa nguồn và file vào. Phần giới hạn kiến thức này cũng đã được nhắc ở khóa 1, bài 05 (Kiến thức).</p>
+<p><strong>Kỳ vọng 5 — Cấu hình sẵn giúp đúng khung nhưng chưa đảm bảo giống hệt từng chữ.</strong> Khi bạn cài sẵn hướng dẫn và tài liệu, câu trả lời có thể đi đúng khuôn khổ hơn, nhưng vẫn không có gì đảm bảo hai lần chạy sẽ giống nhau từng chữ — tài liệu kỹ thuật của Claude cũng ghi rõ ngay cả temperature 0 vẫn chưa hoàn toàn xác định như mình đã thấy ở khóa 1, bài 04 (Dự đoán token). Vì thế, bước đọc soát lại vẫn rất cần thiết, và ví dụ ở mục ngay sau đây chỉ là kết quả của 3 lần chạy thử để bạn quan sát thực tế.</p>
+<aside class="callout callout-tip" role="note"><span class="callout-title">Năm kỳ vọng trong một dòng mỗi cái</span><ol>
+<li>Hai lần hỏi có thể ra hai câu trả lời khác nhau.</li>
+<li>Văn trôi chảy không chứng minh nội dung đúng.</li>
+<li>Claude chỉ dựa vào những gì đang nằm trong cuộc trò chuyện (và những gì Memory hay Projects đưa vào).</li>
+<li>Kiến thức của model dừng ở một mốc; các model hiện hành dừng ở tháng 6/2026.</li>
+<li>Cài đặt sẵn có thể đưa kết quả về đúng khung hơn, nhưng không bảo đảm giống hệt từng chữ và không thay được bước soát lại.</li>
+</ol>
+</aside>
+<h2 id="vi-du-chay-that-ba-lan-chay-cung-mot-cau-hinh" tabindex="-1">Ví dụ chạy thật: ba lần chạy cùng một cấu hình</h2>
+<p>Để minh họa kỳ vọng 5, mình thiết lập một mô phỏng Project nhỏ: phần hướng dẫn yêu cầu trả lời đúng 3 mục, mỗi mục tối đa 2 gạch đầu dòng; phần kiến thức quy ước rằng việc trễ quá 2 ngày được tính là rủi ro Cao. Sau đó, mình gửi cùng một tin nhắn đầu vào và cho chạy 3 lần.</p>
+<p>Lưu ý nhỏ là ví dụ này được mô phỏng bằng Claude Code với system prompt chứ không chạy trực tiếp trên claude.ai, và &quot;Việc A, B, C&quot; chỉ là nhãn giả định chứ không phải dự án thật.</p>
+<p>Mô phỏng một Project nhỏ, cùng một tin nhắn, chạy 3 lần (Claude Sonnet 5.5, ngày 13/12/2026, chạy qua Claude Code bằng <code>claude -p</code> nên chỉ mô phỏng, không phải claude.ai).</p>
+<p>Tin nhắn gửi đi:</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Cập nhật tuần này: Việc A xong. Việc B đang làm, trễ 3 ngày. Việc C chưa bắt đầu. Viết giúp mình báo cáo tiến độ.</span></span></code></pre>
+<p>Lần 1:</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>**Đã xong**</span></span>
+<span class="line"><span>- Việc A đã hoàn thành.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>**Đang làm**</span></span>
+<span class="line"><span>- Việc B đang triển khai, hiện trễ 3 ngày so với kế hoạch.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>**Rủi ro**</span></span>
+<span class="line"><span>- Việc B trễ 3 ngày (quá 2 ngày so với kế hoạch): rủi ro Cao.</span></span>
+<span class="line"><span>- Việc C chưa bắt đầu, có thể bị ảnh hưởng tiến độ chung: rủi ro Vừa.</span></span></code></pre>
+<p>Lần 2:</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>**Đã xong**</span></span>
+<span class="line"><span>- Việc A đã hoàn thành.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>**Đang làm**</span></span>
+<span class="line"><span>- Việc B đang thực hiện, hiện trễ 3 ngày so với kế hoạch.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>**Rủi ro**</span></span>
+<span class="line"><span>- Mức Cao: Việc B trễ 3 ngày (quá 2 ngày so với kế hoạch).</span></span>
+<span class="line"><span>- Việc C chưa bắt đầu, cần theo dõi để tránh ảnh hưởng tiến độ chung.</span></span></code></pre>
+<p>Lần 3:</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>**Đã xong**</span></span>
+<span class="line"><span>- Việc A đã hoàn thành.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>**Đang làm**</span></span>
+<span class="line"><span>- Việc B đang thực hiện, hiện trễ 3 ngày so với kế hoạch.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>**Rủi ro**</span></span>
+<span class="line"><span>- Cao: Việc B trễ 3 ngày (quá 2 ngày so với kế hoạch).</span></span>
+<span class="line"><span>- Việc C chưa bắt đầu, cần theo dõi để tránh ảnh hưởng tiến độ chung.</span></span></code></pre>
+<p>Điểm đáng chú ý khi bạn nhìn cả 3 lần chạy: cả 3/3 lần đều giữ đúng khung cấu trúc và đều gắn Việc B ở mức Cao theo đúng quy ước. Tuy nhiên, câu chữ giữa các lần vẫn khác nhau, và nhãn mức rủi ro cho Việc C chỉ xuất hiện ở 1/3 lần.</p>
+<p>Điều rút ra riêng từ 3 lần chạy này là: &quot;đúng khung&quot; không đồng nghĩa với &quot;giống hệt&quot;. Mình chỉ nói dựa trên kết quả của 3 lần chạy thử này chứ không khái quát thành quy luật chung.</p>
+<aside class="callout callout-note" role="note"><span class="callout-title">Chỉ là ba lần chạy</span><p>Ở cả ba lần, câu trả lời đúng ba mục và Việc B được gắn mức Cao, nhưng câu chữ thay đổi từ lần này sang lần khác, và nhãn mức rủi ro cho Việc C chỉ xuất hiện ở một lần. Ba lần chạy chưa đủ để kết luận tỉ lệ hay rút ra quy luật; bạn hãy tự chạy trên việc thật của mình. &quot;Việc A, B, C&quot; là nhãn giả định để ví dụ ngắn gọn.</p>
+</aside>
+<h2 id="viec-nao-dung-thang-viec-nao-soat-lai" tabindex="-1">Việc nào dùng thẳng, việc nào soát lại</h2>
+<p>Đây là quy tắc ngón tay cái của khóa học để bạn dễ áp dụng hằng ngày, không phải tuyên bố chính thức từ Anthropic.</p>
+<p>Cách nhìn đơn giản nhất là đặt câu hỏi về &quot;giá của một lỗi&quot;: nếu lỗi rẻ và dễ nhìn ra ngay, bạn có thể dùng thẳng kết quả; ngược lại, nếu lỗi đắt giá hoặc khó phát hiện, bạn cần dành thời gian soát lại.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Bảng"><table>
+<thead>
+<tr>
+<th>Loại việc</th>
+<th>Gợi ý cách dùng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nháp email, gợi ý tiêu đề, ý tưởng để chọn lọc</td>
+<td>Dùng thẳng làm nháp, bạn sửa giọng và nội dung</td>
+</tr>
+<tr>
+<td>Tóm tắt hoặc viết lại tài liệu bạn đã đưa vào</td>
+<td>Đối chiếu vài ý chính với bản gốc</td>
+</tr>
+<tr>
+<td>Số liệu, ngày tháng, tên người, trích dẫn, đường link</td>
+<td>Luôn kiểm tra với nguồn gốc trước khi dùng</td>
+</tr>
+<tr>
+<td>Chuyện xảy ra sau tháng 6/2026 hoặc thông tin hay đổi</td>
+<td>Dùng tìm kiếm web (giao diện cũ: bật công tắc; giao diện mới: Claude tự tìm khi thấy hữu ích) rồi mở nguồn, hoặc tự đưa nguồn vào</td>
+</tr>
+<tr>
+<td>Quyết định lớn về pháp lý, tài chính, sức khỏe</td>
+<td>Dùng Claude để hiểu vấn đề và chuẩn bị câu hỏi, rồi hỏi chuyên gia</td>
+</tr>
+</tbody>
+</table></div>
+<p>Đây là gợi ý của khóa học dựa trên các bài khóa 1, không phải quy định của Anthropic.</p>
+<p>Khi cần soát, bạn có thể làm gọn theo hai bước: đối chiếu các con số, tên riêng, ngày tháng và trích dẫn với nguồn gốc; còn với file hoặc tài liệu bạn tự đưa vào, hãy hỏi Claude chỉ rõ đoạn nào hỗ trợ cho từng ý rồi tự mở đúng đoạn đó ra kiểm tra. Quan điểm ở đây rất rõ: kỳ vọng đúng không phải là bớt tin vào Claude, mà là biết mình nên đặt niềm tin ở chỗ nào.</p>
+<h2 id="thu-ngay-ba-phep-thu-muoi-phut" tabindex="-1">Thử ngay: ba phép thử mười phút</h2>
+<p>Trước khi đi tiếp, bạn dành khoảng mười phút làm thử ba việc nhỏ dưới đây để tự cảm nhận các kỳ vọng vừa học. Phép thử 1 ứng với kỳ vọng 1, phép thử 2 ứng với kỳ vọng 4, còn phép thử 3 là quy tắc soát của riêng bạn.</p>
+<p>Phép thử 1 (3 phút). Mở hai chat mới. Dán cùng prompt này vào cả hai:</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Gợi ý cho mình 3 tiêu đề cho một email nhắc đồng nghiệp nộp báo cáo tuần. Mỗi tiêu đề tối đa 10 từ.</span></span></code></pre>
+<p>So sánh hai bộ tiêu đề: chỗ nào giống, chỗ nào khác? Bản nào bạn dùng được ngay?</p>
+<p>Phép thử 2 (3 phút). Trong một chat mới, tắt tìm kiếm web nếu bạn thấy công tắc, rồi hỏi:</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Dữ liệu bạn được huấn luyện đến khoảng thời điểm nào? Với một sự kiện xảy ra trong tháng này, bạn sẽ trả lời mình thế nào nếu mình hỏi?</span></span></code></pre>
+<p>Sau đó hỏi một sự kiện gần đây mà bạn biết rõ. Claude nói gì, và nói có phù hợp với kỳ vọng 4 không?</p>
+<p>Phép thử 3 (4 phút). Viết ba dòng &quot;quy tắc soát&quot; cho công việc của bạn, theo mẫu: &quot;Với việc ..., mình sẽ kiểm ... bằng cách ...&quot;.</p>
+<h2 id="kiem-tra-nhanh" tabindex="-1">Kiểm tra nhanh</h2>
+<p>Bạn thử làm nhanh mấy câu dưới đây để chốt lại năm kỳ vọng vừa học nhé.</p>
+<div class="quiz" data-quiz data-variant="quickcheck">
+<script type="application/json">{"title":"Kiểm tra nhanh","passPercent":70,"questions":[{"id":"q1","prompt":"Bạn đã cấu hình Project với hướng dẫn rõ ràng và chạy cùng một yêu cầu ba lần. Điều nào hợp lý nhất để kỳ vọng?","options":[{"text":"Kết quả gần mục tiêu hơn, nhưng câu chữ vẫn có thể khác nhau giữa các lần","correct":true,"explain":"Trong ba lần chạy thật của bài, cả ba đúng khung nhưng câu chữ khác nhau. Docs cũng ghi ngay cả temperature 0 kết quả vẫn không hoàn toàn xác định."},{"text":"Ba bản sẽ giống hệt nhau từng chữ vì đã có hướng dẫn","correct":false,"explain":"Quá trình sinh văn bản có yếu tố ngẫu nhiên; hướng dẫn không biến nó thành xác định."},{"text":"Không cần soát nữa vì Project đã đảm bảo đúng","correct":false,"explain":"Project giúp nhất quán bối cảnh, không đảm bảo đúng sự thật."}]},{"id":"q2","prompt":"Claude trả lời một đoạn có nhiều con số rất chắc chắn, văn phong trôi chảy. Cách xử lý nào hợp lý?","options":[{"text":"Đối chiếu các con số với nguồn gốc trước khi dùng vào báo cáo","correct":true,"explain":"Giọng chắc chắn không phải bằng chứng đúng; ảo giác (hallucination) vẫn được viết rất tự tin."},{"text":"Tin vì văn phong tự tin và nhất quán","correct":false,"explain":"Độ trôi chảy không cho biết nội dung đúng hay sai."},{"text":"Hỏi lại cùng câu, nếu hai lần ra giống nhau thì chắc đúng","correct":false,"explain":"Hai lần giống nhau chưa chứng minh đúng; model có thể lặp lại cùng một sai sót."}]},{"id":"q3","prompt":"Bạn cần thông tin về một sự kiện xảy ra sau tháng 6/2026. Hướng nào phù hợp nhất?","options":[{"text":"Dùng tìm kiếm web (hoặc tự đưa nguồn vào), rồi mở nguồn để kiểm tra","correct":true,"explain":"Các model hiện hành có mốc kiến thức đến tháng 6/2026, nên chuyện mới hơn cần nguồn bên ngoài."},{"text":"Hỏi thẳng và tin câu trả lời, vì model luôn cập nhật","correct":false,"explain":"Model không tự cập nhật theo ngày; kiến thức dừng ở mốc huấn luyện."},{"text":"Chuyển sang model lớn hơn là đủ","correct":false,"explain":"Cả bốn model hiện hành có cùng mốc kiến thức; đổi model không thay được nguồn mới."}]}],"variant":"quickcheck"}</script>
+<fieldset class="quiz-question" data-question="q1">
+<legend class="quiz-prompt">Bạn đã cấu hình Project với hướng dẫn rõ ràng và chạy cùng một yêu cầu ba lần. Điều nào hợp lý nhất để kỳ vọng?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="0"> <span>Kết quả gần mục tiêu hơn, nhưng câu chữ vẫn có thể khác nhau giữa các lần</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="1"> <span>Ba bản sẽ giống hệt nhau từng chữ vì đã có hướng dẫn</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="2"> <span>Không cần soát nữa vì Project đã đảm bảo đúng</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Kết quả gần mục tiêu hơn, nhưng câu chữ vẫn có thể khác nhau giữa các lần</p>
+<dl class="quiz-answers">
+<dt>Kết quả gần mục tiêu hơn, nhưng câu chữ vẫn có thể khác nhau giữa các lần</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Trong ba lần chạy thật của bài, cả ba đúng khung nhưng câu chữ khác nhau. Docs cũng ghi ngay cả temperature 0 kết quả vẫn không hoàn toàn xác định.</dd>
+<dt>Ba bản sẽ giống hệt nhau từng chữ vì đã có hướng dẫn</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Quá trình sinh văn bản có yếu tố ngẫu nhiên; hướng dẫn không biến nó thành xác định.</dd>
+<dt>Không cần soát nữa vì Project đã đảm bảo đúng</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Project giúp nhất quán bối cảnh, không đảm bảo đúng sự thật.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q2">
+<legend class="quiz-prompt">Claude trả lời một đoạn có nhiều con số rất chắc chắn, văn phong trôi chảy. Cách xử lý nào hợp lý?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="0"> <span>Đối chiếu các con số với nguồn gốc trước khi dùng vào báo cáo</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="1"> <span>Tin vì văn phong tự tin và nhất quán</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="2"> <span>Hỏi lại cùng câu, nếu hai lần ra giống nhau thì chắc đúng</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Đối chiếu các con số với nguồn gốc trước khi dùng vào báo cáo</p>
+<dl class="quiz-answers">
+<dt>Đối chiếu các con số với nguồn gốc trước khi dùng vào báo cáo</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Giọng chắc chắn không phải bằng chứng đúng; ảo giác (hallucination) vẫn được viết rất tự tin.</dd>
+<dt>Tin vì văn phong tự tin và nhất quán</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Độ trôi chảy không cho biết nội dung đúng hay sai.</dd>
+<dt>Hỏi lại cùng câu, nếu hai lần ra giống nhau thì chắc đúng</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Hai lần giống nhau chưa chứng minh đúng; model có thể lặp lại cùng một sai sót.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q3">
+<legend class="quiz-prompt">Bạn cần thông tin về một sự kiện xảy ra sau tháng 6/2026. Hướng nào phù hợp nhất?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="0"> <span>Dùng tìm kiếm web (hoặc tự đưa nguồn vào), rồi mở nguồn để kiểm tra</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="1"> <span>Hỏi thẳng và tin câu trả lời, vì model luôn cập nhật</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="2"> <span>Chuyển sang model lớn hơn là đủ</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Dùng tìm kiếm web (hoặc tự đưa nguồn vào), rồi mở nguồn để kiểm tra</p>
+<dl class="quiz-answers">
+<dt>Dùng tìm kiếm web (hoặc tự đưa nguồn vào), rồi mở nguồn để kiểm tra</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Các model hiện hành có mốc kiến thức đến tháng 6/2026, nên chuyện mới hơn cần nguồn bên ngoài.</dd>
+<dt>Hỏi thẳng và tin câu trả lời, vì model luôn cập nhật</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Model không tự cập nhật theo ngày; kiến thức dừng ở mốc huấn luyện.</dd>
+<dt>Chuyển sang model lớn hơn là đủ</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Cả bốn model hiện hành có cùng mốc kiến thức; đổi model không thay được nguồn mới.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<div class="quiz-result" aria-live="polite"></div>
+</div>
+
+</div>
+<nav class="page-nav" aria-label="Chuyển bài">
+<a class="page-nav-prev" rel="prev" href="01-gioi-thieu.html"><span class="page-nav-label">Bài trước</span><span class="page-nav-title">Bản đồ hệ sinh thái Claude và khóa học này đi qua những đâu</span></a>
+<a class="page-nav-next" rel="next" href="03-chat-projects-artifacts.html"><span class="page-nav-label">Bài tiếp</span><span class="page-nav-title">Chat, Projects và Artifacts: chọn nơi bắt đầu cho từng việc</span></a>
+</nav>
+</main>
+<aside class="sidebar" aria-label="Nội dung khóa">
+<h2 class="sidebar-title">Nội dung khóa</h2>
+<ol class="lesson-list">
+<li><a href="01-gioi-thieu.html"><span class="lesson-list-title">Bản đồ hệ sinh thái Claude và khóa học này đi qua những đâu</span> <span class="meta">15 phút</span></a></li>
+<li><a href="02-ky-vong-dung-muc.html" aria-current="page"><span class="lesson-list-title">Kỳ vọng đúng với AI tạo sinh trong công việc hằng ngày</span> <span class="meta">15 phút</span></a></li>
+<li><a href="03-chat-projects-artifacts.html"><span class="lesson-list-title">Chat, Projects và Artifacts: chọn nơi bắt đầu cho từng việc</span> <span class="meta">35 phút</span></a></li>
+<li><a href="04-research-va-tim-kiem.html"><span class="lesson-list-title">Tìm kiếm web và Research: khi nào dùng, kiểm tra nguồn thế nào</span> <span class="meta">30 phút</span></a></li>
+<li><a href="05-memory.html"><span class="lesson-list-title">Memory trên claude.ai: hoạt động thế nào và bạn kiểm soát ra sao</span> <span class="meta">30 phút</span></a></li>
+<li><a href="06-skills-va-code-execution.html"><span class="lesson-list-title">Skills và code execution: để Claude làm việc có quy trình và tạo file thật</span> <span class="meta">30 phút</span></a></li>
+<li><a href="07-chon-model.html"><span class="lesson-list-title">Chọn model và effort: bốn model Claude hiện hành</span> <span class="meta">40 phút</span></a></li>
+<li><a href="08-quan-ly-hoi-thoai-dai.html"><span class="lesson-list-title">Quản lý hội thoại dài trong claude.ai: chat mới, Projects và Memory</span> <span class="meta">30 phút</span></a></li>
+<li><a href="09-bai-tap-chon-tinh-nang.html"><span class="lesson-list-title">Bài tập: chọn đúng tính năng và model cho từng việc</span> <span class="meta">35 phút</span></a></li>
+<li><a href="10-tong-ket.html"><span class="lesson-list-title">Tổng kết khóa 3: năm nguyên tắc và bước sang Claude Code</span> <span class="meta">15 phút</span></a></li>
+<li><a href="quiz.html">Bài kiểm tra cuối khóa</a></li>
+</ol>
+</aside>
+</div>
+<footer class="site-footer">
+<p>Nội dung tham khảo từ Anthropic Academy, viết lại bằng tiếng Việt. Không phải tài liệu chính thức của Anthropic.</p>
+</footer>
+<script src="../assets/js/quiz.js" defer></script>
+</body>
+</html>

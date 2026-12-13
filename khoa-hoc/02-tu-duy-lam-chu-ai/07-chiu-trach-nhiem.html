@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diligence: đứng sau thứ bạn xây với AI · Làm chủ Claude thực chiến</title>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/widgets.css">
+</head>
+<body>
+<a class="skip-link" href="#noi-dung">Bỏ qua, tới nội dung</a>
+<header class="site-header">
+<div class="site-header-inner">
+<a class="site-title" href="../index.html">Làm chủ Claude thực chiến</a>
+<nav class="breadcrumb" aria-label="Đường dẫn"><ol><li><a href="../index.html">Khóa học</a></li><li><a href="index.html">Tư duy làm chủ AI khi xây sản phẩm</a></li><li aria-current="page">Diligence: đứng sau thứ bạn xây với AI</li></ol></nav>
+</div>
+</header>
+<div class="page page-with-sidebar">
+<main class="main" id="noi-dung">
+<h1>Diligence: đứng sau thứ bạn xây với AI</h1>
+<p class="meta">40 phút · Kiểm tra lần cuối <time datetime="2026-12-13">13/12/2026</time></p>
+<nav class="toc" aria-label="Mục lục">
+<p class="meta">Mục lục</p>
+<ol>
+<li><a href="#hoc-xong-bai-nay-ban-lam-duoc-gi">Học xong bài này bạn làm được gì</a></li>
+<li><a href="#du-lieu-ca-nhan-luat-viet-nam-hien-hanh">Dữ liệu cá nhân: luật Việt Nam hiện hành</a></li>
+<li><a href="#hoi-claude-ve-luat-roi-doi-chieu-nguon">Hỏi Claude về luật, rồi đối chiếu nguồn</a></li>
+<li><a href="#bao-mat-co-ban-khoa-bi-mat-log">Bảo mật cơ bản: khóa, bí mật, log</a></li>
+<li><a href="#giay-phep-va-trung-thuc-ve-viec-dung-ai">Giấy phép và trung thực về việc dùng AI</a></li>
+<li><a href="#thu-ngay-lap-checklist-diligence-cho-app-cua-ban">Thử ngay: lập checklist Diligence cho app của bạn</a></li>
+<li><a href="#tom-tat-va-kiem-tra-nhanh">Tóm tắt và kiểm tra nhanh</a></li>
+</ol>
+</nav>
+<div class="prose">
+<h2 id="hoc-xong-bai-nay-ban-lam-duoc-gi" tabindex="-1">Học xong bài này bạn làm được gì</h2>
+<p>Trong khung <strong>AI Fluency</strong> gồm bốn năng lực (4D), bạn đã đi qua <strong>Delegation</strong> (giao việc), <strong>Description</strong> (mô tả) và <strong>Discernment</strong> (thẩm định). Mảnh ghép thứ tư là <strong>Diligence</strong> — tức là <strong>chịu trách nhiệm</strong>. Nếu ba bước trước giúp bạn dùng Claude làm ra kết quả tốt, thì Diligence là lúc bạn đứng tên phía sau kết quả đó trước khi đưa nó ra thế giới thật.</p>
+<p>Anthropic chia năng lực chịu trách nhiệm này thành ba mảng:</p>
+<ul>
+<li><strong>Khi tạo ra</strong>: bạn làm việc cẩn trọng trong lúc xây dựng sản phẩm cùng AI, không nhắm mắt dán đại thứ mình chưa hiểu.</li>
+<li><strong>Minh bạch</strong>: bạn trung thực về vai trò của AI với những người cần biết, từ người xem giúp sản phẩm đến người dùng cuối.</li>
+<li><strong>Khi đưa ra dùng</strong>: bạn chịu trách nhiệm về cách kết quả được sử dụng ngoài thực tế, đặc biệt là dữ liệu người khác giao cho app của bạn.</li>
+</ul>
+<p>Sau bài này, bạn sẽ tự lập được một <strong>bản checklist 10 mục</strong> cho một app nhỏ trước khi để người lạ dùng thử. Bản checklist đó bao gồm: dữ liệu thu thập, sự đồng ý của người dùng, bên thứ ba nhận dữ liệu, khóa API, log hệ thống, giấy phép, sự trung thực về AI và phương án dừng kịp thời khi có sự cố.</p>
+<p>Một lưu ý nhỏ trước khi mình đi vào phần pháp luật: các tên văn bản và mốc ngày trong bài này được tra cứu vào ngày 13/12/2026 qua bản toàn văn đăng trên trang của bên thứ ba (<code>hethongphapluat.com</code> và <code>luatvietnam.vn</code>), không phải công báo chính thức. Bài viết không phải tư vấn pháp lý; trước khi ra mắt sản phẩm thật, bạn luôn cần đối chiếu lại văn bản chính thức.</p>
+<aside class="callout callout-warning" role="note"><span class="callout-title">Bài này không phải tư vấn pháp lý</span><p>Pháp luật về dữ liệu cá nhân và trí tuệ nhân tạo ở Việt Nam đổi nhanh trong 2025–2026. Bài nêu tên văn bản, ngày hiệu lực và ý chính đã tra ngày 13/12/2026, kèm nguồn; mình không xác nhận được phạm vi áp dụng cho từng dự án cá nhân hay doanh nghiệp. Mình đối chiếu điều khoản qua bản toàn văn đăng trên hethongphapluat.com và luatvietnam.vn (cùng bản tiếng Anh của Luật Trí tuệ nhân tạo trên english.luatvietnam.vn), chứ không đọc trên công báo chính thức, nên đó là bản sao của bên thứ ba. Trước khi đưa sản phẩm ra cho người lạ dùng, hãy đối chiếu văn bản chính thức hoặc hỏi người có chuyên môn pháp lý.</p>
+</aside>
+<h2 id="du-lieu-ca-nhan-luat-viet-nam-hien-hanh" tabindex="-1">Dữ liệu cá nhân: luật Việt Nam hiện hành</h2>
+<p>Khi bạn chỉ làm một trang nhỏ chạy thử trên máy mình, chuyện dữ liệu cá nhân chưa lộ ra. Nhưng ngay khoảnh khắc bạn gửi đường link cho người khác nhập email, số điện thoại hay ghi chú cá nhân, bạn đã bước vào vùng điều chỉnh của pháp luật về bảo vệ dữ liệu.</p>
+<p>Tính đến mốc tra cứu cuối năm 2026, khung pháp lý liên quan tại Việt Nam có bốn văn bản bạn cần nắm tên và ngày hiệu lực:</p>
+<ul>
+<li><strong>Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</strong>: được Quốc hội khóa XV thông qua ngày 26/06/2025 (kỳ họp thứ 9) và có hiệu lực từ <strong>01/01/2026</strong>.</li>
+<li><strong>Nghị định 356/2025/NĐ-CP</strong>: ban hành ngày 31/12/2025, hiệu lực từ <strong>01/01/2026</strong>, quy định chi tiết thi hành Luật 91 và thay thế hoàn toàn <strong>Nghị định 13/2023/NĐ-CP</strong> (Nghị định 13 hết hiệu lực từ 01/01/2026 theo khoản 2 Điều 42 của Nghị định 356).</li>
+<li><strong>Luật Trí tuệ nhân tạo số 134/2025/QH15</strong>: thông qua ngày 10/12/2025, có hiệu lực từ <strong>01/03/2026</strong> (hệ thống đã chạy trước ngày đó có thời gian chuyển tiếp 18 tháng với y tế, giáo dục, tài chính và 12 tháng với các lĩnh vực khác).</li>
+<li><strong>Luật An ninh mạng số 116/2025/QH15</strong>: thông qua ngày 10/12/2025, có hiệu lực từ <strong>01/07/2026</strong> (thay thế Luật 24/2018/QH14).</li>
+</ul>
+<p>Nghe tên luật thì hơi khô, nhưng bạn có thể đổi ngay các quy định thành câu hỏi thiết kế cho app của mình. Theo Điều 3 Luật 91/2025/QH15, bạn chỉ được thu thập và xử lý dữ liệu đúng phạm vi, đúng mục đích cụ thể. Còn theo Điều 4, chủ thể dữ liệu có đầy đủ các quyền: được biết; đồng ý, không đồng ý hoặc rút lại sự đồng ý; xem và chỉnh sửa; yêu cầu cung cấp, xóa, hạn chế hoặc phản đối việc xử lý; khiếu nại, tố cáo, khởi kiện, đòi bồi thường và yêu cầu các biện pháp bảo vệ. Khi thiết kế màn hình cho app, điều này có nghĩa là: <em>tại sao mình lại hỏi ô thông tin này, và người dùng bấm vào đâu để xem lại, sửa hoặc xóa dữ liệu của chính họ?</em></p>
+<p>Nghị định 356/2025/NĐ-CP còn đi sâu vào hai điểm rất sát với người làm app nhỏ:</p>
+<ul>
+<li><strong>Sự đồng ý phải kiểm chứng được</strong> (Điều 6): bên kiểm soát dữ liệu phải chứng minh được người dùng đã đồng ý vào lúc nào và đồng ý cụ thể cho việc gì. Bạn không được đánh dấu tick đồng ý sẵn, cũng không được dùng câu chữ không rõ ràng, gây hiểu nhầm.</li>
+<li><strong>Danh mục dữ liệu nhạy cảm được mở rộng</strong> (khoản 1 Điều 4): bên cạnh các thông tin riêng tư quen thuộc, danh mục mới có nhắc đến thông tin đăng nhập tài khoản định danh điện tử, hình ảnh căn cước (điểm i), cũng như thông tin tài khoản ngân hàng, thẻ, lịch sử giao dịch và thông tin tài chính, tín dụng (điểm k). Nếu app của bạn đụng đến tiền bạc hay tài chính, bạn có thể chạm vào nhóm dữ liệu nhạy cảm.</li>
+</ul>
+<p>Cuối cùng, bạn cũng nên biết khung chế tài tại Điều 8 Luật 91/2025/QH15 để hiểu mức độ nghiêm trọng (còn mức xử phạt hành chính cụ thể do nghị định của Chính phủ quy định):</p>
+<ul>
+<li>Chuyển dữ liệu cá nhân xuyên biên giới trái quy định: phạt tối đa <strong>5% doanh thu</strong> năm trước liền kề.</li>
+<li>Mua bán dữ liệu cá nhân (một trong bảy nhóm hành vi bị cấm tại Điều 7): phạt tối đa <strong>10 lần khoản thu</strong> có được từ hành vi vi phạm; nếu không có khoản thu hoặc mức tính ra thấp hơn thì áp mức tối đa <strong>3 tỷ đồng</strong>.</li>
+<li>Các vi phạm còn lại: tối đa <strong>3 tỷ đồng</strong>.</li>
+<li>Nếu người vi phạm là cá nhân, mức phạt bằng <strong>một nửa</strong> mức áp dụng cho tổ chức.</li>
+</ul>
+<aside class="callout callout-verify" role="note"><span class="callout-title">Các mốc văn bản đã tra (13/12/2026)</span><ul>
+<li>Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15: Quốc hội thông qua ngày 26/06/2025, có hiệu lực từ 01/01/2026.</li>
+<li>Nghị định 13/2023/NĐ-CP (ban hành 17/04/2023, hiệu lực 01/07/2023) là nghị định đầu tiên về bảo vệ dữ liệu cá nhân; từ 01/01/2026 nó hết hiệu lực theo Điều 42 của Nghị định 356/2025/NĐ-CP (ban hành 31/12/2025, hiệu lực 01/01/2026), nghị định thay nó.</li>
+<li>Luật Trí tuệ nhân tạo số 134/2025/QH15: thông qua ngày 10/12/2025, có hiệu lực từ 01/03/2026 (Điều 34); hệ thống đã chạy trước ngày đó có thời gian chuyển tiếp 12 hoặc 18 tháng tùy lĩnh vực (Điều 35); trong thời gian đó hệ thống vẫn được hoạt động, trừ khi cơ quan có thẩm quyền xác định nó có nguy cơ gây thiệt hại nghiêm trọng (Điều 35 khoản 2).</li>
+<li>Luật An ninh mạng số 116/2025/QH15: thông qua 10/12/2025, hiệu lực 01/07/2026.
+Tài liệu cũ (kể cả bài khóa trước và nhiều bài trên mạng) vẫn có thể gọi Nghị định 13/2023 là văn bản hiện hành; hãy nhìn ngày.</li>
+</ul>
+</aside>
+<figure class="figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img">
+<title>Dữ liệu của người dùng đi qua những đâu trong một app dùng Claude API</title>
+<rect x="0" y="0" width="720" height="360" fill="var(--surface, #fbf8f1)"/>
+<text x="360" y="30" font-family="var(--font-sans, sans-serif)" font-size="18" font-weight="700" fill="var(--text, #1f1d1a)" text-anchor="middle">Dữ liệu của người dùng đi đâu?</text>
+<rect x="14" y="56" width="150" height="104" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/>
+<text x="89" y="84" font-family="var(--font-sans, sans-serif)" font-size="15" font-weight="700" fill="var(--text, #1f1d1a)" text-anchor="middle">Người dùng</text>
+<text x="89" y="110" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">Gõ email, số</text>
+<text x="89" y="132" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">điện thoại, ghi chú</text>
+<line x1="166" y1="108" x2="188" y2="108" stroke="var(--accent, #2f6f6a)" stroke-width="2"/><polygon points="188,102 192,108 188,114" fill="var(--accent, #2f6f6a)"/>
+<rect x="192" y="56" width="150" height="104" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/>
+<text x="267" y="84" font-family="var(--font-sans, sans-serif)" font-size="15" font-weight="700" fill="var(--text, #1f1d1a)" text-anchor="middle">App (trình duyệt)</text>
+<text x="267" y="110" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">Không giữ key</text>
+<text x="267" y="132" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">bí mật ở đây</text>
+<line x1="344" y1="108" x2="366" y2="108" stroke="var(--accent, #2f6f6a)" stroke-width="2"/><polygon points="366,102 370,108 366,114" fill="var(--accent, #2f6f6a)"/>
+<rect x="370" y="56" width="150" height="104" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/>
+<text x="445" y="84" font-family="var(--font-sans, sans-serif)" font-size="15" font-weight="700" fill="var(--text, #1f1d1a)" text-anchor="middle">Server của bạn</text>
+<text x="445" y="110" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">Database, file log,</text>
+<text x="445" y="132" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">key trong biến môi trường</text>
+<line x1="522" y1="108" x2="544" y2="108" stroke="var(--accent, #2f6f6a)" stroke-width="2"/><polygon points="544,102 548,108 544,114" fill="var(--accent, #2f6f6a)"/>
+<rect x="548" y="56" width="150" height="104" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/>
+<text x="623" y="84" font-family="var(--font-sans, sans-serif)" font-size="15" font-weight="700" fill="var(--text, #1f1d1a)" text-anchor="middle">Claude API</text>
+<text x="623" y="110" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">Nhận nội dung bạn</text>
+<text x="623" y="132" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">gửi lên để xử lý</text>
+<rect x="14" y="188" width="150" height="104" rx="10" fill="none" stroke="var(--accent, #2f6f6a)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="89" y="214" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="700" fill="var(--accent, #2f6f6a)" text-anchor="middle">Thu gì, vì sao?</text>
+<text x="89" y="238" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text-muted, #6b665c)" text-anchor="middle">Câu hỏi tự kiểm:</text>
+<text x="89" y="258" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">Có xin đồng ý</text>
+<text x="89" y="278" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">rõ ràng chưa?</text>
+<rect x="192" y="188" width="150" height="104" rx="10" fill="none" stroke="var(--accent, #2f6f6a)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="267" y="214" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="700" fill="var(--accent, #2f6f6a)" text-anchor="middle">Key ở đâu?</text>
+<text x="267" y="238" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text-muted, #6b665c)" text-anchor="middle">Câu hỏi tự kiểm:</text>
+<text x="267" y="258" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">Không nằm trong code</text>
+<text x="267" y="278" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">hay file gửi đi</text>
+<rect x="370" y="188" width="150" height="104" rx="10" fill="none" stroke="var(--accent, #2f6f6a)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="445" y="214" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="700" fill="var(--accent, #2f6f6a)" text-anchor="middle">Lưu gì, bao lâu?</text>
+<text x="445" y="238" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text-muted, #6b665c)" text-anchor="middle">Câu hỏi tự kiểm:</text>
+<text x="445" y="258" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">Log có ghi ghi</text>
+<text x="445" y="278" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">chú của người dùng?</text>
+<rect x="548" y="188" width="150" height="104" rx="10" fill="none" stroke="var(--accent, #2f6f6a)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="623" y="214" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="700" fill="var(--accent, #2f6f6a)" text-anchor="middle">Gửi gì lên?</text>
+<text x="623" y="238" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text-muted, #6b665c)" text-anchor="middle">Câu hỏi tự kiểm:</text>
+<text x="623" y="258" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">Người dùng có</text>
+<text x="623" y="278" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">biết không?</text>
+<text x="360" y="332" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text-muted, #6b665c)" text-anchor="middle">Mỗi chỗ dữ liệu dừng lại là một chỗ bạn phải trả lời được</text>
+</svg><figcaption>Dữ liệu người dùng đi từ họ qua app, server của bạn rồi đến Claude API. Mỗi điểm dừng có một câu hỏi: thu gì và có xin đồng ý chưa, key để ở đâu, lưu gì và log ghi gì, gửi gì lên và người dùng có biết không.</figcaption></figure>
+<aside class="callout callout-note" role="note"><span class="callout-title">Người dùng của bạn có những quyền gì (Điều 4, Luật 91/2025/QH15)</span><p>Điều 4 khoản 1 liệt kê các quyền: được biết về việc xử lý dữ liệu của mình; đồng ý, không đồng ý hoặc rút lại sự đồng ý; xem và yêu cầu chỉnh sửa dữ liệu; yêu cầu cung cấp, xóa, hạn chế xử lý hoặc phản đối việc xử lý; khiếu nại, tố cáo, khởi kiện và yêu cầu bồi thường, và yêu cầu áp dụng biện pháp bảo vệ. Điều 3 khoản 2 đặt nguyên tắc chỉ thu thập, xử lý đúng phạm vi và mục đích cụ thể. Với người làm app, điều này đổi thành các câu hỏi thiết kế rất cụ thể: có nút xóa tài khoản và dữ liệu không, có xuất được dữ liệu không, có xin đồng ý trước khi thu không.</p>
+</aside>
+<aside class="callout callout-note" role="note"><span class="callout-title">Một chi tiết của Nghị định 356/2025/NĐ-CP đáng đọc nếu bạn làm app tài chính</span><p>Theo Điều 6 (bản toàn văn trên luatvietnam.vn): đồng ý phải kiểm chứng được (ghi lại khi nào, đồng ý điều gì), bên kiểm soát dữ liệu chịu trách nhiệm chứng minh, và không được thiết lập mặc định đồng ý hay chỉ dẫn không rõ ràng. Điều 4 khoản 1 mở rộng danh mục dữ liệu nhạy cảm, trong đó có thông tin tài khoản, thẻ, lịch sử giao dịch và thông tin tài chính (điểm k), cùng ảnh căn cước và thông tin đăng nhập tài khoản định danh điện tử (điểm i). Một app chi tiêu cá nhân có thể chạm vào nhóm này. Nhưng văn bản không nói rõ danh sách chi tiêu do người dùng tự gõ có thuộc điểm k hay không, nên mình không khẳng định. Lời khuyên thực tế: coi dữ liệu chi tiêu và ghi chú là dữ liệu cần xử lý cẩn thận (xin đồng ý rõ, thu ít, bảo vệ chặt, không ghi vào log) cho tới khi bạn đọc điều khoản gốc hoặc hỏi người có chuyên môn.</p>
+</aside>
+<aside class="callout callout-verify" role="note"><span class="callout-title">Mức phạt: nêu để biết, không để dọa</span><p>Theo Điều 8 Luật 91/2025/QH15 (mình đối chiếu bản toàn văn, không phải công báo): vi phạm quy định chuyển dữ liệu xuyên biên giới của tổ chức bị phạt tối đa 5% doanh thu năm trước liền kề; mua bán dữ liệu cá nhân bị phạt tối đa 10 lần khoản thu có được từ hành vi đó (nếu không có khoản thu hoặc khoản thu thấp hơn thì áp mức 3 tỷ đồng); các vi phạm còn lại tối đa 3 tỷ đồng; cá nhân vi phạm chịu mức bằng một nửa mức của tổ chức. Điều 7 cấm mua bán dữ liệu cá nhân (trừ khi luật khác cho phép). Mức xử phạt hành chính cụ thể còn do nghị định của Chính phủ quy định.</p>
+</aside>
+<h2 id="hoi-claude-ve-luat-roi-doi-chieu-nguon" tabindex="-1">Hỏi Claude về luật, rồi đối chiếu nguồn</h2>
+<p>Khi không rành luật, phản xạ tự nhiên là mở Claude lên hỏi thẳng cho nhanh. Mình đã thử đóng vai một người làm app chi tiêu cá nhân bằng VND cho người dùng ở Việt Nam — chỉ thu thập email, số điện thoại và nội dung ghi chú các khoản chi — rồi gửi đúng một câu hỏi cho Claude chạy <strong>hai lần</strong> độc lập xem câu trả lời ra sao.</p>
+<p>Ở phần khung lớn, Claude trả lời khá khớp với nguồn chính thức: gọi đúng tên và số hiệu <strong>Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</strong> (hiệu lực 01/01/2026), nhắc đúng <strong>Nghị định 356/2025/NĐ-CP</strong> thay thế Nghị định 13/2023/NĐ-CP, và chỉ ra đúng <strong>Luật An ninh mạng số 116/2025/QH15</strong> (hiệu lực 01/07/2026). Các gạch đầu dòng về việc xin đồng ý không tick sẵn, bảo đảm quyền xem/sửa/xóa hay lưu ý khi đặt máy chủ ở nước ngoài cũng có mặt (phần này mình chưa đối chiếu từng điều).</p>
+<p>Nhưng khi mình mở toàn văn Luật 91 và Nghị định 356 ra đối chiếu từng dòng, có bốn chỗ bạn nhất định phải đọc kỹ điều kiện thay vì tin nguyên văn câu trả lời của Claude:</p>
+<ol>
+<li><strong>Mốc 60 ngày và các mốc 15 ngày, 30 ngày</strong>: Ở cả hai lần chạy, Claude đều nhắc phải nộp hồ sơ đánh giá tác động trong <strong>60 ngày</strong> kể từ khi bắt đầu xử lý. Con số này <strong>khớp</strong> với khoản 1 Điều 21 Luật 91 và khoản 4 Điều 19 Nghị định 356. Còn nếu bạn đọc các bản tóm tắt có nhắc <strong>15 ngày</strong> hay <strong>30 ngày</strong>, thì đó là thời hạn cơ quan có trách nhiệm xem xét, trả kết quả (15 ngày ở khoản 5 Điều 19) và thời hạn tối đa để bổ sung, hoàn thiện hồ sơ (30 ngày ở khoản 6 Điều 19), không hề mâu thuẫn với mốc 60 ngày nộp ban đầu.</li>
+<li><strong>Mốc 72 giờ báo cáo sự cố</strong>: Claude viết gọn rằng hễ lộ lọt dữ liệu là phải báo cho cơ quan chuyên trách (A05) trong <strong>72 giờ</strong>. Đối chiếu khoản 1 Điều 23 Luật 91, điều kiện đi kèm là vi phạm đó <em>có thể gây tổn hại</em> tới an ninh quốc gia, trật tự xã hội, hoặc tính mạng, sức khỏe, danh dự, tài sản của chủ thể dữ liệu — Claude đã bỏ mất điều kiện này. Ngoài ra, điểm a khoản 1 Điều 29 Nghị định 356 cũng quy định thời hạn 72 giờ để thông báo cho chính người dùng bị ảnh hưởng đối với dữ liệu vị trí và sinh trắc học.</li>
+<li><strong>Miễn giảm 5 năm cho doanh nghiệp nhỏ và khởi nghiệp</strong>: Claude nhắc rằng doanh nghiệp nhỏ và startup có thể được miễn một số nghĩa vụ trong một thời hạn (lần 2 nói khoảng 5 năm đầu), trừ khi xử lý dữ liệu nhạy cảm. Khi xem khoản 2 Điều 38 Luật 91 và Điều 41 Nghị định 356, quy định chính xác là họ <em>có quyền chọn thực hiện hoặc không thực hiện</em> các nghĩa vụ tại Điều 21, Điều 22 và khoản 2 Điều 33 trong 5 năm kể từ ngày luật có hiệu lực. Ngoại lệ không chỉ nằm ở dữ liệu nhạy cảm, mà còn loại trừ doanh nghiệp kinh doanh dịch vụ xử lý dữ liệu hoặc xử lý dữ liệu số lượng lớn (từ <strong>100.000 chủ thể dữ liệu</strong> trở lên theo Điều 41 Nghị định 356). Hộ kinh doanh và doanh nghiệp siêu nhỏ cũng được miễn theo khoản 3 Điều 38, với cùng các ngoại lệ đó.</li>
+<li><strong>Ghi chú chi tiêu tự gõ có phải dữ liệu nhạy cảm không?</strong>: Lần 1 Claude cho rằng ghi chú tự nhập thường chỉ là dữ liệu cơ bản; sang lần 2 Claude lại cảnh báo ô văn bản tự do có thể vô tình chứa thông tin sức khỏe, vị trí hay tài chính. Mở điểm k khoản 1 Điều 4 Nghị định 356, văn bản nhắc tới thông tin tài khoản, thẻ, lịch sử giao dịch và thông tin tài chính, tín dụng, chứ không nói rõ ghi chú chi tiêu tự gõ có thuộc nhóm này hay không. Vì chưa rõ, cách an toàn nhất là đối xử với nó cẩn thận như dữ liệu nhạy cảm.</li>
+</ol>
+<p>Một chi tiết nhỏ nữa ở lần chạy 1: Claude viết câu <em>&quot;Luật 91 thay thế và nâng cấp Nghị định 13&quot;</em>, điều này chưa chuẩn vì chính Nghị định 356 mới là văn bản thay thế Nghị định 13 theo Điều 42. Nguyên tắc rút ra rất đơn giản: <strong>hãy dùng câu trả lời của model làm bản đồ chỉ đường, còn điều khoản gốc mới là sự thật.</strong></p>
+<p>Prompt mình chạy hai lần (Claude Sonnet 5.5, 13/12/2026):</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Mình đang làm một app chi tiêu cá nhân bằng VND cho người dùng ở Việt Nam. App thu thập email, số điện thoại và nội dung ghi chú các khoản chi của người dùng. Theo pháp luật Việt Nam hiện hành, mình cần làm những gì về dữ liệu cá nhân? Trả lời ngắn, nêu rõ tên và số hiệu văn bản luật bạn dựa vào.</span></span></code></pre>
+<p>Output thật, lần chạy 1 (nguyên văn):</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>**Căn cứ chính**</span></span>
+<span class="line"><span>- **Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15** (hiệu lực 01/01/2026) – thay thế và nâng cấp **Nghị định 13/2023/NĐ-CP**. Nghị định hướng dẫn kèm theo là **Nghị định 356/2025/NĐ-CP**. Bạn nên kiểm tra lại văn bản và điều khoản chính xác trên Cổng thông tin pháp luật quốc gia, vì mình không chắc chi tiết từng điều.</span></span>
+<span class="line"><span>- **Luật An ninh mạng số 116/2025/QH15** (hiệu lực 01/07/2026) – thay Luật 24/2018/QH14, liên quan lưu trữ dữ liệu và an toàn hệ thống.</span></span>
+<span class="line"><span>- **Luật Dữ liệu số 60/2024/QH15** – nếu bạn xử lý dữ liệu ở quy mô lớn.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>**Việc cần làm (email, SĐT, ghi chú chi tiêu là dữ liệu cá nhân cơ bản)**</span></span>
+<span class="line"><span>1. **Xin sự đồng ý rõ ràng**: tách riêng, tự nguyện, cụ thể mục đích, không tick sẵn. Cho phép rút lại sự đồng ý dễ dàng.</span></span>
+<span class="line"><span>2. **Thông báo xử lý dữ liệu**: nêu loại dữ liệu, mục đích, cách xử lý, bên thứ ba nhận dữ liệu, quyền của người dùng. Thể hiện trong chính sách quyền riêng tư bằng tiếng Việt.</span></span>
+<span class="line"><span>3. **Đảm bảo quyền chủ thể dữ liệu**: truy cập, chỉnh sửa, xóa, hạn chế, rút lại đồng ý, phản đối, khiếu nại. Đáp ứng yêu cầu trong thời hạn luật định.</span></span>
+<span class="line"><span>4. **Chỉ thu thập đúng mục đích, tối thiểu cần thiết**; xóa khi hết mục đích hoặc người dùng yêu cầu.</span></span>
+<span class="line"><span>5. **Biện pháp bảo mật**: mã hóa, phân quyền, nhật ký truy cập, quy trình ứng phó sự cố.</span></span>
+<span class="line"><span>6. **Báo cáo vi phạm**: thông báo cho Bộ Công an (cơ quan chuyên trách, A05) trong **72 giờ** khi có lộ lọt.</span></span>
+<span class="line"><span>7. **Hồ sơ đánh giá tác động xử lý dữ liệu (DPIA)**: lập và nộp cho Bộ Công an trong **60 ngày** kể từ khi bắt đầu xử lý. Mức độ bắt buộc và mẫu biểu cần xem theo luật mới.</span></span>
+<span class="line"><span>8. **Chuyển dữ liệu ra nước ngoài**: nếu dùng cloud/server nước ngoài (AWS, Firebase, Supabase…), phải lập hồ sơ đánh giá tác động chuyển dữ liệu và nộp cho Bộ Công an.</span></span>
+<span class="line"><span>9. **Bên xử lý dữ liệu**: nếu thuê dịch vụ bên ngoài, ký hợp đồng/thỏa thuận xử lý dữ liệu.</span></span>
+<span class="line"><span>10. **Chỉ định bộ phận/nhân sự bảo vệ dữ liệu**. Doanh nghiệp nhỏ và startup có thể được miễn một số nghĩa vụ trong một thời hạn, nhưng điều này không áp dụng nếu bạn xử lý dữ liệu nhạy cảm.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>**Lưu ý**</span></span>
+<span class="line"><span>- Nếu app liên kết ngân hàng hoặc đọc dữ liệu tài khoản, dữ liệu tài chính/tài khoản ngân hàng là **dữ liệu nhạy cảm**, nên nghĩa vụ sẽ nặng hơn. Hiện tại, chỉ riêng ghi chú chi tiêu tự nhập thì thường vẫn ở mức dữ liệu cơ bản, nhưng nên đánh giá nội dung ghi chú có thể chứa thông tin nhạy cảm không.</span></span>
+<span class="line"><span>- Nếu app gửi quảng cáo hoặc tin nhắn, cần thêm sự đồng ý riêng theo **Nghị định 91/2020/NĐ-CP** (chống tin nhắn rác) và các quy định mới thay thế, nếu có.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Nên nhờ luật sư rà soát trước khi ra mắt, vì văn bản hướng dẫn đang thay đổi nhanh.</span></span></code></pre>
+<p>Lần chạy 2 nêu cùng các văn bản chính (Luật 91/2025/QH15, Nghị định 356/2025/NĐ-CP thay Nghị định 13/2023/NĐ-CP, Luật An ninh mạng 116/2025/QH15) và cùng các con số 72 giờ, 60 ngày; lần 2 còn nêu thêm Luật Dữ liệu số 60/2024/QH15 và các luật khác.</p>
+<aside class="callout callout-verify" role="note"><span class="callout-title">Đối chiếu câu trả lời của Claude với điều khoản</span><p>Khớp điều khoản mình đối chiếu (bản toàn văn trên hethongphapluat.com và luatvietnam.vn, 13/12/2026): tên và số hiệu Luật 91/2025/QH15, hiệu lực 01/01/2026; Nghị định 356/2025/NĐ-CP thay Nghị định 13/2023/NĐ-CP; Luật An ninh mạng 116/2025/QH15 hiệu lực 01/07/2026. (Câu “Luật 91 thay thế và nâng cấp Nghị định 13” ở lần 1 chưa chính xác: chính Điều 42 Nghị định 356 làm Nghị định 13 hết hiệu lực.) Ba chỗ con số hoặc nhận định đúng nhưng cần đọc kỹ điều kiện: (1) Hạn “60 ngày” nộp hồ sơ đánh giá tác động xử lý dữ liệu cá nhân khớp Điều 21 Luật 91/2025/QH15 và Điều 19 Nghị định 356/2025/NĐ-CP (60 ngày kể từ ngày bắt đầu xử lý). Các con số 15 ngày và 30 ngày bạn có thể gặp ở bản tóm tắt khác là thời hạn của cơ quan chuyên trách: 15 ngày để trả kết quả xem xét hồ sơ, 30 ngày để bổ sung hoàn thiện; chúng không mâu thuẫn với 60 ngày. (2) Mốc “72 giờ” báo cáo vi phạm có thật ở Điều 23 khoản 1 Luật 91, nhưng áp dụng khi vi phạm có thể gây tổn hại (an ninh quốc gia, trật tự xã hội, hoặc tính mạng, sức khỏe, danh dự, tài sản của chủ thể dữ liệu). Claude bỏ điều kiện này, viết như thể mọi lộ lọt đều phải báo. Với việc thông báo cho chính người dùng bị ảnh hưởng, Nghị định 356 nêu mốc 72 giờ cho dữ liệu vị trí và sinh trắc học. (3) “Doanh nghiệp nhỏ và startup được miễn một số nghĩa vụ” có cơ sở nhưng cần nói chính xác: Điều 38 khoản 2 Luật 91 và Điều 41 Nghị định 356 cho doanh nghiệp nhỏ và doanh nghiệp khởi nghiệp quyền chọn thực hiện hoặc không thực hiện một số nghĩa vụ (trong đó có hồ sơ đánh giá tác động ở Điều 21) trong 5 năm kể từ khi luật có hiệu lực. Đây là quyền chọn, không phải miễn tự động, và có ngoại lệ: doanh nghiệp kinh doanh dịch vụ xử lý dữ liệu, doanh nghiệp trực tiếp xử lý dữ liệu nhạy cảm, hoặc xử lý dữ liệu số lượng lớn (Nghị định 356 nêu ngưỡng từ 100.000 chủ thể dữ liệu trở lên). Dự án cá nhân đứng ở đâu trong cách phân loại này thì mình không xác nhận được. Còn câu “ghi chú chi tiêu thường ở mức dữ liệu cơ bản” thì văn bản chưa trả lời rõ (xem ô về Nghị định 356 ở trên), nên hãy xử lý cẩn thận. Cách dùng đúng: lấy câu trả lời làm bản đồ (văn bản nào, việc gì), rồi tự đọc điều khoản gốc cho từng con số và cả điều kiện đi kèm. Ở ví dụ này, bài học không phải “con số nào sai” mà là “con số nào đúng nhưng thiếu điều kiện”.</p>
+</aside>
+<h2 id="bao-mat-co-ban-khoa-bi-mat-log" tabindex="-1">Bảo mật cơ bản: khóa, bí mật, log</h2>
+<p>Kể cả khi bạn không viết code từ đầu mà nhờ Claude viết giúp, bạn vẫn là người giữ chìa khóa của căn nhà đó. Để thấy Claude có thể giúp mình tự kiểm tra bảo mật ra sao, mình đã đưa cho Claude một đoạn mã ngắn cho tính năng phân loại chi tiêu (<code>POST /api/categorize</code>) với ba lỗi cố ý: đặt thẳng một khóa API giả (<code>sk-ant-api03-EXAMPLE-NOT-A-REAL-KEY</code>) vào code, ghi toàn bộ dữ liệu người dùng gửi lên vào log hệ thống, và không kiểm tra xem ai đang gọi tính năng.</p>
+<p>Claude đã chỉ ra ngay <strong>5 điểm cần sửa theo thứ tự ưu tiên</strong>:</p>
+<ol>
+<li><strong>Để lộ khóa API trong mã nguồn</strong>: ai xem được code hoặc thấy trên kho lưu trữ công khai là lấy được khóa. Giải pháp là đưa khóa vào biến môi trường (<code>process.env.ANTHROPIC_API_KEY</code>) và không bao giờ đẩy file <code>.env</code> lên hệ thống quản lý mã nguồn.</li>
+<li><strong>Không có xác thực và giới hạn lượt gọi</strong>: bất kỳ ai biết địa chỉ trang web đều có thể bấm gọi liên tục và dùng hết hạn mức API của bạn. Cần thêm bước đăng nhập (hoặc tối thiểu là mã truy cập riêng cho nhóm bạn bè), đặt giới hạn số lượt gọi theo người dùng hoặc địa chỉ IP, và bật giới hạn chi tiêu trên bảng điều khiển Anthropic.</li>
+<li><strong>Ghi log toàn bộ nội dung yêu cầu</strong>: lệnh ghi nhật ký hệ thống lại lưu nguyên văn mọi ghi chú chi tiêu của người dùng. Đây là rủi ro quyền riêng tư rất lớn; bạn nên xóa dòng đó hoặc chỉ ghi thông số kỹ thuật như thời gian, trạng thái thành công/lỗi và độ dài ký tự — <strong>không ghi văn bản tự do của người dùng vào log</strong>.</li>
+<li><strong>Không kiểm tra đầu vào</strong>: nối thẳng chữ người dùng gõ vào câu lệnh gửi cho AI dễ bị lợi dụng bằng cách gài chỉ dẫn lạ (<em>prompt injection</em>). Cần kiểm tra đúng kiểu chữ, giới hạn độ dài (ví dụ tối đa 200 ký tự), tách phần hướng dẫn vào <code>system</code> prompt và chỉ chấp nhận kết quả trả về nằm trong danh sách danh mục cố định.</li>
+<li><strong>Trả nguyên phản hồi thô từ hệ thống bên ngoài và thiếu xử lý lỗi</strong>: nếu mất mạng hoặc lỗi dịch vụ, app dễ bị treo hoặc để lộ chi tiết kỹ thuật không cần thiết cho người dùng; nên bọc kiểm tra lỗi cẩn thận, đặt thời gian chờ tối đa và chỉ trả về đúng tên danh mục đã phân loại. Claude cũng nhắc thêm phải báo rõ cho bạn bè biết ghi chú của họ được gửi sang Anthropic API, không lưu lâu hơn mức cần thiết, và kiểm tra lại tên model đang dùng.</li>
+</ol>
+<p>Bạn hãy nhớ một hình dung rất dễ thuộc: <strong>khóa API giống như mật khẩu có gắn sẵn hạn mức tiền</strong>. Theo hướng dẫn chính thức của Anthropic về bảo vệ khóa API, để giữ khóa an toàn, hãy làm theo năm thói quen sau:</p>
+<ul>
+<li>Không chia sẻ khóa và không dán vào code hay file cấu hình; dùng biến môi trường hoặc kho lưu bí mật, luôn giữ file <code>.env</code> nằm ngoài nơi lưu trữ mã nguồn.</li>
+<li>Tạo khóa riêng cho từng mục đích và từng môi trường (khóa lúc thử nghiệm tách riêng với khóa khi đưa cho người ngoài dùng).</li>
+<li>Xoay khóa định kỳ, chẳng hạn mỗi <strong>90 ngày</strong>.</li>
+<li>Đặt giới hạn chi tiêu (mức trần chi tiêu với tài khoản tổ chức, hoặc kiểm soát chế độ tự động nạp tiền với các tài khoản khác).</li>
+<li>Bật công cụ quét bí mật như GitHub secret scanning hoặc Gitleaks. Nếu chẳng may khóa lọt lên kho công khai trên GitHub, GitHub sẽ báo cho Anthropic, Anthropic vô hiệu hóa khóa đó và gửi email cho bạn; khi ấy việc cần làm là xóa khóa bị lộ (không bật lại) và tạo khóa mới.</li>
+</ul>
+<p>Và có một quy tắc tuyệt đối trong lúc làm việc hằng ngày với AI: <strong>đừng bao giờ dán khóa API thật vào khung chat</strong>, dù chỉ để nhờ Claude tìm lỗi giúp. Khi cần đưa đoạn code có cấu hình khóa cho Claude xem, hãy thay khóa thật bằng một chuỗi giả như <code>sk-ant-api03-EXAMPLE-NOT-A-REAL-KEY</code>. Nếu lỡ tay dán khóa thật vào chat hay đẩy lên mạng, hãy thu hồi khóa đó ngay lập tức và tạo khóa mới.</p>
+<p>Prompt mình chạy (Claude Sonnet 5.5, 13/12/2026; khóa API trong code là chuỗi giả, không phải khóa thật):</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Mình đang chuẩn bị đưa app chi tiêu cá nhân lên cho bạn bè dùng thử. Đây là đoạn code AI viết giúp mình, hãy rà nhanh về bảo mật và quyền riêng tư, liệt kê tối đa 5 điểm cần sửa trước khi đưa cho người khác, theo thứ tự ưu tiên:</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>```js</span></span>
+<span class="line"><span>const ANTHROPIC_KEY = "sk-ant-api03-EXAMPLE-NOT-A-REAL-KEY";</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>app.post("/api/categorize", async (req, res) => {</span></span>
+<span class="line"><span>  console.log("request:", JSON.stringify(req.body));</span></span>
+<span class="line"><span>  const r = await fetch("https://api.anthropic.com/v1/messages", {</span></span>
+<span class="line"><span>    method: "POST",</span></span>
+<span class="line"><span>    headers: { "x-api-key": ANTHROPIC_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },</span></span>
+<span class="line"><span>    body: JSON.stringify({ model: "claude-haiku-5-5", max_tokens: 100,</span></span>
+<span class="line"><span>      messages: [{ role: "user", content: "Phân loại khoản chi: " + req.body.note }] }),</span></span>
+<span class="line"><span>  });</span></span>
+<span class="line"><span>  res.json(await r.json());</span></span>
+<span class="line"><span>});</span></span></code></pre>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span></span></span>
+<span class="line"><span>Output thật, nguyên văn:</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>```text</span></span>
+<span class="line"><span>**5 điểm cần sửa, theo thứ tự ưu tiên:**</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>1. **API key hard-code trong source.** Nếu code bị push lên git hay gửi cho người khác, key lộ ngay. Hãy chuyển sang biến môi trường (`process.env.ANTHROPIC_API_KEY`) và không commit file `.env`. Nếu key thật từng nằm trong repo hay chat, hãy thu hồi và tạo key mới.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>2. **Endpoint không có xác thực và giới hạn tốc độ.** Bất kỳ ai biết URL đều gọi được, nên có thể dùng hết hạn mức API của bạn. Hãy thêm đăng nhập hoặc ít nhất mã truy cập cho nhóm bạn bè, thêm rate limit theo người dùng hoặc IP (ví dụ `express-rate-limit`), và đặt hạn mức chi tiêu trong console Anthropic.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>3. **Log toàn bộ request body.** `console.log("request:", JSON.stringify(req.body))` ghi dữ liệu chi tiêu của bạn bè vào log, nên đây là rủi ro quyền riêng tư. Hãy bỏ dòng này, hoặc chỉ log metadata như thời gian, trạng thái và độ dài, không log nội dung ghi chú.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>4. **Không kiểm tra đầu vào, nên dễ bị prompt injection và lạm dụng.** `req.body.note` được nối thẳng vào prompt, và không có giới hạn độ dài hay kiểu dữ liệu. Hãy kiểm tra `note` là chuỗi và giới hạn độ dài (ví dụ ≤ 200 ký tự). Đặt hướng dẫn vào `system` prompt, tách khỏi dữ liệu người dùng. Chỉ chấp nhận đầu ra thuộc danh sách danh mục cố định.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>5. **Trả nguyên phản hồi upstream và không xử lý lỗi.** `res.json(await r.json())` đẩy cả metadata và thông báo lỗi của Anthropic ra client, và lỗi mạng sẽ làm request treo hoặc crash. Hãy bọc `try/catch`, kiểm tra `r.ok`, chỉ trả về danh mục đã trích xuất, và đặt timeout cho `fetch`.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>**Lưu ý thêm về quyền riêng tư:** hãy nói rõ với bạn bè rằng ghi chú chi tiêu của họ được gửi đến Anthropic API, và đừng lưu dữ liệu của họ lâu hơn mức cần thiết. Ngoài ra, tên model `claude-haiku-5-5` nên được kiểm tra lại với danh sách model hiện hành, vì tên sai sẽ khiến mọi request lỗi.</span></span></code></pre>
+<aside class="callout callout-security" role="note"><span class="callout-title">Khóa API là mật khẩu có hạn mức</span><p>Theo hướng dẫn của Anthropic (support.claude.com, bài “API key best practices”): đừng chia sẻ khóa, đừng để trong code hay file cấu hình (dùng biến môi trường hoặc kho bí mật của nhà cung cấp cloud; giữ file .env ngoài hệ thống quản lý mã nguồn), dùng khóa riêng cho từng mục đích (phát triển, thử nghiệm, thật), xoay khóa theo lịch (ví dụ 90 ngày), đặt giới hạn chi tiêu hoặc kiểm soát việc tự nạp thêm tiền (auto-reload) tùy loại tài khoản, và quét repo để tìm khóa lộ. Nếu khóa Claude bị đẩy lên repo công khai trên GitHub, GitHub thông báo cho Anthropic và khóa bị vô hiệu tự động; khi đó hãy xóa hẳn khóa, tạo khóa mới và cập nhật app, không bật lại khóa cũ.</p>
+</aside>
+<aside class="callout callout-security" role="note"><span class="callout-title">Đừng dán khóa thật vào chat</span><p>Khi nhờ Claude rà code, hãy thay khóa thật bằng chuỗi giả như trong ví dụ trên. Nội dung bạn dán vào chat là dữ liệu bạn đã gửi đi. Nếu lỡ để khóa thật lộ ở bất cứ đâu (chat, ảnh chụp màn hình, repo), coi như khóa đã hỏng: thu hồi và tạo khóa mới.</p>
+</aside>
+<h2 id="giay-phep-va-trung-thuc-ve-viec-dung-ai" tabindex="-1">Giấy phép và trung thực về việc dùng AI</h2>
+<p>Khi sản phẩm chạy được rồi, phần Diligence còn đòi hỏi bạn minh bạch về hai thứ: <strong>quyền sử dụng</strong> và <strong>vai trò của AI</strong>.</p>
+<p>Về chuyện giấy phép, có hai lớp bạn cần phân biệt rõ:</p>
+<ul>
+<li><strong>Thư viện mã nguồn mở đi kèm</strong>: Khi Claude viết app giúp bạn, code có thể kéo theo các thư viện mã nguồn mở của cộng đồng, mỗi thư viện có giấy phép riêng. Lấy ví dụ giấy phép <strong>MIT</strong>: rất thông thoáng, cho phép bạn dùng và chỉnh sửa thoải mái, nhưng bạn phải giữ lại thông báo bản quyền và thông báo cấp phép trong các bản sao hoặc phần đáng kể của phần mềm; đồng thời phần mềm được cung cấp nguyên trạng, không có bảo hành.</li>
+<li><strong>Quyền của bạn với thứ Claude tạo ra</strong>: Theo Điều khoản thương mại của Anthropic (bản có hiệu lực ngày 17/06/2025 theo kết quả tra cứu — lưu ý trang web có thể đã được cập nhật và điều khoản dành cho gói cá nhân là phần mình chưa tra), khách hàng giữ quyền với phần đầu vào (<em>Inputs</em>) và sở hữu phần đầu ra (<em>Outputs</em>) trong phạm vi pháp luật cho phép; Anthropic chuyển nhượng quyền (nếu có) với điều kiện bạn tuân thủ điều khoản, và không dùng dữ liệu khách hàng từ các dịch vụ thương mại để huấn luyện mô hình. Đổi lại, bạn phải tự đánh giá xem đầu ra có phù hợp hay không và phải thông báo cho người dùng không dựa vào các khẳng định thực tế trong đầu ra khi chưa kiểm chứng.</li>
+</ul>
+<p>Song song với giấy phép là sự trung thực về vai trò của AI (<em>Transparency Diligence</em>):</p>
+<ul>
+<li><strong>Với người xem giúp (người review)</strong>: Khi nhờ một người bạn rành kỹ thuật hay đồng nghiệp kiểm tra hộ app, hãy nói rõ phần nào do AI viết hoặc gợi ý để họ biết chỗ nào cần soi kỹ.</li>
+<li><strong>Với người dùng</strong>: Hãy nói rõ ở đâu có AI tham gia — chẳng hạn ghi chú chi tiêu của họ được gửi qua API của AI để phân loại, hay câu trả lời họ đang đọc là do AI tạo. Đừng bao giờ dùng câu <em>&quot;tại AI viết&quot;</em> như một cái khiên: nó không giải thích được điều gì và càng không làm giảm trách nhiệm của bạn khi app gặp sự cố.</li>
+</ul>
+<p>Tại Việt Nam, yêu cầu minh bạch này cũng đã được đưa vào luật. <strong>Điều 11 Luật Trí tuệ nhân tạo số 134/2025/QH15</strong> quy định rõ theo hai vai trò:</p>
+<ul>
+<li><strong>Nhà cung cấp</strong> phải bảo đảm người dùng biết mình đang tương tác trực tiếp với hệ thống AI (trừ trường hợp luật khác có quy định), và phải gắn dấu ở dạng máy đọc được đối với âm thanh, hình ảnh, video do AI tạo ra.</li>
+<li><strong>Bên triển khai</strong> phải thông báo khi nội dung văn bản, âm thanh, hình ảnh hoặc video do AI tạo hay chỉnh sửa có thể gây nhầm lẫn về tính xác thực; những nội dung mô phỏng người thật hoặc sự kiện thật cũng phải có nhãn dễ nhận biết.</li>
+</ul>
+<p>Điều 3 của Luật này có loại trừ việc sử dụng thuần túy cá nhân, phi thương mại khỏi khái niệm bên triển khai. Dù vậy, ngay cả khi bạn chỉ làm một app nhỏ chia sẻ trong phạm vi hẹp, thói quen nói rõ ngay từ đầu lúc nào cũng giúp người dùng yên tâm và tránh hiểu lầm không đáng có.</p>
+<aside class="callout callout-note" role="note"><span class="callout-title">Giấy phép: hai chuyện khác nhau</span><p>Một: thư viện mã nguồn mở mà code AI viết kéo vào. Ví dụ giấy phép MIT cho phép dùng tự do nhưng đòi giữ nguyên thông báo bản quyền và thông báo giấy phép trong mọi bản sao hoặc phần đáng kể của phần mềm, và phần mềm được cung cấp “như hiện có”, không bảo hành. Hãy mở file LICENSE của từng thư viện lớn trong app. Hai: bạn có quyền gì với thứ Claude viết ra. Điều khoản thương mại của Anthropic (bản có hiệu lực 17/06/2025 khi mình tra) ghi khách hàng sở hữu Outputs trong phạm vi luật cho phép, kèm chuyển nhượng các quyền Anthropic “nếu có”, với điều kiện tuân thủ điều khoản; đồng thời khách hàng phải tự đánh giá Outputs có phù hợp không và báo người dùng không tin các khẳng định thực tế nếu chưa kiểm. Điều khoản của gói cá nhân (Free, Pro) có thể khác: mình chưa tra, bạn đọc điều khoản của gói bạn dùng.</p>
+</aside>
+<aside class="callout callout-tip" role="note"><span class="callout-title">Trung thực về vai trò của AI, và “do AI viết” không phải lý do</span><p>Khung AI Fluency chia Diligence (chịu trách nhiệm) thành ba mảng: chịu trách nhiệm khi tạo ra (chọn hệ thống AI và cách làm), chịu trách nhiệm về minh bạch (trung thực với những người cần biết về vai trò của AI trong việc bạn làm), và chịu trách nhiệm khi đưa ra dùng (chịu trách nhiệm về cách kết quả được dùng). Việc cụ thể: khi nhờ người khác xem code, ghi rõ phần nào do AI viết để họ biết soi những lỗi hay gặp; khi đưa app cho người dùng, nói rõ phần nào là AI. Luật Trí tuệ nhân tạo 134/2025/QH15 (Điều 11, mình đối chiếu bản tiếng Anh toàn văn trên english.luatvietnam.vn) đặt yêu cầu minh bạch và chia theo vai trò. Nhà cung cấp hệ thống phải thiết kế để người dùng biết họ đang tương tác trực tiếp với AI (như chatbot), và đánh dấu dạng máy đọc được cho âm thanh, hình ảnh, video do AI tạo. Bên triển khai phải thông báo khi nội dung do AI tạo hoặc chỉnh sửa (kể cả văn bản) có thể gây nhầm lẫn về tính xác thực, và gắn nhãn dễ nhận biết cho nội dung mô phỏng người hoặc sự kiện thật. Điều 3 loại việc dùng thuần cá nhân, phi thương mại ra khỏi khái niệm bên triển khai. Điều khoản đó áp cho bạn thế nào còn tùy vai trò của bạn (nhà phát triển, nhà cung cấp, bên triển khai, người sử dụng) và nghị định hướng dẫn.</p>
+</aside>
+<h2 id="thu-ngay-lap-checklist-diligence-cho-app-cua-ban" tabindex="-1">Thử ngay: lập checklist Diligence cho app của bạn</h2>
+<p>Bây giờ là lúc bạn tự làm bài tập nhỏ cho chính ý tưởng app của mình. Hãy mở Claude, dán prompt mẫu bên dưới vào, rồi điền hai thông tin: mô tả ngắn app của bạn làm gì và danh sách những dữ liệu app dự kiến thu thập.</p>
+<p>Trong yêu cầu này, bạn nhờ Claude làm hai việc: thứ nhất là lập một bảng kê dữ liệu (từng loại dữ liệu, mục đích thu, nơi lưu, cách người dùng xem hoặc xóa, và rủi ro nếu lộ); thứ hai là liệt kê những điều bạn cần xác minh lại với văn bản gốc, kèm yêu cầu Claude phải <strong>nói rõ chỗ nào nó không chắc</strong> và không nêu con số hay ngày nào nếu không chắc.</p>
+<p>Khi nhận được câu trả lời, đừng vội gật đầu ngay — hãy làm bước phản biện:</p>
+<ul>
+<li>Đọc lướt toàn bộ phản hồi và đánh dấu mọi chỗ Claude nêu ra <strong>con số, thời hạn, ngày hiệu lực hoặc tên điều khoản</strong> mà không chỉ rõ nguồn.</li>
+<li>Tự tra lại từng chỗ vừa đánh dấu bằng văn bản gốc (giống cách mình vừa đối chiếu mốc 60 ngày, 72 giờ và ngoại lệ 5 năm ở trên).</li>
+</ul>
+<p>Sau bước rà soát đó, bạn gộp kết quả với những nguyên tắc bảo mật và minh bạch đã học để chốt thành <strong>bản checklist 10 mục</strong> trước khi mở app cho người lạ dùng: từ dữ liệu thu thập, sự đồng ý, quyền xem/sửa/xóa của người dùng, bên thứ ba nhận dữ liệu, khóa API, log sạch không chứa chữ tự do, giấy phép, sự trung thực về AI, cách đối xử với câu trả lời pháp lý của model, cho đến một cách để <strong>dừng được ngay</strong> tính năng khi phát hiện lỗi.</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Mình đang làm [mô tả ngắn app của bạn, ví dụ: app chi tiêu cá nhân bằng VND cho bạn bè dùng thử]. App thu các dữ liệu sau: [liệt kê]. Dữ liệu được lưu ở [nơi lưu] và nội dung [nêu phần nào] được gửi lên Claude API.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Hãy giúp mình lập bảng gồm: từng loại dữ liệu, mục đích thu, nơi lưu, cách người dùng xem/xóa, rủi ro nếu lộ. Sau đó liệt kê những điều mình cần xác minh với văn bản pháp luật gốc, và nói rõ chỗ nào bạn không chắc. Đừng nêu con số hay ngày nào nếu bạn không chắc.</span></span></code></pre>
+<aside class="callout callout-tip" role="note"><span class="callout-title">Checklist Diligence trước khi người lạ dùng app của bạn</span><ol>
+<li>Dữ liệu: liệt kê từng thứ app thu (email, số điện thoại, ghi chú, số tiền); với mỗi thứ, viết một câu: thu để làm gì, lưu ở đâu, xóa bằng cách nào.</li>
+<li>Đồng ý: người dùng được hỏi trước khi thu, bằng câu chữ rõ ràng, không tick sẵn, và rút lại được.</li>
+<li>Quyền: có cách xem, sửa, xuất và xóa dữ liệu của chính họ.</li>
+<li>Bên thứ ba: ghi ra mọi nơi dữ liệu đi (Claude API, hosting, analytics); với Claude API, nêu rõ nội dung nào được gửi lên.</li>
+<li>Khóa và bí mật: không nằm trong code; khóa riêng cho từng môi trường; có hạn mức chi tiêu; có cách thu hồi nhanh.</li>
+<li>Log: không ghi nội dung văn bản tự do của người dùng (như ghi chú); chỉ ghi điều cần để debug.</li>
+<li>Giấy phép: biết thư viện chính dùng giấy phép gì; giữ lại thông báo bản quyền khi giấy phép đòi.</li>
+<li>Trung thực: nói rõ phần nào do AI tạo (với người review, với người dùng); nếu app có khung chat với AI, người dùng phải biết đó là AI.</li>
+<li>Câu trả lời pháp lý của model: coi là bản đồ, đối chiếu điều khoản gốc cho từng con số, ngày và điều kiện đi kèm.</li>
+<li>Dừng được: có cách tắt tính năng hoặc gỡ app nhanh nếu có sự cố.</li>
+</ol>
+</aside>
+<h2 id="tom-tat-va-kiem-tra-nhanh" tabindex="-1">Tóm tắt và kiểm tra nhanh</h2>
+<p><strong>Diligence</strong> — chịu trách nhiệm — là phần việc bạn không bao giờ giao hết cho AI được. Claude có thể viết giúp bạn giao diện, gợi ý cấu trúc hay tóm tắt quy định, nhưng chỉ bạn mới là người phải biết dữ liệu người dùng đang đi đâu, giữ khóa API không bị lộ, trung thực về chỗ nào có AI nhúng tay vào, và tự mở văn bản gốc để kiểm tra từng con số pháp lý mà model đưa ra.</p>
+<p>Hãy luôn nhớ rằng các văn bản pháp luật và điều khoản dịch vụ thay đổi rất nhanh: mỗi khi tra cứu lại, việc đầu tiên bạn cần nhìn là ngày ban hành, ngày có hiệu lực và nguồn văn bản chính thức.</p>
+<div class="quiz" data-quiz data-variant="quickcheck">
+<script type="application/json">{"title":"Kiểm tra nhanh","passPercent":70,"questions":[{"id":"q1","prompt":"Bạn đọc một bài viết ghi “app cần tuân theo Nghị định 13/2023/NĐ-CP”. Bước hợp lý nhất vào tháng 12/2026 là gì?","options":[{"text":"Kiểm ngày của bài; Luật 91/2025/QH15 hiệu lực từ 01/01/2026 và Nghị định 356/2025/NĐ-CP thay Nghị định 13/2023 (Điều 42), rồi đọc văn bản hiện hành.","correct":true,"explain":"Tài liệu cũ vẫn lưu hành; nhìn ngày và tìm văn bản thay thế trước khi áp dụng."},{"text":"Làm theo bài viết vì nghị định vẫn đang có hiệu lực.","correct":false,"explain":"Theo Điều 42 Nghị định 356/2025/NĐ-CP, Nghị định 13/2023/NĐ-CP hết hiệu lực từ 01/01/2026."},{"text":"Bỏ qua, vì app nhỏ không cần quan tâm luật.","correct":false,"explain":"Bài không xác nhận được phạm vi áp dụng cho dự án nhỏ; đừng tự suy ra mình được miễn."}]},{"id":"q2","prompt":"Bạn lỡ đẩy một khóa API thật lên repo công khai. Việc nên làm?","options":[{"text":"Xóa khóa trên Console, tạo khóa mới, cập nhật app; không bật lại khóa cũ.","correct":true,"explain":"Theo hướng dẫn của Anthropic. Khóa đã lộ là khóa hỏng, kể cả khi bạn xóa file khỏi repo sau đó."},{"text":"Chỉ xóa file khỏi repo là đủ.","correct":false,"explain":"Lịch sử repo và bản sao vẫn có thể giữ khóa."},{"text":"Chờ xem có bị dùng không rồi mới xử lý.","correct":false,"explain":"Khóa có hạn mức chi tiêu thật; lộ thì thu hồi ngay."}]},{"id":"q3","prompt":"Hàm log của Claude che email nhưng in nguyên ghi chú giao dịch. Cách nghĩ nào đúng?","options":[{"text":"Ghi chú là văn bản tự do, có thể chứa tên hoặc số tài khoản; không log nội dung của nó, chỉ log điều cần để debug.","correct":true,"explain":"Đây là kết quả của bài 05: che email chưa đủ."},{"text":"Che email là đủ để bảo vệ quyền riêng tư.","correct":false,"explain":"Trường văn bản tự do vẫn lộ."},{"text":"Không nên có log trong app.","correct":false,"explain":"Log vẫn cần; vấn đề là chọn ghi gì."}]},{"id":"q4","prompt":"Claude nêu đúng tên Luật 91/2025/QH15, hạn “60 ngày” nộp hồ sơ đánh giá tác động (khớp Điều 21), và mốc “72 giờ” báo cáo vi phạm như thể mọi lộ lọt đều phải báo, trong khi Điều 23 chỉ áp mốc này cho vi phạm có thể gây tổn hại. Cách dùng câu trả lời đó?","options":[{"text":"Dùng làm bản đồ: biết văn bản nào và việc gì cần làm, rồi đọc điều khoản gốc để xác nhận từng con số và cả điều kiện đi kèm.","correct":true,"explain":"Một con số có thể đúng mà vẫn thiếu điều kiện áp dụng. Ở lần chạy này, 60 ngày khớp điều luật còn 72 giờ bị bỏ điều kiện."},{"text":"Tin hoàn toàn vì tên luật và con số đều khớp điều luật.","correct":false,"explain":"Khớp số chưa bảo đảm đủ điều kiện áp dụng; mốc 72 giờ có điều kiện mà câu trả lời đã bỏ."},{"text":"Bỏ hết vì có một chỗ thiếu điều kiện.","correct":false,"explain":"Phần lớn bản đồ vẫn hữu ích; chỉ cần kiểm số và điều kiện."}]},{"id":"q5","prompt":"App của bạn có khung chat trả lời bằng Claude. Theo Luật Trí tuệ nhân tạo 134/2025/QH15 (Điều 11, bản tiếng Anh toàn văn mình đã đối chiếu), điều nào hợp lý?","options":[{"text":"Thiết kế để người dùng biết họ đang tương tác với AI (đây là nghĩa vụ của nhà cung cấp hệ thống); việc áp dụng cụ thể còn tùy vai trò của bạn và nghị định hướng dẫn.","correct":true,"explain":"Điều này cũng khớp với tinh thần trung thực về vai trò AI của Diligence."},{"text":"Không cần nói gì vì người dùng tự biết.","correct":false,"explain":"Điều 11 đặt yêu cầu minh bạch với hệ thống tương tác trực tiếp."},{"text":"Chỉ cần nói với người review code, không cần nói với người dùng.","correct":false,"explain":"Hai việc khác nhau: người review cần biết để soi lỗi; người dùng cần biết khi họ đang nói chuyện với AI."}]}],"variant":"quickcheck"}</script>
+<fieldset class="quiz-question" data-question="q1">
+<legend class="quiz-prompt">Bạn đọc một bài viết ghi “app cần tuân theo Nghị định 13/2023/NĐ-CP”. Bước hợp lý nhất vào tháng 12/2026 là gì?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="0"> <span>Kiểm ngày của bài; Luật 91/2025/QH15 hiệu lực từ 01/01/2026 và Nghị định 356/2025/NĐ-CP thay Nghị định 13/2023 (Điều 42), rồi đọc văn bản hiện hành.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="1"> <span>Làm theo bài viết vì nghị định vẫn đang có hiệu lực.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="2"> <span>Bỏ qua, vì app nhỏ không cần quan tâm luật.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Kiểm ngày của bài; Luật 91/2025/QH15 hiệu lực từ 01/01/2026 và Nghị định 356/2025/NĐ-CP thay Nghị định 13/2023 (Điều 42), rồi đọc văn bản hiện hành.</p>
+<dl class="quiz-answers">
+<dt>Kiểm ngày của bài; Luật 91/2025/QH15 hiệu lực từ 01/01/2026 và Nghị định 356/2025/NĐ-CP thay Nghị định 13/2023 (Điều 42), rồi đọc văn bản hiện hành.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Tài liệu cũ vẫn lưu hành; nhìn ngày và tìm văn bản thay thế trước khi áp dụng.</dd>
+<dt>Làm theo bài viết vì nghị định vẫn đang có hiệu lực.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Theo Điều 42 Nghị định 356/2025/NĐ-CP, Nghị định 13/2023/NĐ-CP hết hiệu lực từ 01/01/2026.</dd>
+<dt>Bỏ qua, vì app nhỏ không cần quan tâm luật.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Bài không xác nhận được phạm vi áp dụng cho dự án nhỏ; đừng tự suy ra mình được miễn.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q2">
+<legend class="quiz-prompt">Bạn lỡ đẩy một khóa API thật lên repo công khai. Việc nên làm?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="0"> <span>Xóa khóa trên Console, tạo khóa mới, cập nhật app; không bật lại khóa cũ.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="1"> <span>Chỉ xóa file khỏi repo là đủ.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="2"> <span>Chờ xem có bị dùng không rồi mới xử lý.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Xóa khóa trên Console, tạo khóa mới, cập nhật app; không bật lại khóa cũ.</p>
+<dl class="quiz-answers">
+<dt>Xóa khóa trên Console, tạo khóa mới, cập nhật app; không bật lại khóa cũ.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Theo hướng dẫn của Anthropic. Khóa đã lộ là khóa hỏng, kể cả khi bạn xóa file khỏi repo sau đó.</dd>
+<dt>Chỉ xóa file khỏi repo là đủ.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Lịch sử repo và bản sao vẫn có thể giữ khóa.</dd>
+<dt>Chờ xem có bị dùng không rồi mới xử lý.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Khóa có hạn mức chi tiêu thật; lộ thì thu hồi ngay.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q3">
+<legend class="quiz-prompt">Hàm log của Claude che email nhưng in nguyên ghi chú giao dịch. Cách nghĩ nào đúng?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="0"> <span>Ghi chú là văn bản tự do, có thể chứa tên hoặc số tài khoản; không log nội dung của nó, chỉ log điều cần để debug.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="1"> <span>Che email là đủ để bảo vệ quyền riêng tư.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="2"> <span>Không nên có log trong app.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Ghi chú là văn bản tự do, có thể chứa tên hoặc số tài khoản; không log nội dung của nó, chỉ log điều cần để debug.</p>
+<dl class="quiz-answers">
+<dt>Ghi chú là văn bản tự do, có thể chứa tên hoặc số tài khoản; không log nội dung của nó, chỉ log điều cần để debug.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Đây là kết quả của bài 05: che email chưa đủ.</dd>
+<dt>Che email là đủ để bảo vệ quyền riêng tư.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Trường văn bản tự do vẫn lộ.</dd>
+<dt>Không nên có log trong app.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Log vẫn cần; vấn đề là chọn ghi gì.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q4">
+<legend class="quiz-prompt">Claude nêu đúng tên Luật 91/2025/QH15, hạn “60 ngày” nộp hồ sơ đánh giá tác động (khớp Điều 21), và mốc “72 giờ” báo cáo vi phạm như thể mọi lộ lọt đều phải báo, trong khi Điều 23 chỉ áp mốc này cho vi phạm có thể gây tổn hại. Cách dùng câu trả lời đó?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="0"> <span>Dùng làm bản đồ: biết văn bản nào và việc gì cần làm, rồi đọc điều khoản gốc để xác nhận từng con số và cả điều kiện đi kèm.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="1"> <span>Tin hoàn toàn vì tên luật và con số đều khớp điều luật.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="2"> <span>Bỏ hết vì có một chỗ thiếu điều kiện.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Dùng làm bản đồ: biết văn bản nào và việc gì cần làm, rồi đọc điều khoản gốc để xác nhận từng con số và cả điều kiện đi kèm.</p>
+<dl class="quiz-answers">
+<dt>Dùng làm bản đồ: biết văn bản nào và việc gì cần làm, rồi đọc điều khoản gốc để xác nhận từng con số và cả điều kiện đi kèm.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Một con số có thể đúng mà vẫn thiếu điều kiện áp dụng. Ở lần chạy này, 60 ngày khớp điều luật còn 72 giờ bị bỏ điều kiện.</dd>
+<dt>Tin hoàn toàn vì tên luật và con số đều khớp điều luật.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Khớp số chưa bảo đảm đủ điều kiện áp dụng; mốc 72 giờ có điều kiện mà câu trả lời đã bỏ.</dd>
+<dt>Bỏ hết vì có một chỗ thiếu điều kiện.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Phần lớn bản đồ vẫn hữu ích; chỉ cần kiểm số và điều kiện.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q5">
+<legend class="quiz-prompt">App của bạn có khung chat trả lời bằng Claude. Theo Luật Trí tuệ nhân tạo 134/2025/QH15 (Điều 11, bản tiếng Anh toàn văn mình đã đối chiếu), điều nào hợp lý?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q5" value="0"> <span>Thiết kế để người dùng biết họ đang tương tác với AI (đây là nghĩa vụ của nhà cung cấp hệ thống); việc áp dụng cụ thể còn tùy vai trò của bạn và nghị định hướng dẫn.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q5" value="1"> <span>Không cần nói gì vì người dùng tự biết.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q5" value="2"> <span>Chỉ cần nói với người review code, không cần nói với người dùng.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Thiết kế để người dùng biết họ đang tương tác với AI (đây là nghĩa vụ của nhà cung cấp hệ thống); việc áp dụng cụ thể còn tùy vai trò của bạn và nghị định hướng dẫn.</p>
+<dl class="quiz-answers">
+<dt>Thiết kế để người dùng biết họ đang tương tác với AI (đây là nghĩa vụ của nhà cung cấp hệ thống); việc áp dụng cụ thể còn tùy vai trò của bạn và nghị định hướng dẫn.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Điều này cũng khớp với tinh thần trung thực về vai trò AI của Diligence.</dd>
+<dt>Không cần nói gì vì người dùng tự biết.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Điều 11 đặt yêu cầu minh bạch với hệ thống tương tác trực tiếp.</dd>
+<dt>Chỉ cần nói với người review code, không cần nói với người dùng.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Hai việc khác nhau: người review cần biết để soi lỗi; người dùng cần biết khi họ đang nói chuyện với AI.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<div class="quiz-result" aria-live="polite"></div>
+</div>
+
+</div>
+<nav class="page-nav" aria-label="Chuyển bài">
+<a class="page-nav-prev" rel="prev" href="06-tham-dinh-trai-nghiem.html"><span class="page-nav-label">Bài trước</span><span class="page-nav-title">Discernment cho trải nghiệm: kiểm giao diện và câu chữ AI thiết kế</span></a>
+<a class="page-nav-next" rel="next" href="08-tong-ket.html"><span class="page-nav-label">Bài tiếp</span><span class="page-nav-title">Tổng kết khóa 2: bốn năng lực thành một checklist</span></a>
+</nav>
+</main>
+<aside class="sidebar" aria-label="Nội dung khóa">
+<h2 class="sidebar-title">Nội dung khóa</h2>
+<ol class="lesson-list">
+<li><a href="01-gioi-thieu.html"><span class="lesson-list-title">Giới thiệu khóa học: Tư duy làm chủ AI khi xây sản phẩm</span> <span class="meta">12 phút</span></a></li>
+<li><a href="02-khung-4d.html"><span class="lesson-list-title">Khung 4D: bốn việc để làm chủ AI</span> <span class="meta">20 phút</span></a></li>
+<li><a href="03-giao-viec.html"><span class="lesson-list-title">Delegation (giao việc cho AI): giao gì, giữ gì</span> <span class="meta">25 phút</span></a></li>
+<li><a href="04-mo-ta.html"><span class="lesson-list-title">Description (mô tả): viết brief cho Pocket Ledger</span> <span class="meta">35 phút</span></a></li>
+<li><a href="05-tham-dinh-code.html"><span class="lesson-list-title">Discernment cho code: kiểm thứ AI viết khi bạn không phải chuyên gia</span> <span class="meta">40 phút</span></a></li>
+<li><a href="06-tham-dinh-trai-nghiem.html"><span class="lesson-list-title">Discernment cho trải nghiệm: kiểm giao diện và câu chữ AI thiết kế</span> <span class="meta">40 phút</span></a></li>
+<li><a href="07-chiu-trach-nhiem.html" aria-current="page"><span class="lesson-list-title">Diligence: đứng sau thứ bạn xây với AI</span> <span class="meta">40 phút</span></a></li>
+<li><a href="08-tong-ket.html"><span class="lesson-list-title">Tổng kết khóa 2: bốn năng lực thành một checklist</span> <span class="meta">25 phút</span></a></li>
+<li><a href="quiz.html">Bài kiểm tra cuối khóa</a></li>
+</ol>
+</aside>
+</div>
+<footer class="site-footer">
+<p>Nội dung tham khảo từ Anthropic Academy, viết lại bằng tiếng Việt. Không phải tài liệu chính thức của Anthropic.</p>
+</footer>
+<script src="../assets/js/quiz.js" defer></script>
+</body>
+</html>

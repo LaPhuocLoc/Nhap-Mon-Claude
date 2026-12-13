@@ -1,0 +1,29 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t1">
+  <title id="t1">Code execution là máy tính của Claude để chạy code và tạo file; Skill là bộ hướng dẫn quy trình chạy bên trong môi trường đó</title>
+  <g font-family="var(--font-sans, sans-serif)" fill="var(--text, #1f1d1a)">
+    <rect x="20" y="20" width="680" height="320" rx="14" fill="none" stroke="var(--border, #d9d2c3)" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="36" y="48" font-size="15" opacity="0.75">Môi trường code execution (bật ở Settings &gt; Capabilities)</text>
+
+    <rect x="40" y="70" width="300" height="250" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="56" y="100" font-size="18" font-weight="700">Code execution</text>
+    <text x="56" y="124" font-size="15">"Máy tính" của Claude</text>
+    <text x="56" y="160" font-size="15">• Đọc file bạn tải lên (CSV…)</text>
+    <text x="56" y="184" font-size="15">• Viết và chạy code để tính</text>
+    <text x="56" y="208" font-size="15">• Vẽ biểu đồ</text>
+    <text x="56" y="232" font-size="15">• Tạo file Excel, Word,</text>
+    <text x="56" y="252" font-size="15">  PowerPoint, PDF để tải về</text>
+    <text x="56" y="288" font-size="14" opacity="0.75">Tối đa 30 MB mỗi file</text>
+
+    <rect x="380" y="70" width="300" height="250" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--accent, #2f6f6a)" stroke-width="2.5"/>
+    <text x="396" y="100" font-size="18" font-weight="700">Skill</text>
+    <text x="396" y="124" font-size="15">Sổ tay quy trình</text>
+    <text x="396" y="160" font-size="15">• Thư mục: hướng dẫn (SKILL.md),</text>
+    <text x="396" y="180" font-size="15">  script, tài nguyên</text>
+    <text x="396" y="204" font-size="15">• Claude tự chọn khi việc khớp mô tả</text>
+    <text x="396" y="228" font-size="15">• Chỉ nạp phần cần dùng</text>
+    <text x="396" y="252" font-size="15">• Có sẵn: Excel, Word,</text>
+    <text x="396" y="272" font-size="15">  PowerPoint, PDF</text>
+    <text x="396" y="304" font-size="14" opacity="0.75">Skill cần code execution đang bật</text>
+
+  </g>
+</svg>

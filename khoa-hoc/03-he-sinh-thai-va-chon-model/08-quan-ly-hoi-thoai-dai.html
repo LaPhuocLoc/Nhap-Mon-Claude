@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quản lý hội thoại dài trong claude.ai: chat mới, Projects và Memory · Làm chủ Claude thực chiến</title>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/widgets.css">
+</head>
+<body>
+<a class="skip-link" href="#noi-dung">Bỏ qua, tới nội dung</a>
+<header class="site-header">
+<div class="site-header-inner">
+<a class="site-title" href="../index.html">Làm chủ Claude thực chiến</a>
+<nav class="breadcrumb" aria-label="Đường dẫn"><ol><li><a href="../index.html">Khóa học</a></li><li><a href="index.html">Hệ sinh thái Claude và chọn model</a></li><li aria-current="page">Quản lý hội thoại dài trong claude.ai: chat mới, Projects và Memory</li></ol></nav>
+</div>
+</header>
+<div class="page page-with-sidebar">
+<main class="main" id="noi-dung">
+<h1>Quản lý hội thoại dài trong claude.ai: chat mới, Projects và Memory</h1>
+<p class="meta">30 phút · Kiểm tra lần cuối <time datetime="2026-12-13">13/12/2026</time></p>
+<nav class="toc" aria-label="Mục lục">
+<p class="meta">Mục lục</p>
+<ol>
+<li><a href="#hoc-xong-bai-nay-ban-lam-duoc-gi">Học xong bài này bạn làm được gì</a></li>
+<li><a href="#claude-ai-tu-lo-gi-khi-chat-dai">Claude.ai tự lo gì khi chat dài</a></li>
+<li><a href="#khi-nao-mo-chat-moi">Khi nào mở chat mới</a></li>
+<li><a href="#dan-vao-chat-project-hay-memory">Dán vào chat, Project hay Memory</a></li>
+<li><a href="#memory-bon-thao-tac-don-dep">Memory: bốn thao tác dọn dẹp</a></li>
+<li><a href="#thu-ngay-kiem-tra-suc-khoe-tai-khoan">Thử ngay: kiểm tra sức khỏe tài khoản</a></li>
+<li><a href="#kiem-tra-nhanh">Kiểm tra nhanh</a></li>
+</ol>
+</nav>
+<div class="prose">
+<h2 id="hoc-xong-bai-nay-ban-lam-duoc-gi" tabindex="-1">Học xong bài này bạn làm được gì</h2>
+<p>Ở khóa 1, bài 06 &quot;Bộ nhớ làm việc&quot;, mình và bạn đã làm quen với khái niệm context window (lượng nội dung Claude xem được cùng lúc trong một cuộc trò chuyện) và thói quen nhờ Claude viết bản bàn giao khi cuộc trò chuyện kéo dài. Bài này sẽ không lặp lại phần đó mà đi thẳng vào cách claude.ai tự xử lý hội thoại dài, khi nào bạn nên chủ động can thiệp và cần bấm vào đâu trên giao diện.</p>
+<p>Học xong bài này, bạn sẽ:</p>
+<ul>
+<li>Nêu được claude.ai tự xử lý chat dài như thế nào, áp dụng cho gói nào và cần điều kiện gì (<code>code execution</code>).</li>
+<li>Quyết định được lúc nào nên mở một cuộc trò chuyện mới thay vì cố kéo dài chat cũ.</li>
+<li>Chọn đúng chỗ để đặt thông tin: dán thẳng vào chat, Project knowledge, Project instructions, Memory hay Skill.</li>
+<li>Biết cách xem, sửa, tắt Memory cho riêng một chat và dùng chế độ Incognito khi cần.</li>
+<li>Tự làm được một lượt &quot;kiểm tra sức khỏe&quot; ngay trên tài khoản claude.ai của mình.</li>
+</ul>
+<h2 id="claude-ai-tu-lo-gi-khi-chat-dai" tabindex="-1">Claude.ai tự lo gì khi chat dài</h2>
+<p>Để biết claude.ai có thể chứa được bao nhiêu thông tin trong một cuộc trò chuyện, mình cần nhìn vào kích thước context window. Theo Help Center, tra ngày 13/12/2026, trên các gói trả phí trong claude.ai:</p>
+<ul>
+<li><strong>1 triệu token</strong> áp dụng cho các model Fable 5.2, Fable 5.1, Opus 5.5, Opus 5, Sonnet 5.5, Sonnet 5 và Haiku 5.5.</li>
+<li><strong>500 nghìn token</strong> áp dụng cho các model cũ hơn gồm Fable 5, Opus 4.8, Opus 4.7, Opus 4.6 và Sonnet 4.6 (riêng Sonnet 4.6 chỉ có trên Team và Enterprise).</li>
+<li><strong>200 nghìn token</strong> áp dụng cho các model nằm ngoài danh sách trên.</li>
+</ul>
+<p>Lưu ý nhỏ là Claude Code và Claude Cowork có kích thước riêng được tách thành mục riêng trong tài liệu.</p>
+<p>Khi bạn trò chuyện rất dài trên gói trả phí, claude.ai có cơ chế quản lý ngữ cảnh tự động. Theo Help Center, tra ngày 13/12/2026, lúc cuộc trò chuyện gần chạm giới hạn, Claude sẽ tự tóm tắt các tin nhắn cũ để chừa chỗ cho nội dung mới. Toàn bộ lịch sử chat đầy đủ vẫn còn nguyên để Claude tham chiếu lại khi cần. Tuy nhiên, để cơ chế này chạy được, tài khoản của bạn phải thuộc gói trả phí và đã bật <code>code execution</code> (tên mục có thể khác).</p>
+<aside class="callout callout-note" role="note"><span class="callout-title">Claude.ai tự quản lý ngữ cảnh khi chat dài (Help Center, tra ngày 13/12/2026)</span><p>Với gói trả phí và khi code execution đang bật, khi cuộc trò chuyện gần chạm giới hạn, Claude tóm tắt các tin nhắn cũ để có chỗ cho nội dung mới, còn lịch sử chat đầy đủ vẫn được giữ để Claude tham chiếu. Trong claude.ai, context window của bốn model hiện hành (Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5) là 1 triệu token; một số model cũ là 500 nghìn hoặc 200 nghìn. Help Center nói cơ chế này cho phép cuộc trò chuyện tiếp tục &quot;trong hầu hết trường hợp&quot;, và hiếm khi bạn vẫn chạm giới hạn (ví dụ tin nhắn đầu tiên quá lớn). Hai điều cần biết: chat dài kích hoạt cơ chế này sẽ dùng nhiều hạn mức hơn; và trang chính thức không nói gì về gói Free, nên đừng giả định Free cũng hoạt động như vậy. Tên mục và con số có thể đổi theo thời gian.</p>
+</aside>
+<p>Cơ chế tự tóm tắt giúp bạn đi tiếp được trong một chat dài, nhưng nó cũng có cái giá của mình. Theo Help Center, tra ngày 13/12/2026, những cuộc trò chuyện dài có kích hoạt quản lý ngữ cảnh tự động sẽ tiêu tốn nhiều hạn mức sử dụng hơn bình thường. Ngoài ra, trong một số tình huống hiếm gặp — chẳng hạn tin nhắn đầu tiên quá lớn hoặc xảy ra lỗi hệ thống — cuộc trò chuyện vẫn có thể chạm giới hạn. Các yếu tố như độ phức tạp của cuộc trò chuyện, model bạn chọn, mức effort hay việc bật nhiều công cụ và connector cũng làm tăng lượng token tiêu thụ.</p>
+<p>Còn với gói Free thì sao? Trang trợ giúp chính thức của Help Center (tra ngày 13/12/2026) không nêu con số context window hay hành vi tự quản lý ngữ cảnh cho gói Free. Vì vậy, mình và bạn không nên tự suy đoán hay giả định gói Free sẽ hoạt động giống như các gói trả phí.</p>
+<p>Một điểm nữa bạn cần nhớ rõ: &quot;chứa được nhiều&quot; khác với &quot;nhớ chính xác mọi chi tiết&quot;. Dung lượng lớn không có nghĩa là Claude giữ chính xác từng chi tiết trong đó; nếu muốn ôn lại lý do, bạn có thể xem lại khóa 1, bài 06 &quot;Bộ nhớ làm việc&quot;.</p>
+<div class="widget" data-widget="predict-reveal"><script type="application/json">{"question":"Bạn dùng gói trả phí, đã bật code execution, và một chat dài sắp chạm giới hạn context window. Theo Help Center (tra ngày 13/12/2026), điều gì xảy ra?","choices":["Claude tóm tắt các tin nhắn cũ để lấy chỗ; lịch sử chat đầy đủ vẫn được giữ","Claude lặng lẽ xóa vĩnh viễn các tin nhắn cũ nhất","Chat bị khóa, bạn buộc phải mở chat mới"],"answerIndex":0,"explain":"Theo Help Center, khi cuộc trò chuyện gần chạm giới hạn, Claude tóm tắt các tin nhắn cũ để nhường chỗ cho nội dung mới và lịch sử đầy đủ vẫn còn để Claude tham chiếu. Hai phương án còn lại sai với mô tả đó. Cũng lưu ý: bản tóm tắt có thể làm mất chi tiết nhỏ, và chat dài tốn hạn mức nhiều hơn, nên mở chat mới cho việc mới vẫn là thói quen tốt."}</script><div class="widget-fallback"><p>Câu hỏi dự đoán: gói trả phí, code execution bật, chat gần chạm giới hạn; điều gì xảy ra theo Help Center?</p>
+</div></div>
+<h2 id="khi-nao-mo-chat-moi" tabindex="-1">Khi nào mở chat mới</h2>
+<p>Nhiều bạn mới dùng hay hỏi: &quot;Nhắn đến bao nhiêu tin nhắn thì nên mở chat mới?&quot;. Câu trả lời thẳng thắn là <strong>không có một ngưỡng cố định nào kiểu sau X tin nhắn thì phải đổi chat cả</strong>.</p>
+<p>Thay vì đếm số tin nhắn, bạn hãy dựa vào các dấu hiệu thực tế. Dưới đây là những dấu hiệu nên mở chat mới (đề xuất của khóa học):</p>
+<ul>
+<li><strong>Bạn đổi sang một việc khác:</strong> Ví dụ đang nhờ Claude soạn email công việc rồi chuyển sang lên kế hoạch đọc sách cuối tuần, bạn nên tách riêng ra hai chat.</li>
+<li><strong>Claude bắt đầu lặp lại ý hoặc quên quy ước:</strong> Những yêu cầu về giọng văn hay định dạng bạn dặn từ đầu chat không còn được giữ đều nữa.</li>
+<li><strong>Cuộc trò chuyện đã chồng quá nhiều lần sửa:</strong> Chẳng hạn bạn sửa đi sửa lại một bản nháp qua nhiều lượt góp ý, khiến trong chat lẫn lộn cả bản cũ lẫn bản mới.</li>
+<li><strong>Bạn sắp chạm giới hạn sử dụng:</strong> Theo Help Center, tra ngày 13/12/2026, mở một cuộc trò chuyện mới sẽ giúp ích khi bạn gần chạm giới hạn dùng; bạn có thể theo dõi mức dùng của mình trong <code>Settings &gt; Usage</code> (tên mục có thể khác). Help Center cũng khuyên nên tắt các connector và tìm kiếm web khi không cần thiết để tiết kiệm hạn mức.</li>
+</ul>
+<p>Khi mở chat mới mà vẫn cần giữ lại mạch làm việc cũ, bạn có hai cách rất gọn: hoặc nhờ Claude viết một bản bàn giao như đã học ở khóa 1, bài 06 &quot;Bộ nhớ làm việc&quot; để dán sang chat mới, hoặc đưa sẵn tài liệu và các quy ước dùng lại nhiều lần vào một Project.</p>
+<h2 id="dan-vao-chat-project-hay-memory" tabindex="-1">Dán vào chat, Project hay Memory</h2>
+<p>Ngoài việc dán tài liệu thẳng vào ô chat, claude.ai còn có <strong>Project</strong> và <strong>Memory</strong> để lưu thông tin dùng lâu dài.</p>
+<p>Theo Help Center, tra ngày 13/12/2026, <strong>Project</strong> là những không gian làm việc độc lập, mỗi Project có lịch sử chat, kho kiến thức (<code>project knowledge</code>) và hướng dẫn (<code>instructions</code>) riêng (tên mục có thể khác). Mọi người dùng đều có thể tạo Project, kể cả gói Free (gói Free được tối đa 5 project). Bạn có thể tải tài liệu, văn bản, code hoặc các file khác vào kho kiến thức của Project. Riêng trên các gói trả phí (Pro, Max, Ultra, Team, Enterprise), khi kho kiến thức gần chạm giới hạn context, Claude sẽ tự động bật chế độ RAG (Retrieval Augmented Generation) để chỉ nạp những phần nội dung liên quan vào ngữ cảnh, giúp mở rộng sức chứa lên tới khoảng 10 lần.</p>
+<p>Với phần hướng dẫn của Project (<code>instructions</code>), Help Center khuyên bạn nên viết ngắn gọn: chỉ cần nêu bối cảnh chung, các nguyên tắc chính và vai trò của Claude. Đồng thời, bạn nên bỏ bớt những file trong Project không còn dùng nữa để tránh làm nặng cuộc trò chuyện và tốn hạn mức.</p>
+<p>Còn <strong>Memory</strong> là nơi lưu thông tin theo từng chủ đề về bản thân bạn xuyên suốt các cuộc trò chuyện. Tuy nhiên, bạn cần chú ý cách Memory hoạt động bên trong Project (theo Help Center, tra ngày 13/12/2026): mỗi Project có một memory riêng. Khi bạn chat bên trong một Project, Claude sẽ dùng memory của Project đó <strong>kết hợp với</strong> memory tài khoản từ các chat ngoài Project (nhưng không dùng memory của các Project khác). Nếu muốn tách hẳn một Project ra để không dính dáng gì tới memory chung của tài khoản, bạn hãy tắt tùy chọn <code>&quot;Use account memory&quot;</code> nằm dưới mục <code>Memory</code> ngay tại trang của Project đó (tên mục có thể khác).</p>
+<figure class="figure"><svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t1">
+  <title id="t1">Chọn nơi đặt thông tin: dán vào chat, Project knowledge, Project instructions, Memory, hoặc Skill</title>
+  <g font-family="var(--font-sans, sans-serif)" fill="var(--text, #1f1d1a)">
+    <rect x="240" y="16" width="240" height="52" rx="26" fill="var(--accent, #2f6f6a)"/>
+    <text x="360" y="40" font-size="16" font-weight="700" text-anchor="middle" fill="#ffffff">Thông tin này dùng</text>
+    <text x="360" y="58" font-size="16" font-weight="700" text-anchor="middle" fill="#ffffff">cho việc gì?</text>
+    <g stroke="var(--accent, #2f6f6a)" stroke-width="2" fill="none">
+      <path d="M360 68 L360 90"/>
+      <path d="M70 90 L650 90"/>
+      <path d="M70 90 L70 120"/><path d="M215 90 L215 120"/><path d="M360 90 L360 120"/><path d="M505 90 L505 120"/><path d="M650 90 L650 120"/>
+    </g>
+    <g fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5">
+      <rect x="10" y="120" width="130" height="190" rx="10"/>
+      <rect x="150" y="120" width="130" height="190" rx="10"/>
+      <rect x="290" y="120" width="140" height="190" rx="10"/>
+      <rect x="440" y="120" width="130" height="190" rx="10"/>
+      <rect x="580" y="120" width="130" height="190" rx="10"/>
+    </g>
+    <g font-size="14">
+      <text x="22" y="146" font-weight="700">Một lần</text>
+      <text x="22" y="170">Việc hôm nay,</text><text x="22" y="188">dùng xong bỏ</text>
+      <text x="22" y="230" font-weight="700" fill="var(--accent, #2f6f6a)">Dán vào chat</text>
+      <text x="22" y="250" opacity="0.8">hoặc Incognito</text>
+
+      <text x="162" y="146" font-weight="700">Nhiều chat,</text><text x="162" y="164" font-weight="700">một dự án</text>
+      <text x="162" y="188">Bộ tài liệu</text><text x="162" y="206">dùng lại</text>
+      <text x="162" y="250" font-weight="700" fill="var(--accent, #2f6f6a)">Project</text>
+      <text x="162" y="270" font-weight="700" fill="var(--accent, #2f6f6a)">knowledge</text>
+
+      <text x="302" y="146" font-weight="700">Quy tắc ngắn</text>
+      <text x="302" y="170">Vai trò, giọng</text><text x="302" y="188">văn, định dạng</text>
+      <text x="302" y="250" font-weight="700" fill="var(--accent, #2f6f6a)">Project</text>
+      <text x="302" y="270" font-weight="700" fill="var(--accent, #2f6f6a)">instructions</text>
+
+      <text x="452" y="146" font-weight="700">Về bạn nói chung</text>
+      <text x="452" y="170">Nghề nghiệp,</text><text x="452" y="188">cách trình bày</text>
+      <text x="452" y="250" font-weight="700" fill="var(--accent, #2f6f6a)">Memory</text>
+      <text x="452" y="270" opacity="0.8">(xem, sửa được)</text>
+
+      <text x="592" y="146" font-weight="700">Quy trình có</text><text x="592" y="164" font-weight="700">khuôn, script</text>
+      <text x="592" y="188">Báo cáo tuần</text><text x="592" y="206">xuất file</text>
+      <text x="592" y="250" font-weight="700" fill="var(--accent, #2f6f6a)">Skill</text>
+      <text x="592" y="270" opacity="0.8">(bài 06)</text>
+    </g>
+    <text x="20" y="340" font-size="14" opacity="0.85">Đây là đề xuất của khóa học, dựa trên các trang Help Center tra ngày 13/12/2026.</text>
+  </g>
+</svg><figcaption>Chọn nơi đặt thông tin: dùng một lần thì dán vào chat; dùng lại nhiều chat cho một dự án thì Project knowledge; quy tắc ngắn về vai trò và định dạng thì Project instructions; điều chung về bạn thì Memory; quy trình có khuôn thì Skill. Đây là đề xuất của khóa học.</figcaption></figure>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Bảng"><table>
+<thead>
+<tr>
+<th>Thông tin của bạn</th>
+<th>Nên đặt ở</th>
+<th>Vì sao (đề xuất của khóa học, có cơ sở từ Help Center)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Một đoạn email, một file chỉ dùng cho việc hôm nay</td>
+<td>Dán hoặc tải thẳng vào chat</td>
+<td>Dùng một lần, không cần lưu; nhớ rằng nó nằm trong ngữ cảnh của chat đó</td>
+</tr>
+<tr>
+<td>Bộ tài liệu của một dự án, dùng qua nhiều chat</td>
+<td>Project knowledge</td>
+<td>Project nạp phần liên quan khi cần; trên gói trả phí kho kiến thức lớn được RAG xử lý</td>
+</tr>
+<tr>
+<td>Quy tắc ngắn: Claude đóng vai gì, giọng văn, định dạng báo cáo</td>
+<td>Project instructions (giữ ngắn)</td>
+<td>Help Center khuyên hướng dẫn Project chỉ gồm bối cảnh chung, nguyên tắc chính, vai trò</td>
+</tr>
+<tr>
+<td>Điều chung về bạn: nghề nghiệp, sở thích trình bày</td>
+<td>Memory</td>
+<td>Claude lưu theo chủ đề và dùng ở các chat sau; bạn xem và sửa được</td>
+</tr>
+<tr>
+<td>Quy trình nhiều bước có khuôn và script (báo cáo tuần xuất file)</td>
+<td>Skill (bài 06 của khóa này)</td>
+<td>Skill đóng gói hướng dẫn, nạp khi việc khớp mô tả</td>
+</tr>
+<tr>
+<td>Việc cần Claude &quot;quên&quot; ngay sau khi xong</td>
+<td>Chat Incognito hoặc tắt Memory cho chat đó</td>
+<td>Incognito không vào lịch sử hay memory (ở Team và Enterprise, chat Incognito vẫn nằm trong dữ liệu xuất chuẩn và theo chính sách lưu giữ của tổ chức)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bảng và sơ đồ trên là <strong>đề xuất của khóa học</strong>: Help Center không so sánh trực tiếp việc dùng Project với việc dán file vào chat, và cũng không đưa ra con số dung lượng file cụ thể.</p>
+<p>Một lưu ý nhỏ về giao diện: theo Help Center, tra ngày 13/12/2026, tính năng Projects hiện có phiên bản mới (beta) đang được triển khai dần — trong phiên bản mới này, một project là một cuộc trò chuyện và có thể chạy các luồng song song trên cloud. Bài học này mô tả theo giao diện Projects cổ điển, nên khi bạn mở claude.ai trên máy mình, giao diện thực tế có thể khác bài một chút.</p>
+<h2 id="memory-bon-thao-tac-don-dep" tabindex="-1">Memory: bốn thao tác dọn dẹp</h2>
+<p>Ở bài 05 của khóa này, mình đã tìm hiểu cách Memory tự lưu theo chủ đề và truy xuất lại ngữ cảnh, nên ở đây mình sẽ không dạy lại cơ chế mà chỉ nhắc bốn thao tác thực tế giúp bạn kiểm soát và dọn dẹp Memory gọn gàng.</p>
+<p>Theo Help Center, tra ngày 13/12/2026, Memory mặc định được bật trên các gói Free, Pro, Max và Ultra (trên cả web, desktop và di động). Với gói Team và Enterprise, quyền bật hay tắt do chủ tổ chức quyết định; hầu hết tổ chức tạo từ ngày 31/10/2026 trở đi đều mặc định bật Memory cho thành viên (ngoại trừ tổ chức HIPAA, nền tảng chính phủ và Claude for Teachers).</p>
+<p>Khi sử dụng hằng ngày, bạn nắm bốn thao tác chính sau đây (tên mục có thể khác tùy bản cập nhật):</p>
+<ol>
+<li><strong>Xem, sửa hoặc xóa Memory:</strong> Vào <code>Settings &gt; Your Claude</code>, bấm <code>&quot;Manage&quot;</code> cạnh mục <code>&quot;Your memory&quot;</code> để xem danh sách những gì Claude đã ghi lại về bạn, chỉnh sửa hoặc xóa dòng không còn đúng. Bạn cũng có thể nhắn trực tiếp ngay trong ô chat để bảo Claude nhớ thêm, đổi lại hoặc quên đi một thông tin; thay đổi sẽ áp dụng cho các cuộc trò chuyện sau. Trên gói Pro, Max và Ultra, Claude sẽ định kỳ rà soát lại Memory, gộp các ý trùng lặp và chuyển những dòng cũ vào mục <code>History</code>; các dòng bạn xóa được giữ tối đa 30 ngày. Dù vậy, bạn vẫn nên tự vào xem và dọn thủ công bất cứ khi nào thấy cần.</li>
+<li><strong>Tắt Memory cho riêng một cuộc trò chuyện:</strong> Nếu muốn chat một chuyện mà không ảnh hưởng tới Memory, bạn <strong>phải tắt trước khi gửi tin nhắn đầu tiên</strong>. Cách làm: mở chat mới, bấm nút <code>&quot;+&quot;</code>, rồi bấm <code>&quot;Memory&quot;</code> để tắt (trên điện thoại: bấm <code>&quot;+&quot;</code>, tắt công tắc <code>&quot;Memory&quot;</code>, có thể bạn cần bấm <code>&quot;More&quot;</code> trước). Cuộc trò chuyện này vẫn được lưu vào lịch sử chat và vẫn tìm lại được bình thường.</li>
+<li><strong>Dùng chế độ Incognito khi cần riêng tư:</strong> Khi bắt đầu một chat ngoài Project, bạn bấm vào biểu tượng hình bóng ma ở góc trên bên phải để mở chat Incognito. Chat này không lưu vào lịch sử, không ghi vào Memory và bị loại khỏi tính năng tìm kiếm lịch sử chat (<code>Search and reference chats</code> — có trên các gói trả phí Pro, Max, Ultra, Team, Enterprise và có thể tắt trong <code>Settings &gt; Your Claude</code>). Khi đóng cửa sổ chat Incognito, bạn quay lại chế độ Memory bình thường. Riêng với tài khoản Team và Enterprise, bạn cần lưu ý thêm: chat Incognito vẫn nằm trong dữ liệu xuất chuẩn và tuân theo chính sách lưu giữ của tổ chức.</li>
+<li><strong>Tách Memory cho Project khi cần:</strong> Như mình vừa đề cập ở mục trước, nếu một Project cần tách biệt hẳn khỏi thói quen chung của tài khoản, bạn hãy vào trang Project đó và tắt <code>&quot;Use account memory&quot;</code> dưới mục <code>Memory</code>.</li>
+</ol>
+<aside class="callout callout-note" role="note"><span class="callout-title">Memory trong claude.ai (Help Center, tra ngày 13/12/2026)</span><p>Memory mặc định bật cho gói Free, Pro, Max và Ultra trên web, desktop và di động. Claude lưu thành từng chủ đề trong lúc bạn trò chuyện, không phải bản tóm tắt sau mỗi cuộc trò chuyện. Bạn xem, sửa, xóa ở Settings &gt; Your Claude, bấm &quot;Manage&quot; cạnh &quot;Your memory&quot; (tên mục có thể khác), hoặc nhắn trong chat bảo Claude nhớ, đổi hay quên điều gì. Để tắt Memory cho riêng một chat: tạo chat mới, bấm &quot;+&quot;, bấm &quot;Memory&quot; để tắt, rồi mới gửi tin đầu tiên; không đổi được sau khi chat đã bắt đầu. Trên Pro, Max và Ultra, Claude còn định kỳ rà soát memory: gộp mục trùng và chuyển mục cũ xuống phần History; dòng bị xóa được giữ tối đa 30 ngày. Mỗi Project có memory riêng: trong Project, Claude dùng memory của Project đó cộng với memory tài khoản từ các chat ngoài Project (không dùng memory của Project khác). Muốn tách hẳn, tắt &quot;Use account memory&quot; ở trang Project. Team và Enterprise do chủ tổ chức quyết định bật hay không.</p>
+</aside>
+<aside class="callout callout-security" role="note"><span class="callout-title">Memory giữ thông tin về bạn: đừng để nó giữ thứ không nên giữ</span><p>Xem định kỳ những gì Claude đã lưu và xóa điều bạn không muốn giữ. Với dữ liệu nhạy cảm của công ty hoặc khách hàng, hãy mở chat Incognito hoặc tắt Memory cho chat đó trước khi gửi tin đầu, và hỏi bộ phận IT nếu tài khoản của bạn thuộc tổ chức (Team, Enterprise). Chat Incognito không được lưu vào lịch sử hay memory, và Claude không tìm kiếm trong đó; tuy nhiên ở Team và Enterprise, chat Incognito vẫn nằm trong dữ liệu xuất chuẩn và theo chính sách lưu giữ của tổ chức (Help Center, tra ngày 13/12/2026).</p>
+</aside>
+<h2 id="thu-ngay-kiem-tra-suc-khoe-tai-khoan" tabindex="-1">Thử ngay: kiểm tra sức khỏe tài khoản</h2>
+<p>Đọc lý thuyết xong, bạn hãy mở tài khoản claude.ai thật của mình lên và làm thử năm việc nhỏ dưới đây, rồi ghi lại những gì bạn quan sát được (tùy gói bạn đang dùng và giao diện thực tế, tên mục có thể khác một chút).</p>
+<p>Làm lần lượt, ghi mỗi bước một dòng &quot;mình thấy gì&quot;:</p>
+<ol>
+<li><strong>Xem hạn mức.</strong> Mở Settings &gt; Usage (tên mục có thể khác). Ghi lại: mức dùng của phiên hiện tại, và ngày giờ đặt lại. Claude.ai, Claude Code và Claude Desktop dùng chung một hạn mức.</li>
+<li><strong>Xem Memory.</strong> Vào Settings &gt; Your Claude, bấm &quot;Manage&quot; cạnh &quot;Your memory&quot;. Đọc các chủ đề đang lưu. Xóa hoặc sửa một mục đã cũ hoặc không muốn giữ. Nếu tài khoản của bạn chưa có memory nào, ghi lại là &quot;trống&quot;.</li>
+<li><strong>Thử tắt Memory cho một chat.</strong> Tạo chat mới, bấm &quot;+&quot;, tắt &quot;Memory&quot;, rồi gửi:</li>
+</ol>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Hôm qua mình có nhắc tới sở thích trình bày báo cáo của mình. Bạn còn nhớ không?</span></span></code></pre>
+<p>Ghi lại câu trả lời. Kết quả phụ thuộc cài đặt của bạn: ngoài Memory, trên gói trả phí còn có tính năng tìm kiếm lịch sử chat (mục &quot;Search and reference chats&quot;, tên mục có thể khác), là một tính năng riêng. Hãy ghi lại cả hai cài đặt đang bật hay tắt để so sánh với lần thử sau; lần chạy của bạn có thể khác mình.</p>
+<ol start="4">
+<li><strong>Tạo một Project nhỏ.</strong> Tạo Project mới, thêm một tài liệu bạn đang có (ví dụ một quy định nội bộ), viết hướng dẫn Project thật ngắn (một hai câu về vai trò và giọng văn). Hỏi một câu về nội dung tài liệu trong Project, rồi hỏi lại đúng câu đó ở một chat ngoài Project có dán nội dung tài liệu. Ghi lại: câu trả lời khác nhau thế nào, bước nào tiện hơn cho việc bạn lặp lại hằng tuần? (Gói Free dùng được tối đa 5 project.)</li>
+<li><strong>Quyết định mở chat mới.</strong> Nhìn một chat dài bạn đang có. Nó đã sang việc khác chưa? Claude có còn bám đúng quy ước bạn đặt ở đầu không? Quyết định: tiếp tục, hay nhờ Claude viết bản bàn giao (xem khóa 1, bài 06) rồi mở chat mới. Không có đáp án đúng chung; ghi lý do của bạn.</li>
+</ol>
+<h2 id="kiem-tra-nhanh" tabindex="-1">Kiểm tra nhanh</h2>
+<p>Trước khi kết thúc bài, bạn làm nhanh vài câu hỏi ngắn bên dưới để chốt lại các nguyên tắc và thao tác vừa học nhé.</p>
+<div class="quiz" data-quiz data-variant="quickcheck">
+<script type="application/json">{"title":"Kiểm tra nhanh","passPercent":70,"questions":[{"id":"q1","prompt":"Bạn muốn một chat không dùng và không lưu vào Memory. Theo Help Center, cách nào đúng?","options":[{"text":"Mở chat Incognito, hoặc tạo chat mới và tắt Memory trước khi gửi tin đầu tiên.","correct":true,"explain":"Memory phải tắt trước tin đầu; Incognito thì không lưu vào lịch sử hay memory."},{"text":"Gửi vài tin nhắn rồi mới tắt Memory.","correct":false,"explain":"Help Center nói Memory phải được tắt trước khi gửi tin đầu tiên, sau đó không đổi được."},{"text":"Xóa memory trong Settings thì chat nào cũng không lưu nữa.","correct":false,"explain":"Xóa mục memory chỉ bỏ những mục đã lưu; các cuộc trò chuyện sau vẫn có thể lưu thêm nếu Memory đang bật."}]},{"id":"q2","prompt":"Bạn xử lý một bộ tài liệu của dự án trong nhiều tuần, dùng qua nhiều chat, kèm một vài quy tắc ngắn về giọng văn. Nên đặt thế nào?","options":[{"text":"Tài liệu ở Project knowledge, quy tắc ngắn ở Project instructions.","correct":true,"explain":"Đây là đề xuất của khóa học dựa trên Help Center: Project nạp phần liên quan, và hướng dẫn Project nên giữ ngắn."},{"text":"Dán toàn bộ tài liệu vào đầu mỗi chat mới.","correct":false,"explain":"Cách này chưa hẳn sai với việc dùng một lần, nhưng với việc dùng đi dùng lại thì Project tiện hơn và tránh làm đầy chat bằng cùng một nội dung."},{"text":"Viết toàn bộ tài liệu vào Project instructions.","correct":false,"explain":"Help Center khuyên giữ hướng dẫn Project ngắn: chỉ bối cảnh chung, nguyên tắc chính, vai trò của Claude."}]},{"id":"q3","prompt":"Bạn dùng gói trả phí và đã bật code execution. Chat gần chạm giới hạn. Điều nào đúng?","options":[{"text":"Claude tóm tắt tin nhắn cũ để có chỗ; chat dài kiểu này dùng nhiều hạn mức hơn.","correct":true,"explain":"Help Center ghi cả hai ý này, và mở chat mới khi gần chạm giới hạn là cách giảm mức dùng."},{"text":"Claude xóa hẳn tin nhắn cũ và bạn không xem lại được.","correct":false,"explain":"Lịch sử chat đầy đủ vẫn được giữ để Claude có thể tham chiếu."},{"text":"Tính năng này tự bật cho cả gói Free với cùng cách hoạt động.","correct":false,"explain":"Trang chính thức nêu điều kiện gói trả phí có code execution và không nói gì về Free."}]},{"id":"q4","prompt":"Mệnh đề nào về Memory trong Project là đúng?","options":[{"text":"Trong Project, Claude dùng memory của Project đó và memory tài khoản từ chat ngoài Project; muốn tách hẳn thì tắt 'Use account memory' ở trang Project.","correct":true,"explain":"Memory không 'tách biệt hoàn toàn' theo mặc định; bạn phải tắt tùy chọn đó."},{"text":"Memory của Project tách biệt hoàn toàn khỏi mọi thứ, không bao giờ lẫn.","correct":false,"explain":"Mặc định Claude vẫn dùng memory tài khoản từ chat ngoài Project."},{"text":"Claude dùng memory của mọi Project khác trong tài khoản của bạn.","correct":false,"explain":"Claude không dùng memory của các Project khác."}]}],"variant":"quickcheck"}</script>
+<fieldset class="quiz-question" data-question="q1">
+<legend class="quiz-prompt">Bạn muốn một chat không dùng và không lưu vào Memory. Theo Help Center, cách nào đúng?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="0"> <span>Mở chat Incognito, hoặc tạo chat mới và tắt Memory trước khi gửi tin đầu tiên.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="1"> <span>Gửi vài tin nhắn rồi mới tắt Memory.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="2"> <span>Xóa memory trong Settings thì chat nào cũng không lưu nữa.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Mở chat Incognito, hoặc tạo chat mới và tắt Memory trước khi gửi tin đầu tiên.</p>
+<dl class="quiz-answers">
+<dt>Mở chat Incognito, hoặc tạo chat mới và tắt Memory trước khi gửi tin đầu tiên.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Memory phải tắt trước tin đầu; Incognito thì không lưu vào lịch sử hay memory.</dd>
+<dt>Gửi vài tin nhắn rồi mới tắt Memory.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Help Center nói Memory phải được tắt trước khi gửi tin đầu tiên, sau đó không đổi được.</dd>
+<dt>Xóa memory trong Settings thì chat nào cũng không lưu nữa.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Xóa mục memory chỉ bỏ những mục đã lưu; các cuộc trò chuyện sau vẫn có thể lưu thêm nếu Memory đang bật.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q2">
+<legend class="quiz-prompt">Bạn xử lý một bộ tài liệu của dự án trong nhiều tuần, dùng qua nhiều chat, kèm một vài quy tắc ngắn về giọng văn. Nên đặt thế nào?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="0"> <span>Tài liệu ở Project knowledge, quy tắc ngắn ở Project instructions.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="1"> <span>Dán toàn bộ tài liệu vào đầu mỗi chat mới.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="2"> <span>Viết toàn bộ tài liệu vào Project instructions.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Tài liệu ở Project knowledge, quy tắc ngắn ở Project instructions.</p>
+<dl class="quiz-answers">
+<dt>Tài liệu ở Project knowledge, quy tắc ngắn ở Project instructions.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Đây là đề xuất của khóa học dựa trên Help Center: Project nạp phần liên quan, và hướng dẫn Project nên giữ ngắn.</dd>
+<dt>Dán toàn bộ tài liệu vào đầu mỗi chat mới.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Cách này chưa hẳn sai với việc dùng một lần, nhưng với việc dùng đi dùng lại thì Project tiện hơn và tránh làm đầy chat bằng cùng một nội dung.</dd>
+<dt>Viết toàn bộ tài liệu vào Project instructions.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Help Center khuyên giữ hướng dẫn Project ngắn: chỉ bối cảnh chung, nguyên tắc chính, vai trò của Claude.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q3">
+<legend class="quiz-prompt">Bạn dùng gói trả phí và đã bật code execution. Chat gần chạm giới hạn. Điều nào đúng?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="0"> <span>Claude tóm tắt tin nhắn cũ để có chỗ; chat dài kiểu này dùng nhiều hạn mức hơn.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="1"> <span>Claude xóa hẳn tin nhắn cũ và bạn không xem lại được.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="2"> <span>Tính năng này tự bật cho cả gói Free với cùng cách hoạt động.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Claude tóm tắt tin nhắn cũ để có chỗ; chat dài kiểu này dùng nhiều hạn mức hơn.</p>
+<dl class="quiz-answers">
+<dt>Claude tóm tắt tin nhắn cũ để có chỗ; chat dài kiểu này dùng nhiều hạn mức hơn.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Help Center ghi cả hai ý này, và mở chat mới khi gần chạm giới hạn là cách giảm mức dùng.</dd>
+<dt>Claude xóa hẳn tin nhắn cũ và bạn không xem lại được.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Lịch sử chat đầy đủ vẫn được giữ để Claude có thể tham chiếu.</dd>
+<dt>Tính năng này tự bật cho cả gói Free với cùng cách hoạt động.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Trang chính thức nêu điều kiện gói trả phí có code execution và không nói gì về Free.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q4">
+<legend class="quiz-prompt">Mệnh đề nào về Memory trong Project là đúng?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="0"> <span>Trong Project, Claude dùng memory của Project đó và memory tài khoản từ chat ngoài Project; muốn tách hẳn thì tắt 'Use account memory' ở trang Project.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="1"> <span>Memory của Project tách biệt hoàn toàn khỏi mọi thứ, không bao giờ lẫn.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="2"> <span>Claude dùng memory của mọi Project khác trong tài khoản của bạn.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Trong Project, Claude dùng memory của Project đó và memory tài khoản từ chat ngoài Project; muốn tách hẳn thì tắt 'Use account memory' ở trang Project.</p>
+<dl class="quiz-answers">
+<dt>Trong Project, Claude dùng memory của Project đó và memory tài khoản từ chat ngoài Project; muốn tách hẳn thì tắt 'Use account memory' ở trang Project.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Memory không 'tách biệt hoàn toàn' theo mặc định; bạn phải tắt tùy chọn đó.</dd>
+<dt>Memory của Project tách biệt hoàn toàn khỏi mọi thứ, không bao giờ lẫn.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Mặc định Claude vẫn dùng memory tài khoản từ chat ngoài Project.</dd>
+<dt>Claude dùng memory của mọi Project khác trong tài khoản của bạn.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Claude không dùng memory của các Project khác.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<div class="quiz-result" aria-live="polite"></div>
+</div>
+
+</div>
+<nav class="page-nav" aria-label="Chuyển bài">
+<a class="page-nav-prev" rel="prev" href="07-chon-model.html"><span class="page-nav-label">Bài trước</span><span class="page-nav-title">Chọn model và effort: bốn model Claude hiện hành</span></a>
+<a class="page-nav-next" rel="next" href="09-bai-tap-chon-tinh-nang.html"><span class="page-nav-label">Bài tiếp</span><span class="page-nav-title">Bài tập: chọn đúng tính năng và model cho từng việc</span></a>
+</nav>
+</main>
+<aside class="sidebar" aria-label="Nội dung khóa">
+<h2 class="sidebar-title">Nội dung khóa</h2>
+<ol class="lesson-list">
+<li><a href="01-gioi-thieu.html"><span class="lesson-list-title">Bản đồ hệ sinh thái Claude và khóa học này đi qua những đâu</span> <span class="meta">15 phút</span></a></li>
+<li><a href="02-ky-vong-dung-muc.html"><span class="lesson-list-title">Kỳ vọng đúng với AI tạo sinh trong công việc hằng ngày</span> <span class="meta">15 phút</span></a></li>
+<li><a href="03-chat-projects-artifacts.html"><span class="lesson-list-title">Chat, Projects và Artifacts: chọn nơi bắt đầu cho từng việc</span> <span class="meta">35 phút</span></a></li>
+<li><a href="04-research-va-tim-kiem.html"><span class="lesson-list-title">Tìm kiếm web và Research: khi nào dùng, kiểm tra nguồn thế nào</span> <span class="meta">30 phút</span></a></li>
+<li><a href="05-memory.html"><span class="lesson-list-title">Memory trên claude.ai: hoạt động thế nào và bạn kiểm soát ra sao</span> <span class="meta">30 phút</span></a></li>
+<li><a href="06-skills-va-code-execution.html"><span class="lesson-list-title">Skills và code execution: để Claude làm việc có quy trình và tạo file thật</span> <span class="meta">30 phút</span></a></li>
+<li><a href="07-chon-model.html"><span class="lesson-list-title">Chọn model và effort: bốn model Claude hiện hành</span> <span class="meta">40 phút</span></a></li>
+<li><a href="08-quan-ly-hoi-thoai-dai.html" aria-current="page"><span class="lesson-list-title">Quản lý hội thoại dài trong claude.ai: chat mới, Projects và Memory</span> <span class="meta">30 phút</span></a></li>
+<li><a href="09-bai-tap-chon-tinh-nang.html"><span class="lesson-list-title">Bài tập: chọn đúng tính năng và model cho từng việc</span> <span class="meta">35 phút</span></a></li>
+<li><a href="10-tong-ket.html"><span class="lesson-list-title">Tổng kết khóa 3: năm nguyên tắc và bước sang Claude Code</span> <span class="meta">15 phút</span></a></li>
+<li><a href="quiz.html">Bài kiểm tra cuối khóa</a></li>
+</ol>
+</aside>
+</div>
+<footer class="site-footer">
+<p>Nội dung tham khảo từ Anthropic Academy, viết lại bằng tiếng Việt. Không phải tài liệu chính thức của Anthropic.</p>
+</footer>
+<script src="../assets/js/predict-reveal.js" defer></script>
+<script src="../assets/js/quiz.js" defer></script>
+</body>
+</html>

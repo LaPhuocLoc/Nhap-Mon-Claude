@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài tập: chọn đúng tính năng và model cho từng việc · Làm chủ Claude thực chiến</title>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/widgets.css">
+</head>
+<body>
+<a class="skip-link" href="#noi-dung">Bỏ qua, tới nội dung</a>
+<header class="site-header">
+<div class="site-header-inner">
+<a class="site-title" href="../index.html">Làm chủ Claude thực chiến</a>
+<nav class="breadcrumb" aria-label="Đường dẫn"><ol><li><a href="../index.html">Khóa học</a></li><li><a href="index.html">Hệ sinh thái Claude và chọn model</a></li><li aria-current="page">Bài tập: chọn đúng tính năng và model cho từng việc</li></ol></nav>
+</div>
+</header>
+<div class="page page-with-sidebar">
+<main class="main" id="noi-dung">
+<h1>Bài tập: chọn đúng tính năng và model cho từng việc</h1>
+<p class="meta">35 phút · Kiểm tra lần cuối <time datetime="2026-12-13">13/12/2026</time></p>
+<nav class="toc" aria-label="Mục lục">
+<p class="meta">Mục lục</p>
+<ol>
+<li><a href="#hoc-xong-bai-nay-ban-lam-duoc-gi">Học xong bài này bạn làm được gì</a></li>
+<li><a href="#cach-lam-bai">Cách làm bài</a></li>
+<li><a href="#tam-viec-de-chon">Tám việc để chọn</a></li>
+<li><a href="#bang-dap-an-tom-tat-va-cach-doc">Bảng đáp án tóm tắt và cách đọc</a></li>
+<li><a href="#thu-ngay-voi-viec-cua-chinh-ban">Thử ngay với việc của chính bạn</a></li>
+<li><a href="#kiem-tra-nhanh">Kiểm tra nhanh</a></li>
+</ol>
+</nav>
+<div class="prose">
+<h2 id="hoc-xong-bai-nay-ban-lam-duoc-gi" tabindex="-1">Học xong bài này bạn làm được gì</h2>
+<p>Sau bài thực hành này, bạn sẽ có thể:</p>
+<ul>
+<li>Nhìn một việc văn phòng bất kỳ và gọi tên ngay điểm bắt đầu phù hợp (Chat, Project, Artifact hay Research), xác định xem có cần thêm code execution hay Skill không, và chọn model tương ứng.</li>
+<li>Biết phương án thay thế khi gói bạn dùng thiếu tính năng, nhất là với gói Free (không có Research, Opus 5.5 và Fable 5.2).</li>
+<li>Giải thích rõ ràng vì sao việc này cần lập Project còn việc kia chỉ cần mở một chat là xong.</li>
+<li>Áp dụng nguyên tắc chống &quot;dùng quá tay&quot;: chỉ thêm lớp tính năng khi công việc thực sự cần, thay vì cái gì cũng bật hết.</li>
+</ul>
+<h2 id="cach-lam-bai" tabindex="-1">Cách làm bài</h2>
+<p>Đây là bài tập tổng hợp nên phần lớn thời gian bạn sẽ thao tác trực tiếp với tám tình huống bên dưới. Để luyện phản xạ chọn tính năng cho chắc, mình gợi ý bạn đừng bấm chọn vội theo cảm giác, mà hãy viết nhanh ra nháp ba thứ cho mỗi việc trước khi mở đáp án (ba thứ đó được ghi trong khung ngay bên dưới).</p>
+<p>Sau khi tự chốt, bạn hãy mở cả ba phương án trong từng tình huống để đọc lý do vì sao cách đó hợp lý hoặc bị thừa/thiếu. Đáp án trong bài chỉ là gợi ý chứ không phải luật cứng: nhiều việc có hơn một cách làm ổn, điều quan trọng nhất là bạn giải thích được lý do đằng sau lựa chọn của mình.</p>
+<p>Trước khi bắt đầu, mình nhắc nhanh vài mốc từ các bài trước để bạn đỡ phải lật lại:</p>
+<ul>
+<li><strong>Bốn điểm bắt đầu:</strong> Chat, Projects, Artifacts nằm ở bài 03; Research ở bài 04; cách dùng Projects và Memory ở bài 08.</li>
+<li><strong>Lớp hỗ trợ:</strong> code execution và Skill nằm ở bài 06.</li>
+<li><strong>Quy tắc chọn model (bài 07):</strong> ưu tiên bắt đầu với Opus 5.5 nếu gói của bạn có và đặt làm mặc định, hoặc Sonnet 5.5 nếu mặc định của bạn là Sonnet hay bạn đang dùng gói Free. Chọn Haiku 5.5 cho các việc đơn giản, lặp lại với khối lượng lớn. Nếu dùng Opus ở mức effort cao mà kết quả vẫn chưa đạt thì mới cân nhắc Fable 5.2 (trên gói Pro cần dùng qua usage credits) — và luôn nhớ chỉnh effort trước khi đổi model.</li>
+</ul>
+<aside class="callout callout-tip" role="note"><span class="callout-title">Cách làm bài này</span><p>Với mỗi việc, đừng bấm xem đáp án ngay. Viết ra giấy ba thứ: (1) điểm bắt đầu: Chat, Project, Artifact hay Research; (2) có thêm code execution hoặc Skill không; (3) model nào, và nếu bạn dùng gói Free thì thay bằng gì. Sau đó mới mở từng phương án để đọc lời giải thích. Các đáp án là gợi ý của khóa học, dựa trên tài liệu chính thức tra ngày 13/12/2026; trong đời thực nhiều việc có hơn một cách làm hợp lý, nên điều quan trọng là bạn nêu được lý do. Gói Free không có Research, Opus và Fable; mỗi việc đều có ghi phương án thay thế.</p>
+</aside>
+<h2 id="tam-viec-de-chon" tabindex="-1">Tám việc để chọn</h2>
+<p>Bên dưới là tám tình huống văn phòng quen thuộc mà bạn có thể gặp ở các vai trò như điều phối viên dự án hay chuyên viên tài chính:</p>
+<ol>
+<li>Tìm hiểu xem đối thủ vừa ra mắt sản phẩm gì trong 90 ngày qua.</li>
+<li>Viết biên bản họp tuần theo cùng một mẫu cố định.</li>
+<li>Soạn một bản phân tích giả định 15 trang cho hội đồng quản trị, dựa trên bốn báo cáo có sẵn.</li>
+<li>Xử lý một file khảo sát giả định 800 phiếu để rút ra số liệu tổng hợp.</li>
+<li>Đối chiếu chênh lệch ngân sách dựa trên file số liệu và quy chuẩn riêng.</li>
+<li>Soạn một email đơn lẻ gửi cho nhà cung cấp.</li>
+<li>Làm một bảng theo dõi chi tiêu để đưa cho cả nhóm cùng xem và sử dụng.</li>
+<li>Phân loại lượng email đến lặp lại mỗi tuần (giả định 300 email một tuần).</li>
+</ol>
+<p>Lưu ý nhỏ: những con số như 15 trang, 800 phiếu hay 300 email chỉ là kích thước giả định để bạn hình dung quy mô công việc mà cân nhắc tính năng, chứ bài học không có file mẫu đính kèm sẵn. Mỗi việc bên dưới đều có ba phương án kèm giải thích, và bảng đáp án có thêm một cột dành cho gói Free. Bạn thử làm hết cả tám việc rồi hãy kéo xuống đối chiếu với bảng đáp án nhé.</p>
+<div class="widget" data-widget="steer-scenarios"><script type="application/json">{"scenarios":[{"title":"Việc 1: đối thủ ra sản phẩm gì trong 90 ngày qua","steps":[{"label":"Việc cần làm","prompt":"Giám đốc marketing cần biết đối thủ nào đã ra mắt sản phẩm mới trong 90 ngày qua, kèm một bản tóm tắt cho buổi họp lập kế hoạch tuần sau."},{"label":"Phương án A: Chat thường, không tìm kiếm web, Sonnet 5.5","note":"Chưa đạt. Theo tài liệu tra ngày 13/12/2026, mốc kiến thức đáng tin của cả bốn model là tháng 6/2026, còn 90 ngày qua bắt đầu từ khoảng giữa tháng 9/2026. Tin cần tìm nằm sau mốc đó, nên Claude không thể biết nếu không tra cứu."},{"label":"Phương án B: Research","note":"Phù hợp. Research chạy nhiều lượt tìm kiếm nối tiếp và chọn hướng tìm tiếp theo dựa trên điều tìm thấy, hợp với câu hỏi cần thông tin mới từ nhiều nguồn. Research có trên gói trả phí (Pro trở lên). Ở giao diện cũ, bạn cần bật web search; ở trải nghiệm mới không có công tắc đó, Claude tự tìm khi thấy hữu ích và bạn mở Research bằng /deep-research hoặc dấu \"+\". Theo Help Center, Research chạy bằng Opus 5.5 (dự phòng Opus 4.8) bất kể model bạn chọn cho chat; nếu quản trị viên Team hoặc Enterprise tắt cả hai model đó thì Research không chạy. Research cũng có thể dùng hạn mức nhanh hơn chat thường."},{"label":"Phương án C: Project có sẵn tài liệu cũ, Haiku 5.5","note":"Chưa đạt. Project giữ tài liệu bạn đưa vào; nó không tự tìm tin mới. Haiku hợp việc khối lượng lớn, không phải việc cần tra cứu nhiều nguồn."},{"label":"Đáp án gợi ý","note":"Đáp án gợi ý: B. Nếu bạn dùng gói Free: Free không có Research. Hãy dùng chat thường, bật tìm kiếm web nếu giao diện của bạn có công tắc này (giao diện mới không có công tắc, Claude tự tìm khi cần), dùng Sonnet 5.5, yêu cầu Claude ghi nguồn cho từng sản phẩm, và tự mở vài nguồn để kiểm tra trước khi đưa vào buổi họp. Kết quả của bạn có thể khác mình."}]},{"title":"Việc 2: biên bản họp tuần theo một mẫu cố định","steps":[{"label":"Việc cần làm","prompt":"Một điều phối viên dự án soạn biên bản họp mỗi tuần theo cùng một mẫu, trong sáu tháng. Mỗi tuần cô ấy có ghi chú thô của buổi họp."},{"label":"Phương án A: mở chat mới mỗi tuần, dán lại mẫu, Sonnet 5.5","note":"Dùng được nhưng tốn công: mỗi tuần phải dán lại mẫu và quy tắc, và dễ dán thiếu hoặc khác đi giữa các tuần."},{"label":"Phương án B: Project (mẫu và quy ước trong instructions hoặc knowledge), Sonnet 5.5","note":"Phù hợp. Việc lặp lại, ngữ cảnh ổn định, đầu ra có khuôn: đặt mẫu một lần trong Project, mỗi tuần chỉ cần dán ghi chú. Hướng dẫn Project nên giữ ngắn. Sonnet 5.5 đủ cho việc có khuôn rõ."},{"label":"Phương án C: Research, Fable 5.2","note":"Không phù hợp. Việc này không cần tra cứu bên ngoài, và Fable là model dành cho việc hóc búa, tốn hạn mức nhất."},{"label":"Đáp án gợi ý","note":"Đáp án gợi ý: B. Nâng cấp tùy chọn: nếu muốn mỗi tuần ra luôn file Word đúng khuôn, có thể thêm một Skill (bài 06). Skill là bước nâng cấp chứ không bắt buộc."}]},{"title":"Việc 3: bản phân tích 15 trang cho hội đồng quản trị","steps":[{"label":"Việc cần làm","prompt":"Một chuyên gia tư vấn soạn bản phân tích 15 trang trình hội đồng quản trị, dựa trên bốn báo cáo có sẵn, trong đó có những tín hiệu còn mơ hồ cần diễn giải."},{"label":"Phương án A: Chat thường, dán cả bốn báo cáo, Haiku 5.5","note":"Không phù hợp. Việc cần diễn giải tín hiệu mơ hồ và có tầm ảnh hưởng lớn, Haiku là model dành cho việc khối lượng lớn, đầu ra rõ ràng."},{"label":"Phương án B: Project (bốn báo cáo trong kho kiến thức), Opus 5.5 ở effort mặc định, xuất bản thảo thành file Word","note":"Phù hợp. Bốn báo cáo được dùng qua nhiều lượt làm việc, nên để trong Project; việc dài và mơ hồ là chỗ hướng dẫn hiện hành khuyên bắt đầu từ Opus. Chỉ nâng lên Fable 5.2 nếu Opus ở effort cao vẫn chưa đạt, và nhớ Fable trên gói Pro chạy bằng usage credits."},{"label":"Phương án C: Artifact, Sonnet 5.5","note":"Một phần đúng nhưng thiếu: Artifact giúp có bản thảo xem và sửa ở cạnh chat, nhưng chưa trả lời câu hỏi bốn báo cáo nằm ở đâu và model đã chọn có đủ không."},{"label":"Đáp án gợi ý","note":"Đáp án gợi ý: B. Nếu bạn dùng gói Free (không có Opus): dùng Project với Sonnet 5.5, tăng effort nếu cần, và chia việc thành các phần nhỏ (tóm tắt từng báo cáo, rồi tổng hợp, rồi viết từng mục) thay vì nhờ viết cả 15 trang trong một lượt."}]},{"title":"Việc 4: 800 phiếu khảo sát, tính tỷ lệ theo phòng ban","steps":[{"label":"Việc cần làm","prompt":"Một chuyên viên nhân sự có file CSV 800 phiếu khảo sát, cần tính tỷ lệ phản hồi theo từng phòng ban và gắn cờ phòng ban nào có tỷ lệ hoàn thành dưới 60%."},{"label":"Phương án A: Chat, tải file CSV lên, code execution đang bật, Sonnet 5.5; sau đó tự kiểm một phòng ban","note":"Phù hợp. Đây là phân tích dữ liệu trên file: code execution cho phép Claude chạy tính toán trên file tải lên và trả bảng hoặc file Excel. File tối đa 30 MB. Bài 06 cho thấy model hiện hành hiếm khi sai phép cộng ở cỡ nhỏ, nhưng bạn vẫn kiểm tay ít nhất một phòng ban."},{"label":"Phương án B: Research","note":"Không phù hợp. Số liệu nằm trong file của bạn, không cần tìm trên web."},{"label":"Phương án C: dán 800 dòng thẳng vào ô nhập, không bật tính năng nào","note":"Làm được nhưng không tối ưu: dán dài làm đầy ngữ cảnh chat, và bạn mất cơ hội nhận file kết quả cùng đoạn code đã chạy để kiểm lại."},{"label":"Đáp án gợi ý","note":"Đáp án gợi ý: A. Việc có đầu ra rõ ràng nên chưa cần model lớn: hãy bắt đầu với Sonnet 5.5, và hạ xuống Haiku 5.5 nếu kết quả kiểm tra tay vẫn đúng. Gói Free cũng có code execution."}]},{"title":"Việc 5: báo cáo chênh lệch ngân sách hằng tháng","steps":[{"label":"Việc cần làm","prompt":"Một chuyên viên tài chính mỗi tháng tải số thực tế lên, đối chiếu với ngân sách, gắn cờ khoản chênh trên 10% và trình bày theo mẫu cố định, xuất thành file."},{"label":"Phương án A: chat mới mỗi tháng, dán mẫu và quy tắc 10%, Sonnet 5.5","note":"Làm được nhưng lặp công: mẫu và quy tắc gắn cờ phải dán lại mỗi tháng và có thể lệch giữa các tháng."},{"label":"Phương án B: Project (mẫu và quy tắc gắn cờ 10%), code execution để tính và xuất file, thêm Skill nếu muốn file đúng khuôn, Sonnet 5.5","note":"Phù hợp. Việc lặp lại định kỳ (Project giữ mẫu và quy tắc), có tính toán trên số liệu (code execution), đầu ra là file cố định khuôn (Skill là tùy chọn). Đầu ra rõ ràng nên Sonnet 5.5 là điểm bắt đầu hợp lý."},{"label":"Phương án C: Artifact tương tác, Fable 5.2","note":"Quá tay. Bạn không cần một công cụ tương tác, và Fable dành cho việc hóc búa, không cho việc có khuôn cố định."},{"label":"Đáp án gợi ý","note":"Đáp án gợi ý: B. Khác với Việc 2: Việc 2 chỉ là chữ theo mẫu, còn Việc 5 có tính toán và file kết quả, nên thêm code execution. Dù vậy, tháng nào cũng nên kiểm tay vài dòng chênh lệch lớn nhất trước khi gửi đi."}]},{"title":"Việc 6: một email phản hồi nhà cung cấp","steps":[{"label":"Việc cần làm","prompt":"Một trưởng phòng thu mua cần viết nhanh một email trả lời nhà cung cấp về điều khoản thanh toán. Cô ấy đã có email gốc và đoạn chính sách liên quan."},{"label":"Phương án A: Project riêng, thêm Skill, Opus 5.5","note":"Quá nặng cho một email đơn lẻ. Dựng Project và Skill chỉ đáng khi bạn lặp lại việc này nhiều lần."},{"label":"Phương án B: Chat thường, dán email gốc và đoạn chính sách, Sonnet 5.5 (Haiku 5.5 cũng được)","note":"Phù hợp. Việc một lần, đầu vào ngắn, đầu ra là vài đoạn chữ bạn sẽ chép sang hộp thư. Không cần Project hay Artifact."},{"label":"Phương án C: Chat thường kèm Artifact, Sonnet 5.5","note":"Thừa. Artifact hợp với thứ bạn sẽ đem cho người khác xem hoặc dùng lại như tài liệu, bảng, công cụ nhỏ; một email chép sang hộp thư thì không cần."},{"label":"Đáp án gợi ý","note":"Đáp án gợi ý: B. Quy tắc nhớ: Artifact dành cho thứ bạn đưa người khác xem hoặc dùng lại; việc một lần chỉ cần chat. Dù vậy hãy đọc lại email trước khi gửi, nhất là các điều khoản thanh toán."}]},{"title":"Việc 7: bảng theo dõi chi tiêu để cả nhóm mở xem","steps":[{"label":"Việc cần làm","prompt":"Một trưởng nhóm muốn có một trang nhỏ hiển thị chi tiêu theo hạng mục từ một file CSV, có biểu đồ và bộ lọc, để cả nhóm mở xem."},{"label":"Phương án A: Chat thường, nhờ Claude mô tả bằng chữ","note":"Chưa đạt. Bạn cần một thứ nhìn và bấm được, không phải đoạn mô tả."},{"label":"Phương án B: Artifact (công cụ tương tác nhỏ), tải CSV lên, Sonnet 5.5","note":"Phù hợp. Help Center mô tả artifact là thứ Claude làm ra để bạn đưa cho người khác xem, và gồm cả dashboard hay công cụ nhỏ tương tác. Cần bật quyền 'Create and edit files' trong cài đặt. Artifact mặc định riêng tư cho bạn; việc chia sẻ cho nhóm theo cài đặt chia sẻ, hãy xem trực tiếp trong giao diện."},{"label":"Phương án C: Research","note":"Không phù hợp. Dữ liệu nằm trong file của bạn."},{"label":"Đáp án gợi ý","note":"Đáp án gợi ý: B. Nếu trang cần chức năng phức tạp (đăng nhập, lưu dữ liệu), đó là việc của khóa sau; ở khóa này bạn chỉ cần biết Artifact là điểm bắt đầu cho thứ cần nhìn và dùng được ngay."}]},{"title":"Việc 8: phân loại 300 email khách hàng mỗi tuần","steps":[{"label":"Việc cần làm","prompt":"Một nhân viên chăm sóc khách hàng mỗi tuần phân loại khoảng 300 email vào ba nhóm cố định (Hóa đơn, Khiếu nại, Hỏi thông tin), theo định nghĩa của phòng."},{"label":"Phương án A: Project (định nghĩa ba nhóm trong instructions), Haiku 5.5 hoặc Sonnet 5.5, kiểm tra một mẫu kết quả mỗi tuần","note":"Phù hợp. Việc lặp lại, đầu ra rõ ràng, khối lượng lớn: đúng loại việc tài liệu mô tả cho Haiku 5.5, còn Sonnet 5.5 là lựa chọn chắc tay hơn. Kiểm tra một mẫu vì ở ví dụ chạy thật của bài 07, Haiku xếp sai một email mơ hồ ở một trong ba lần thử."},{"label":"Phương án B: Fable 5.2 ở effort Max","note":"Quá tay. Tốn hạn mức nhiều nhất cho việc có khuôn rõ ràng."},{"label":"Phương án C: Research","note":"Không phù hợp. Dữ liệu là email của bạn, không cần tìm trên web."},{"label":"Đáp án gợi ý","note":"Đáp án gợi ý: A. Nếu mẫu kiểm tra có nhiều lỗi: tăng effort trước, rồi mới đổi sang model lớn hơn. Đừng dán 300 email một lượt nếu chat đã dài; mở chat mới hoặc chia thành từng nhóm vài chục email."}]}]}</script><div class="widget-fallback"><p>Tám việc văn phòng: với mỗi việc, bạn chọn điểm bắt đầu (Chat, Project, Artifact, Research, Skill) và model, rồi xem lời giải thích cho từng phương án.</p>
+</div></div>
+<h2 id="bang-dap-an-tom-tat-va-cach-doc" tabindex="-1">Bảng đáp án tóm tắt và cách đọc</h2>
+<p>Sau khi làm xong, bạn hãy dùng bảng dưới đây để đối chiếu lại toàn bộ lựa chọn của mình cho tám việc.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Bảng"><table>
+<thead>
+<tr>
+<th>Việc</th>
+<th>Điểm bắt đầu</th>
+<th>Thêm</th>
+<th>Model gợi ý</th>
+<th>Nếu dùng gói Free</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Đối thủ ra sản phẩm trong 90 ngày</td>
+<td>Research</td>
+<td>Tìm kiếm web</td>
+<td>Research tự dùng Opus 5.5; model chat không đổi điều này</td>
+<td>Chat thường, bật tìm kiếm web nếu có, tự kiểm nguồn</td>
+</tr>
+<tr>
+<td>2. Biên bản họp tuần theo mẫu</td>
+<td>Project</td>
+<td>Skill (tùy chọn)</td>
+<td>Sonnet 5.5</td>
+<td>Giống nhau (Project dùng được ở Free, tối đa 5)</td>
+</tr>
+<tr>
+<td>3. Phân tích 15 trang cho hội đồng quản trị</td>
+<td>Project</td>
+<td>Tạo file Word</td>
+<td>Opus 5.5 (Fable 5.2 nếu Opus chưa đạt)</td>
+<td>Sonnet 5.5, effort cao hơn, chia việc nhỏ</td>
+</tr>
+<tr>
+<td>4. 800 phiếu khảo sát</td>
+<td>Chat</td>
+<td>Code execution</td>
+<td>Sonnet 5.5 (Haiku 5.5 nếu kiểm tay vẫn đúng)</td>
+<td>Giống nhau</td>
+</tr>
+<tr>
+<td>5. Chênh lệch ngân sách hằng tháng</td>
+<td>Project</td>
+<td>Code execution, Skill (tùy chọn)</td>
+<td>Sonnet 5.5</td>
+<td>Giống nhau</td>
+</tr>
+<tr>
+<td>6. Email phản hồi nhà cung cấp</td>
+<td>Chat</td>
+<td>Không</td>
+<td>Sonnet 5.5 (hoặc Haiku 5.5)</td>
+<td>Giống nhau</td>
+</tr>
+<tr>
+<td>7. Bảng theo dõi chi tiêu cho cả nhóm</td>
+<td>Artifact</td>
+<td>Tải CSV lên</td>
+<td>Sonnet 5.5</td>
+<td>Giống nhau (Artifact có ở Free)</td>
+</tr>
+<tr>
+<td>8. Phân loại 300 email mỗi tuần</td>
+<td>Project</td>
+<td>Không</td>
+<td>Haiku 5.5 hoặc Sonnet 5.5, kiểm tra một mẫu</td>
+<td>Giống nhau</td>
+</tr>
+</tbody>
+</table></div>
+<p>Khi rà lại bảng, bạn để ý thêm hai nhóm điểm dễ vấp: một là các chi tiết kỹ thuật theo từng gói, hai là ba cặp tình huống rất dễ chọn nhầm với nhau.</p>
+<h3 id="nhung-luu-y-thuc-te-theo-tung-goi-va-tung-viec" tabindex="-1">Những lưu ý thực tế theo từng gói và từng việc</h3>
+<ul>
+<li><strong>Việc 1 (thông tin 90 ngày qua):</strong> Mốc kiến thức đáng tin cậy của cả Fable 5.2, Opus 5.5, Sonnet 5.5 và Haiku 5.5 đều dừng ở tháng 6/2026. Tại thời điểm tra cứu của bài học (13/12/2026), khoảng &quot;90 ngày qua&quot; bắt đầu từ khoảng 14/9/2026 — tức hoàn toàn nằm sau mốc kiến thức đó. Vì thế Claude không thể tự nhớ mà bắt buộc phải tìm trên web. Nếu dùng gói trả phí (Pro, Max, Ultra, Team, Enterprise), <strong>Research</strong> sẽ điều tra sâu qua nhiều lượt tìm kiếm nối tiếp (ở giao diện cũ bạn bật web search rồi bấm dấu <code>+</code> ở góc dưới bên trái ô chat để chọn Research; ở trải nghiệm mới không còn công tắc web search, bạn mở Research bằng <code>/deep-research</code> hoặc dấu <code>+</code>). Lưu ý là Research tự chạy bằng Opus 5.5 (và dự phòng Opus 4.8) bất kể bạn đang chọn model nào cho chat, đồng thời có thể dùng hạn mức nhanh hơn vì truy xuất nhiều nguồn; nếu quản trị viên Team hoặc Enterprise tắt cả hai model này thì Research sẽ không chạy. Với gói <strong>Free</strong>, bạn không có Research nhưng vẫn có <strong>web search</strong> cùng Sonnet 5.5, nên có thể tự hỏi nối tiếp vài lượt để gom thông tin.</li>
+<li><strong>Việc 3 (tài liệu 15 trang):</strong> Nếu Opus 5.5 ở effort cao vẫn chưa ra phân tích như ý, bạn mới chuyển sang Fable 5.2 (trên gói Pro dùng bằng usage credits). Nếu dùng <strong>Free</strong>, bạn tạo <strong>Project</strong> (gói Free được tối đa 5 project; lưu ý tính năng RAG chỉ có trên gói trả phí) và dùng <strong>Sonnet 5.5</strong>.</li>
+<li><strong>Việc 4 và Việc 5 (tính toán trên file):</strong> Code execution cho phép phân tích trực tiếp file tải lên (như CSV, TSV) và tạo ra file Excel, Word, PowerPoint hoặc PDF; tính năng này có trên mọi gói kể cả Free, với giới hạn tối đa 30 MB mỗi file cho phần tạo/sửa file (giới hạn 30 MB này không áp dụng suy rộng sang kho kiến thức của Project). Ở bài 06 có ví dụ file chi tiêu 40 dòng: Haiku 5.5 và Sonnet 5.5 khi không có tool, cũng như Sonnet 5.5 khi có tool Bash, đều cộng đúng. Dù vậy, ngoài đời thực bạn vẫn nên <strong>kiểm tra tay lại ít nhất một phòng ban hoặc một nhóm nhỏ</strong> cho yên tâm.</li>
+<li><strong>Việc 8 (phân loại email mỗi tuần):</strong> Hãy giữ phần hướng dẫn trong Project thật ngắn gọn (chỉ cần bối cảnh chung, nguyên tắc chính và vai trò của Claude). Trong ví dụ phân loại 6 email ở bài 07, Sonnet 5.5 và Opus 5.5 mỗi model chạy một lần đều xếp đúng, còn Haiku 5.5 từng xếp nhầm một email mơ hồ ở 1 trong 3 lần thử (và đúng ở 2 lần sau). Vì vậy, dù chọn Haiku 5.5 cho tiết kiệm hay Sonnet 5.5 cho chắc tay, bạn cũng nên <strong>kiểm tra thử trên một mẫu nhỏ</strong> trước khi chạy cho cả tuần.</li>
+</ul>
+<h3 id="ba-cap-de-nham-nhat" tabindex="-1">Ba cặp dễ nhầm nhất</h3>
+<ul>
+<li><strong>Việc 2 và Việc 5 — Có tính toán và file hay không?</strong> Cả viết biên bản họp tuần (Việc 2) và đối chiếu chênh lệch ngân sách (Việc 5) đều lặp lại theo khuôn riêng nên đều dùng <strong>Project</strong> làm điểm bắt đầu (và nếu muốn tự động nạp hướng dẫn khi khớp mô tả thì có thể thêm <strong>Skill</strong>; theo Help Center, gói Free cũng tải được skill riêng lên, dù tài liệu cho nhà phát triển ghi từ Pro trở lên). Khác biệt nằm ở chỗ: biên bản họp tuần chủ yếu xử lý văn bản theo mẫu nên chỉ cần Project là đủ, không cần bật code execution; còn chênh lệch ngân sách có tính toán trên file số liệu nên phải thêm <strong>code execution</strong>.</li>
+<li><strong>Việc 6 và Việc 7 — Chép sang hộp thư hay đưa người khác xem?</strong> Quy tắc rất rõ để bạn khỏi dùng thừa: <strong>Artifact chỉ dành cho thứ bạn sẽ đưa người khác xem hoặc cần mở ra sửa và dùng lại</strong> (như tài liệu, đoạn code, trang web một trang, sơ đồ, dashboard hay công cụ tương tác nhỏ). Artifact có trên mọi gói kể cả Free, mặc định ở chế độ riêng tư và chia sẻ theo cài đặt chia sẻ (bạn xem lại tại <code>claude.ai/artifacts</code>, và nhớ bật &quot;Create and edit files&quot; nếu muốn tạo hoặc sửa artifact ngay trong chat). Một email gửi nhà cung cấp (Việc 6) bạn chỉ chép sang hộp thư gửi đi là xong, nên dùng <strong>Chat thường</strong> với Sonnet 5.5 hoặc Haiku 5.5 là gọn nhất — mở Artifact cho việc này là thừa một lớp. Ngược lại, bảng theo dõi chi tiêu cho cả nhóm cùng xem (Việc 7) mới đúng lúc cần <strong>Artifact</strong>.</li>
+<li><strong>Việc 4 và Việc 8 — Làm một lần hay lặp lại hằng tuần?</strong> Cả hai đều xử lý khối lượng dòng lớn, nhưng phân tích 800 phiếu khảo sát (Việc 4) thường là việc chạy theo từng đợt rời rạc trên file tải lên, nên bắt đầu bằng <strong>Chat thường + code execution</strong> là đủ nhanh. Còn phân loại 300 email mỗi tuần (Việc 8) là việc lặp lại hằng tuần theo cùng một bộ tiêu chí, nên cần dựng <strong>Project</strong> để giữ sẵn nguyên tắc và tách gọn lịch sử, rồi chọn Haiku 5.5 hoặc Sonnet 5.5.</li>
+</ul>
+<h2 id="thu-ngay-voi-viec-cua-chinh-ban" tabindex="-1">Thử ngay với việc của chính bạn</h2>
+<p>Bây giờ bạn thử áp dụng khung tư duy này sang chính công việc hằng ngày của mình.</p>
+<p>Chọn ba việc lặp lại trong công việc thật của bạn. Với mỗi việc, điền một dòng theo mẫu dưới đây, rồi thử đúng cấu hình đó một lần trên claude.ai. Sau đó ghi lại: có cần chỉnh nhiều không, có nên đổi điểm bắt đầu, effort hay model không.</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Việc: ...</span></span>
+<span class="line"><span>Điểm bắt đầu: Chat / Project / Artifact / Research</span></span>
+<span class="line"><span>Thêm: code execution / Skill / không</span></span>
+<span class="line"><span>Model và effort: ...</span></span>
+<span class="line"><span>Vì sao chọn vậy (một câu): ...</span></span>
+<span class="line"><span>Kết quả lần thử (đạt / chưa đạt, chỗ nào): ...</span></span></code></pre>
+<p>Không có đáp án đúng chung cho việc của bạn; điều đáng giữ lại là lý do và những gì bạn quan sát được.</p>
+<h2 id="kiem-tra-nhanh" tabindex="-1">Kiểm tra nhanh</h2>
+<p>Trước khi kết thúc bài, bạn làm nhanh vài câu hỏi ngắn bên dưới để chốt lại cách chọn tính năng và model nhé.</p>
+<div class="quiz" data-quiz data-variant="quickcheck">
+<script type="application/json">{"title":"Kiểm tra nhanh","passPercent":70,"questions":[{"id":"q1","prompt":"Việc 1 (đối thủ ra sản phẩm trong 90 ngày qua). Bạn dùng gói Free. Lựa chọn nào hợp lý nhất?","options":[{"text":"Chat thường với Sonnet 5.5, bật tìm kiếm web nếu giao diện có, yêu cầu ghi nguồn và tự mở vài nguồn để kiểm tra.","correct":true,"explain":"Free không có Research, và tin trong 90 ngày qua nằm sau mốc kiến thức đáng tin của model (tháng 6/2026), nên phải có tra cứu và kiểm nguồn."},{"text":"Dùng Research, vì Research có ở mọi gói.","correct":false,"explain":"Theo trang giá và Help Center, Research chỉ có trên gói trả phí."},{"text":"Hỏi thẳng Claude không tìm kiếm, vì model biết hết thông tin mới.","correct":false,"explain":"Tin mới nằm sau mốc kiến thức; model không thể biết nếu không tra cứu."}]},{"id":"q2","prompt":"Việc 6 (email phản hồi nhà cung cấp, một lần). Vì sao đáp án không dùng Artifact?","options":[{"text":"Vì kết quả chỉ là vài đoạn chữ bạn chép sang hộp thư; Artifact hợp với thứ bạn đưa người khác xem hoặc dùng lại như tài liệu, bảng, công cụ nhỏ.","correct":true,"explain":"Chat là đủ cho việc một lần. Thêm lớp tính năng chỉ để tốn công hơn."},{"text":"Vì Artifact không có ở gói Free.","correct":false,"explain":"Artifact có trên mọi gói kể cả Free; lý do không dùng là việc không cần."},{"text":"Vì email không bao giờ cần model.","correct":false,"explain":"Việc vẫn cần một model; chỉ là Sonnet 5.5 hoặc Haiku 5.5 là đủ."}]},{"id":"q3","prompt":"Việc 2 (biên bản họp tuần theo mẫu) và Việc 5 (chênh lệch ngân sách hằng tháng) đều là việc lặp lại. Điều gì khiến Việc 5 cần thêm code execution?","options":[{"text":"Việc 5 có tính toán trên số liệu và tạo file kết quả, còn Việc 2 chủ yếu là chữ theo mẫu.","correct":true,"explain":"Code execution chạy tính toán trên file tải lên và tạo file Excel, Word, PowerPoint, PDF."},{"text":"Vì Việc 5 quan trọng hơn nên phải dùng Opus.","correct":false,"explain":"Độ quan trọng không phải lý do để thêm code execution, và đầu ra Việc 5 rõ ràng nên Sonnet 5.5 là điểm bắt đầu hợp lý."},{"text":"Vì Project không giữ được mẫu có số liệu.","correct":false,"explain":"Project giữ được mẫu và quy tắc; chỗ cần code execution là tính toán và xuất file."}]},{"id":"q4","prompt":"Việc 3 (phân tích 15 trang cho hội đồng quản trị từ bốn báo cáo). Điều nào hợp với hướng dẫn hiện hành nhất?","options":[{"text":"Project chứa bốn báo cáo, bắt đầu với Opus 5.5 ở effort mặc định; chỉ thử Fable 5.2 nếu Opus ở effort cao vẫn chưa đạt.","correct":true,"explain":"Việc dài, mơ hồ, quan trọng là chỗ hướng dẫn khuyên bắt đầu từ Opus; Fable dành cho trường hợp Opus chưa đạt. Gói Free thay bằng Sonnet 5.5, effort cao hơn, chia nhỏ việc."},{"text":"Chat thường với Haiku 5.5 cho nhanh.","correct":false,"explain":"Haiku dành cho việc khối lượng lớn, đầu ra rõ ràng, không phải việc cần diễn giải tín hiệu mơ hồ."},{"text":"Luôn dùng Fable 5.2 cho mọi việc quan trọng.","correct":false,"explain":"Fable tốn hạn mức nhất và trên gói Pro chạy bằng usage credits; hướng dẫn chỉ khuyên dùng khi Opus chưa đạt."}]}],"variant":"quickcheck"}</script>
+<fieldset class="quiz-question" data-question="q1">
+<legend class="quiz-prompt">Việc 1 (đối thủ ra sản phẩm trong 90 ngày qua). Bạn dùng gói Free. Lựa chọn nào hợp lý nhất?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="0"> <span>Chat thường với Sonnet 5.5, bật tìm kiếm web nếu giao diện có, yêu cầu ghi nguồn và tự mở vài nguồn để kiểm tra.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="1"> <span>Dùng Research, vì Research có ở mọi gói.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="2"> <span>Hỏi thẳng Claude không tìm kiếm, vì model biết hết thông tin mới.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Chat thường với Sonnet 5.5, bật tìm kiếm web nếu giao diện có, yêu cầu ghi nguồn và tự mở vài nguồn để kiểm tra.</p>
+<dl class="quiz-answers">
+<dt>Chat thường với Sonnet 5.5, bật tìm kiếm web nếu giao diện có, yêu cầu ghi nguồn và tự mở vài nguồn để kiểm tra.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Free không có Research, và tin trong 90 ngày qua nằm sau mốc kiến thức đáng tin của model (tháng 6/2026), nên phải có tra cứu và kiểm nguồn.</dd>
+<dt>Dùng Research, vì Research có ở mọi gói.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Theo trang giá và Help Center, Research chỉ có trên gói trả phí.</dd>
+<dt>Hỏi thẳng Claude không tìm kiếm, vì model biết hết thông tin mới.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Tin mới nằm sau mốc kiến thức; model không thể biết nếu không tra cứu.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q2">
+<legend class="quiz-prompt">Việc 6 (email phản hồi nhà cung cấp, một lần). Vì sao đáp án không dùng Artifact?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="0"> <span>Vì kết quả chỉ là vài đoạn chữ bạn chép sang hộp thư; Artifact hợp với thứ bạn đưa người khác xem hoặc dùng lại như tài liệu, bảng, công cụ nhỏ.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="1"> <span>Vì Artifact không có ở gói Free.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="2"> <span>Vì email không bao giờ cần model.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Vì kết quả chỉ là vài đoạn chữ bạn chép sang hộp thư; Artifact hợp với thứ bạn đưa người khác xem hoặc dùng lại như tài liệu, bảng, công cụ nhỏ.</p>
+<dl class="quiz-answers">
+<dt>Vì kết quả chỉ là vài đoạn chữ bạn chép sang hộp thư; Artifact hợp với thứ bạn đưa người khác xem hoặc dùng lại như tài liệu, bảng, công cụ nhỏ.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Chat là đủ cho việc một lần. Thêm lớp tính năng chỉ để tốn công hơn.</dd>
+<dt>Vì Artifact không có ở gói Free.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Artifact có trên mọi gói kể cả Free; lý do không dùng là việc không cần.</dd>
+<dt>Vì email không bao giờ cần model.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Việc vẫn cần một model; chỉ là Sonnet 5.5 hoặc Haiku 5.5 là đủ.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q3">
+<legend class="quiz-prompt">Việc 2 (biên bản họp tuần theo mẫu) và Việc 5 (chênh lệch ngân sách hằng tháng) đều là việc lặp lại. Điều gì khiến Việc 5 cần thêm code execution?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="0"> <span>Việc 5 có tính toán trên số liệu và tạo file kết quả, còn Việc 2 chủ yếu là chữ theo mẫu.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="1"> <span>Vì Việc 5 quan trọng hơn nên phải dùng Opus.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="2"> <span>Vì Project không giữ được mẫu có số liệu.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Việc 5 có tính toán trên số liệu và tạo file kết quả, còn Việc 2 chủ yếu là chữ theo mẫu.</p>
+<dl class="quiz-answers">
+<dt>Việc 5 có tính toán trên số liệu và tạo file kết quả, còn Việc 2 chủ yếu là chữ theo mẫu.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Code execution chạy tính toán trên file tải lên và tạo file Excel, Word, PowerPoint, PDF.</dd>
+<dt>Vì Việc 5 quan trọng hơn nên phải dùng Opus.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Độ quan trọng không phải lý do để thêm code execution, và đầu ra Việc 5 rõ ràng nên Sonnet 5.5 là điểm bắt đầu hợp lý.</dd>
+<dt>Vì Project không giữ được mẫu có số liệu.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Project giữ được mẫu và quy tắc; chỗ cần code execution là tính toán và xuất file.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q4">
+<legend class="quiz-prompt">Việc 3 (phân tích 15 trang cho hội đồng quản trị từ bốn báo cáo). Điều nào hợp với hướng dẫn hiện hành nhất?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="0"> <span>Project chứa bốn báo cáo, bắt đầu với Opus 5.5 ở effort mặc định; chỉ thử Fable 5.2 nếu Opus ở effort cao vẫn chưa đạt.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="1"> <span>Chat thường với Haiku 5.5 cho nhanh.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="2"> <span>Luôn dùng Fable 5.2 cho mọi việc quan trọng.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Project chứa bốn báo cáo, bắt đầu với Opus 5.5 ở effort mặc định; chỉ thử Fable 5.2 nếu Opus ở effort cao vẫn chưa đạt.</p>
+<dl class="quiz-answers">
+<dt>Project chứa bốn báo cáo, bắt đầu với Opus 5.5 ở effort mặc định; chỉ thử Fable 5.2 nếu Opus ở effort cao vẫn chưa đạt.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Việc dài, mơ hồ, quan trọng là chỗ hướng dẫn khuyên bắt đầu từ Opus; Fable dành cho trường hợp Opus chưa đạt. Gói Free thay bằng Sonnet 5.5, effort cao hơn, chia nhỏ việc.</dd>
+<dt>Chat thường với Haiku 5.5 cho nhanh.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Haiku dành cho việc khối lượng lớn, đầu ra rõ ràng, không phải việc cần diễn giải tín hiệu mơ hồ.</dd>
+<dt>Luôn dùng Fable 5.2 cho mọi việc quan trọng.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Fable tốn hạn mức nhất và trên gói Pro chạy bằng usage credits; hướng dẫn chỉ khuyên dùng khi Opus chưa đạt.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<div class="quiz-result" aria-live="polite"></div>
+</div>
+
+</div>
+<nav class="page-nav" aria-label="Chuyển bài">
+<a class="page-nav-prev" rel="prev" href="08-quan-ly-hoi-thoai-dai.html"><span class="page-nav-label">Bài trước</span><span class="page-nav-title">Quản lý hội thoại dài trong claude.ai: chat mới, Projects và Memory</span></a>
+<a class="page-nav-next" rel="next" href="10-tong-ket.html"><span class="page-nav-label">Bài tiếp</span><span class="page-nav-title">Tổng kết khóa 3: năm nguyên tắc và bước sang Claude Code</span></a>
+</nav>
+</main>
+<aside class="sidebar" aria-label="Nội dung khóa">
+<h2 class="sidebar-title">Nội dung khóa</h2>
+<ol class="lesson-list">
+<li><a href="01-gioi-thieu.html"><span class="lesson-list-title">Bản đồ hệ sinh thái Claude và khóa học này đi qua những đâu</span> <span class="meta">15 phút</span></a></li>
+<li><a href="02-ky-vong-dung-muc.html"><span class="lesson-list-title">Kỳ vọng đúng với AI tạo sinh trong công việc hằng ngày</span> <span class="meta">15 phút</span></a></li>
+<li><a href="03-chat-projects-artifacts.html"><span class="lesson-list-title">Chat, Projects và Artifacts: chọn nơi bắt đầu cho từng việc</span> <span class="meta">35 phút</span></a></li>
+<li><a href="04-research-va-tim-kiem.html"><span class="lesson-list-title">Tìm kiếm web và Research: khi nào dùng, kiểm tra nguồn thế nào</span> <span class="meta">30 phút</span></a></li>
+<li><a href="05-memory.html"><span class="lesson-list-title">Memory trên claude.ai: hoạt động thế nào và bạn kiểm soát ra sao</span> <span class="meta">30 phút</span></a></li>
+<li><a href="06-skills-va-code-execution.html"><span class="lesson-list-title">Skills và code execution: để Claude làm việc có quy trình và tạo file thật</span> <span class="meta">30 phút</span></a></li>
+<li><a href="07-chon-model.html"><span class="lesson-list-title">Chọn model và effort: bốn model Claude hiện hành</span> <span class="meta">40 phút</span></a></li>
+<li><a href="08-quan-ly-hoi-thoai-dai.html"><span class="lesson-list-title">Quản lý hội thoại dài trong claude.ai: chat mới, Projects và Memory</span> <span class="meta">30 phút</span></a></li>
+<li><a href="09-bai-tap-chon-tinh-nang.html" aria-current="page"><span class="lesson-list-title">Bài tập: chọn đúng tính năng và model cho từng việc</span> <span class="meta">35 phút</span></a></li>
+<li><a href="10-tong-ket.html"><span class="lesson-list-title">Tổng kết khóa 3: năm nguyên tắc và bước sang Claude Code</span> <span class="meta">15 phút</span></a></li>
+<li><a href="quiz.html">Bài kiểm tra cuối khóa</a></li>
+</ol>
+</aside>
+</div>
+<footer class="site-footer">
+<p>Nội dung tham khảo từ Anthropic Academy, viết lại bằng tiếng Việt. Không phải tài liệu chính thức của Anthropic.</p>
+</footer>
+<script src="../assets/js/steer-scenarios.js" defer></script>
+<script src="../assets/js/quiz.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giới thiệu khóa học: Tư duy làm chủ AI khi xây sản phẩm · Làm chủ Claude thực chiến</title>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/widgets.css">
+</head>
+<body>
+<a class="skip-link" href="#noi-dung">Bỏ qua, tới nội dung</a>
+<header class="site-header">
+<div class="site-header-inner">
+<a class="site-title" href="../index.html">Làm chủ Claude thực chiến</a>
+<nav class="breadcrumb" aria-label="Đường dẫn"><ol><li><a href="../index.html">Khóa học</a></li><li><a href="index.html">Tư duy làm chủ AI khi xây sản phẩm</a></li><li aria-current="page">Giới thiệu khóa học: Tư duy làm chủ AI khi xây sản phẩm</li></ol></nav>
+</div>
+</header>
+<div class="page page-with-sidebar">
+<main class="main" id="noi-dung">
+<h1>Giới thiệu khóa học: Tư duy làm chủ AI khi xây sản phẩm</h1>
+<p class="meta">12 phút · Kiểm tra lần cuối <time datetime="2026-12-13">13/12/2026</time></p>
+<nav class="toc" aria-label="Mục lục">
+<p class="meta">Mục lục</p>
+<ol>
+<li><a href="#hoc-xong-bai-nay-ban-lam-duoc-gi">Học xong bài này bạn làm được gì</a></li>
+<li><a href="#nguoi-xay-san-pham-voi-ai-la-ai">&quot;Người xây sản phẩm với AI&quot; là ai</a></li>
+<li><a href="#khoa-nay-hua-gi-va-dua-tren-dau">Khóa này hứa gì và dựa trên đâu</a></li>
+<li><a href="#khoa-nay-nam-dau-trong-lo-trinh-9-khoa-va-ban-can-chuan-bi-gi">Khóa này nằm đâu trong lộ trình 9 khóa, và bạn cần chuẩn bị gì</a></li>
+<li><a href="#thu-ngay-de-claude-hoi-nguoc-lai-ve-y-tuong-cua-ban">Thử ngay: để Claude hỏi ngược lại về ý tưởng của bạn</a></li>
+<li><a href="#kiem-tra-nhanh">Kiểm tra nhanh</a></li>
+</ol>
+</nav>
+<div class="prose">
+<h2 id="hoc-xong-bai-nay-ban-lam-duoc-gi" tabindex="-1">Học xong bài này bạn làm được gì</h2>
+<p>Sau bài mở đầu này, bạn sẽ nắm được ba điều rõ ràng:</p>
+<ul>
+<li>Bạn giải thích được &quot;người xây sản phẩm với AI&quot; là ai, và khóa học này dạy gì cũng như cố ý không dạy gì.</li>
+<li>Bạn biết mình sẽ mang theo thứ gì khi rời khóa: một bản <strong>brief</strong> (bản mô tả sản phẩm) hoàn chỉnh cho <strong>Pocket Ledger</strong> — ứng dụng quản lý chi tiêu cá nhân bằng VND mà bạn sẽ tự tay dựng ở khóa 4.</li>
+<li>Bạn tự làm được lượt &quot;thử ngay&quot; đầu tiên: nói ý tưởng ứng dụng với Claude và để Claude hỏi ngược lại bạn.</li>
+</ul>
+<p>Mình nói trước ngay từ đầu để bạn yên tâm: trong suốt khóa 2 này, bạn và mình chưa viết một dòng code nào cả.</p>
+<h2 id="nguoi-xay-san-pham-voi-ai-la-ai" tabindex="-1">&quot;Người xây sản phẩm với AI&quot; là ai</h2>
+<p>Trong khóa này, mình dùng từ <strong>người xây sản phẩm</strong> (builder) để chỉ bất kỳ ai đưa được một thứ chạy được đến tay người dùng — từ người làm sản phẩm, thiết kế, kỹ sư cho tới dân văn phòng tự làm công cụ phục vụ công việc của mình. Điểm chung là bạn không cần biết lập trình từ trước mới bắt đầu được.</p>
+<p>Viết ra phần chạy được thật ra chỉ là một phần của công việc. Bạn vẫn phải chọn đúng vấn đề đáng giải, tự quyết hàng trăm chi tiết nhỏ, đưa sản phẩm ra cho người dùng thật và học từ phản hồi của họ.</p>
+<p>Vì AI có thể viết ra phần sản phẩm rất nhanh, phần khó nhất của công việc dịch chuyển sang hai chỗ: <strong>biết rõ mình cần gì</strong>, và <strong>biết kiểm tra xem kết quả AI làm ra có ổn không</strong>. Trong báo cáo <em>The AI Fluency Index</em> (phân tích 9.830 cuộc trò chuyện nhiều lượt trên Claude.ai trong một tuần), Anthropic quan sát thấy ở nhóm cuộc trò chuyện có tạo ra &quot;artifact&quot; như code, tài liệu hay công cụ (chiếm 12,3%), người dùng chỉ dẫn nhiều hơn — như làm rõ mục tiêu, nêu định dạng hay đưa ví dụ — nhưng lại đánh giá kết quả ít hơn, chẳng hạn ít nhận ra chỗ thiếu ngữ cảnh, ít kiểm chứng sự kiện hay chất vấn lập luận hơn. Lưu ý đây là tương quan quan sát được trong một tuần trên một nhóm người dùng, chưa phải kết luận nhân quả, nhưng nó gợi ý một cái bẫy dễ gặp khi AI làm giúp phần tạo sản phẩm.</p>
+<aside class="callout callout-note" role="note"><span class="callout-title">Một quan sát từ dữ liệu của Anthropic</span><p>Anthropic phân tích 9.830 cuộc trò chuyện nhiều lượt trên Claude.ai trong một tuần (20 đến 26/1/2026). Trong những cuộc trò chuyện tạo ra sản phẩm cụ thể như code, tài liệu hay công cụ, người dùng chỉ dẫn nhiều hơn nhưng lại ít kiểm tra lại hơn: ít nhận ra Claude thiếu ngữ cảnh hơn (giảm 5,2 điểm phần trăm), ít kiểm chứng sự kiện hơn (giảm 3,7 điểm), ít chất vấn lập luận hơn (giảm 3,1 điểm). Các tác giả lưu ý mẫu nghiêng về người dùng sớm, chỉ trong một tuần, chỉ trên Claude.ai, và đây là tương quan chứ không phải nhân quả.</p>
+</aside>
+<p>Khóa này luyện đúng hai kỹ năng đó cho bạn. Thay vì học thuộc các mẹo viết prompt, bạn sẽ làm việc qua một khung tư duy gồm 4 năng lực liên kết với nhau gọi là <strong>4D</strong>: <em>Delegation</em> (giao việc), <em>Description</em> (mô tả), <em>Discernment</em> (thẩm định) và <em>Diligence</em> (chịu trách nhiệm). Khung này hướng tới khả năng làm việc với AI một cách hiệu quả, hiệu suất, có đạo đức và an toàn.</p>
+<h2 id="khoa-nay-hua-gi-va-dua-tren-dau" tabindex="-1">Khóa này hứa gì và dựa trên đâu</h2>
+<p>Nếu đi hết khóa học này, bạn sẽ rời đi với ba thứ cụ thể:</p>
+<ol>
+<li>Khung tư duy <strong>4D</strong> bằng tiếng Việt để áp dụng vào việc xây sản phẩm.</li>
+<li>Thói quen quyết định rõ ràng phần nào nên giao cho AI, phần nào bạn phải tự giữ.</li>
+<li>Bản <strong>brief</strong> của <strong>Pocket Ledger</strong> đã qua vòng phản biện với Claude và được chính bạn chỉnh sửa lại.</li>
+</ol>
+<p>Ngược lại, khóa này không hứa những thứ sau:</p>
+<ul>
+<li>Không dạy mẹo prompt gắn với một model cụ thể, vì mẹo thường đổi theo từng phiên bản mới.</li>
+<li>Không dạy lập trình.</li>
+<li>Không lặp lại phần cơ chế hoạt động của AI đã nói ở khóa 1, chỉ nhắc lại ngắn gọn khi thật sự cần.</li>
+</ul>
+<p>Về nguồn gốc, khung <strong>4D</strong> nằm trong <strong>AI Fluency Framework</strong> do <strong>Rick Dakan</strong> (Ringling College of Art and Design) và <strong>Joseph Feller</strong> (University College Cork) phát triển từ năm 2023 đến 2024. Anthropic sau đó hợp tác với hai tác giả để xây dựng các khóa học trên Anthropic Academy, trong đó có <em>AI Fluency: Framework &amp; Foundations</em> và <em>AI Fluency for builders</em> (phối hợp cùng tổ chức phi lợi nhuận CodePath; các ví dụ dùng Claude.ai nhưng bạn có thể áp dụng với bất kỳ trợ lý AI nào). Khóa tiếng Việt bạn đang đọc là bản tự soạn dựa trên cùng khung 4D đó, không phải bản dịch chính thức từ Anthropic.</p>
+<aside class="callout callout-note" role="note"><span class="callout-title">Ghi nguồn</span><p>Khung 4D (Delegation (giao việc), Description (mô tả), Discernment (thẩm định), Diligence (chịu trách nhiệm)) nằm trong &quot;AI Fluency Framework&quot; do Rick Dakan (Ringling College of Art and Design) và Joseph Feller (University College Cork) phát triển; Anthropic hợp tác với hai tác giả để dạy khung này trên Anthropic Academy, và có khóa riêng cho người xây sản phẩm là &quot;AI Fluency for builders&quot; (làm cùng CodePath). Tài liệu và video của khóa AI Fluency phát hành theo giấy phép CC BY-NC-SA 4.0. Khóa này là bản tự soạn bằng tiếng Việt dựa trên cùng khung 4D; thuật ngữ tiếng Việt, ví dụ và bài tập là của khóa này. Bạn nên đọc bản gốc tại academy.claude.com.</p>
+</aside>
+<p>Nếu muốn đọc bản gốc bằng tiếng Anh, bạn có thể xem trực tiếp tại:</p>
+<ul>
+<li>Trang tổng quan khung 4D: <code>https://aifluencyframework.org/</code></li>
+<li>Khóa nền tảng của Anthropic Academy: <code>https://academy.claude.com/courses/ai-fluency-framework-foundations</code></li>
+<li>Khóa dành cho builder của Anthropic Academy: <code>https://academy.claude.com/courses/ai-fluency-for-builders</code></li>
+</ul>
+<h2 id="khoa-nay-nam-dau-trong-lo-trinh-9-khoa-va-ban-can-chuan-bi-gi" tabindex="-1">Khóa này nằm đâu trong lộ trình 9 khóa, và bạn cần chuẩn bị gì</h2>
+<p>Khóa học này là <strong>khóa 2</strong> (<em>Tư duy làm chủ AI khi xây sản phẩm</em>) trong lộ trình gồm 9 khóa. Hiện tại khóa 1 (<em>Bản chất và giới hạn của AI</em>) và khóa 3 (<em>Hệ sinh thái Claude và chọn model</em>) đã phát hành, còn từ khóa 4 trở đi đang ở trạng thái &quot;sắp ra mắt&quot;.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Bảng"><table>
+<thead>
+<tr>
+<th>Khóa</th>
+<th>Tên</th>
+<th>Trạng thái</th>
+<th>Liên quan tới Pocket Ledger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Bản chất và giới hạn của AI</td>
+<td>Đã có</td>
+<td>Nền để hiểu Claude mạnh và yếu ở đâu</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Tư duy làm chủ AI khi xây sản phẩm (khóa này)</td>
+<td>Đang học</td>
+<td>Viết brief cho Pocket Ledger, chưa code</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Hệ sinh thái Claude và chọn model</td>
+<td>Đã có</td>
+<td>Chưa có</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Claude Code nhập môn</td>
+<td>Sắp ra mắt</td>
+<td>Dựng Pocket Ledger (cần gói Pro trở lên)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Claude Code thực chiến</td>
+<td>Sắp ra mắt</td>
+<td>Chưa có</td>
+</tr>
+<tr>
+<td>6</td>
+<td>MCP</td>
+<td>Sắp ra mắt</td>
+<td>Chưa có</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Agent Skills</td>
+<td>Sắp ra mắt</td>
+<td>Chưa có</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Xây ứng dụng với Claude API</td>
+<td>Sắp ra mắt</td>
+<td>Mở rộng Pocket Ledger</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Triển khai Claude trong doanh nghiệp</td>
+<td>Sắp ra mắt</td>
+<td>Chưa có</td>
+</tr>
+</tbody>
+</table></div>
+<p>Trong lộ trình đó, <strong>Pocket Ledger</strong> là ứng dụng thực hành đi xuyên suốt nhiều khóa: ở khóa 2 này bạn chỉ viết bản brief; sang khóa 4 (<em>Claude Code nhập môn</em>) bạn mới bắt đầu dựng ứng dụng, rồi tiếp tục mở rộng dần cho tới khóa 8 (<em>Xây ứng dụng với Claude API</em>).</p>
+<p>Để học từ khóa 1 đến khóa 3, bạn chỉ cần chuẩn bị rất nhẹ:</p>
+<ul>
+<li>Một tài khoản trên <strong>claude.ai</strong>. Gói <strong>Free</strong> là đủ.</li>
+<li>Không cần API key.</li>
+<li>Chưa cần cài thêm phần mềm nào lên máy.</li>
+</ul>
+<aside class="callout callout-tip" role="note"><span class="callout-title">Chỉ cần claude.ai, gói Free là đủ</span><p>Từ khóa 1 đến khóa 3 bạn chỉ cần tài khoản claude.ai thông thường. Ở thời điểm soạn bài (13/12/2026), trang giá của Anthropic ghi gói Free có model Sonnet và Haiku, Artifacts, Projects (tối đa 5) và tìm kiếm web, với giới hạn sử dụng theo mỗi 5 giờ và theo tuần. Claude Code không có trong gói Free; từ khóa 4, với tài khoản cá nhân, bạn cần gói Pro trở lên (Claude Code cũng dùng được với tài khoản Team, Enterprise hoặc Console/API). Bạn không cần API key để học khóa 1 đến 3. Tên gói và tính năng có thể thay đổi, nên hãy xem trang giá hiện hành của Anthropic.</p>
+</aside>
+<p>Sau này, khi bước sang khóa 4 để dùng <strong>Claude Code</strong>, gói Free sẽ không hỗ trợ nữa. Với tài khoản cá nhân, bạn cần từ gói trả phí <strong>Pro</strong> trở lên (Pro, Max hoặc Ultra); ngoài ra Claude Code cũng dùng được với tài khoản <strong>Team</strong>, <strong>Enterprise</strong> hoặc <strong>Console/API</strong> (tài khoản Console tính phí theo mức dùng API, không cần gói Pro). Mình không ghi mức giá cụ thể ở đây vì giá có thể thay đổi, và lưu ý thêm là tên gói cùng danh sách tính năng của Anthropic cũng có thể thay đổi theo thời gian.</p>
+<h2 id="thu-ngay-de-claude-hoi-nguoc-lai-ve-y-tuong-cua-ban" tabindex="-1">Thử ngay: để Claude hỏi ngược lại về ý tưởng của bạn</h2>
+<p>Mục tiêu của bài thử nhỏ này rất đơn giản: giúp bạn tự thấy một ý tưởng dài một câu là chưa đủ để bắt tay làm bất cứ thứ gì, và quan sát xem Claude thường hỏi ngược lại những gì. Đây chính là hạt giống cho bài học về <strong>Description</strong> (mô tả) ở các bài sau.</p>
+<p>Bạn mở <code>claude.ai</code>, tạo một cuộc trò chuyện mới và dán nguyên văn đoạn prompt dưới đây vào:</p>
+<p>Dán nguyên văn vào một cuộc trò chuyện mới trên claude.ai (bạn có thể sửa &quot;web app ghi lại chi tiêu&quot; thành ý tưởng của riêng bạn nếu muốn):</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Mình muốn làm một web app ghi lại chi tiêu cá nhân bằng VND. Hãy hỏi mình tối đa 5 câu để hiểu ý tưởng trước khi mình bắt đầu. Chỉ hỏi, chưa đưa giải pháp.</span></span></code></pre>
+<p>Sau khi xem câu trả lời của Claude trên máy bạn, hãy đối chiếu thử với một lần chạy thật dưới đây:</p>
+<p>Một lần chạy thật (Claude Sonnet 5.5, 13/12/2026, chạy qua dòng lệnh chứ không phải giao diện claude.ai nên văn phong có thể khác khi bạn thử). Câu hỏi của bạn có thể khác, vì mỗi lần Claude hỏi một kiểu:</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Mình có 5 câu hỏi để hiểu rõ ý tưởng của bạn:</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>1. **Ai sẽ dùng và dùng ở đâu?** Chỉ mình bạn hay cả gia đình/nhóm? Chủ yếu dùng trên điện thoại hay máy tính, và có cần đăng nhập/tài khoản không?</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>2. **Bạn muốn ghi lại những gì cho mỗi khoản chi?** Ví dụ: số tiền, danh mục (ăn uống, đi lại…), ghi chú, ngày giờ, phương thức thanh toán (tiền mặt, thẻ, ví điện tử), hoặc ảnh hóa đơn. Có cần ghi cả khoản thu không?</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>3. **Bạn muốn xem lại dữ liệu như thế nào?** Chỉ danh sách đơn giản, hay cần tổng kết theo tuần/tháng, biểu đồ theo danh mục, ngân sách giới hạn và cảnh báo khi vượt mức?</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>4. **Dữ liệu lưu ở đâu và cần đồng bộ không?** Chỉ lưu trên trình duyệt/thiết bị của bạn, hay cần lưu trên máy chủ để dùng được trên nhiều thiết bị? Có cần xuất ra Excel/CSV không?</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>5. **Bạn đã có ưu tiên về công nghệ hoặc mức độ phức tạp nào chưa?** Ví dụ: ngôn ngữ/framework bạn quen dùng (React, Vue, Next.js…), hay muốn bản đơn giản, nhanh làm trước (MVP) rồi mở rộng sau?</span></span></code></pre>
+<p>Mình đã chạy thử đúng prompt này 3 lần độc lập. Ở cả 3 lần, Claude đều hỏi đúng 5 câu và đều chạm vào 4 nhóm vấn đề dưới đây, dù câu chữ và thứ tự hỏi có khác nhau giữa các lần (chi tiết trong mỗi nhóm thì không lần nào giống hệt):</p>
+<ul>
+<li><strong>Người dùng và phạm vi:</strong> chỉ mình bạn dùng hay cả gia đình/nhóm, dùng trên điện thoại hay máy tính, có cần tài khoản đăng nhập không.</li>
+<li><strong>Tính năng cốt lõi:</strong> ngoài ghi khoản chi, có cần ghi cả khoản thu, đặt ngân sách, xem biểu đồ hay xuất file không (có lần hỏi thêm đâu là thứ bắt buộc có ở bản đầu tiên).</li>
+<li><strong>Nơi lưu dữ liệu và đồng bộ:</strong> lưu cục bộ ngay trên trình duyệt/máy hay lưu trên máy chủ để dùng nhiều thiết bị, có lần còn hỏi có cần dùng lúc mất mạng không.</li>
+<li><strong>Công nghệ hoặc kinh nghiệm của bạn:</strong> bạn có ưu tiên công nghệ nào không, hay muốn một bản đơn giản làm trước rồi mở rộng sau.</li>
+</ul>
+<p>Bây giờ tới phần của bạn: từ 5 câu Claude vừa hỏi lại bạn trên <code>claude.ai</code>, hãy chọn <strong>2 câu</strong> và tự trả lời bằng chính lời của bạn, rồi lưu lại để dùng cho bài sau. Bạn không cần trả lời hết cả 5 câu, cũng không cần trả lời &quot;đúng&quot; về mặt kỹ thuật — nếu có chỗ nào chưa hình dung ra, bạn cứ ghi <strong>&quot;chưa biết&quot;</strong>, đó cũng là một câu trả lời rất có ích.</p>
+<h2 id="kiem-tra-nhanh" tabindex="-1">Kiểm tra nhanh</h2>
+<div class="quiz" data-quiz data-variant="quickcheck">
+<script type="application/json">{"title":"Kiểm tra nhanh","passPercent":70,"questions":[{"id":"q1","prompt":"Trong khóa này, \"người xây sản phẩm với AI\" (builder) mô tả đúng nhất ai?","options":[{"text":"Bất kỳ ai đưa một thứ chạy được đến tay người dùng, kể cả người chưa biết lập trình, miễn là họ chịu trách nhiệm cả chuyện cần gì lẫn chuyện kết quả có ổn không.","correct":true,"explain":"Khóa này nhìn builder qua việc họ làm (xác định cần gì, kiểm kết quả, đưa ra người dùng), không qua chức danh hay việc đã biết code."},{"text":"Chỉ kỹ sư phần mềm có kinh nghiệm viết code.","correct":false,"explain":"Khóa này không đòi hỏi biết lập trình, và chưa viết code nào. Code sẽ đến ở khóa 4."},{"text":"Người giỏi viết prompt nhất, vì phần còn lại AI làm hết.","correct":false,"explain":"Khóa này nhấn mạnh phần ngoài prompt: biết mình cần gì và kiểm được kết quả. Mẹo prompt đổi theo phiên bản model."}]},{"id":"q2","prompt":"Bạn mới có tài khoản claude.ai gói Free. Bạn làm được gì trong lộ trình?","options":[{"text":"Học khóa 1 đến khóa 3 (khóa này nằm trong đó); từ khóa 4 (Claude Code) mới cần gói Pro trở lên.","correct":true,"explain":"Theo thiết kế của lộ trình. Tính năng cụ thể có thể khác theo gói, và bạn không cần API key."},{"text":"Chưa học được gì, vì khóa nào cũng cần gói trả phí.","correct":false,"explain":"Khóa 1 đến 3 chỉ cần tài khoản claude.ai, gói Free đủ dùng."},{"text":"Học hết 9 khóa mà không cần nâng cấp.","correct":false,"explain":"Claude Code không có trong gói Free, nên từ khóa 4, với tài khoản cá nhân, bạn cần gói Pro trở lên."}]},{"id":"q3","prompt":"Khung 4D (Delegation, Description, Discernment, Diligence; tức giao việc, mô tả, thẩm định, chịu trách nhiệm) do ai phát triển?","options":[{"text":"Rick Dakan và Joseph Feller; Anthropic hợp tác để dạy khung này trên Anthropic Academy.","correct":true,"explain":"Hai tác giả là giáo sư ở Ringling College of Art and Design và University College Cork. Tài liệu và video của khóa AI Fluency theo giấy phép CC BY-NC-SA 4.0."},{"text":"Do khóa học này tự nghĩ ra.","correct":false,"explain":"Khóa này chỉ dùng lại khung với thuật ngữ tiếng Việt và ví dụ riêng, và ghi nguồn gốc."},{"text":"Anthropic tự phát triển một mình, không có tác giả bên ngoài.","correct":false,"explain":"Khung do hai giáo sư phát triển, Anthropic là bên hợp tác để xây khóa học."}]},{"id":"q4","prompt":"Ở khóa 2 này, bạn làm gì với Pocket Ledger?","options":[{"text":"Viết bản brief mô tả app và nhờ Claude phản biện; việc dựng app bằng Claude Code là của khóa 4.","correct":true,"explain":"Khóa 2 chỉ dừng ở phần mô tả, chưa viết code."},{"text":"Dựng app hoàn chỉnh ngay bằng code do Claude viết.","correct":false,"explain":"Việc dựng app bắt đầu ở khóa 4 với Claude Code."},{"text":"Chỉ đọc lý thuyết, không làm gì cụ thể với app.","correct":false,"explain":"Bạn có sản phẩm cụ thể ở cuối khóa: brief Pocket Ledger đã qua phản biện."}]}],"variant":"quickcheck"}</script>
+<fieldset class="quiz-question" data-question="q1">
+<legend class="quiz-prompt">Trong khóa này, &quot;người xây sản phẩm với AI&quot; (builder) mô tả đúng nhất ai?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="0"> <span>Bất kỳ ai đưa một thứ chạy được đến tay người dùng, kể cả người chưa biết lập trình, miễn là họ chịu trách nhiệm cả chuyện cần gì lẫn chuyện kết quả có ổn không.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="1"> <span>Chỉ kỹ sư phần mềm có kinh nghiệm viết code.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="2"> <span>Người giỏi viết prompt nhất, vì phần còn lại AI làm hết.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Bất kỳ ai đưa một thứ chạy được đến tay người dùng, kể cả người chưa biết lập trình, miễn là họ chịu trách nhiệm cả chuyện cần gì lẫn chuyện kết quả có ổn không.</p>
+<dl class="quiz-answers">
+<dt>Bất kỳ ai đưa một thứ chạy được đến tay người dùng, kể cả người chưa biết lập trình, miễn là họ chịu trách nhiệm cả chuyện cần gì lẫn chuyện kết quả có ổn không.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Khóa này nhìn builder qua việc họ làm (xác định cần gì, kiểm kết quả, đưa ra người dùng), không qua chức danh hay việc đã biết code.</dd>
+<dt>Chỉ kỹ sư phần mềm có kinh nghiệm viết code.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Khóa này không đòi hỏi biết lập trình, và chưa viết code nào. Code sẽ đến ở khóa 4.</dd>
+<dt>Người giỏi viết prompt nhất, vì phần còn lại AI làm hết.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Khóa này nhấn mạnh phần ngoài prompt: biết mình cần gì và kiểm được kết quả. Mẹo prompt đổi theo phiên bản model.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q2">
+<legend class="quiz-prompt">Bạn mới có tài khoản claude.ai gói Free. Bạn làm được gì trong lộ trình?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="0"> <span>Học khóa 1 đến khóa 3 (khóa này nằm trong đó); từ khóa 4 (Claude Code) mới cần gói Pro trở lên.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="1"> <span>Chưa học được gì, vì khóa nào cũng cần gói trả phí.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="2"> <span>Học hết 9 khóa mà không cần nâng cấp.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Học khóa 1 đến khóa 3 (khóa này nằm trong đó); từ khóa 4 (Claude Code) mới cần gói Pro trở lên.</p>
+<dl class="quiz-answers">
+<dt>Học khóa 1 đến khóa 3 (khóa này nằm trong đó); từ khóa 4 (Claude Code) mới cần gói Pro trở lên.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Theo thiết kế của lộ trình. Tính năng cụ thể có thể khác theo gói, và bạn không cần API key.</dd>
+<dt>Chưa học được gì, vì khóa nào cũng cần gói trả phí.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Khóa 1 đến 3 chỉ cần tài khoản claude.ai, gói Free đủ dùng.</dd>
+<dt>Học hết 9 khóa mà không cần nâng cấp.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Claude Code không có trong gói Free, nên từ khóa 4, với tài khoản cá nhân, bạn cần gói Pro trở lên.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q3">
+<legend class="quiz-prompt">Khung 4D (Delegation, Description, Discernment, Diligence; tức giao việc, mô tả, thẩm định, chịu trách nhiệm) do ai phát triển?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="0"> <span>Rick Dakan và Joseph Feller; Anthropic hợp tác để dạy khung này trên Anthropic Academy.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="1"> <span>Do khóa học này tự nghĩ ra.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="2"> <span>Anthropic tự phát triển một mình, không có tác giả bên ngoài.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Rick Dakan và Joseph Feller; Anthropic hợp tác để dạy khung này trên Anthropic Academy.</p>
+<dl class="quiz-answers">
+<dt>Rick Dakan và Joseph Feller; Anthropic hợp tác để dạy khung này trên Anthropic Academy.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Hai tác giả là giáo sư ở Ringling College of Art and Design và University College Cork. Tài liệu và video của khóa AI Fluency theo giấy phép CC BY-NC-SA 4.0.</dd>
+<dt>Do khóa học này tự nghĩ ra.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Khóa này chỉ dùng lại khung với thuật ngữ tiếng Việt và ví dụ riêng, và ghi nguồn gốc.</dd>
+<dt>Anthropic tự phát triển một mình, không có tác giả bên ngoài.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Khung do hai giáo sư phát triển, Anthropic là bên hợp tác để xây khóa học.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q4">
+<legend class="quiz-prompt">Ở khóa 2 này, bạn làm gì với Pocket Ledger?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="0"> <span>Viết bản brief mô tả app và nhờ Claude phản biện; việc dựng app bằng Claude Code là của khóa 4.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="1"> <span>Dựng app hoàn chỉnh ngay bằng code do Claude viết.</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q4" value="2"> <span>Chỉ đọc lý thuyết, không làm gì cụ thể với app.</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Viết bản brief mô tả app và nhờ Claude phản biện; việc dựng app bằng Claude Code là của khóa 4.</p>
+<dl class="quiz-answers">
+<dt>Viết bản brief mô tả app và nhờ Claude phản biện; việc dựng app bằng Claude Code là của khóa 4.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Khóa 2 chỉ dừng ở phần mô tả, chưa viết code.</dd>
+<dt>Dựng app hoàn chỉnh ngay bằng code do Claude viết.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Việc dựng app bắt đầu ở khóa 4 với Claude Code.</dd>
+<dt>Chỉ đọc lý thuyết, không làm gì cụ thể với app.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Bạn có sản phẩm cụ thể ở cuối khóa: brief Pocket Ledger đã qua phản biện.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<div class="quiz-result" aria-live="polite"></div>
+</div>
+
+</div>
+<nav class="page-nav" aria-label="Chuyển bài">
+
+<a class="page-nav-next" rel="next" href="02-khung-4d.html"><span class="page-nav-label">Bài tiếp</span><span class="page-nav-title">Khung 4D: bốn việc để làm chủ AI</span></a>
+</nav>
+</main>
+<aside class="sidebar" aria-label="Nội dung khóa">
+<h2 class="sidebar-title">Nội dung khóa</h2>
+<ol class="lesson-list">
+<li><a href="01-gioi-thieu.html" aria-current="page"><span class="lesson-list-title">Giới thiệu khóa học: Tư duy làm chủ AI khi xây sản phẩm</span> <span class="meta">12 phút</span></a></li>
+<li><a href="02-khung-4d.html"><span class="lesson-list-title">Khung 4D: bốn việc để làm chủ AI</span> <span class="meta">20 phút</span></a></li>
+<li><a href="03-giao-viec.html"><span class="lesson-list-title">Delegation (giao việc cho AI): giao gì, giữ gì</span> <span class="meta">25 phút</span></a></li>
+<li><a href="04-mo-ta.html"><span class="lesson-list-title">Description (mô tả): viết brief cho Pocket Ledger</span> <span class="meta">35 phút</span></a></li>
+<li><a href="05-tham-dinh-code.html"><span class="lesson-list-title">Discernment cho code: kiểm thứ AI viết khi bạn không phải chuyên gia</span> <span class="meta">40 phút</span></a></li>
+<li><a href="06-tham-dinh-trai-nghiem.html"><span class="lesson-list-title">Discernment cho trải nghiệm: kiểm giao diện và câu chữ AI thiết kế</span> <span class="meta">40 phút</span></a></li>
+<li><a href="07-chiu-trach-nhiem.html"><span class="lesson-list-title">Diligence: đứng sau thứ bạn xây với AI</span> <span class="meta">40 phút</span></a></li>
+<li><a href="08-tong-ket.html"><span class="lesson-list-title">Tổng kết khóa 2: bốn năng lực thành một checklist</span> <span class="meta">25 phút</span></a></li>
+<li><a href="quiz.html">Bài kiểm tra cuối khóa</a></li>
+</ol>
+</aside>
+</div>
+<footer class="site-footer">
+<p>Nội dung tham khảo từ Anthropic Academy, viết lại bằng tiếng Việt. Không phải tài liệu chính thức của Anthropic.</p>
+</footer>
+<script src="../assets/js/quiz.js" defer></script>
+</body>
+</html>

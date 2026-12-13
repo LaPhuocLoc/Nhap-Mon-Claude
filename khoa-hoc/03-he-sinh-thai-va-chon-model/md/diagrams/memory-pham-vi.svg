@@ -1,0 +1,36 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t5">
+  <title id="t5">Memory theo phạm vi: mỗi project có memory riêng và mặc định dùng thêm memory tài khoản; hai project không dùng memory của nhau</title>
+  <g font-family="var(--font-sans, sans-serif)" fill="var(--text, #1f1d1a)">
+    <rect x="20" y="40" width="210" height="260" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--accent, #2f6f6a)" stroke-width="3"/>
+    <text x="36" y="76" font-size="18" font-weight="700">Memory tài khoản</text>
+    <text x="36" y="108" font-size="14" opacity="0.8">Từ các chat ngoài</text>
+    <text x="36" y="128" font-size="14" opacity="0.8">project</text>
+    <text x="36" y="168" font-size="14" opacity="0.8">Bạn xem, sửa, xóa ở</text>
+    <text x="36" y="188" font-size="14" opacity="0.8">Settings, mục Your Claude</text>
+
+    <rect x="300" y="40" width="250" height="110" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="316" y="72" font-size="18" font-weight="700">Project A</text>
+    <text x="316" y="98" font-size="14" opacity="0.8">Memory riêng của A</text>
+    <text x="316" y="120" font-size="14" opacity="0.8">+ memory tài khoản (mặc định)</text>
+
+    <rect x="300" y="190" width="250" height="110" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="316" y="222" font-size="18" font-weight="700">Project B</text>
+    <text x="316" y="248" font-size="14" opacity="0.8">Memory riêng của B</text>
+    <text x="316" y="270" font-size="14" opacity="0.8">+ memory tài khoản (mặc định)</text>
+
+    <g stroke="var(--accent, #2f6f6a)" stroke-width="2" fill="none">
+      <path d="M230 95 L296 95"/>
+      <path d="M230 245 L296 245"/>
+    </g>
+    <polygon points="296,95 286,89 286,101" fill="var(--accent, #2f6f6a)"/>
+    <polygon points="296,245 286,239 286,251" fill="var(--accent, #2f6f6a)"/>
+
+    <path d="M425 150 L425 190" stroke="var(--text, #1f1d1a)" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+    <text x="425" y="176" font-size="16" font-weight="700" text-anchor="middle" fill="var(--bg, #ffffff)" stroke="var(--text, #1f1d1a)" stroke-width="0.6">✕</text>
+    <text x="570" y="162" font-size="14">A và B không dùng</text>
+    <text x="570" y="182" font-size="14">memory của nhau</text>
+
+    <rect x="20" y="318" width="680" height="30" rx="8" fill="none" stroke="var(--accent, #2f6f6a)" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="360" y="338" font-size="14" text-anchor="middle">Muốn tách hẳn một project: tắt "Use account memory" trên trang project</text>
+  </g>
+</svg>

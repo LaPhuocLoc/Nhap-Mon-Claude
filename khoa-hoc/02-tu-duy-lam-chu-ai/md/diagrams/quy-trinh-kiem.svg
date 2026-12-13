@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img">
+<title>Quy trình kiểm code AI viết cho người không chuyên</title>
+<rect x="0" y="0" width="720" height="360" fill="var(--surface, #fbf8f1)"/>
+<text x="360" y="32" font-family="var(--font-sans, sans-serif)" font-size="18" font-weight="700" fill="var(--text, #1f1d1a)" text-anchor="middle">Quy trình kiểm năm bước</text>
+<rect x="14" y="70" width="122" height="150" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/>
+<circle cx="75" cy="94" r="14" fill="var(--accent, #2f6f6a)"/>
+<text x="75" y="100" font-family="var(--font-sans, sans-serif)" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="75" y="136" font-family="var(--font-sans, sans-serif)" font-size="15" font-weight="700" fill="var(--text, #1f1d1a)" text-anchor="middle">Chạy thật</text>
+<text x="75" y="166" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">Thấy kết quả</text>
+<text x="75" y="188" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">bằng mắt mình</text>
+<polygon points="140,138 152,145 140,152" fill="var(--accent, #2f6f6a)"/>
+<rect x="155" y="70" width="122" height="150" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/>
+<circle cx="216" cy="94" r="14" fill="var(--accent, #2f6f6a)"/>
+<text x="216" y="100" font-family="var(--font-sans, sans-serif)" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="216" y="136" font-family="var(--font-sans, sans-serif)" font-size="15" font-weight="700" fill="var(--text, #1f1d1a)" text-anchor="middle">Thử giá trị rìa</text>
+<text x="216" y="166" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">0, âm, rỗng,</text>
+<text x="216" y="188" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">số lẻ, rất lớn</text>
+<polygon points="281,138 293,145 281,152" fill="var(--accent, #2f6f6a)"/>
+<rect x="296" y="70" width="122" height="150" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/>
+<circle cx="357" cy="94" r="14" fill="var(--accent, #2f6f6a)"/>
+<text x="357" y="100" font-family="var(--font-sans, sans-serif)" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="357" y="136" font-family="var(--font-sans, sans-serif)" font-size="15" font-weight="700" fill="var(--text, #1f1d1a)" text-anchor="middle">Hỏi giả định</text>
+<text x="357" y="166" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">“Ngầm giả định</text>
+<text x="357" y="188" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">gì?”</text>
+<polygon points="422,138 434,145 422,152" fill="var(--accent, #2f6f6a)"/>
+<rect x="437" y="70" width="122" height="150" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/>
+<circle cx="498" cy="94" r="14" fill="var(--accent, #2f6f6a)"/>
+<text x="498" y="100" font-family="var(--font-sans, sans-serif)" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="498" y="136" font-family="var(--font-sans, sans-serif)" font-size="15" font-weight="700" fill="var(--text, #1f1d1a)" text-anchor="middle">Soi 5 lăng kính</text>
+<text x="498" y="166" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">Chọn lăng kính</text>
+<text x="498" y="188" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">hợp với việc này</text>
+<polygon points="563,138 575,145 563,152" fill="var(--accent, #2f6f6a)"/>
+<rect x="578" y="70" width="122" height="150" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/>
+<circle cx="639" cy="94" r="14" fill="var(--accent, #2f6f6a)"/>
+<text x="639" y="100" font-family="var(--font-sans, sans-serif)" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<text x="639" y="136" font-family="var(--font-sans, sans-serif)" font-size="15" font-weight="700" fill="var(--text, #1f1d1a)" text-anchor="middle">Quyết định</text>
+<text x="639" y="166" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">Dùng, sửa</text>
+<text x="639" y="188" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">hay bỏ</text>
+<path d="M 640 224 L 640 270 L 75 270 L 75 226" fill="none" stroke="var(--accent, #2f6f6a)" stroke-width="2" stroke-dasharray="6 5"/>
+<polygon points="69,228 75,218 81,228" fill="var(--accent, #2f6f6a)"/>
+<text x="360" y="296" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text, #1f1d1a)" text-anchor="middle">Nếu sửa: nói lại cho Claude đúng điều bạn đã thấy, rồi quay lại bước 1</text>
+<text x="360" y="332" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="400" fill="var(--text-muted, #6b665c)" text-anchor="middle">Càng ít chạy được ở bước 1–2, càng phải cẩn thận ở bước 5</text>
+</svg>

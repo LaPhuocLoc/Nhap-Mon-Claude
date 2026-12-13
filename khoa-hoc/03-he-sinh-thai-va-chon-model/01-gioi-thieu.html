@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản đồ hệ sinh thái Claude và khóa học này đi qua những đâu · Làm chủ Claude thực chiến</title>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/widgets.css">
+</head>
+<body>
+<a class="skip-link" href="#noi-dung">Bỏ qua, tới nội dung</a>
+<header class="site-header">
+<div class="site-header-inner">
+<a class="site-title" href="../index.html">Làm chủ Claude thực chiến</a>
+<nav class="breadcrumb" aria-label="Đường dẫn"><ol><li><a href="../index.html">Khóa học</a></li><li><a href="index.html">Hệ sinh thái Claude và chọn model</a></li><li aria-current="page">Bản đồ hệ sinh thái Claude và khóa học này đi qua những đâu</li></ol></nav>
+</div>
+</header>
+<div class="page page-with-sidebar">
+<main class="main" id="noi-dung">
+<h1>Bản đồ hệ sinh thái Claude và khóa học này đi qua những đâu</h1>
+<p class="meta">15 phút · Kiểm tra lần cuối <time datetime="2026-12-13">13/12/2026</time></p>
+<nav class="toc" aria-label="Mục lục">
+<p class="meta">Mục lục</p>
+<ol>
+<li><a href="#hoc-xong-bai-nay-ban-lam-duoc-gi">Học xong bài này bạn làm được gì</a></li>
+<li><a href="#mot-claude-nhieu-cua-vao">Một Claude, nhiều cửa vào</a></li>
+<li><a href="#cung-model-khac-cho-dung">Cùng model, khác chỗ đứng</a></li>
+<li><a href="#goi-tai-khoan-free-dung-duoc-nhung-gi">Gói tài khoản: Free dùng được những gì</a></li>
+<li><a href="#khoa-nay-di-qua-nhung-gi">Khóa này đi qua những gì</a></li>
+<li><a href="#thu-ngay-kiem-ke-tai-khoan-cua-ban">Thử ngay: kiểm kê tài khoản của bạn</a></li>
+<li><a href="#kiem-tra-nhanh">Kiểm tra nhanh</a></li>
+</ol>
+</nav>
+<div class="prose">
+<h2 id="hoc-xong-bai-nay-ban-lam-duoc-gi" tabindex="-1">Học xong bài này bạn làm được gì</h2>
+<p>Chào mừng bạn đến với bài mở đầu của khóa 3. Ở hai khóa trước, mình đã cùng nhau tìm hiểu bản chất và giới hạn của AI, rồi đến tư duy làm chủ AI; sang khóa này, mình sẽ đi thẳng vào công cụ bạn dùng hằng ngày là Claude.</p>
+<p>Học xong bài này, bạn sẽ:</p>
+<ul>
+<li>Gọi tên đúng ba &quot;cửa vào&quot; của Claude (<code>claude.ai</code>, Claude Code, Claude API) và nói được mỗi cửa dùng cho việc gì.</li>
+<li>Biết cả ba cửa đều chạy trên cùng một họ model, nên cái tên &quot;Claude&quot; vừa chỉ model vừa chỉ sản phẩm (nhắc ngắn lại bài 02 của khóa 1).</li>
+<li>Nhận biết được mình đang ở gói tài khoản nào, gói Free có gì và khác gói Pro ở những tính năng nào mà khóa này sẽ dùng.</li>
+<li>Nắm lộ trình của khóa 3: bắt đầu từ các điểm vào trong <code>claude.ai</code> (Chat, Projects, Artifacts), sang tìm kiếm web và Research, rồi Memory, và cuối cùng là chọn model.</li>
+</ul>
+<h2 id="mot-claude-nhieu-cua-vao" tabindex="-1">Một Claude, nhiều cửa vào</h2>
+<p>Khi mới làm quen với Claude, bạn có thể hơi rối vì nghe tên này xuất hiện ở nhiều chỗ khác nhau: lúc là trang web để trò chuyện, lúc là công cụ sửa file trên máy tính, lúc lại là cổng kết nối cho phần mềm. Thực ra, cả ba đều dùng chung một họ model Claude, chỉ khác nơi bạn mở ra để sử dụng. Hãy hình dung giống như một dịch vụ có ứng dụng phổ thông cho người dùng bình thường, có công cụ riêng cho dân kỹ thuật, và có cổng cho lập trình viên.</p>
+<p>Trong khóa học này, mình gọi đó là ba &quot;cửa vào&quot; của Claude:</p>
+<ul>
+<li><strong>Cửa 1 — <code>claude.ai</code>:</strong> Bạn dùng hoàn toàn qua giao diện, không cần viết code. Cửa này gồm trang web <code>claude.ai</code>, ứng dụng Claude Desktop (trên Mac và Windows) và ứng dụng di động (trên iOS và Android). Toàn bộ khóa 3 sẽ đi qua cửa này.</li>
+<li><strong>Cửa 2 — Claude Code:</strong> Đây là công cụ làm việc trực tiếp với file và code ngay trên máy của bạn, có khả năng đọc codebase, sửa file và chạy lệnh. Claude Code chạy ở nhiều nơi: Terminal (CLI), VS Code, JetBrains, tab <code>Code</code> (tên mục có thể khác) trong app Claude Desktop, và trên web tại <code>claude.ai/code</code> (cũng dùng được trong app Claude trên iOS và Android). Nếu đăng nhập bằng tài khoản <code>claude.ai</code>, bạn cần có gói trả phí mới dùng được. Mình sẽ học phần này ở khóa 4 và khóa 5 (sắp ra mắt).</li>
+<li><strong>Cửa 3 — Claude API (thuộc Claude Platform):</strong> Đây là cổng để chương trình do bạn viết tự gọi vào model Claude, tính tiền theo token và có SDK cho nhiều ngôn ngữ lập trình (Python, TypeScript, C#, Go, Java, PHP, Ruby, CLI) cùng giao diện Claude Console. Nội dung này thuộc khóa 8 (sắp ra mắt).</li>
+</ul>
+<figure class="figure"><svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t1">
+  <title id="t1">Bản đồ hệ sinh thái Claude: claude.ai, Claude Code và Claude API cùng dùng một họ model Claude</title>
+  <g font-family="var(--font-sans, sans-serif)" fill="var(--text, #1f1d1a)">
+    
+    <rect x="20" y="20" width="220" height="200" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--accent, #2f6f6a)" stroke-width="3"/>
+    <text x="36" y="52" font-size="19" font-weight="700">claude.ai</text>
+    <text x="36" y="78" font-size="15">Web, Desktop, Mobile</text>
+    <text x="36" y="108" font-size="14" opacity="0.8">Chat, Projects, Artifacts</text>
+    <text x="36" y="128" font-size="14" opacity="0.8">Research, Memory</text>
+    <text x="36" y="158" font-size="14" opacity="0.8">Dùng bằng giao diện,</text>
+    <text x="36" y="178" font-size="14" opacity="0.8">không cần viết code</text>
+    <rect x="36" y="188" width="170" height="24" rx="12" fill="var(--accent, #2f6f6a)"/>
+    <text x="121" y="205" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">Khóa 1–3: bạn ở đây</text>
+
+    
+    <rect x="250" y="20" width="220" height="200" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="266" y="52" font-size="19" font-weight="700">Claude Code</text>
+    <text x="266" y="78" font-size="15">Terminal, IDE, Desktop, web</text>
+    <text x="266" y="108" font-size="14" opacity="0.8">Làm việc trực tiếp với</text>
+    <text x="266" y="128" font-size="14" opacity="0.8">file và code của bạn</text>
+    <text x="266" y="158" font-size="14" opacity="0.8">Cần gói trả phí Pro</text>
+    <text x="266" y="178" font-size="14" opacity="0.8">trở lên</text>
+    <text x="266" y="205" font-size="14" font-weight="700">Khóa 4–5 (sắp ra mắt)</text>
+
+    
+    <rect x="480" y="20" width="220" height="200" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="496" y="52" font-size="19" font-weight="700">Claude API</text>
+    <text x="496" y="78" font-size="15">Claude Platform, Console</text>
+    <text x="496" y="108" font-size="14" opacity="0.8">Gọi model từ chương</text>
+    <text x="496" y="128" font-size="14" opacity="0.8">trình của chính bạn</text>
+    <text x="496" y="158" font-size="14" opacity="0.8">Tính tiền theo token,</text>
+    <text x="496" y="178" font-size="14" opacity="0.8">có SDK</text>
+    <text x="496" y="205" font-size="14" font-weight="700">Khóa 8 (sắp ra mắt)</text>
+
+    
+    <g stroke="var(--accent, #2f6f6a)" stroke-width="2" fill="none">
+      <path d="M130 220 L130 250"/>
+      <path d="M360 220 L360 250"/>
+      <path d="M590 220 L590 250"/>
+    </g>
+
+    
+    <rect x="20" y="250" width="680" height="62" rx="12" fill="var(--accent, #2f6f6a)" stroke="var(--accent, #2f6f6a)"/>
+    <text x="360" y="276" font-size="16" font-weight="700" text-anchor="middle" fill="#ffffff">Cùng một họ model Claude</text>
+    <text x="360" y="300" font-size="15" text-anchor="middle" fill="#ffffff">Fable 5.2 · Opus 5.5 · Sonnet 5.5 · Haiku 5.5</text>
+
+    <text x="360" y="341" font-size="14" text-anchor="middle" opacity="0.75">Còn có Cowork và Claude in Chrome: khóa này không đi sâu</text>
+  </g>
+</svg><figcaption>Ba cửa vào của Claude: claude.ai (khóa 1–3, bạn đang ở đây), Claude Code (khóa 4–5, sắp ra mắt) và Claude API (khóa 8, sắp ra mắt). Cả ba cùng dùng họ model Claude: Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5.</figcaption></figure>
+<p>Ngoài ba cửa chính trên, Help Center của Claude còn nhắc tới <strong>Claude Cowork</strong> và <strong>Claude in Chrome</strong>. Khóa này chỉ nhắc tên để bạn nhận ra khi thấy trên giao diện hoặc tài liệu, chứ không đi sâu; riêng với Cowork, bạn chỉ cần biết là nó có ở Claude Desktop trên các gói trả phí, còn trên web và di động thì tùy gói.</p>
+<h2 id="cung-model-khac-cho-dung" tabindex="-1">Cùng model, khác chỗ đứng</h2>
+<p>Ở khóa 1 (bài 02), mình đã nói model là cỗ máy viết văn bản, còn sản phẩm là lớp bao quanh nó gồm giao diện, bộ nhớ và các công cụ đi kèm. Bài này đặt tên cho các lớp bao quanh đó, còn ở tầng lõi bên dưới là bốn model Claude hiện hành:</p>
+<ul>
+<li><strong>Fable 5.2</strong> (ID: <code>claude-fable-5-2</code>): dành cho các bài toán suy luận đòi hỏi cao và công việc dạng agent kéo dài; tốc độ phản hồi ở mức trung bình.</li>
+<li><strong>Opus 5.5</strong> (ID: <code>claude-opus-5-5</code>): dành cho lập trình dạng agent chạy dài và công việc tri thức; tốc độ phản hồi ở mức trung bình.</li>
+<li><strong>Sonnet 5.5</strong> (ID: <code>claude-sonnet-5-5</code>): kết hợp tốt nhất giữa tốc độ và trí tuệ; tốc độ phản hồi nhanh.</li>
+<li><strong>Haiku 5.5</strong> (ID: <code>claude-haiku-5-5</code>): dành cho các tác vụ khối lượng lớn, nhạy cảm về độ trễ như phân loại, trích xuất và điều hướng; tốc độ phản hồi nhanh nhất.</li>
+</ul>
+<p>Cả bốn model đều có chung hai thông số bạn sẽ hay gặp: context window (lượng nội dung model xem được cùng lúc trong một cuộc trò chuyện) và mốc kiến thức; con số cụ thể nằm ngay dưới bảng. Ở đây mình mới liệt kê tên gọi, ID và vai trò để bạn nhận mặt; còn cách chọn model nào cho việc nào sẽ học ở phần cuối khóa.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Bảng"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>API ID</th>
+<th>Docs mô tả (tóm tắt)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Fable 5.2</td>
+<td><code>claude-fable-5-2</code></td>
+<td>Suy luận khó, việc agent kéo dài</td>
+</tr>
+<tr>
+<td>Claude Opus 5.5</td>
+<td><code>claude-opus-5-5</code></td>
+<td>Coding agent chạy lâu, công việc tri thức</td>
+</tr>
+<tr>
+<td>Claude Sonnet 5.5</td>
+<td><code>claude-sonnet-5-5</code></td>
+<td>Cân bằng giữa tốc độ và trí tuệ</td>
+</tr>
+<tr>
+<td>Claude Haiku 5.5</td>
+<td><code>claude-haiku-5-5</code></td>
+<td>Việc khối lượng lớn, cần phản hồi nhanh: phân loại, trích xuất, định tuyến</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cả bốn model đều có context window 1 triệu token và mốc kiến thức đáng tin đến tháng 6/2026 (theo Models overview, tra ngày 13/12/2026).</p>
+<p>Vì sao chuyện phân biệt cửa vào lại quan trọng? Vì cùng một model nhưng đặt ở mỗi chỗ đứng lại có năng lực và công cụ đi kèm khác nhau. Khi dùng trong <code>claude.ai</code>, bạn có sẵn Projects, Artifacts và Memory; còn nếu gọi qua Claude API, những thứ đó không tự có mà bạn phải tự dựng. Ngược lại, Claude Code có quyền đọc và sửa trực tiếp file trên máy của bạn, điều mà khung chat thông thường trên <code>claude.ai</code> không có.</p>
+<p>Một điểm nữa bạn nên lưu ý là giao diện của <code>claude.ai</code> đang thay đổi. Trải nghiệm mới gộp <code>Chat</code> và <code>Cowork</code> (tên mục có thể khác) thành một điểm vào duy nhất để Claude tự quyết định cần dùng tool nào, đồng thời trả về các việc lớn như nghiên cứu, báo cáo, bảng tính hay bài trình bày dưới dạng file chỉnh sửa được. Giao diện này đang triển khai theo đợt (trên các gói Pro, Max, Ultra và trên Team, Enterprise khi quản trị viên bật), nên nút bấm trên màn hình của bạn có thể khác với ảnh minh họa trong bài.</p>
+<aside class="callout callout-note" role="note"><span class="callout-title">Giao diện có thể khác ảnh trong bài</span><p>Theo Help Center (tra ngày 13/12/2026), Anthropic đang triển khai theo đợt một trải nghiệm mới gộp Chat và Cowork thành một điểm vào, nên hai tài khoản cùng gói vẫn có thể thấy hai giao diện khác nhau. Vì vậy khi bài nhắc tên một nút hay một mục cài đặt, hãy tìm theo ý nghĩa của nó (tên mục có thể khác).</p>
+</aside>
+<h2 id="goi-tai-khoan-free-dung-duoc-nhung-gi" tabindex="-1">Gói tài khoản: Free dùng được những gì</h2>
+<p>Trên <code>claude.ai</code> hiện có sáu tên gói: <strong>Free, Pro, Max, Ultra, Team và Enterprise</strong>. Trong suốt khóa 1 đến khóa 3, bạn chỉ cần tài khoản <code>claude.ai</code> gói Free là học được; ở bài nào có tính năng chỉ mở trên gói trả phí, mình sẽ nói rõ ngay trong bài đó. Từ khóa 4 (học về Claude Code) mới cần gói trả phí từ Pro trở lên.</p>
+<p>Với gói Free, bạn vẫn dùng được hầu hết tính năng cốt lõi của khóa này: tìm kiếm web, Memory, Artifacts, tạo file, chạy code, tối đa 5 project, cùng hai model Sonnet và Haiku (giới hạn lượt dùng tính theo mỗi 5 giờ và theo tuần). Hai thứ chính mà gói Free <strong>không có</strong> so với gói Pro là <strong>Research</strong> và <strong>Claude Code</strong>; ngoài ra, gói Pro mới mở thêm model Opus, còn model Fable thì tính theo usage credit.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Bảng"><table>
+<thead>
+<tr>
+<th></th>
+<th>Free</th>
+<th>Pro trở lên (Pro, Max, Ultra)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web search, Memory, Artifacts</td>
+<td>Có</td>
+<td>Có</td>
+</tr>
+<tr>
+<td>Projects</td>
+<td>Có, tối đa 5 project</td>
+<td>Có (trang giá không nêu giới hạn số project)</td>
+</tr>
+<tr>
+<td>Model trong claude.ai</td>
+<td>Sonnet và Haiku</td>
+<td>Thêm Opus; Fable tính theo usage credit (Pro)</td>
+</tr>
+<tr>
+<td>Research</td>
+<td>Không</td>
+<td>Có</td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td>Không</td>
+<td>Có</td>
+</tr>
+</tbody>
+</table></div>
+<p>Team và Enterprise có các tính năng trên kèm quản trị theo tổ chức. Nguồn: trang giá claude.com/pricing, tra ngày 13/12/2026. Giá và hạn mức thay đổi, nên bài không nêu.</p>
+<p>Mình không ghi giá các gói trong bài vì giá và hạn mức dùng có thể thay đổi theo thời điểm; khi cần xem thông tin mới nhất, bạn kiểm tra trực tiếp trên trang giá chính thức của Claude.</p>
+<p>Bạn cũng không cần tạo hay dùng API key từ khóa 1 đến khóa 3. Claude API không có gói miễn phí hay dùng thử tự phục vụ (tài khoản mới không kèm sẵn credit miễn phí, bạn phải tự nạp credit trên Claude Console hoặc nhận credit API hằng tháng nếu đang ở gói Max, Ultra hay Team), nên đây cũng là lý do khóa này chưa dùng tới nó.</p>
+<aside class="callout callout-verify" role="note"><span class="callout-title">Xem lại gói của bạn trước khi học tiếp</span><p>Bảng gói chỉ đúng tại ngày tra (13/12/2026). Hạn mức dùng, model có trong từng gói và tên gói đều có thể đổi, nên khi một bài bảo &quot;tính năng này cần gói trả phí&quot; mà bạn thấy khác, hãy tin vào trang giá chính thức hơn là bảng trong bài.</p>
+</aside>
+<h2 id="khoa-nay-di-qua-nhung-gi" tabindex="-1">Khóa này đi qua những gì</h2>
+<p>Để bạn dễ theo dõi từ đầu đến cuối, khóa 3 sẽ đi qua các chặng sau:</p>
+<ul>
+<li><strong>Bài 2:</strong> Kỳ vọng đúng với AI tạo sinh trong công việc hằng ngày (ôn nhanh lại nền tảng từ khóa 1).</li>
+<li><strong>Bài 3:</strong> Chat, Projects, Artifacts — cách chọn điểm bắt đầu phù hợp cho từng việc, có so sánh khi chạy thật.</li>
+<li><strong>Bài 4:</strong> Tìm kiếm web và Research — khi nào dùng cái nào và cách kiểm tra lại nguồn.</li>
+<li><strong>Bài 5:</strong> Memory — cách tính năng này hoạt động và cách bạn kiểm soát những gì Claude nhớ.</li>
+<li><strong>Các bài sau:</strong> Chọn model theo từng công việc và hiểu về giới hạn dùng (khóa này kết thúc ở đó).</li>
+</ul>
+<p>Nguyên tắc xuyên suốt cả khóa là: giao diện thay đổi rất nhanh, nên mình sẽ tập trung vào câu hỏi <strong>việc này dùng công cụ nào và vì sao</strong>, thay vì học thuộc vị trí từng nút bấm.</p>
+<h2 id="thu-ngay-kiem-ke-tai-khoan-cua-ban" tabindex="-1">Thử ngay: kiểm kê tài khoản của bạn</h2>
+<p>Trước khi sang bài 2, bạn hãy tự kiểm tra một lượt tài khoản <code>claude.ai</code> mình đang có theo bốn bước dưới đây. Danh sách model bạn thấy ở bước 1 sẽ phụ thuộc vào gói bạn đang dùng.</p>
+<p>Bước 1. Mở claude.ai và đăng nhập. Tìm bộ chọn model (thường ở gần ô nhập; tên mục có thể khác). Ghi lại tên các model bạn thấy.</p>
+<p>Bước 2. Mở Settings, tìm mục Capabilities. Ghi lại bốn công tắc đầu tiên bạn thấy và trạng thái bật hay tắt.</p>
+<p>Bước 3. Dán prompt dưới đây vào một chat mới và đọc câu trả lời:</p>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Mình mới học về hệ sinh thái Claude. Hãy giải thích ngắn gọn, trong tối đa 5 câu, sự khác nhau giữa dùng Claude trên claude.ai và dùng Claude qua API dành cho người đi làm không biết lập trình.</span></span></code></pre>
+<p>Bước 4. Đối chiếu câu trả lời với bản đồ trong bài. Có chỗ nào Claude nói khác bản đồ không? Nếu có, bạn tin nguồn nào hơn và vì sao?</p>
+<p>Làm xong bốn bước trên, bạn sẽ có sẵn một &quot;bản đồ tài khoản của mình&quot; để tiện đối chiếu khi đi qua các bài tiếp theo.</p>
+<h2 id="kiem-tra-nhanh" tabindex="-1">Kiểm tra nhanh</h2>
+<p>Bạn thử trả lời nhanh vài câu hỏi ngắn bên dưới để chốt lại những ý chính của bài mở đầu nhé.</p>
+<div class="quiz" data-quiz data-variant="quickcheck">
+<script type="application/json">{"title":"Kiểm tra nhanh","passPercent":70,"questions":[{"id":"q1","prompt":"Bạn là nhân viên văn phòng, không biết lập trình, muốn nhờ Claude soạn báo cáo và tóm tắt tài liệu bằng giao diện có sẵn. Cửa vào nào phù hợp nhất để bắt đầu?","options":[{"text":"claude.ai (web, Desktop hoặc ứng dụng di động)","correct":true,"explain":"Claude.ai dùng bằng giao diện, không cần viết code, và là cửa vào của khóa 1 đến 3."},{"text":"Claude API, vì đó là cách duy nhất để dùng model mạnh nhất","correct":false,"explain":"API dành cho chương trình tự gọi model và tính tiền theo token. Các model đều có mặt ở nhiều cửa vào, không phải chỉ qua API."},{"text":"Claude Code, vì nó là bản đầy đủ nhất của Claude","correct":false,"explain":"Claude Code hướng tới làm việc với file và code trên máy, cần gói trả phí. Không có \"bản đầy đủ nhất\"; mỗi cửa vào hợp một kiểu việc."}]},{"id":"q2","prompt":"Điều nào đúng về mối quan hệ giữa claude.ai, Claude Code và Claude API?","options":[{"text":"Cả ba dùng chung một họ model Claude, khác nhau ở cách bạn tiếp cận và tính năng bao quanh","correct":true,"explain":"Docs của Claude Platform nói API cho truy cập vào cùng các model dùng trong claude.ai và Claude Code."},{"text":"Mỗi cửa vào dùng một model riêng, không liên quan nhau","correct":false,"explain":"Cùng họ model, khác sản phẩm bao quanh."},{"text":"claude.ai và Claude Code là một, chỉ API mới khác","correct":false,"explain":"Claude Code là sản phẩm riêng, chạy ở terminal, IDE, app Desktop (tab Code) và web, cho việc làm việc với file và code."}]},{"id":"q3","prompt":"Bạn dùng gói Free và muốn thử tính năng Research. Điều gì đúng theo trang giá tại ngày 13/12/2026?","options":[{"text":"Gói Free không có Research; cần gói trả phí (Pro trở lên)","correct":true,"explain":"Trang giá ghi gói Free không có Research và Claude Code."},{"text":"Gói Free có Research nhưng ít lượt hơn","correct":false,"explain":"Theo trang giá, Free không có Research."},{"text":"Research chỉ có khi bạn có API key","correct":false,"explain":"Research là tính năng của claude.ai trên gói trả phí, không liên quan API key."}]}],"variant":"quickcheck"}</script>
+<fieldset class="quiz-question" data-question="q1">
+<legend class="quiz-prompt">Bạn là nhân viên văn phòng, không biết lập trình, muốn nhờ Claude soạn báo cáo và tóm tắt tài liệu bằng giao diện có sẵn. Cửa vào nào phù hợp nhất để bắt đầu?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="0"> <span>claude.ai (web, Desktop hoặc ứng dụng di động)</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="1"> <span>Claude API, vì đó là cách duy nhất để dùng model mạnh nhất</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q1" value="2"> <span>Claude Code, vì nó là bản đầy đủ nhất của Claude</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: claude.ai (web, Desktop hoặc ứng dụng di động)</p>
+<dl class="quiz-answers">
+<dt>claude.ai (web, Desktop hoặc ứng dụng di động)</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Claude.ai dùng bằng giao diện, không cần viết code, và là cửa vào của khóa 1 đến 3.</dd>
+<dt>Claude API, vì đó là cách duy nhất để dùng model mạnh nhất</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> API dành cho chương trình tự gọi model và tính tiền theo token. Các model đều có mặt ở nhiều cửa vào, không phải chỉ qua API.</dd>
+<dt>Claude Code, vì nó là bản đầy đủ nhất của Claude</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Claude Code hướng tới làm việc với file và code trên máy, cần gói trả phí. Không có &quot;bản đầy đủ nhất&quot;; mỗi cửa vào hợp một kiểu việc.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q2">
+<legend class="quiz-prompt">Điều nào đúng về mối quan hệ giữa claude.ai, Claude Code và Claude API?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="0"> <span>Cả ba dùng chung một họ model Claude, khác nhau ở cách bạn tiếp cận và tính năng bao quanh</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="1"> <span>Mỗi cửa vào dùng một model riêng, không liên quan nhau</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q2" value="2"> <span>claude.ai và Claude Code là một, chỉ API mới khác</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Cả ba dùng chung một họ model Claude, khác nhau ở cách bạn tiếp cận và tính năng bao quanh</p>
+<dl class="quiz-answers">
+<dt>Cả ba dùng chung một họ model Claude, khác nhau ở cách bạn tiếp cận và tính năng bao quanh</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Docs của Claude Platform nói API cho truy cập vào cùng các model dùng trong claude.ai và Claude Code.</dd>
+<dt>Mỗi cửa vào dùng một model riêng, không liên quan nhau</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Cùng họ model, khác sản phẩm bao quanh.</dd>
+<dt>claude.ai và Claude Code là một, chỉ API mới khác</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Claude Code là sản phẩm riêng, chạy ở terminal, IDE, app Desktop (tab Code) và web, cho việc làm việc với file và code.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<fieldset class="quiz-question" data-question="q3">
+<legend class="quiz-prompt">Bạn dùng gói Free và muốn thử tính năng Research. Điều gì đúng theo trang giá tại ngày 13/12/2026?</legend>
+<ul class="quiz-options">
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="0"> <span>Gói Free không có Research; cần gói trả phí (Pro trở lên)</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="1"> <span>Gói Free có Research nhưng ít lượt hơn</span></label></li>
+<li><label class="quiz-option"><input type="radio" name="qc1-q3" value="2"> <span>Research chỉ có khi bạn có API key</span></label></li>
+</ul>
+<details><summary>Đáp án</summary>
+<p>Đáp án đúng: Gói Free không có Research; cần gói trả phí (Pro trở lên)</p>
+<dl class="quiz-answers">
+<dt>Gói Free không có Research; cần gói trả phí (Pro trở lên)</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Trang giá ghi gói Free không có Research và Claude Code.</dd>
+<dt>Gói Free có Research nhưng ít lượt hơn</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Theo trang giá, Free không có Research.</dd>
+<dt>Research chỉ có khi bạn có API key</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Research là tính năng của claude.ai trên gói trả phí, không liên quan API key.</dd>
+</dl>
+</details>
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>
+<div class="quiz-result" aria-live="polite"></div>
+</div>
+
+</div>
+<nav class="page-nav" aria-label="Chuyển bài">
+
+<a class="page-nav-next" rel="next" href="02-ky-vong-dung-muc.html"><span class="page-nav-label">Bài tiếp</span><span class="page-nav-title">Kỳ vọng đúng với AI tạo sinh trong công việc hằng ngày</span></a>
+</nav>
+</main>
+<aside class="sidebar" aria-label="Nội dung khóa">
+<h2 class="sidebar-title">Nội dung khóa</h2>
+<ol class="lesson-list">
+<li><a href="01-gioi-thieu.html" aria-current="page"><span class="lesson-list-title">Bản đồ hệ sinh thái Claude và khóa học này đi qua những đâu</span> <span class="meta">15 phút</span></a></li>
+<li><a href="02-ky-vong-dung-muc.html"><span class="lesson-list-title">Kỳ vọng đúng với AI tạo sinh trong công việc hằng ngày</span> <span class="meta">15 phút</span></a></li>
+<li><a href="03-chat-projects-artifacts.html"><span class="lesson-list-title">Chat, Projects và Artifacts: chọn nơi bắt đầu cho từng việc</span> <span class="meta">35 phút</span></a></li>
+<li><a href="04-research-va-tim-kiem.html"><span class="lesson-list-title">Tìm kiếm web và Research: khi nào dùng, kiểm tra nguồn thế nào</span> <span class="meta">30 phút</span></a></li>
+<li><a href="05-memory.html"><span class="lesson-list-title">Memory trên claude.ai: hoạt động thế nào và bạn kiểm soát ra sao</span> <span class="meta">30 phút</span></a></li>
+<li><a href="06-skills-va-code-execution.html"><span class="lesson-list-title">Skills và code execution: để Claude làm việc có quy trình và tạo file thật</span> <span class="meta">30 phút</span></a></li>
+<li><a href="07-chon-model.html"><span class="lesson-list-title">Chọn model và effort: bốn model Claude hiện hành</span> <span class="meta">40 phút</span></a></li>
+<li><a href="08-quan-ly-hoi-thoai-dai.html"><span class="lesson-list-title">Quản lý hội thoại dài trong claude.ai: chat mới, Projects và Memory</span> <span class="meta">30 phút</span></a></li>
+<li><a href="09-bai-tap-chon-tinh-nang.html"><span class="lesson-list-title">Bài tập: chọn đúng tính năng và model cho từng việc</span> <span class="meta">35 phút</span></a></li>
+<li><a href="10-tong-ket.html"><span class="lesson-list-title">Tổng kết khóa 3: năm nguyên tắc và bước sang Claude Code</span> <span class="meta">15 phút</span></a></li>
+<li><a href="quiz.html">Bài kiểm tra cuối khóa</a></li>
+</ol>
+</aside>
+</div>
+<footer class="site-footer">
+<p>Nội dung tham khảo từ Anthropic Academy, viết lại bằng tiếng Việt. Không phải tài liệu chính thức của Anthropic.</p>
+</footer>
+<script src="../assets/js/quiz.js" defer></script>
+</body>
+</html>

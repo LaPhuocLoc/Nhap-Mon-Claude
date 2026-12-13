@@ -1,0 +1,46 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mt-t1">
+  <title id="mt-t1">Ma trận gợi ý model theo thời gian làm việc và độ rõ ràng của đầu ra</title>
+  <g font-family="var(--font-sans, sans-serif)" fill="var(--text, #1f1d1a)">
+    <text x="190" y="26" font-size="14" font-weight="700">Rõ ràng, kiểm được</text>
+    <text x="360" y="26" font-size="14" font-weight="700">Vài hướng đi</text>
+    <text x="540" y="26" font-size="14" font-weight="700">Mở, cần phán đoán</text>
+
+    <text x="14" y="86" font-size="14" font-weight="700">Vài phút</text>
+    <text x="14" y="190" font-size="14" font-weight="700">Khoảng một giờ</text>
+    <text x="14" y="294" font-size="14" font-weight="700">Nửa ngày trở lên</text>
+
+    <g stroke="var(--border, #d9d2c3)" stroke-width="1.5">
+      <rect x="140" y="38" width="170" height="92" rx="10" fill="var(--surface-2, #efe9dc)"/>
+      <rect x="320" y="38" width="170" height="92" rx="10" fill="var(--surface-2, #efe9dc)"/>
+      <rect x="500" y="38" width="200" height="92" rx="10" fill="var(--surface-2, #efe9dc)"/>
+      <rect x="140" y="142" width="170" height="92" rx="10" fill="var(--surface-2, #efe9dc)"/>
+      <rect x="320" y="142" width="170" height="92" rx="10" fill="var(--surface-2, #efe9dc)"/>
+      <rect x="500" y="142" width="200" height="92" rx="10" fill="var(--surface-2, #efe9dc)"/>
+      <rect x="140" y="246" width="170" height="92" rx="10" fill="var(--surface-2, #efe9dc)"/>
+      <rect x="320" y="246" width="170" height="92" rx="10" fill="var(--surface-2, #efe9dc)"/>
+      <rect x="500" y="246" width="200" height="92" rx="10" fill="var(--surface-2, #efe9dc)"/>
+    </g>
+    <g font-size="15" font-weight="700" fill="var(--accent, #2f6f6a)">
+      <text x="152" y="82">Haiku hoặc</text><text x="152" y="102">Sonnet</text>
+      <text x="332" y="88">Sonnet</text>
+      <text x="512" y="88">Opus</text>
+      <text x="152" y="186">Sonnet</text>
+      <text x="332" y="186">Opus</text>
+      <text x="512" y="186">Opus</text>
+      <text x="152" y="290">Sonnet hoặc</text><text x="152" y="310">Opus</text>
+      <text x="332" y="294">Opus</text>
+      <text x="512" y="290">Opus</text>
+    </g>
+    <g font-size="14" opacity="0.8">
+      <text x="152" y="122">Free: Haiku/Sonnet</text>
+      <text x="332" y="122">Free: Sonnet</text>
+      <text x="512" y="108">Free: Sonnet, effort</text><text x="512" y="124">cao hơn, chia nhỏ</text>
+      <text x="152" y="226">Hàng loạt: Haiku</text>
+      <text x="332" y="212">Free: Sonnet</text>
+      <text x="512" y="204">Chưa đạt: thử Fable</text><text x="512" y="222">Free: Sonnet, chia nhỏ</text>
+      <text x="152" y="330">Free: Sonnet</text>
+      <text x="332" y="320">Free: Sonnet, chia nhỏ</text>
+      <text x="512" y="308">Chưa đạt: thử Fable</text><text x="512" y="326">Free: Sonnet, chia nhỏ</text>
+    </g>
+  </g>
+</svg>
