@@ -57,7 +57,7 @@
 
 **Interfaces:**
 - Cú pháp `os-tabs`:
-  ```
+  ~~~
   ::: os-tabs
   @macos ✓ 2026-12-14
   ```bash
@@ -68,7 +68,7 @@
   …
   ```
   :::
-  ```
+  ~~~
   HTML: các tab theo chuẩn ARIA tabs. Không có JS thì hiện cả hai phần kèm tiêu đề. Bản md: hai tiêu đề `**macOS**` / `**Windows (PowerShell)**`.
 - Cú pháp `terminal`: `::: terminal captures/<file>.txt` (bên trong là chú thích). Transcript gồm dòng đầu là một comment JSON `{"cmd","cwd","date","tool"}`, các dòng sau là output. HTML là khối `.terminal` có thanh tiêu đề và prompt `$`. Bản md là khối ```` ```console ````.
 - `pnpm capture <course> <name> -- <command…>`: chạy lệnh, ghi lại cả stdout lẫn stderr, che thông tin cá nhân, rồi lưu vào `site/courses/<course>/captures/<name>.txt`. Có `redact(text): string` export riêng để test.
