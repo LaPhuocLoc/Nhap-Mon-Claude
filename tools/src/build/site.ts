@@ -11,7 +11,7 @@ import { loadCourse, parseFile, type Course } from './course.js';
 import { exportMarkdown } from './export-md.js';
 import { SITE_TITLE, escapeHtml, renderPage } from './layout.js';
 import { GUIDES_OUT, outputOf } from './links.js';
-import { createRenderContext, renderMarkdownWithToc, type RenderContext } from './markdown.js';
+import { createInlineRenderer, createRenderContext, renderMarkdownWithToc, type RenderContext } from './markdown.js';
 import { QUIZ_LINK_TEXT, parseQuiz, renderQuizPage } from './quiz.js';
 
 export type BuildOptions = { siteDir: string; outDir: string };
@@ -263,7 +263,11 @@ async function buildInto(siteDir: string, outDir: string): Promise<BuildResult> 
         hasQuiz: quiz !== undefined,
       }),
     );
-    if (quiz) await write(quizFile, renderQuizPage(course, quiz, quizFile, outDir));
+    if (quiz) {
+      // quiz.yaml text is Markdown: its relative links are resolved from the course folder, like lesson links.
+      const quizCtx = createRenderContext({ sourceFile: quizSrc, siteDir, outDir, course, pageFile: quizFile });
+      await write(quizFile, renderQuizPage(course, quiz, quizFile, outDir, await createInlineRenderer(quizCtx)));
+    }
 
     const diagrams = join(course.dir, 'diagrams');
     if (existsSync(diagrams)) await cp(diagrams, join(outDir, course.slug, 'md', 'diagrams'), { recursive: true });

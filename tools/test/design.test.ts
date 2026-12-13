@@ -190,6 +190,49 @@ describe('code highlighting contrast (WCAG AA on --code-bg)', () => {
   });
 });
 
+describe('terminal block (components.css)', () => {
+  const tokens = parseTokens(readDesign('tokens.css'));
+  const t = (name: string): string => {
+    const v = tokens.get(name);
+    if (v === undefined) throw new Error(`missing token ${name}`);
+    return v;
+  };
+  const css = readDesign('components.css');
+  /** Declarations of the rule whose selector list is exactly `selector` (top level, column 0). */
+  const rule = (selector: string): Record<string, string> => {
+    const out: Record<string, string> = {};
+    const esc = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    for (const m of css.matchAll(new RegExp(`(?:^|\\n)${esc}\\s*\\{([^}]*)\\}`, 'g'))) {
+      for (const d of m[1]!.matchAll(/([a-z-]+)\s*:\s*([^;]+);/g)) out[d[1]!] = d[2]!.trim();
+    }
+    return out;
+  };
+
+  it('has text >= 4.5:1 and the muted label >= 4.5:1 on the terminal background', () => {
+    expect(contrast(t('--terminal-text'), t('--terminal-bg'))).toBeGreaterThanOrEqual(7);
+    expect(contrast(t('--terminal-muted'), t('--terminal-bg'))).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('has a focus colour >= 3:1 on the terminal background (the page accent is only ~2:1 there)', () => {
+    expect(contrast(t('--accent'), t('--terminal-bg'))).toBeLessThan(3);
+    expect(contrast(t('--terminal-focus'), t('--terminal-bg'))).toBeGreaterThanOrEqual(3);
+  });
+
+  it('draws the focus ring of the scrollable output in that colour, inside the block', () => {
+    const f = rule('.terminal-body:focus-visible');
+    expect(f.outline).toMatch(/var\(--terminal-focus\)/);
+    expect(f.outline).toMatch(/^[2-9]px solid/);
+    // inset, so it is drawn on the terminal background and nothing can clip it
+    expect(f['outline-offset']).toMatch(/^-\d+px$/);
+  });
+
+  it('does not clip focus outlines: .terminal sets no overflow', () => {
+    const box = rule('.terminal');
+    expect(Object.keys(box).filter((k) => k.startsWith('overflow'))).toEqual([]);
+    expect(box['background']).toBe('var(--terminal-bg)');
+  });
+});
+
 describe('design css', () => {
   it('uses no Anthropic fonts, shadows, gradients, CDNs or absolute urls', () => {
     for (const file of DESIGN_FILES) {

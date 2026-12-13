@@ -4,7 +4,10 @@ import matter from 'gray-matter';
 import YAML from 'yaml';
 import { loadLesson } from '../build/course.js';
 import { LinkError, findLinks, resolveLink } from '../build/links.js';
+import { parseOsTabs } from '../build/components/os-tabs.js';
+import { capturePath } from '../build/components/terminal.js';
 import { parseQuiz, parseYamlQuestions } from '../build/quiz.js';
+import { readTranscript } from '../capture/transcript.js';
 import { readSource } from '../text.js';
 
 export type LintIssue = { file: string; line: number; rule: string; message: string };
@@ -188,6 +191,57 @@ function lintQuickcheck(rel: string, lines: string[], fenced: boolean[]): LintIs
   return issues;
 }
 
+/** Blocks `::: <name> …` outside code fences: opening line (1-based), text after the name, and body lines. */
+function containerBlocks(
+  lines: string[],
+  fenced: boolean[],
+  name: string,
+): { line: number; params: string; body: string[] }[] {
+  const out: { line: number; params: string; body: string[] }[] = [];
+  const open = new RegExp(`^(:{3,})\\s*${name}(?:\\s+(.*))?$`);
+  for (let i = 0; i < lines.length; i++) {
+    const m = fenced[i] ? null : open.exec(lines[i]!.trimEnd());
+    if (!m) continue;
+    const body: string[] = [];
+    let j = i + 1;
+    // A longer opening marker (`::::`) may hold shorter blocks inside; it ends at a marker at least as long.
+    const closes = (l: string): boolean => {
+      const c = /^(:{3,})\s*$/.exec(l);
+      return c !== null && c[1]!.length >= m[1]!.length;
+    };
+    for (; j < lines.length && (fenced[j] || !closes(lines[j]!)); j++) body.push(lines[j]!);
+    out.push({ line: i + 1, params: (m[2] ?? '').trim(), body });
+    i = j;
+  }
+  return out;
+}
+
+/** Each `::: os-tabs` has exactly one @macos and one @windows section, each with a known status label. */
+function lintOsTabs(rel: string, lines: string[], fenced: boolean[]): LintIssue[] {
+  const issues: LintIssue[] = [];
+  for (const b of containerBlocks(lines, fenced, 'os-tabs')) {
+    try {
+      parseOsTabs(b.body);
+    } catch (err) {
+      issues.push({ file: rel, line: b.line, rule: 'os-tabs', message: (err as Error).message });
+    }
+  }
+  return issues;
+}
+
+/** Each `::: terminal captures/<tên>.txt` points to a transcript that exists and starts with valid meta. */
+function lintTerminals(rel: string, lines: string[], fenced: boolean[], baseDir: string): LintIssue[] {
+  const issues: LintIssue[] = [];
+  for (const b of containerBlocks(lines, fenced, 'terminal')) {
+    try {
+      readTranscript(capturePath(b.params, baseDir, '').abs, '');
+    } catch (err) {
+      issues.push({ file: rel, line: b.line, rule: 'terminal', message: (err as Error).message.replace(/^: /, '') });
+    }
+  }
+  return issues;
+}
+
 /** Diagrams are inlined into the page: no script, no event handlers, and a <title> for screen readers. */
 function lintSvg(rel: string, text: string): LintIssue[] {
   const issues: LintIssue[] = [];
@@ -246,12 +300,49 @@ function checkCourseFrontmatter(file: string): string | null {
   }
 }
 
+function checkGuideFrontmatter(file: string): string | null {
+  try {
+    const { data } = matter(readText(file), { engines: { yaml: (s: string) => YAML.parse(s, { schema: 'core' }) ?? {} } });
+    if (typeof data.title !== 'string' || data.title.trim() === '') return 'thiếu hoặc sai frontmatter "title"';
+    return null;
+  } catch (err) {
+    return `frontmatter không đọc được: ${(err as Error).message}`;
+  }
+}
+
+const GUIDE_FILE = /^[a-z0-9][a-z0-9-]*\.md$/;
+
+/** `site/guides/*.md`: the lesson rules that make sense outside a course. */
+function lintGuides(siteDir: string, ctx: Ctx): LintIssue[] {
+  const dir = join(siteDir, 'guides');
+  if (!isDir(dir)) return [];
+  const issues: LintIssue[] = [];
+  for (const n of visible(readdirSync(dir))) {
+    if (!n.endsWith('.md')) continue;
+    const abs = join(dir, n);
+    const rel = posix(relative(siteDir, abs));
+    if (!GUIDE_FILE.test(n)) {
+      issues.push({ file: rel, line: 1, rule: 'ascii-slug', message: `tên file hướng dẫn "${n}" phải khớp ${GUIDE_FILE} (build sẽ bỏ qua file này)` });
+    }
+    const err = checkGuideFrontmatter(abs);
+    if (err) issues.push({ file: rel, line: 1, rule: 'frontmatter', message: err });
+    const text = readText(abs);
+    const lines = text.split('\n');
+    const fenced = fencedLines(lines);
+    issues.push(...lintText(rel, text, ctx, { glossary: true, placeholder: true }));
+    issues.push(...lintWidgets(rel, lines, fenced));
+    issues.push(...lintLinks(rel, abs, lines, fenced, siteDir, dir));
+    issues.push(...lintOsTabs(rel, lines, fenced));
+    issues.push(...lintTerminals(rel, lines, fenced, dir));
+  }
+  return issues;
+}
+
 const isDir = (p: string): boolean => existsSync(p) && statSync(p).isDirectory();
 const visible = (names: string[]): string[] => names.filter((n) => !n.startsWith('_')).sort();
 
 export function lintSite(siteDir: string): LintIssue[] {
   const coursesDir = join(siteDir, 'courses');
-  if (!isDir(coursesDir)) return [];
   const sharedRead = (n: string): string => (existsSync(join(siteDir, 'shared', n)) ? readText(join(siteDir, 'shared', n)) : '');
   const glossary = parseGlossary(sharedRead('glossary.md'));
   const ctx: Ctx = {
@@ -262,7 +353,7 @@ export function lintSite(siteDir: string): LintIssue[] {
   const issues: LintIssue[] = [];
   const relOf = (abs: string): string => posix(relative(siteDir, abs));
 
-  for (const cname of visible(readdirSync(coursesDir))) {
+  for (const cname of isDir(coursesDir) ? visible(readdirSync(coursesDir)) : []) {
     const cdir = join(coursesDir, cname);
     if (!isDir(cdir)) continue;
     const add = (abs: string, line: number, rule: string, message: string): void => {
@@ -277,7 +368,10 @@ export function lintSite(siteDir: string): LintIssue[] {
       const text = readText(courseFile);
       const lines = text.split('\n');
       issues.push(...lintText(relOf(courseFile), text, ctx, { glossary: true, placeholder: true }));
-      issues.push(...lintLinks(relOf(courseFile), courseFile, lines, fencedLines(lines), siteDir, cdir));
+      const fenced = fencedLines(lines);
+      issues.push(...lintLinks(relOf(courseFile), courseFile, lines, fenced, siteDir, cdir));
+      issues.push(...lintOsTabs(relOf(courseFile), lines, fenced));
+      issues.push(...lintTerminals(relOf(courseFile), lines, fenced, cdir));
     } else {
       add(courseFile, 1, 'frontmatter', 'không có course.md');
     }
@@ -301,6 +395,8 @@ export function lintSite(siteDir: string): LintIssue[] {
         issues.push(...lintWidgets(rel, lines, fenced));
         issues.push(...lintLinks(rel, abs, lines, fenced, siteDir, cdir));
         issues.push(...lintSvgIds(rel, lines, fenced, cdir));
+        issues.push(...lintOsTabs(rel, lines, fenced));
+        issues.push(...lintTerminals(rel, lines, fenced, cdir));
         if (LESSON_FILE.test(n)) issues.push(...lintQuickcheck(rel, lines, fenced));
       }
     }
@@ -321,6 +417,8 @@ export function lintSite(siteDir: string): LintIssue[] {
     if (existsSync(quiz)) {
       const qtext = readText(quiz);
       issues.push(...lintText(relOf(quiz), qtext, ctx, { glossary: false, placeholder: false }));
+      // Question and answer text is Markdown: its links are resolved as in lessons (from the course folder).
+      issues.push(...lintLinks(relOf(quiz), quiz, qtext.split('\n'), qtext.split('\n').map(() => false), siteDir, cdir));
       try {
         parseQuiz(qtext, 'quiz.yaml');
       } catch (err) {
@@ -328,5 +426,6 @@ export function lintSite(siteDir: string): LintIssue[] {
       }
     }
   }
+  issues.push(...lintGuides(siteDir, ctx));
   return issues;
 }

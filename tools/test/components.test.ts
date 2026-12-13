@@ -156,7 +156,7 @@ describe('widget', () => {
 
 describe('component registry', () => {
   it('lists every component in components/index.ts; no side-effect imports elsewhere', () => {
-    expect(COMPONENTS.map((c) => c.name)).toEqual(['callout', 'figure', 'widget', 'quickcheck']);
+    expect(COMPONENTS.map((c) => c.name)).toEqual(['callout', 'figure', 'widget', 'quickcheck', 'os-tabs', 'terminal']);
     for (const f of ['markdown.ts', 'export-md.ts']) {
       const src = readFileSync(join(here, '..', 'src', 'build', f), 'utf8');
       expect(src, f).not.toMatch(/^import '\.[^']*';$/m);

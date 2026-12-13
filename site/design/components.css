@@ -16,7 +16,10 @@
  *            details > dl.quiz-answers (dt: lựa chọn; dd[data-option]: .quiz-verdict + giải thích);
  *            trạng thái: .is-selected, .is-correct, .is-incorrect, .is-passed, .is-failed
  *            (.quiz-explain đặt ngay sau label.quiz-option, trong cùng <li>)
- *            .terminal > .terminal-bar + pre.terminal-body (span.prompt cho dấu nhắc lệnh)
+ *            .terminal > .terminal-bar (> .terminal-title + time.terminal-date) + pre.terminal-body
+ *            (span.prompt cho dấu nhắc lệnh); .terminal-note ngay sau khối là chú thích
+ *            .os-tabs > .os-panel[data-os] > p.os-heading (> .os-name + .os-status) + nội dung;
+ *            widget os-tabs thêm .os-tablist > button.os-tab[role=tab] (xem widgets.css)
  */
 
 /* ---------- Bố cục trang ---------- */
@@ -684,7 +687,7 @@ legend.quiz-prompt + * {
   background: var(--terminal-bg);
   color: var(--terminal-text);
   border-radius: var(--radius-lg);
-  overflow: hidden;
+  /* Không đặt overflow ở đây: nó sẽ cắt viền focus của khối cuộn bên trong. */
 }
 
 .terminal-bar {
@@ -698,6 +701,17 @@ legend.quiz-prompt + * {
   font-size: var(--fs-xs);
   line-height: var(--lh-ui);
   color: var(--terminal-muted);
+}
+
+.terminal-title {
+  min-width: 0;
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.terminal-date {
+  flex: none;
+  white-space: nowrap;
 }
 
 .terminal-body,
@@ -714,6 +728,12 @@ legend.quiz-prompt + * {
   line-height: var(--lh-code);
 }
 
+/* Viền focus nằm bên trong khối, màu sáng đủ 3:1 trên nền tối (tools/test/design.test.ts). */
+.terminal-body:focus-visible {
+  outline: 2px solid var(--terminal-focus);
+  outline-offset: -4px;
+}
+
 .terminal .prompt {
   color: var(--terminal-muted);
   user-select: none;
@@ -722,6 +742,17 @@ legend.quiz-prompt + * {
 .terminal ::selection {
   background: var(--terminal-border);
   color: var(--terminal-text);
+}
+
+.terminal + .terminal-note {
+  margin-top: calc(var(--space-3) - var(--space-5));
+  margin-bottom: var(--space-5);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.terminal-note > :last-child {
+  margin-bottom: 0;
 }
 
 /* ---------- Danh sách khóa ở trang chủ ---------- */

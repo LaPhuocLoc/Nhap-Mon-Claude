@@ -82,13 +82,18 @@ export const isTextList = (x: unknown, min = 1): x is string[] =>
   Array.isArray(x) && x.length >= min && x.every(isText);
 
 /**
- * Mount `mount` on every `.widget[data-widget="<name>"]` once the DOM is ready.
+ * Mount `mount` on every `.widget[data-widget="<name>"]` once the DOM is ready
+ * (or on every element matching `selector`, for widgets that are not a framed `.widget`).
  * A throwing mount leaves that widget's fallback in place and is reported once.
  */
-export function autoMount(name: string, mount: (el: HTMLElement) => void): void {
+export function autoMount(
+  name: string,
+  mount: (el: HTMLElement) => void,
+  selector: string = `.widget[data-widget="${name}"]`,
+): void {
   if (typeof document === 'undefined') return;
   const run = (): void => {
-    document.querySelectorAll<HTMLElement>(`.widget[data-widget="${name}"]`).forEach((el) => {
+    document.querySelectorAll<HTMLElement>(selector).forEach((el) => {
       try {
         mount(el);
       } catch (err) {

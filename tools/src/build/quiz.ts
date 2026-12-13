@@ -191,13 +191,19 @@ export function quizToMarkdown(questions: QuizQuestion[]): string[] {
 }
 
 /** Builds `<course>/quiz.html`. The last lesson (if any) is the "Bài trước" link. */
-export function renderQuizPage(course: Course, quiz: Quiz, pageFile: string, outDir: string): string {
+export function renderQuizPage(
+  course: Course,
+  quiz: Quiz,
+  pageFile: string,
+  outDir: string,
+  inline: InlineRenderer = plainInline,
+): string {
   const last = course.lessons[course.lessons.length - 1];
   return renderPage({
     title: quiz.title,
     course,
     isQuiz: true,
-    bodyHtml: renderQuizBlock(quiz, 'quiz'),
+    bodyHtml: renderQuizBlock(quiz, 'quiz', 'page', inline),
     pageFile,
     outDir,
     prev: last

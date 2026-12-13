@@ -1,0 +1,2 @@
+<!-- {"cmd":"pnpm check","cwd":"labs/pocket-ledger","date":"2026-12-14","tool":"pnpm"} -->
+✓ 12 test qua

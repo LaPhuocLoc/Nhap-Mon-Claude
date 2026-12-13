@@ -186,6 +186,15 @@ export async function renderMarkdownWithToc(
   return { html, toc: env.toc };
 }
 
+/**
+ * Inline renderer for text that is not a Markdown page (quiz.yaml): code spans, emphasis and links,
+ * with relative links resolved from `ctx.sourceFile` exactly as in lessons.
+ */
+export async function createInlineRenderer(ctx: RenderContext): Promise<(markdown: string) => string> {
+  const md = createMarkdown(await getHighlighter());
+  return (src) => md.renderInline(src, { toc: [], ctx, line: ctx.bodyLine } satisfies RenderEnv);
+}
+
 export async function renderMarkdown(src: string, ctx: RenderContext): Promise<string> {
   return (await renderMarkdownWithToc(src, ctx)).html;
 }
