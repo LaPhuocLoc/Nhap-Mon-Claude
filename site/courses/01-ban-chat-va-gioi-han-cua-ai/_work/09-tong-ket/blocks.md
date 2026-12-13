@@ -46,7 +46,7 @@ Với từng việc, hãy cho mình biết: đặc tính nào dễ gây rắc r�
 
 <!-- BLOCK:callout-next -->
 ::: callout note Bước tiếp theo: khóa 2
-Khóa này là khóa đầu tiên của lộ trình 9 khóa và không cần kiến thức nào từ khóa 2. Khóa kế tiếp là **Khóa 2: Tư duy làm chủ AI khi xây sản phẩm** (sắp ra mắt). Nếu khóa này cho bạn phía máy (bốn đặc tính của model), thì khóa 2 cho bạn phía người: cách quyết định giao việc nào cho AI, mô tả yêu cầu, thẩm định kết quả và chịu trách nhiệm với thứ mình làm ra, dưới tên khung AI Fluency (4D), do Rick Dakan và Joseph Feller phát triển và được Anthropic đưa vào khóa học trên Claude Academy (Delegation, Description, Discernment, Diligence). Khóa 2 dùng bốn đặc tính vừa học làm nền, nên bạn học nối tiếp là hợp lý nhất.
+Khóa này là khóa đầu tiên của lộ trình 9 khóa và không cần kiến thức nào từ khóa 2. Khóa kế tiếp là **[Khóa 2: Tư duy làm chủ AI khi xây sản phẩm](../../02-tu-duy-lam-chu-ai/lessons/01-gioi-thieu.md)**. Nếu khóa này cho bạn phía máy (bốn đặc tính của model), thì khóa 2 cho bạn phía người: cách quyết định giao việc nào cho AI, mô tả yêu cầu, thẩm định kết quả và chịu trách nhiệm với thứ mình làm ra, dưới tên khung AI Fluency (4D), do Rick Dakan và Joseph Feller phát triển và được Anthropic đưa vào khóa học trên Claude Academy (Delegation, Description, Discernment, Diligence). Khóa 2 dùng bốn đặc tính vừa học làm nền, nên bạn học nối tiếp là hợp lý nhất.
 :::
 <!-- /BLOCK -->
 
