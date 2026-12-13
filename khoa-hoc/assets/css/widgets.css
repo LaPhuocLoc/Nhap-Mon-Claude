@@ -1,6 +1,6 @@
 /*
  * Widgets khóa 1 (site/widgets/src/*.ts): predict-reveal, markov, embedding-map,
- * memory-span, steer-scenarios. Phụ thuộc tokens.css, base.css, components.css.
+ * memory-span, steer-scenarios, os-tabs. Phụ thuộc tokens.css, base.css, components.css.
  * Chỉ dùng token; viền mảnh 1px, không đổ bóng, không gradient, không viền dày một bên.
  * Màu nhấn (mực tím) chỉ cho thứ bấm được hoặc đang chọn; dữ liệu dùng mực trung tính.
  *
@@ -1046,4 +1046,93 @@ button.wg-bar-row:hover {
   .steer-nav .btn {
     flex: 1 1 auto;
   }
+}
+
+/* ---------- os-tabs: macOS / Windows ---------- */
+/* Khi tắt JS cả hai phần hiện ra, mỗi phần có tiêu đề riêng; widget thay tiêu đề bằng tab. */
+
+.os-tabs {
+  margin: 0 0 var(--space-5);
+  min-width: 0;
+}
+
+.os-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-ui);
+}
+
+.os-status {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius);
+  font-weight: var(--fw-regular);
+}
+
+.os-status-ok {
+  color: var(--success);
+  background: var(--success-bg);
+}
+
+.os-status-untested {
+  color: var(--warning);
+  background: var(--warning-bg);
+}
+
+.os-panel + .os-panel {
+  margin-top: var(--space-4);
+}
+
+.os-panel > :last-child {
+  margin-bottom: 0;
+}
+
+.os-tabs[data-mounted] .os-heading {
+  display: none;
+}
+
+.os-tabs[data-mounted] .os-panel + .os-panel {
+  margin-top: 0;
+}
+
+.os-panel[hidden] {
+  display: none;
+}
+
+.os-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.os-tab {
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font-sans);
+  font-size: var(--fs-ui);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-ui);
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.os-tab:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.os-tab[aria-selected="true"] {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  border-color: var(--accent);
 }
