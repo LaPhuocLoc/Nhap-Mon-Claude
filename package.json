@@ -13,7 +13,9 @@
     "write": "tsx tools/src/write/cli.ts",
     "capture": "tsx tools/src/capture/cli.ts",
     "test": "pnpm -C tools test",
-    "typecheck": "tsc -p tools/tsconfig.json"
+    "typecheck": "tsc -p tools/tsconfig.json",
+    "lab:pack": "tsx tools/src/lab/pack.ts",
+    "lab:verify": "tsx tools/src/lab/verify.ts"
   },
   "devDependencies": {
     "tsx": "^4.23.15",

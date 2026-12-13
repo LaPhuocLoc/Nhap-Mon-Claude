@@ -10,7 +10,7 @@ import type { WidgetUse } from './components/index.js';
 import { loadCourse, parseFile, type Course } from './course.js';
 import { exportMarkdown } from './export-md.js';
 import { SETUP_GUIDE_LABEL, SETUP_GUIDE_SLUG, SITE_TITLE, escapeHtml, renderPage } from './layout.js';
-import { GUIDES_OUT, outputOf } from './links.js';
+import { DOWNLOAD_FILE, DOWNLOADS_DIR, GUIDES_OUT, outputOf } from './links.js';
 import { createInlineRenderer, createRenderContext, renderMarkdownWithToc, type RenderContext } from './markdown.js';
 import { QUIZ_LINK_TEXT, parseQuiz, renderQuizPage } from './quiz.js';
 
@@ -30,14 +30,44 @@ const MARKER_TEXT =
 
 const totalMinutes = (c: Course): number => c.lessons.reduce((n, l) => n + l.minutes, 0);
 
-function discoverCourses(siteDir: string): Course[] {
+/** Course folders: `site/courses/<name>/`, not starting with `_`. */
+function courseFolders(siteDir: string): string[] {
   const root = join(siteDir, 'courses');
   if (!existsSync(root)) return [];
-  const courses = readdirSync(root)
-    .filter((n) => !n.startsWith('_') && statSync(join(root, n)).isDirectory())
-    .filter((n) => existsSync(join(root, n, 'course.md')))
-    .map((n) => loadCourse(join(root, n)));
+  return readdirSync(root)
+    .filter((n) => !n.startsWith('_') && !n.startsWith('.') && statSync(join(root, n)).isDirectory())
+    .sort();
+}
+
+/** Courses with a course.md. A folder without one is skipped with a warning (it may only hold downloads/ so far). */
+function discoverCourses(siteDir: string, warnings: string[]): Course[] {
+  const courses: Course[] = [];
+  for (const n of courseFolders(siteDir)) {
+    const dir = join(siteDir, 'courses', n);
+    if (existsSync(join(dir, 'course.md'))) courses.push(loadCourse(dir));
+    else warnings.push(`courses/${n}: chưa có course.md, bỏ qua (chỉ chép ${DOWNLOADS_DIR}/ nếu có)`);
+  }
   return courses.sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
+}
+
+/**
+ * `site/courses/<c>/downloads/*` → `<out>/<c>/downloads/*`, byte for byte (zip of the lab app…),
+ * for every course folder, so a lesson or a guide can link to it even before the course has pages.
+ */
+async function copyDownloads(siteDir: string, outDir: string, warnings: string[]): Promise<void> {
+  for (const n of courseFolders(siteDir)) {
+    const src = join(siteDir, 'courses', n, DOWNLOADS_DIR);
+    if (!existsSync(src) || !statSync(src).isDirectory()) continue;
+    for (const f of readdirSync(src).sort()) {
+      if (f.startsWith('.') || f.startsWith('_')) continue;
+      if (!DOWNLOAD_FILE.test(f) || !statSync(join(src, f)).isFile()) {
+        warnings.push(`courses/${n}/${DOWNLOADS_DIR}/${f}: tên file phải khớp ${DOWNLOAD_FILE} và là file thường, bỏ qua`);
+        continue;
+      }
+      await mkdir(join(outDir, n, DOWNLOADS_DIR), { recursive: true });
+      await cp(join(src, f), join(outDir, n, DOWNLOADS_DIR, f));
+    }
+  }
 }
 
 type Guide = { slug: string; file: string; title: string; body: string; bodyLine: number };
@@ -192,7 +222,7 @@ export async function buildSite(opts: BuildOptions): Promise<BuildResult> {
 async function buildInto(siteDir: string, outDir: string): Promise<BuildResult> {
   const pages: string[] = [];
   const warnings: string[] = [];
-  const courses = discoverCourses(siteDir);
+  const courses = discoverCourses(siteDir, warnings);
   const guides = discoverGuides(siteDir);
   const widgetsDir = join(siteDir, 'widgets', 'src');
   const hasSetupGuide = guides.some((g) => g.slug === SETUP_GUIDE_SLUG);
@@ -201,6 +231,7 @@ async function buildInto(siteDir: string, outDir: string): Promise<BuildResult> 
   await writeFile(join(outDir, BUILD_MARKER), MARKER_TEXT, 'utf8');
   await copyAssets(outDir);
   await bundleWidgets(outDir, widgetsDir);
+  await copyDownloads(siteDir, outDir, warnings);
 
   const write = async (file: string, text: string, page = true): Promise<void> => {
     await mkdir(dirname(file), { recursive: true });

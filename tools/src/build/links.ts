@@ -11,6 +11,7 @@ import { relPath } from '../paths.js';
  *   `../../02-khoa/lessons/03-bai.md`   a lesson of another course
  *   `../course.md`                      a course page
  *   `../../../guides/cai-dat.md`        a shared guide (from a lesson; `../../guides/…` from course.md)
+ *   `../downloads/pocket-ledger.zip`    a file to download, copied as is (works even before course.md exists)
  *
  * The HTML pages and the Markdown export live at other places, so every link is mapped to the
  * output file it stands for, then made relative to the page that contains it.
@@ -32,6 +33,10 @@ const COURSE_DIR = /^[^_]/;
 
 export const GUIDES_OUT = 'huong-dan';
 
+/** Files a course offers for download: `site/courses/<c>/downloads/<name>` → `<c>/downloads/<name>`. */
+export const DOWNLOADS_DIR = 'downloads';
+export const DOWNLOAD_FILE = /^[a-z0-9][a-z0-9.-]*$/;
+
 const toPosix = (p: string): string => p.split(sep).join('/');
 
 /** Where a published source file ends up, or undefined when it is not published. */
@@ -41,6 +46,11 @@ export function outputOf(absSource: string, siteDir: string): OutputPaths | unde
   const p = rel.split('/');
   if (p[0] === 'courses' && p.length >= 3 && COURSE_DIR.test(p[1]!)) {
     const course = p[1]!;
+    if (p.length === 4 && p[2] === DOWNLOADS_DIR && DOWNLOAD_FILE.test(p[3]!)) {
+      // Copied for every course folder, with or without course.md (see copyDownloads in site.ts).
+      const file = `${course}/${DOWNLOADS_DIR}/${p[3]}`;
+      return { html: file, md: file };
+    }
     if (!existsSync(join(siteDir, 'courses', course, 'course.md'))) return undefined;
     if (p.length === 3 && p[2] === 'course.md') {
       const html = `${course}/index.html`;
@@ -90,7 +100,7 @@ export function resolveLink(href: string, fromFile: string, siteDir: string): Re
   const target = outputOf(abs, siteDir);
   if (!target) {
     throw new LinkError(
-      `link "${href}" trỏ tới file không được xuất bản (chỉ link tới bài trong lessons/, course.md, diagrams/ hoặc guides/)`,
+      `link "${href}" trỏ tới file không được xuất bản (chỉ link tới bài trong lessons/, course.md, diagrams/, downloads/ hoặc guides/)`,
     );
   }
   return { external: false, target, hash };

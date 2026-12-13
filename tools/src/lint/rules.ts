@@ -3,7 +3,7 @@ import { join, relative, resolve, sep } from 'node:path';
 import matter from 'gray-matter';
 import YAML from 'yaml';
 import { loadLesson } from '../build/course.js';
-import { LinkError, findLinks, resolveLink } from '../build/links.js';
+import { DOWNLOAD_FILE, DOWNLOADS_DIR, LinkError, findLinks, resolveLink } from '../build/links.js';
 import { OS_NESTED_HELP, parseOsTabs } from '../build/components/os-tabs.js';
 import { capturePath } from '../build/components/terminal.js';
 import { parseQuiz, parseYamlQuestions } from '../build/quiz.js';
@@ -390,7 +390,18 @@ export function lintSite(siteDir: string): LintIssue[] {
     };
     if (!COURSE_DIR.test(cname)) add(cdir, 1, 'ascii-slug', `tên thư mục khóa "${cname}" phải khớp ${COURSE_DIR}`);
 
+    const downloadsDir = join(cdir, DOWNLOADS_DIR);
+    if (isDir(downloadsDir)) {
+      for (const n of visible(readdirSync(downloadsDir))) {
+        if (n.startsWith('.')) continue;
+        if (!DOWNLOAD_FILE.test(n)) add(join(downloadsDir, n), 1, 'ascii-slug', `tên file tải về "${n}" phải khớp ${DOWNLOAD_FILE}`);
+      }
+    }
+
     const courseFile = join(cdir, 'course.md');
+    // A course folder that so far only holds downloads/ (the build copies it and skips the folder).
+    const onlyDownloads = visible(readdirSync(cdir)).every((n) => n === DOWNLOADS_DIR || n.startsWith('.'));
+    if (!existsSync(courseFile) && onlyDownloads) continue;
     if (existsSync(courseFile)) {
       const err = checkCourseFrontmatter(courseFile);
       if (err) add(courseFile, 1, 'frontmatter', err);
