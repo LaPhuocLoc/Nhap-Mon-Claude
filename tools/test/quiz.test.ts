@@ -58,6 +58,18 @@ describe('parseQuiz', () => {
   });
 });
 
+describe('accessibility markup', () => {
+  it('groups options with fieldset/legend, hints multi, pre-renders live regions', () => {
+    const h = read('98-quiz/quiz.html');
+    expect(h.match(/<fieldset class="quiz-question"/g)!.length).toBe(2);
+    expect(h).toContain('<legend class="quiz-prompt">Một đáp án đúng?</legend>');
+    expect(h).toContain('<legend class="quiz-prompt">Nhiều đáp án đúng? <span class="quiz-hint">(Chọn tất cả đáp án đúng)</span></legend>');
+    expect(h.match(/\(Chọn tất cả đáp án đúng\)/g)!.length).toBe(1);
+    expect(h.match(/<div class="quiz-feedback" aria-live="polite"><\/div>/g)!.length).toBe(2);
+    expect(h).toContain('<div class="quiz-result" aria-live="polite"></div>');
+  });
+});
+
 describe('quiz page', () => {
   it('is built with embedded JSON, no-JS details and quiz.js', () => {
     const h = read('98-quiz/quiz.html');

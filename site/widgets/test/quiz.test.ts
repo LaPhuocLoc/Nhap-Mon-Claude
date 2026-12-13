@@ -68,6 +68,34 @@ function root(): HTMLElement {
 }
 const click = (el: Element) => (el as HTMLElement).click();
 
+describe('mountQuiz focus and live regions', () => {
+  it('fills live regions and moves focus', () => {
+    const r = root();
+    document.body.append(r);
+    mountQuiz(r);
+    const qs = r.querySelectorAll('.quiz-question');
+    const fb = qs[0]!.querySelector<HTMLElement>('.quiz-feedback')!;
+    expect(fb.getAttribute('aria-live')).toBe('polite');
+    expect(fb.textContent).toBe('');
+    const result = r.querySelector<HTMLElement>('.quiz-result')!;
+    expect(result.getAttribute('aria-live')).toBe('polite');
+    expect(result.textContent).toBe('');
+    click(qs[0]!.querySelectorAll('input')[0]!);
+    click(qs[0]!.querySelector('.quiz-actions .btn')!);
+    expect(fb.textContent).toContain('Đúng');
+    expect(document.activeElement).toBe(fb);
+    click(qs[1]!.querySelectorAll('input')[0]!);
+    click(qs[1]!.querySelector('.quiz-actions .btn')!);
+    const score = r.querySelector('.quiz-score')!;
+    expect(result.contains(score)).toBe(true);
+    expect(document.activeElement).toBe(score);
+    click([...r.querySelectorAll('button')].find((b) => b.textContent === 'Làm lại')!);
+    expect(document.activeElement).toBe(qs[0]!.querySelector('input'));
+    expect(result.textContent).toBe('');
+    expect(fb.textContent).toBe('');
+  });
+});
+
 describe('mountQuiz', () => {
   it('mounts, hides details, checks and shows explanations and score', () => {
     const r = root();

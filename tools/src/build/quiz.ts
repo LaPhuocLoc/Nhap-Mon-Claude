@@ -117,8 +117,9 @@ export function renderQuizBlock(
             `<li><strong>${o.correct ? 'Đúng' : 'Chưa đúng'}:</strong> ${escapeHtml(o.text)}. ${escapeHtml(o.explain)}</li>`,
         )
         .join('\n');
-      return `<div class="quiz-question" data-question="${escapeHtml(q.id)}">
-<p class="quiz-prompt">${escapeHtml(q.prompt)}</p>
+      const hint = q.multi ? ' <span class="quiz-hint">(Chọn tất cả đáp án đúng)</span>' : '';
+      return `<fieldset class="quiz-question" data-question="${escapeHtml(q.id)}">
+<legend class="quiz-prompt">${escapeHtml(q.prompt)}${hint}</legend>
 <ul class="quiz-options">
 ${options}
 </ul>
@@ -128,13 +129,15 @@ ${options}
 ${answers}
 </ul>
 </details>
-</div>`;
+<div class="quiz-feedback" aria-live="polite"></div>
+</fieldset>`;
     })
     .join('\n');
   const payload = { ...data, variant };
   return `<div class="quiz" data-quiz data-variant="${variant}">
 <script type="application/json">${jsonForScript(payload)}</script>
 ${questions}
+<div class="quiz-result" aria-live="polite"></div>
 </div>
 `;
 }

@@ -468,6 +468,41 @@ figcaption {
   border-radius: var(--radius-lg);
 }
 
+/* <fieldset>/<legend> nhóm các lựa chọn với câu hỏi cho trình đọc màn hình; nhìn như khối thường. */
+fieldset.quiz-question {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend.quiz-prompt {
+  float: left;
+  width: 100%;
+  padding: 0;
+}
+
+legend.quiz-prompt + * {
+  clear: both;
+}
+
+.quiz-hint {
+  font-weight: var(--fw-regular, 400);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.quiz-feedback:empty,
+.quiz-result:empty {
+  display: none;
+}
+
+.quiz-feedback {
+  margin-top: var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+}
+
 .quiz-question + .quiz-question {
   margin-top: var(--space-6);
   padding-top: var(--space-5);

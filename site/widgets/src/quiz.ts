@@ -45,6 +45,12 @@ export function mountQuiz(root: HTMLElement): void {
   const showScore = data.variant !== 'quickcheck';
   const blocks = [...root.querySelectorAll<HTMLElement>('.quiz-question')];
   const checked: boolean[] = blocks.map(() => false);
+  let result = root.querySelector<HTMLElement>('.quiz-result');
+  if (!result) {
+    result = el('div', 'quiz-result');
+    result.setAttribute('aria-live', 'polite');
+    root.append(result);
+  }
   let score: HTMLElement | undefined;
   let retry: HTMLButtonElement | undefined;
 
@@ -56,12 +62,12 @@ export function mountQuiz(root: HTMLElement): void {
     if (showScore) {
       const r = scoreQuiz(data, blocks.map((_, i) => picked(i)));
       score = el('div', `quiz-score ${r.passed ? 'is-passed' : 'is-failed'}`);
-      score.setAttribute('role', 'status');
+      score.tabIndex = -1;
       const pct = Math.round((r.score / Math.max(r.total, 1)) * 100);
       score.textContent = `Điểm của bạn: ${r.score}/${r.total} (${pct}%). ${
         r.passed ? 'Đạt' : 'Chưa đạt — xem lại các bài liên quan'
       }`;
-      root.append(score);
+      result!.append(score);
     }
     retry = el('button', 'btn', 'Làm lại');
     retry.type = 'button';
@@ -70,10 +76,12 @@ export function mountQuiz(root: HTMLElement): void {
     bar.append(retry);
     root.append(bar);
     root.dataset.done = '';
+    score?.focus();
   };
 
   function reset(): void {
     score?.remove();
+    result!.textContent = '';
     retry?.parentElement?.remove();
     score = undefined;
     retry = undefined;
@@ -81,6 +89,8 @@ export function mountQuiz(root: HTMLElement): void {
     blocks.forEach((b, i) => {
       checked[i] = false;
       b.querySelectorAll('.quiz-explain').forEach((n) => n.remove());
+      const fb = b.querySelector('.quiz-feedback');
+      if (fb) fb.textContent = '';
       b.querySelectorAll<HTMLElement>('.quiz-option').forEach((o) => o.classList.remove('is-selected', 'is-correct', 'is-incorrect'));
       b.querySelectorAll<HTMLInputElement>('input').forEach((inp) => {
         inp.checked = false;
@@ -92,6 +102,7 @@ export function mountQuiz(root: HTMLElement): void {
         btn.hidden = false;
       }
     });
+    blocks[0]?.querySelector<HTMLInputElement>('input')?.focus();
   }
 
   blocks.forEach((block, qi) => {
@@ -100,6 +111,13 @@ export function mountQuiz(root: HTMLElement): void {
     const inputs = [...block.querySelectorAll<HTMLInputElement>('input')];
     const labels = [...block.querySelectorAll<HTMLElement>('.quiz-option')];
     block.querySelectorAll('details').forEach((d) => (d.hidden = true));
+    let feedback = block.querySelector<HTMLElement>('.quiz-feedback');
+    if (!feedback) {
+      feedback = el('div', 'quiz-feedback');
+      feedback.setAttribute('aria-live', 'polite');
+      block.append(feedback);
+    }
+    feedback.tabIndex = -1;
 
     const btn = el('button', 'btn btn-primary', 'Kiểm tra');
     btn.type = 'button';
@@ -132,6 +150,10 @@ export function mountQuiz(root: HTMLElement): void {
         box.append(verdict, ' ', g.explanations[k] ?? '');
         label.parentElement?.append(box);
       });
+      feedback!.textContent = g.correct
+        ? 'Đúng. Giải thích nằm dưới từng lựa chọn.'
+        : 'Chưa đúng. Giải thích nằm dưới từng lựa chọn.';
+      feedback!.focus(); // the button and inputs just became disabled; keep focus on something readable
       finish();
     });
   });
