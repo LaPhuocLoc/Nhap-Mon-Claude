@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="t d">
+  <title id="t">Bốn thứ lái câu trả lời của model</title>
+  <desc id="d">Bốn ô bên trái là system prompt, chỉ dẫn, ví dụ và ngữ cảnh, cùng đi vào model ở giữa; model tạo ra câu trả lời bên phải. Dưới câu trả lời có ô nét đứt "ý định trong đầu bạn" và nhãn khoảng trống giữa câu chữ và ý định.</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--accent, #2f6f6a)"/>
+    </marker>
+  </defs>
+  <g font-family="var(--font-sans, sans-serif)" fill="var(--text, #1f1d1a)">
+    <!-- four inputs -->
+    <g stroke="var(--border, #d9d2c3)" stroke-width="1.5" fill="var(--surface-2, #efe9dc)">
+      <rect x="16" y="14" width="250" height="64" rx="10"/>
+      <rect x="16" y="94" width="250" height="64" rx="10"/>
+      <rect x="16" y="174" width="250" height="64" rx="10"/>
+      <rect x="16" y="254" width="250" height="64" rx="10"/>
+    </g>
+    <g stroke="none">
+      <text x="32" y="42" font-size="17" font-weight="700">System prompt</text>
+      <text x="32" y="64" font-size="14">lời dặn nền, giữ xuyên suốt</text>
+      <text x="32" y="122" font-size="17" font-weight="700">Chỉ dẫn</text>
+      <text x="32" y="144" font-size="14">câu bạn gõ lúc này</text>
+      <text x="32" y="202" font-size="17" font-weight="700">Ví dụ</text>
+      <text x="32" y="224" font-size="14">3 đến 5 mẫu kết quả mong muốn</text>
+      <text x="32" y="282" font-size="17" font-weight="700">Ngữ cảnh</text>
+      <text x="32" y="304" font-size="14">file đính kèm, lịch sử chat</text>
+    </g>
+    <!-- arrows to model -->
+    <g stroke="var(--accent, #2f6f6a)" stroke-width="2" fill="none" marker-end="url(#ah)">
+      <path d="M266 46 C 300 46, 300 138, 332 138"/>
+      <path d="M266 126 C 300 126, 300 158, 332 158"/>
+      <path d="M266 206 C 300 206, 300 182, 332 182"/>
+      <path d="M266 286 C 300 286, 300 202, 332 202"/>
+    </g>
+    <!-- model -->
+    <rect x="334" y="120" width="110" height="100" rx="12" fill="var(--accent, #2f6f6a)" stroke="none"/>
+    <text x="389" y="167" font-size="18" font-weight="700" text-anchor="middle" fill="#ffffff">Model</text>
+    <text x="389" y="190" font-size="14" text-anchor="middle" fill="#ffffff">chỉ thấy chữ</text>
+    <!-- arrow to answer -->
+    <path d="M444 170 L 498 170" stroke="var(--accent, #2f6f6a)" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+    <!-- answer -->
+    <rect x="500" y="122" width="204" height="96" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="516" y="160" font-size="17" font-weight="700">Câu trả lời</text>
+    <text x="516" y="184" font-size="14">bám theo cả bốn thứ,</text>
+    <text x="516" y="204" font-size="14">đúng chữ bạn viết</text>
+    <!-- intent -->
+    <rect x="500" y="268" width="204" height="80" rx="10" fill="none" stroke="var(--accent, #2f6f6a)" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="516" y="294" font-size="17" font-weight="700">Ý định của bạn</text>
+    <text x="516" y="316" font-size="14">nằm trong đầu bạn,</text>
+    <text x="516" y="336" font-size="14">không có trong chữ</text>
+    <!-- gap -->
+    <path d="M602 222 L 602 264" stroke="var(--accent, #2f6f6a)" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+    <text x="614" y="248" font-size="14" fill="var(--accent, #2f6f6a)" font-weight="700">khoảng trống</text>
+  </g>
+</svg>

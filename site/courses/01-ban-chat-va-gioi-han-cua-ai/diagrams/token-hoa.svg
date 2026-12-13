@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="t-th d-th" font-family="var(--font-sans, sans-serif)">
+  <title id="t-th">Câu tiếng Việt được cắt thành token (hình minh họa)</title>
+  <desc id="d-th">Một câu tiếng Việt đi vào bộ tách token. Hai cách chia giả định cho thấy cùng một câu có thể bị cắt thành các mảnh khác nhau. Mỗi mảnh gắn với một số hiệu, và model dự đoán mảnh kế tiếp.</desc>
+
+  <rect x="0" y="0" width="720" height="360" fill="var(--surface, #faf7f0)"/>
+
+  <text x="360" y="26" text-anchor="middle" font-size="17" font-weight="600" fill="var(--text, #1f1d1a)">Từ câu chữ đến token (hình minh họa)</text>
+
+  <!-- câu gốc -->
+  <rect x="150" y="40" width="420" height="38" rx="8" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/>
+  <text x="360" y="65" text-anchor="middle" font-size="17" fill="var(--text, #1f1d1a)">Sáng nay trời mưa nên mình ở nhà</text>
+
+  <!-- mũi tên 1 -->
+  <path d="M360 80 L360 104" stroke="var(--accent, #2f6f6a)" stroke-width="2" fill="none"/>
+  <path d="M354 98 L360 106 L366 98 Z" fill="var(--accent, #2f6f6a)"/>
+  <text x="376" y="98" font-size="14" fill="var(--text, #1f1d1a)">tokenizer cắt câu thành các mảnh</text>
+
+  <!-- cách chia A -->
+  <text x="68" y="128" font-size="14" fill="var(--text, #1f1d1a)">Cách chia A (giả định): mỗi từ một mảnh</text>
+  <g font-size="15" text-anchor="middle" fill="var(--text, #1f1d1a)">
+    <rect x="68"  y="136" width="66" height="34" rx="6" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/><text x="101" y="158">Sáng</text>
+    <rect x="142" y="136" width="66" height="34" rx="6" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/><text x="175" y="158">nay</text>
+    <rect x="216" y="136" width="66" height="34" rx="6" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/><text x="249" y="158">trời</text>
+    <rect x="290" y="136" width="66" height="34" rx="6" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/><text x="323" y="158">mưa</text>
+    <rect x="364" y="136" width="66" height="34" rx="6" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/><text x="397" y="158">nên</text>
+    <rect x="438" y="136" width="66" height="34" rx="6" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/><text x="471" y="158">mình</text>
+    <rect x="512" y="136" width="66" height="34" rx="6" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/><text x="545" y="158">ở</text>
+    <rect x="586" y="136" width="66" height="34" rx="6" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)"/><text x="619" y="158">nhà</text>
+  </g>
+
+  <!-- cách chia B -->
+  <text x="68" y="196" font-size="14" fill="var(--text, #1f1d1a)">Cách chia B (giả định): có mảnh gộp hai từ, có từ bị cắt đôi</text>
+  <g font-size="15" text-anchor="middle" fill="var(--text, #1f1d1a)">
+    <rect x="68"  y="204" width="100" height="34" rx="6" fill="var(--surface-2, #efe9dc)" stroke="var(--accent, #2f6f6a)" stroke-width="1.5"/><text x="118" y="226">Sáng nay</text>
+    <rect x="176" y="204" width="66"  height="34" rx="6" fill="var(--surface-2, #efe9dc)" stroke="var(--accent, #2f6f6a)" stroke-width="1.5"/><text x="209" y="226">trời</text>
+    <rect x="250" y="204" width="50"  height="34" rx="6" fill="var(--surface-2, #efe9dc)" stroke="var(--accent, #2f6f6a)" stroke-width="1.5"/><text x="275" y="226">mư</text>
+    <rect x="308" y="204" width="36"  height="34" rx="6" fill="var(--surface-2, #efe9dc)" stroke="var(--accent, #2f6f6a)" stroke-width="1.5"/><text x="326" y="226">a</text>
+    <rect x="352" y="204" width="110" height="34" rx="6" fill="var(--surface-2, #efe9dc)" stroke="var(--accent, #2f6f6a)" stroke-width="1.5"/><text x="407" y="226">nên mình</text>
+    <rect x="470" y="204" width="40"  height="34" rx="6" fill="var(--surface-2, #efe9dc)" stroke="var(--accent, #2f6f6a)" stroke-width="1.5"/><text x="490" y="226">ở</text>
+    <rect x="518" y="204" width="60"  height="34" rx="6" fill="var(--surface-2, #efe9dc)" stroke="var(--accent, #2f6f6a)" stroke-width="1.5"/><text x="548" y="226">nhà</text>
+  </g>
+
+  <!-- mũi tên 2 -->
+  <path d="M360 242 L360 262" stroke="var(--accent, #2f6f6a)" stroke-width="2" fill="none"/>
+  <path d="M354 256 L360 264 L366 256 Z" fill="var(--accent, #2f6f6a)"/>
+  <text x="376" y="257" font-size="14" fill="var(--text, #1f1d1a)">mỗi mảnh gắn với một số hiệu</text>
+
+  <!-- hộp model -->
+  <rect x="68" y="272" width="584" height="44" rx="8" fill="var(--surface-2, #efe9dc)" stroke="var(--accent, #2f6f6a)" stroke-width="2"/>
+  <text x="360" y="299" text-anchor="middle" font-size="16" fill="var(--text, #1f1d1a)">Chấm điểm mọi mảnh có thể đứng kế tiếp, chọn một mảnh, rồi lặp lại</text>
+
+  <text x="360" y="336" text-anchor="middle" font-size="14" fill="var(--text, #1f1d1a)">Hai cách chia trên chỉ để minh họa khái niệm.</text>
+  <text x="360" y="354" text-anchor="middle" font-size="14" fill="var(--text, #1f1d1a)">Ranh giới token thật do tokenizer của từng model quyết định.</text>
+</svg>

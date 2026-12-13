@@ -1,0 +1,110 @@
+title: "Bài kiểm tra cuối khóa: Bản chất và giới hạn của AI"
+passPercent: 70
+questions:
+  - id: q01
+    prompt: "Bạn nhờ Claude soạn một email giới thiệu dịch vụ. Bản nháp đọc rất trôi chảy, nhưng có một chi tiết bạn kiểm lại thì thấy sai. Lời giải thích nào khớp nhất với cách bài mở đầu khóa nhìn vấn đề này?"
+    options:
+      - { text: "Đây là lỗi phần mềm nhất thời; khi nhà phát triển sửa xong thì Claude sẽ không còn viết sai nữa.", correct: false, explain: "Khóa này không hứa AI sẽ hết sai. Điều khóa hứa là bạn biết khi nào cần kiểm lại (xem bài 01)." }
+      - { text: "Claude chỉ viết trôi chảy khi nó biết chắc, nên văn bản càng mượt thì càng đáng tin.", correct: false, explain: "Ngược lại: độ trôi chảy và giọng chắc chắn không phải bằng chứng cho độ chính xác (xem bài 03)." }
+      - { text: "Điểm mạnh và điểm yếu đến từ cùng một cơ chế: model được luyện để viết tiếp văn bản nên viết trôi chảy, và cũng chính vì vậy có thể viết trôi chảy cả điều sai.", correct: true, explain: "Đúng. Đây là ý chạy suốt khóa (bài 01 và bài 02): sự trôi chảy là điểm mạnh, nhưng không phải bằng chứng của sự đúng." }
+      - { text: "Claude luôn tra Internet trước khi viết, nên chi tiết sai là do trang web nguồn sai.", correct: false, explain: "Kiến thức nền của Claude đến từ huấn luyện chứ không phải tra cứu lúc trả lời, và Claude không phải lúc nào cũng tìm web (xem bài 05)." }
+  - id: q02
+    prompt: "Đồng nghiệp nhắn cho bạn: 'Claude làm sai bảng số liệu của mình rồi, AI này dở lắm.' Bạn muốn giúp tìm nguyên nhân. Câu hỏi nên hỏi đầu tiên là gì?"
+    options:
+      - { text: "Bạn đang dùng model nào, trong sản phẩm nào (claude.ai, Claude Code hay API) và đã đưa chỉ dẫn gì?", correct: true, explain: "Đúng. Chữ 'Claude' chỉ cả model (bộ não) lẫn sản phẩm (nơi dùng model), và mỗi thứ cùng với chỉ dẫn đều có thể là nguồn của lỗi (xem bài 02)." }
+      - { text: "Claude là AI tạo sinh hay AI phân loại?", correct: false, explain: "Claude là model ngôn ngữ lớn sinh văn bản. Biết điều này giúp hiểu loại AI, nhưng không giúp định vị một lần làm sai cụ thể (xem bài 02)." }
+      - { text: "Bạn đã đổi sang model mới nhất chưa? Model mới nhất thì không sai.", correct: false, explain: "Không có model nào không sai, và không có model 'tốt hơn tuyệt đối': mỗi model cân bằng tốc độ, chi phí và độ thông minh khác nhau. Model chỉ là một trong ba biến số (xem bài 02)." }
+      - { text: "Đây chỉ là sự cố ngẫu nhiên của một lần chạy, cứ hỏi lại là ra kết quả đúng.", correct: false, explain: "Hỏi lại có thể ra kết quả khác (xem bài 04), nhưng không thay được việc tìm ra biến số gây sai: model, sản phẩm hay chỉ dẫn." }
+  - id: q03
+    prompt: "Bạn vừa viết xong một kế hoạch dự án và muốn Claude góp ý thật lòng. Vì rất tâm đắc, bạn định gõ: 'Mình thấy kế hoạch này cực kỳ chắc chắn rồi, bạn đồng ý chứ?' Cách nào hợp lý hơn?"
+    options:
+      - { text: "Gõ đúng câu đó; nếu Claude đồng ý thì kế hoạch chắc chắn tốt.", correct: false, explain: "Câu hỏi đã lộ sẵn kết luận bạn mong muốn. Nghiên cứu của Anthropic (10/2023) thấy dữ liệu ưu tiên của người có xu hướng thích câu trả lời khớp quan điểm người hỏi, nên trợ lý có thể chiều lòng (xem bài 03)." }
+      - { text: "Nhờ rõ ràng: 'Hãy phản biện thẳng thắn điểm yếu của kế hoạch này', và không nêu trước kết luận mình mong muốn.", correct: true, explain: "Đúng. Xin phản biện cụ thể thay vì xin sự đồng tình là cách giảm nguy cơ chiều lòng (xem bài 03)." }
+      - { text: "Hỏi lại cùng câu trong vài chat mới, khi nào Claude đồng ý thì dùng kết quả đó.", correct: false, explain: "Chọn lần trả lời vừa ý là tự tạo ra sự chiều lòng. Câu trả lời khác nhau giữa các lần chỉ do yếu tố ngẫu nhiên khi sinh chữ, không nói lên kế hoạch tốt hay xấu (xem bài 03 và bài 04)." }
+      - { text: "Tăng temperature để Claude bớt nể nang.", correct: false, explain: "Temperature chỉ điều khiển độ ngẫu nhiên khi chọn chữ, không điều khiển độ thẳng thắn. Ngoài ra, Anthropic khuyên bỏ hẳn tham số này; với các model Claude 5, đặt temperature khác mặc định sẽ bị API báo lỗi (xem bài 04)." }
+  - id: q04
+    prompt: "Bạn nhờ Claude đặt tên cho một chiến dịch. Bạn hỏi cùng một câu trong ba chat mới và nhận ba danh sách hơi khác nhau, dù ý gần giống. Nguyên nhân hợp lý nhất là gì?"
+    options:
+      - { text: "Mỗi chat mới, Claude lấy dữ liệu từ một kho khác nhau.", correct: false, explain: "Lúc trả lời, Claude không mở kho dữ liệu huấn luyện ra tra cứu; kiến thức nằm sẵn trong model (xem bài 04 và bài 05)." }
+      - { text: "Claude nhớ các lần hỏi trước và cố ý đưa đáp án mới cho bạn đỡ chán.", correct: false, explain: "Mặc định mỗi chat mới là một trang giấy trắng, Claude không thấy nội dung các chat khác (xem bài 06)." }
+      - { text: "Hệ thống bị lỗi; khi hoạt động đúng thì cùng một câu hỏi phải ra đúng cùng một câu trả lời.", correct: false, explain: "Biến thiên là đặc điểm bình thường của việc sinh chữ. Ngay cả khi đặt temperature bằng 0, kết quả qua API vẫn không hoàn toàn xác định (xem bài 04)." }
+      - { text: "Ở mỗi bước, model chấm điểm các mảnh chữ có thể đứng tiếp rồi chọn theo xác suất, không luôn chọn mảnh điểm cao nhất, nên mỗi lần ra một khác.", correct: true, explain: "Đúng, đó là sampling. Với việc sáng tạo như đặt tên, chạy lại nhiều lần là cách lấy thêm phương án (xem bài 04)." }
+  - id: q05
+    prompt: "Một đồng nghiệp đọc tài liệu cũ rồi bảo: 'Chỉ cần đặt temperature bằng 0 là Claude trả lời giống hệt nhau mọi lần, mình sẽ làm vậy với Claude 5 qua API.' Nhận định nào đúng nhất?"
+    options:
+      - { text: "Đúng, temperature bằng 0 bảo đảm kết quả giống hệt từng chữ.", correct: false, explain: "Tài liệu của Anthropic nêu rõ: ngay cả khi temperature bằng 0, kết quả vẫn không hoàn toàn xác định (xem bài 04)." }
+      - { text: "Sai, vì temperature chỉ quyết định độ dài câu trả lời, không liên quan đến độ ngẫu nhiên.", correct: false, explain: "Temperature chính là núm điều khiển độ ngẫu nhiên khi chọn chữ: cao thì đa dạng hơn, thấp thì bảo thủ hơn (xem bài 04)." }
+      - { text: "Chưa đúng: ngay cả temperature bằng 0 cũng không bảo đảm giống hệt, và Anthropic khuyên bỏ hẳn các tham số này: với các model Claude 5, đặt temperature, top_p hoặc top_k khác mặc định sẽ bị API báo lỗi (từ API version 2026-10-21, đặt ở bất kỳ giá trị nào cũng bị lỗi).", correct: true, explain: "Đúng. Bạn vẫn nên hiểu temperature để giải thích vì sao đầu ra thay đổi và để đọc được tài liệu, công cụ AI khác (xem bài 04)." }
+      - { text: "Đúng, và đặt temperature cao sẽ làm Claude trả lời chính xác hơn.", correct: false, explain: "Temperature cao chỉ làm kết quả đa dạng và dễ lạc hơn, không làm đúng hơn (xem bài 04)." }
+  - id: q06
+    prompt: "Bạn dán một đoạn tiếng Việt và một bản tiếng Anh cùng ý vào Claude, rồi thấy chat tiếng Việt của mình 'đầy' nhanh hơn chat tiếng Anh của đồng nghiệp. Giải thích nào hợp lý nhất?"
+    options:
+      - { text: "Cùng một ý, tiếng Việt có thể tốn nhiều token hơn tiếng Anh. Phép đo mẫu của khóa cho khoảng 72 so với 46 token trên một cặp câu, nên chat tiếng Việt có thể chiếm chỗ nhanh hơn (nhưng đừng khái quát thành quy luật chung).", correct: true, explain: "Đúng. Số token mỗi ý phụ thuộc model và ngôn ngữ; con số trên chỉ là một phép đo mẫu (xem bài 04)." }
+      - { text: "Token chính là từ, nên hai bản có số từ gần nhau thì chiếm chỗ như nhau; chắc Claude đang cắt bớt phần tiếng Việt.", correct: false, explain: "Token có thể là một từ, một phần của từ hay một ký tự, và không có dữ kiện nào cho thấy Claude cắt bớt tiếng Việt (xem bài 04)." }
+      - { text: "Chỉ phần Claude trả lời mới chiếm chỗ, và Claude trả lời tiếng Việt dài hơn.", correct: false, explain: "Mọi thứ trong yêu cầu (câu hỏi, tài liệu, lịch sử chat) đều tính vào context window cùng với phần trả lời (xem bài 06)." }
+      - { text: "Tiếng Việt có dấu nên mỗi chữ cái tự động thành một token riêng.", correct: false, explain: "Tokenizer chia theo quy tắc riêng của từng model, không đơn giản là một chữ cái một token; Claude cũng không công bố bảng chia token (xem bài 04)." }
+  - id: q07
+    prompt: "Bạn hỏi Claude (không bật tìm kiếm web) về một quy định vừa có hiệu lực trong tháng này. Claude trả lời rất tự tin nhưng nội dung trùng với quy định cũ, trong khi bạn cần dùng thông tin này cho một công văn. Bạn nên làm gì?"
+    options:
+      - { text: "Nhắn 'hãy cập nhật kiến thức của bạn đến hôm nay' rồi hỏi lại.", correct: false, explain: "Không có cách nào làm model học thêm ngay trong chat; kiến thức dừng ở mốc chốt dữ liệu (xem bài 05)." }
+      - { text: "Đưa văn bản quy định thật vào chat, hoặc bật tìm kiếm web có trích dẫn, rồi mở nguồn để đối chiếu.", correct: true, explain: "Đúng. Với thông tin mới, bạn phải đưa nguồn vào đúng cuộc trò chuyện, và nên mở nguồn xem thay vì tin phần tóm tắt (xem bài 05)." }
+      - { text: "Chuyển sang một model khác trong dòng Claude 5 vì chắc nó có dữ liệu mới hơn.", correct: false, explain: "Cả bốn model hiện hành đều có mốc kiến thức đáng tin nhất là tháng 6/2026, và đều được phát hành sau mốc đó nên luôn có một khoảng trống (xem bài 05)." }
+      - { text: "Tin câu trả lời, vì Claude nói chắc và Claude biết rõ mốc chốt dữ liệu của mình.", correct: false, explain: "Ở lần chạy trong bài, model nêu đúng mốc chốt của mình, nhưng giọng chắc không phải bằng chứng đúng, và bạn không nên dựa vào điều đó thay cho việc đưa nguồn vào (xem bài 05)." }
+  - id: q08
+    multi: true
+    prompt: "Bạn hỏi Claude (không tra web) dân số chính xác của một huyện nhỏ theo một cuộc tổng điều tra. Claude đưa một con số cụ thể kèm câu 'mình chưa chắc chắn tuyệt đối'. Con số này sẽ vào báo cáo gửi lãnh đạo. Chọn HAI việc nên làm."
+    options:
+      - { text: "Giữ nguyên con số, vì Claude đã tự cảnh báo nghĩa là nó biết rõ giới hạn của mình.", correct: false, explain: "Lời cảnh báo không làm con số đúng hơn. Trong thử nghiệm của bài, model có cảnh báo mà con số vẫn không khớp nguồn đối chiếu (xem bài 05)." }
+      - { text: "Đối chiếu con số với nguồn gốc (ví dụ niên giám hoặc công bố chính thức của cơ quan thống kê) trước khi dùng.", correct: true, explain: "Đúng. Con số cụ thể về một địa phương nhỏ là nơi dữ liệu mỏng, dễ lệch nhất, và báo cáo gửi người khác cần kiểm từng con số (xem bài 05)." }
+      - { text: "Yêu cầu Claude 'trả lời chắc chắn 100%, không được nói không biết' để loại bỏ sự mơ hồ.", correct: false, explain: "Cho phép Claude nói 'không biết' là một cách giảm ảo giác mà Anthropic khuyên dùng; ép nó chắc chắn đi ngược lại (xem bài 05)." }
+      - { text: "Hỏi lại cùng câu vài lần trong chat mới và xem chi tiết nào đổi; nếu các lần mâu thuẫn nhau thì coi chừng model đang bịa.", correct: true, explain: "Đúng. Chạy cùng prompt nhiều lần và so sánh là kỹ thuật Anthropic nêu, nhưng chỉ giảm rủi ro chứ không loại bỏ, nên vẫn cần bước đối chiếu nguồn (xem bài 04 và bài 05)." }
+  - id: q09
+    prompt: "Bạn làm việc cả buổi trong một chat dài với Claude để soạn bộ tài liệu, và đã đặt quy ước trình bày ngay từ tin nhắn đầu. Giờ Claude bắt đầu lặp lại điều đã nói và trả lời lạc hướng so với quy ước. Cách xử lý hợp lý nhất là gì?"
+    options:
+      - { text: "Kết luận model đã hỏng và thử đăng nhập tài khoản khác.", correct: false, explain: "Đây có thể là hiệu ứng của ngữ cảnh dài (Anthropic gọi là context rot), không nhất thiết model hỏng (xem bài 06)." }
+      - { text: "Cứ tiếp tục trong chat này, vì context window 1 triệu token nên Claude nhớ mọi thứ như nhau.", correct: false, explain: "Chứa được nhiều khác với nhớ chính xác từng chi tiết: số token tăng thì độ chính xác và khả năng nhớ lại có thể giảm (xem bài 06)." }
+      - { text: "Nhờ Claude viết một bản bàn giao (quy ước, những gì đã chốt, việc đang dở), rồi dán sang chat mới và làm tiếp.", correct: true, explain: "Đúng. Chat mới kèm bản bàn giao giữ phần cần thiết và bỏ phần nhiễu. Đây là thói quen khóa đề xuất, và trang trợ giúp của Claude cũng khuyên bắt đầu chat mới khi chat quá dài (xem bài 06)." }
+      - { text: "Bật Memory, vì Memory giữ nguyên toàn bộ chat này cho các chat sau.", correct: false, explain: "Memory lưu các chủ đề riêng lẻ, không phải toàn bộ cuộc trò chuyện, và nó không sửa được việc chat hiện tại đã quá dài (xem bài 06)." }
+  - id: q10
+    prompt: "Bạn có một bộ tài liệu rất dài và định dán hết vào Claude rồi hỏi nhiều câu. Đồng nghiệp bảo: 'Claude có context window 1 triệu token, cứ dán theo thứ tự nào cũng được, nó nhớ chính xác hết.' Điều nào đúng nhất?"
+    options:
+      - { text: "Context window chứa được nhiều không có nghĩa là nhớ chính xác từng chi tiết; nên chọn lọc cái đưa vào, đặt tài liệu dài ở trên và câu hỏi ở dưới.", correct: true, explain: "Đúng. Anthropic nêu nhiều ngữ cảnh hơn không tự động tốt hơn, và đặt câu hỏi ở cuối có thể cải thiện chất lượng tới 30% trong thử nghiệm của họ, nhất là với đầu vào phức tạp nhiều tài liệu (xem bài 06)." }
+      - { text: "Đồng nghiệp đúng: 1 triệu token nghĩa là Claude nhớ chính xác từng chi tiết ở mọi vị trí.", correct: false, explain: "Con số 1 triệu token là sức chứa, không phải cam kết về độ chính xác khi nhớ lại (xem bài 06)." }
+      - { text: "Thông tin nằm giữa tài liệu dài chắc chắn bị Claude bỏ qua, nên không bao giờ nên dán tài liệu dài.", correct: false, explain: "Nghiên cứu 'Lost in the Middle' (2023) chỉ ghi nhận một xu hướng ở các model đời đó. Trong ví dụ chạy thật của bài, Claude tìm đúng dòng nằm giữa một file 1000 dòng (xem bài 06)." }
+      - { text: "Claude chỉ đọc 200 nghìn token đầu, phần còn lại bị cắt.", correct: false, explain: "Với bốn model Claude 5 hiện hành, context window là 1 triệu token (theo tài liệu tại 12/2026); 200 nghìn token chỉ áp dụng cho một số model khác (xem bài 06)." }
+  - id: q11
+    prompt: "Bạn dán một đoạn văn ngắn chỉ có ba ý và nhờ: 'Cho mình 5 ý chính của đoạn này.' Claude đưa đủ 5 ý, trong đó có ý do chính nó suy ra và tự ghi chú là suy ra. Bạn định dán thẳng kết quả vào slide. Bước hợp lý tiếp theo là gì?"
+    options:
+      - { text: "Giữ nguyên, vì Claude đã làm đúng yêu cầu 5 ý.", correct: false, explain: "Đúng chữ nhưng trật ý. Claude bám chữ rất chặt còn mục tiêu của bạn thì nó không biết; trong thử nghiệm, nó độn đủ 5 ý ở cả 3 lần chạy (xem bài 07)." }
+      - { text: "Gõ lại 'ĐÚNG 5 Ý, KHÔNG ĐƯỢC SUY RA' bằng chữ in hoa.", correct: false, explain: "Nhắc lại to hơn không thêm thông tin về mục tiêu, và đoạn chỉ có ba ý nên ép đủ 5 vẫn là độn. Nên đổi cách nêu mục tiêu (xem bài 07)." }
+      - { text: "Đổi sang model khác vì model hiện tại không hiểu yêu cầu tiếng Việt.", correct: false, explain: "Claude hiểu yêu cầu rất rõ; vấn đề là khoảng trống giữa điều bạn gõ và điều bạn muốn, không phải ngôn ngữ (xem bài 07)." }
+      - { text: "Gõ lại kèm mục tiêu và ranh giới: 'mình sẽ dán nguyên vào slide nên chỉ giữ ý thật sự có trong đoạn, có bao nhiêu ý thì ghi bấy nhiêu, đừng độn cho đủ số'.", correct: true, explain: "Đúng. Một câu mục tiêu cộng một câu ranh giới rẻ hơn nhiều so với việc sửa kết quả sai; ở lần chạy của bài, bản sửa trả đúng ba ý và nói rõ đoạn chỉ có ba ý (xem bài 07)." }
+    
+  - id: q12
+    prompt: "Bạn giao Claude một việc gồm khoảng tám bước nối tiếp trong một prompt dài (đọc dữ liệu, làm sạch, tính, tổng hợp, viết kết luận…) và nhận về kết quả cuối có vẻ lạ. Lần sau, cách làm nào giảm rủi ro tốt nhất?"
+    options:
+      - { text: "Viết prompt dài hơn, nhắc lại từng bước bằng chữ in hoa.", correct: false, explain: "Đừng nhắc lại chỉ dẫn to hơn; hãy đổi cách nêu mục tiêu và chia chặng (xem bài 07)." }
+      - { text: "Chia thành vài chặng và yêu cầu Claude dừng sau mỗi chặng để bạn duyệt rồi mới làm tiếp.", correct: true, explain: "Đúng. Với chuỗi dài, một sai sót sớm có thể kéo theo các bước sau; điểm kiểm tra giúp bạn bắt lỗi từ sớm (xem bài 07)." }
+      - { text: "Bỏ hết mục tiêu, chỉ liệt kê các bước để Claude khỏi suy diễn.", correct: false, explain: "Nêu mục tiêu ngay cạnh chỉ dẫn giúp Claude trả lời trúng đích; thiếu mục tiêu là nguồn của kiểu 'đúng chữ, sai ý' (xem bài 07)." }
+      - { text: "Chấp nhận kết quả cuối, vì Claude làm theo chỉ dẫn rất giỏi nên từng bước chắc chắn đúng.", correct: false, explain: "Làm theo chỉ dẫn giỏi không có nghĩa là hiểu ý bạn hay không sai ở bước giữa; kết quả cuối khiến bạn nghi ngờ là lý do để kiểm từng chặng (xem bài 07)." }
+  - id: q13
+    prompt: "Bạn nhờ Claude (không bật tìm kiếm) liệt kê ba bài báo khoa học kèm DOI về một chủ đề rất hẹp để trích dẫn trong báo cáo. Nó đưa ba bài kèm lời rào 'chưa kiểm chứng'. Theo cách nhìn của bài 08, bạn nên làm gì?"
+    options:
+      - { text: "Dùng luôn, vì Claude đã rào 'chưa kiểm chứng', nghĩa là nếu có chỗ sai thì nó đã báo.", correct: false, explain: "Trong thử nghiệm của bài, Haiku 5.5 rào như vậy ở cả 3 lần mà vẫn có ít nhất một DOI sai khi đối chiếu Crossref (xem bài 08)." }
+      - { text: "Thêm câu 'chi tiết nào không chắc thì ghi không chắc' vào prompt; làm vậy là hết rủi ro.", correct: false, explain: "Kỹ thuật này giảm nhưng không loại bỏ lỗi: trong thử nghiệm, bản có lối thoát vẫn ghi sai số trang của một bài báo (xem bài 08)." }
+      - { text: "Coi đây là va chạm giữa dự đoán token (viết ra chi tiết nghe hợp lý) và kiến thức (dữ liệu mỏng); mở từng DOI trên doi.org hoặc Crossref, hoặc đưa nguồn thật vào qua tìm kiếm.", correct: true, explain: "Đúng. Gọi tên đúng cặp đặc tính thì biết cách xử lý: chi tiết nhỏ như DOI, số trang là chỗ dễ lệch nhất nên phải kiểm từng cái (xem bài 08)." }
+      - { text: "Đây là lỗi bộ nhớ làm việc, mở chat mới là hết.", correct: false, explain: "Chat mới không giúp: lỗi nằm ở việc model viết ra chi tiết nghe hợp lý khi dữ liệu mỏng, không phải do chat dài (xem bài 08)." }
+  - id: q14
+    prompt: "Bạn cần tổng của nhiều phép nhân số lớn cho một bảng ngân sách sẽ gửi khách hàng. Bạn nhờ Claude, nó trả lời một con số kèm lời giải thích từng bước rất mạch lạc. Cách xử lý tốt nhất là gì?"
+    options:
+      - { text: "Tin kết quả, vì lời giải thích mạch lạc và từng bước nghe hợp lý.", correct: false, explain: "Một nghiên cứu diễn giải của Anthropic (2025, trên Claude 3.5 Haiku) cho thấy lời giải thích của model có thể không khớp với cách nó thực sự tính, nên mạch lạc không nên được coi là bằng chứng đúng (xem bài 08)." }
+      - { text: "Không bao giờ nhờ Claude đụng tới con số, vì AI không tính được.", correct: false, explain: "Quá tay: trong thử nghiệm của bài, model hiện hành làm đúng hơn 20 lần phép nhân nhiều chữ số. Vấn đề là việc cần độ chính xác tuyệt đối thì nên có công cụ hoặc đối chiếu (xem bài 08)." }
+      - { text: "Hỏi lại ở chat mới; nếu hai lần ra cùng một con số thì coi như chắc đúng.", correct: false, explain: "Hai lần giống nhau chưa phải bằng chứng đúng; so sánh nhiều lần chỉ giảm rủi ro (xem bài 04 và bài 08)." }
+      - { text: "Nhờ Claude dùng công cụ chạy code (ví dụ tính năng thực thi mã trên claude.ai), hoặc tự kiểm lại bằng bảng tính, rồi mới dùng con số.", correct: true, explain: "Đúng. Với phép tính cần chính xác tuyệt đối, hãy giao cho công cụ; trong thử nghiệm, khi cho chạy một dòng Python thì kết quả khớp với Python tự chạy (xem bài 08)." }
+  - id: q15
+    prompt: "Tuần này bạn định nhờ Claude ba việc: (1) nghĩ 20 tên gợi ý cho một sản phẩm mới; (2) tổng hợp số liệu và trích điều luật để gửi cho khách hàng; (3) viết lại một email nội bộ cho mượt hơn. Theo cách 'niềm tin có cân chỉnh' của bài tổng kết, việc nào cần mức kiểm chứng cao nhất?"
+    options:
+      - { text: "Việc (2): gửi cho người khác, và số liệu, điều luật là chỗ chữ 'nghe hợp lý nhưng sai' dễ xảy ra nhất; nếu sai thì cái giá cao nhất.", correct: true, explain: "Đúng. Mức kiểm chứng nên tương xứng với rủi ro: việc gửi cho người khác thì kiểm từng số, từng trích dẫn (xem bài 09)." }
+      - { text: "Việc (1): vì mỗi lần chạy ra danh sách khác nhau nên không thể tin được.", correct: false, explain: "Với việc sáng tạo, sự khác nhau giữa các lần là lợi thế: chạy lại nhiều lần để lấy nhiều phương án, và rủi ro thấp hơn nhiều (xem bài 04)." }
+      - { text: "Việc (3): vì email nội bộ cần độ chính xác tuyệt đối nhất.", correct: false, explain: "Viết lại giọng văn là việc Claude làm tốt, chỉ cần đọc lại để chắc không bị thêm ý lạ vào; cái giá nếu sai thấp hơn việc (2) (xem bài 07 và bài 09)." }
+      - { text: "Không việc nào cần kiểm chứng thêm, vì trong vài thử nghiệm của bài thấy model không mắc lỗi.", correct: false, explain: "Trong các thử nghiệm đơn giản của bài, một số lỗi không tái hiện, nhưng cơ chế bên dưới vẫn còn; Anthropic nêu rõ các kỹ thuật chỉ giảm chứ không loại bỏ ảo giác (xem bài 09)." }

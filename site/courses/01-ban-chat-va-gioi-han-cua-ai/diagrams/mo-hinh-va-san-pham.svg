@@ -1,0 +1,50 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t2">
+  <title id="t2">Model và sản phẩm: bốn model Claude (Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5) được dùng qua ba sản phẩm: ứng dụng claude.ai, Claude Code và Claude API</title>
+  <g font-family="var(--font-sans, sans-serif)" fill="var(--text, #1f1d1a)">
+    <text x="130" y="30" font-size="16" font-weight="700" text-anchor="middle">MODEL (bộ não)</text>
+    <text x="545" y="30" font-size="16" font-weight="700" text-anchor="middle">SẢN PHẨM (nơi bạn dùng model)</text>
+
+    <rect x="20" y="46" width="220" height="56" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="130" y="70" font-size="16" font-weight="700" text-anchor="middle">Fable 5.2</text>
+    <text x="130" y="90" font-size="14" text-anchor="middle" opacity="0.75">suy luận khó, tác vụ dài</text>
+
+    <rect x="20" y="114" width="220" height="56" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="130" y="138" font-size="16" font-weight="700" text-anchor="middle">Opus 5.5</text>
+    <text x="130" y="158" font-size="14" text-anchor="middle" opacity="0.75">code agentic, công việc tri thức</text>
+
+    <rect x="20" y="182" width="220" height="56" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="130" y="206" font-size="16" font-weight="700" text-anchor="middle">Sonnet 5.5</text>
+    <text x="130" y="226" font-size="14" text-anchor="middle" opacity="0.75">cân bằng tốc độ và trí thông minh</text>
+
+    <rect x="20" y="250" width="220" height="56" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="130" y="274" font-size="16" font-weight="700" text-anchor="middle">Haiku 5.5</text>
+    <text x="130" y="294" font-size="14" text-anchor="middle" opacity="0.75">nhanh nhất, việc khối lượng lớn</text>
+
+    <!-- arrows -->
+    <g stroke="var(--accent, #2f6f6a)" stroke-width="2" fill="none">
+      <path d="M240 176 L300 176"/>
+      <path d="M300 176 L300 76 L330 76"/>
+      <path d="M300 176 L330 176"/>
+      <path d="M300 176 L300 276 L330 276"/>
+    </g>
+    <g fill="var(--accent, #2f6f6a)">
+      <path d="M330 70 L342 76 L330 82 Z"/>
+      <path d="M330 170 L342 176 L330 182 Z"/>
+      <path d="M330 270 L342 276 L330 282 Z"/>
+    </g>
+
+    <rect x="344" y="46" width="360" height="62" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--accent, #2f6f6a)" stroke-width="1.5"/>
+    <text x="360" y="70" font-size="16" font-weight="700">Ứng dụng claude.ai</text>
+    <text x="360" y="92" font-size="14" opacity="0.75">trò chuyện trên web, desktop, di động</text>
+
+    <rect x="344" y="146" width="360" height="62" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--accent, #2f6f6a)" stroke-width="1.5"/>
+    <text x="360" y="170" font-size="16" font-weight="700">Claude Code</text>
+    <text x="360" y="192" font-size="14" opacity="0.75">đọc codebase, sửa file, chạy lệnh</text>
+
+    <rect x="344" y="246" width="360" height="62" rx="10" fill="var(--surface-2, #efe9dc)" stroke="var(--accent, #2f6f6a)" stroke-width="1.5"/>
+    <text x="360" y="270" font-size="16" font-weight="700">Claude API</text>
+    <text x="360" y="292" font-size="14" opacity="0.75">lập trình viên gọi model từ code của họ</text>
+
+    <text x="360" y="342" font-size="14" text-anchor="middle" opacity="0.8">Cùng một model có thể có mặt ở nhiều sản phẩm</text>
+  </g>
+</svg>

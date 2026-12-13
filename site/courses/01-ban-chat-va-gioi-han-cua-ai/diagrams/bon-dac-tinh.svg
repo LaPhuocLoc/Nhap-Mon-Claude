@@ -1,0 +1,39 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t1">
+  <title id="t1">Bốn đặc tính quyết định câu trả lời của Claude: dự đoán token tiếp theo, kiến thức, bộ nhớ làm việc, khả năng điều hướng</title>
+  <g font-family="var(--font-sans, sans-serif)" fill="var(--text, #1f1d1a)">
+    <!-- card 1 -->
+    <rect x="20" y="20" width="320" height="110" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="36" y="50" font-size="18" font-weight="700">1. Dự đoán token tiếp theo</text>
+    <text x="36" y="76" font-size="15">Câu trả lời đến từ đâu?</text>
+    <text x="36" y="100" font-size="14" opacity="0.75">Viết tiếp từng mẩu văn bản (token)</text>
+    <text x="36" y="118" font-size="14" opacity="0.75">theo mẫu đã học</text>
+    <!-- card 2 -->
+    <rect x="380" y="20" width="320" height="110" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="396" y="50" font-size="18" font-weight="700">2. Kiến thức</text>
+    <text x="396" y="76" font-size="15">Model biết gì, biết đến lúc nào?</text>
+    <text x="396" y="100" font-size="14" opacity="0.75">Rộng nhưng không đều, dừng ở</text>
+    <text x="396" y="118" font-size="14" opacity="0.75">mốc cắt dữ liệu</text>
+    <!-- center -->
+    <rect x="250" y="148" width="220" height="64" rx="32" fill="var(--accent, #2f6f6a)" stroke="var(--accent, #2f6f6a)"/>
+    <text x="360" y="176" font-size="16" font-weight="700" text-anchor="middle" fill="#ffffff">Câu trả lời</text>
+    <text x="360" y="198" font-size="16" font-weight="700" text-anchor="middle" fill="#ffffff">của Claude</text>
+    <g stroke="var(--accent, #2f6f6a)" stroke-width="2" fill="none">
+      <path d="M180 130 L180 180 L250 180"/>
+      <path d="M540 130 L540 180 L470 180"/>
+      <path d="M180 230 L180 180"/>
+      <path d="M540 230 L540 180"/>
+    </g>
+    <!-- card 3 -->
+    <rect x="20" y="230" width="320" height="110" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="36" y="260" font-size="18" font-weight="700">3. Bộ nhớ làm việc</text>
+    <text x="36" y="286" font-size="15">Model đang nhìn thấy gì lúc này?</text>
+    <text x="36" y="310" font-size="14" opacity="0.75">Chỉ đọc được phần nằm trong</text>
+    <text x="36" y="328" font-size="14" opacity="0.75">context window</text>
+    <!-- card 4 -->
+    <rect x="380" y="230" width="320" height="110" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="1.5"/>
+    <text x="396" y="260" font-size="18" font-weight="700">4. Khả năng điều hướng</text>
+    <text x="396" y="286" font-size="15">Bạn lái được đến mức nào?</text>
+    <text x="396" y="310" font-size="14" opacity="0.75">Chỉ dẫn càng rõ, càng dễ kiểm</text>
+    <text x="396" y="328" font-size="14" opacity="0.75">chứng thì càng dễ lái (steerability)</text>
+  </g>
+</svg>
