@@ -163,7 +163,7 @@ dd {
 
 blockquote {
   padding: 0 0 0 var(--space-5);
-  border-left: 2px solid var(--border-strong);
+  border-left: 1px solid var(--border-strong);
   color: var(--muted);
 }
 

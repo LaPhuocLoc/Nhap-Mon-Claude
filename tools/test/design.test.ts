@@ -134,6 +134,14 @@ describe('design css', () => {
       expect(css, file).not.toMatch(/url\(\s*['"]?\//);
     }
   });
+
+  it('keeps borders hairline: no thick one-side accent borders', () => {
+    for (const file of DESIGN_FILES) {
+      const css = readDesign(file);
+      // e.g. `border-left: 3px solid …` or `border-left-width: 2px`
+      expect(css, file).not.toMatch(/border-(left|right)(-width)?\s*:\s*(?:[2-9]|\d{2,})(?:\.\d+)?px/);
+    }
+  });
 });
 
 describe('copyAssets', () => {

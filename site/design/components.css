@@ -171,7 +171,7 @@
   padding: var(--space-1) var(--space-3);
   color: var(--text);
   text-decoration: none;
-  border-left: 2px solid transparent;
+  border-radius: var(--radius);
 }
 
 .lesson-list a:hover {
@@ -182,8 +182,7 @@
 .lesson-list a[aria-current="page"] {
   color: var(--accent);
   font-weight: var(--fw-semibold);
-  border-left-color: var(--accent);
-  background: var(--surface);
+  background: var(--accent-soft);
 }
 
 .lesson-list .meta {
@@ -341,14 +340,21 @@
 
 /* ---------- Callout ---------- */
 
+/* Viền mảnh 1px đủ bốn phía, màu của loại callout ở độ đậm thấp; không dùng viền dày một bên. */
 .callout {
   --callout-ink: var(--info);
   --callout-bg: var(--info-bg);
   margin: 0 0 var(--space-5);
   padding: var(--space-4) var(--space-5);
   background: var(--callout-bg);
-  border-left: 3px solid var(--callout-ink);
-  border-radius: 0 var(--radius) var(--radius) 0;
+  border: var(--rule);
+  border-radius: var(--radius);
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  .callout {
+    border-color: color-mix(in srgb, var(--callout-ink) 35%, var(--callout-bg));
+  }
 }
 
 .callout-note {
@@ -376,15 +382,30 @@
   --callout-bg: var(--verify-bg);
 }
 
-/* Tiêu đề callout luôn có chữ, nên loại callout không chỉ dựa vào màu. */
+/*
+ * Nhãn loại callout: chữ sans in hoa nhỏ ở đầu khối ("LƯU Ý", "BẢO MẬT"…),
+ * có chỗ cho một icon inline (svg hoặc .callout-icon) đứng trước chữ.
+ * Nhãn luôn là chữ, nên loại callout không chỉ dựa vào màu.
+ */
 .callout-title {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   margin: 0 0 var(--space-2);
   font-family: var(--font-sans);
-  font-size: var(--fs-ui);
-  font-weight: var(--fw-semibold);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
   line-height: var(--lh-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--callout-ink);
+}
+
+.callout-title > svg,
+.callout-icon {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
 }
 
 .callout > :last-child {
@@ -533,22 +554,14 @@ figcaption {
   color: var(--danger);
 }
 
+/* Giải thích nằm thụt vào thẳng hàng với chữ của lựa chọn; nhãn .quiz-verdict mang trạng thái. */
 .quiz-explain {
   margin: var(--space-2) 0 0;
-  padding-left: var(--space-3);
-  border-left: 2px solid var(--border);
+  padding-left: var(--space-4);
   font-family: var(--font-serif);
   font-size: var(--fs-ui);
   line-height: var(--lh-body);
   color: var(--text);
-}
-
-.quiz-explain.is-correct {
-  border-left-color: var(--success);
-}
-
-.quiz-explain.is-incorrect {
-  border-left-color: var(--danger);
 }
 
 .quiz-actions {
@@ -559,24 +572,33 @@ figcaption {
 }
 
 .quiz-score {
+  --score-ink: var(--muted);
+  --score-bg: var(--surface-2);
   margin-top: var(--space-5);
   padding: var(--space-4) var(--space-5);
+  background: var(--score-bg);
   border: var(--rule);
-  border-left-width: 3px;
-  border-radius: 0 var(--radius) var(--radius) 0;
+  border-radius: var(--radius);
   font-family: var(--font-sans);
   font-size: var(--fs-ui);
   line-height: var(--lh-ui);
 }
 
 .quiz-score.is-passed {
-  border-left-color: var(--success);
-  background: var(--success-bg);
+  --score-ink: var(--success);
+  --score-bg: var(--success-bg);
 }
 
 .quiz-score.is-failed {
-  border-left-color: var(--danger);
-  background: var(--danger-bg);
+  --score-ink: var(--danger);
+  --score-bg: var(--danger-bg);
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  .quiz-score.is-passed,
+  .quiz-score.is-failed {
+    border-color: color-mix(in srgb, var(--score-ink) 35%, var(--score-bg));
+  }
 }
 
 /* Đáp án đọc được khi tắt JS (<details> trong noscript hoặc bản tĩnh). */
