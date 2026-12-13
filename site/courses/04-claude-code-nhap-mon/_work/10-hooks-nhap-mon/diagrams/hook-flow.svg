@@ -1,0 +1,32 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>Luồng của hook PostToolUse: Claude sửa file xong thì Claude Code tự chạy pnpm lint</title>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--accent, #2f6f6a)"/>
+    </marker>
+  </defs>
+  <rect x="20" y="130" width="150" height="90" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="2"/>
+  <text x="95" y="168" text-anchor="middle" font-family="var(--font-sans, sans-serif)" font-size="15" font-weight="bold" fill="var(--text, #1f1d1a)">Claude gọi</text>
+  <text x="95" y="192" text-anchor="middle" font-family="var(--font-sans, sans-serif)" font-size="15" fill="var(--text, #1f1d1a)">tool Edit/Write</text>
+
+  <rect x="210" y="130" width="150" height="90" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="2"/>
+  <text x="285" y="168" text-anchor="middle" font-family="var(--font-sans, sans-serif)" font-size="15" font-weight="bold" fill="var(--text, #1f1d1a)">File được sửa</text>
+  <text x="285" y="192" text-anchor="middle" font-family="var(--font-sans, sans-serif)" font-size="15" fill="var(--text, #1f1d1a)">xong xuôi</text>
+
+  <rect x="400" y="130" width="150" height="90" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--accent, #2f6f6a)" stroke-width="2.5"/>
+  <text x="475" y="162" text-anchor="middle" font-family="var(--font-sans, sans-serif)" font-size="15" font-weight="bold" fill="var(--text, #1f1d1a)">Hook PostToolUse</text>
+  <text x="475" y="184" text-anchor="middle" font-family="var(--font-sans, sans-serif)" font-size="14" fill="var(--text, #1f1d1a)">khớp Edit|Write</text>
+  <text x="475" y="204" text-anchor="middle" font-family="var(--font-sans, sans-serif)" font-size="14" fill="var(--text, #1f1d1a)">chạy pnpm lint</text>
+
+  <rect x="590" y="130" width="110" height="90" rx="12" fill="var(--surface-2, #efe9dc)" stroke="var(--border, #d9d2c3)" stroke-width="2"/>
+  <text x="645" y="168" text-anchor="middle" font-family="var(--font-sans, sans-serif)" font-size="15" font-weight="bold" fill="var(--text, #1f1d1a)">Kết quả</text>
+  <text x="645" y="192" text-anchor="middle" font-family="var(--font-sans, sans-serif)" font-size="15" fill="var(--text, #1f1d1a)">lint</text>
+
+  <line x1="172" y1="175" x2="206" y2="175" stroke="var(--accent, #2f6f6a)" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="362" y1="175" x2="396" y2="175" stroke="var(--accent, #2f6f6a)" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="552" y1="175" x2="586" y2="175" stroke="var(--accent, #2f6f6a)" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="150" y="270" width="420" height="52" rx="10" fill="var(--surface, #faf7f0)" stroke="var(--border, #d9d2c3)"/>
+  <text x="360" y="293" text-anchor="middle" font-family="var(--font-sans, sans-serif)" font-size="14" fill="var(--text, #1f1d1a)">Hook chạy sau khi file đã đổi, nên không hoàn tác được thay đổi</text>
+  <text x="360" y="312" text-anchor="middle" font-family="var(--font-sans, sans-serif)" font-size="14" fill="var(--text, #1f1d1a)">và lint đỏ chỉ là thông báo, không chặn Claude</text>
+</svg>
