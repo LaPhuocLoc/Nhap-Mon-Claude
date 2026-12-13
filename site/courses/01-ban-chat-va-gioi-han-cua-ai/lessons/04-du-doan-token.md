@@ -35,7 +35,7 @@ Nãy giờ mình tạm gọi đơn vị mà Claude xử lý là "mảnh chữ". 
 
 Token là đơn vị nhỏ nhất mà model ngôn ngữ xử lý. Một token có thể tương ứng với một từ, một phần của từ, một ký tự, thậm chí là đơn vị byte. Ranh giới cắt chữ thành token không cố định cho mọi thứ mà do bộ tách từ (tokenizer) của từng model và từng ngôn ngữ quyết định. Nếu token lớn, model xử lý văn bản hiệu quả hơn; còn token nhỏ lại giúp model xoay xở được với những từ lạ hoặc từ hiếm chưa từng gặp. Cách chia token vì thế ảnh hưởng trực tiếp đến hiệu năng lẫn kích thước từ vựng của model.
 
-Vì sao người không viết code vẫn cần biết đến token? Bởi vì token quyết định mức tiêu hao "bộ nhớ làm việc" của Claude (bài 06 mình sẽ tìm hiểu kỹ phần này) và chi phí sử dụng. Theo quy đổi từ tài liệu hiện hành của Anthropic, 1 triệu (1M) token xấp xỉ 555 nghìn từ hoặc 2,5 triệu ký tự Unicode trên tokenizer hiện tại, còn 200K token xấp xỉ 150 nghìn từ. Tài liệu không nêu rõ "từ" ở đây tính theo ngôn ngữ nào (nhiều khả năng là tiếng Anh).
+Vì sao người không viết code vẫn cần biết đến token? Bởi vì token quyết định mức tiêu hao "bộ nhớ làm việc" của Claude (bài 06 mình sẽ tìm hiểu kỹ phần này). Theo quy đổi từ tài liệu hiện hành của Anthropic, 1 triệu (1M) token xấp xỉ 555 nghìn từ hoặc 2,5 triệu ký tự Unicode trên tokenizer hiện tại, còn 200K token xấp xỉ 150 nghìn từ. Tài liệu không nêu rõ "từ" ở đây tính theo ngôn ngữ nào (nhiều khả năng là tiếng Anh).
 
 Từ bản 4.7 trở đi — gồm bốn model hiện hành là Fable 5.2, Opus 5.5, Sonnet 5.5 và Haiku 5.5 — Claude dùng một tokenizer mới. Trên cùng một văn bản, tokenizer mới này cho ra nhiều hơn khoảng 30% token so với các model trước 4.7 (ở các model cũ hơn đó, một token tương đương khoảng 3,5 ký tự tiếng Anh). Con số 30% này chỉ là mức ước lượng tùy nội dung, không phải tỷ lệ cứng; cả bốn model 5.x đều dùng chung tokenizer mới nên 30% không phải là chênh lệch giữa chúng với nhau. Ngoài ra, chưa có nguồn nào khẳng định tỷ lệ 30% này áp dụng cho tiếng Việt nên mình cũng không suy đoán.
 
@@ -49,10 +49,7 @@ Một câu tiếng Việt được tokenizer cắt thành các mảnh nhỏ gọ
 Hình trên cố ý ghi là "giả định". Muốn biết chính xác một đoạn văn tốn bao nhiêu token, nhà phát triển dùng công cụ đếm token của Anthropic với đúng model sẽ chạy. Con số đếm trước cũng chỉ là ước lượng, có thể lệch nhẹ. Người dùng claude.ai thường không cần đếm; chỉ cần nhớ "chữ càng dài, token càng nhiều".
 :::
 
-Để thấy rõ sự khác biệt giữa tiếng Việt và tiếng Anh, mình đã chạy thử một phép đo thật trên model **Claude Sonnet 5.5 (`claude-sonnet-5-5`)** với hai câu mang cùng một ý:
-
-- **Câu tiếng Việt có dấu** (122 ký tự, 27 chữ đếm theo khoảng trắng): *"Hôm nay mình đi làm sớm hơn thường lệ vì muốn hoàn thành báo cáo trước giờ họp. Buổi sáng trời mưa nhẹ nên đường khá vắng."* → tốn khoảng **71–73 token** (quanh mức 72 token; khi thử bỏ dấu tiếng Việt ở một lần đo, câu này tốn khoảng 60 token).
-- **Câu tiếng Anh cùng ý** (161 ký tự, 29 từ): *"I went to work earlier than usual today because I wanted to finish the report before the meeting. It rained lightly this morning, so the roads were fairly empty."* → tốn khoảng **45–47 token** (quanh mức 46 token).
+Vậy cùng một ý, viết bằng tiếng Việt tốn token hơn hay ít hơn tiếng Anh? Mình đã đo thử:
 
 Ví dụ đo thật (chạy bằng Claude Sonnet 5.5, ngày 13/12/2026). Hai câu cùng ý, một tiếng Việt, một tiếng Anh. Cách đo: lấy số token đầu vào của yêu cầu, trừ đi số token của một yêu cầu nền chỉ gồm dấu chấm.
 
@@ -68,7 +65,7 @@ I went to work earlier than usual today because I wanted to finish the report be
 
 Với đúng một cặp câu này, bản tiếng Việt tốn khoảng 1,5 lần token. Đây chỉ là một mẫu nhỏ, không phải quy luật cho mọi văn bản.
 
-Trong phép đo mẫu này trên Claude Sonnet 5.5, bản tiếng Việt tốn khoảng 1,5 lần số token so với bản tiếng Anh cùng ý (khoảng 72 so với 46). Dĩ nhiên từ một câu mẫu mình không thể khái quát thành quy luật cho mọi văn bản, nhưng nó gợi ý một kinh nghiệm thực tế khá hữu ích cho bạn: khi trò chuyện bằng tiếng Việt, cuộc hội thoại có thể "đầy" nhanh hơn so với một cuộc trò chuyện cùng nội dung bằng tiếng Anh.
+Ở lần đo đầu, mình còn thử viết câu tiếng Việt đó không dấu: nó tốn khoảng 60 token. Kết quả này gợi ý một kinh nghiệm thực tế: khi trò chuyện bằng tiếng Việt, cuộc hội thoại có thể "đầy" nhanh hơn so với cùng nội dung bằng tiếng Anh.
 
 ## Tự làm một cỗ máy đoán chữ nhỏ
 
@@ -105,13 +102,7 @@ Sau khi chấm điểm tất cả các token ứng viên, model không phải l�
 - **Top-k**: kiểu "cắt đuôi" cố định — trước khi bốc thăm, chỉ giữ lại đúng **K** ứng viên đứng đầu bảng điểm và bỏ hết phần còn lại.
 - **Top-p** (còn gọi là *nucleus sampling*, do Holtzman, Choi và cộng sự đề xuất năm 2019): sắp xếp các ứng viên theo xác suất giảm dần, cộng dồn lại và cắt ngay khi tổng đạt ngưỡng **p**, rồi chọn trong nhóm vừa giữ. Vì dựa trên tổng xác suất nên nhóm này tự co lại rất hẹp khi model tự tin, và nở rộng ra khi model đang phân vân giữa nhiều lựa chọn ngang nhau.
 
-Bạn có thể xem hiện tượng biến thiên này qua một lần chạy thật trên **Claude Sonnet 5.5 (`claude-sonnet-5-5`)**. Cùng một yêu cầu hoàn thành đúng một câu ngắn cho đoạn `"Sáng nay trời mưa nên mình quyết định"`, chạy liên tiếp 3 lần cho ra 3 câu:
-
-- Lần 1: `ở nhà pha một ly cà phê nóng và đọc sách cả buổi.`
-- Lần 2: `ở nhà ngồi uống cà phê và đọc sách thay vì ra ngoài.`
-- Lần 3: `ở nhà pha một tách cà phê nóng và đọc sách cả buổi.`
-
-Quan sát trực tiếp vào kết quả, cả 3 lần đều mở đầu bằng `"ở nhà"`, đều nhắc tới `"cà phê"` và `"đọc sách"`. Chỗ khác nhau chỉ nằm ở những mảnh diễn đạt tương đương nhau như `"ly"` hay `"tách"`, `"pha"` hay `"ngồi uống"`, `"cả buổi"` hay `"thay vì ra ngoài"`. Hình dung bảng điểm là cách mình diễn giải để hiểu cơ chế hoạt động, chứ không ai nhìn thấy bảng điểm thật bên trong Claude. (Cũng lưu ý thêm: ví dụ trên chạy qua công cụ dòng lệnh Claude Code. Claude Code có system prompt riêng; khi chạy thử, mình thay nó bằng một system prompt ngắn qua `--system-prompt` để kết quả gần với chat thường. Khi bạn thử trên `claude.ai`, câu chữ cụ thể có thể khác, nhưng hiện tượng cùng câu hỏi ra câu trả lời khác nhau thì tương tự.)
+Hiện tượng biến thiên này thấy được ngay trong một lần chạy thật:
 
 Ví dụ chạy thật (Claude Sonnet 5.5, ngày 13/12/2026, cùng một yêu cầu gửi 3 lần liên tiếp, mỗi lần là một cuộc trò chuyện mới):
 
@@ -126,11 +117,13 @@ Lần 3: ở nhà pha một tách cà phê nóng và đọc sách cả buổi.
 
 Cả ba lần đều mở đầu "ở nhà", đều có "cà phê" và "đọc sách"; chỗ khác nhau là "ly" hay "tách", "pha" hay "ngồi uống". Một cách diễn giải hợp lý: phần lặp lại là những lựa chọn rất nổi trội, còn chỗ khác nhau là nơi nhiều ứng viên có điểm gần nhau nên lấy mẫu cho kết quả khác. Đây chỉ là cách diễn giải từ ba lần chạy; chúng ta không nhìn thấy bảng điểm thật của Claude, và ba lần chưa đủ để kết luận gì chắc chắn.
 
+Ví dụ trên chạy qua công cụ dòng lệnh Claude Code. Claude Code có system prompt riêng; khi chạy thử, mình thay nó bằng một system prompt ngắn qua `--system-prompt` để kết quả gần với chat thường. Khi bạn thử trên `claude.ai`, câu chữ cụ thể có thể khác, nhưng hiện tượng cùng câu hỏi ra câu trả lời khác nhau thì tương tự.
+
 ::: callout note Temperature và top-p trên Claude 5: Anthropic khuyên bỏ hẳn
 Theo tài liệu của Anthropic (tra ngày 13/12/2026), Anthropic khuyên bỏ hẳn các tham số temperature, top-p và top-k. Với các model Claude 5 (Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5), đặt temperature, top-p hoặc top-k khác mặc định sẽ bị API báo lỗi 400; từ phiên bản API 2026-10-21 trở đi, gửi các tham số này ở bất kỳ giá trị nào cũng bị báo lỗi. Anthropic không nêu lý do trong các trang đã đọc, và khóa này cũng không suy đoán. Bài này vẫn dạy các khái niệm đó vì ba lý do: chúng giải thích vì sao đầu ra thay đổi, bạn sẽ gặp chúng ở các công cụ AI khác và tài liệu cũ, và hiểu chúng giúp bạn đọc đúng ý "model đang chọn ngẫu nhiên trong những lựa chọn hợp lý".
 :::
 
-Có một thực tế hiện hành bạn cần biết rõ: trên các model Claude 5 (Fable 5.2, Opus 5.5, Sonnet 5.5 và Haiku 5.5), Anthropic hướng dẫn **bỏ hẳn** `temperature`, `top_p` và `top_k` khi gọi API. Nếu đặt giá trị khác mặc định (chẳng hạn mặc định của `top_p` là 0,99 nên đặt `top_p = 1` cũng bị tính là khác mặc định) hoặc gửi đồng thời cả `temperature` lẫn `top_p`, API sẽ trả lỗi 400. Hơn nữa, từ phiên bản API `2026-10-21`, gửi bất kỳ tham số nào trong ba tham số này ở mọi giá trị đều trả lỗi 400 trên mọi model. Tài liệu của Anthropic không giải thích lý do cho thay đổi này, nên mình không suy đoán. Mình vẫn giới thiệu ba khái niệm này vì chúng giúp bạn hiểu vì sao đầu ra của AI thay đổi, và nhiều khả năng bạn sẽ còn gặp lại chúng trong các công cụ AI khác, tài liệu cũ hoặc mã nguồn cũ.
+Hai chi tiết dễ vấp nếu bạn gọi API: mặc định của `top_p` trên các model này là 0,99, nên đặt `top_p = 1` cũng bị tính là khác mặc định; và gửi cùng lúc cả `temperature` lẫn `top_p` cũng bị lỗi, dù để giá trị mặc định.
 
 ## Thử ngay trên claude.ai và cách dùng điều này
 
