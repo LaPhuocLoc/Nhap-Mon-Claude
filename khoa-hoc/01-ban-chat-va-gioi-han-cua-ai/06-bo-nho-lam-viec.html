@@ -21,7 +21,7 @@
 <div class="page page-with-sidebar">
 <main class="main" id="noi-dung">
 <h1>Bộ nhớ làm việc của AI: context window và cách làm việc với chat dài</h1>
-<p class="meta">35 phút · Kiểm tra lần cuối 2026-12-13</p>
+<p class="meta">35 phút · Kiểm tra lần cuối <time datetime="2026-12-13">13/12/2026</time></p>
 <nav class="toc" aria-label="Mục lục">
 <p class="meta">Mục lục</p>
 <ol>
@@ -121,7 +121,7 @@
 <p>Để bạn có cái nhìn trung thực về model mới, mình đã chạy thử một ví dụ thực tế với Claude Sonnet 5.5 vào ngày 13/12/2026: đưa vào một file nhật ký 1000 dòng (khoảng 10.900 chữ đếm theo khoảng trắng, nặng 61 KB) gồm toàn các câu lặp lại, và cài một thông tin cần tìm ở đúng dòng 500 giữa file. Trong lần thử này, Claude tìm ra đúng dòng và đúng mã ở giữa.</p>
 <p>Nhưng kết quả đó chỉ là một lần thử ở tình huống dễ, nên tốt nhất bạn hãy tự kiểm tra trực tiếp trên chính các tài liệu dài của mình.</p>
 <p>Ví dụ chạy thật (Claude Sonnet 5.5, ngày 13/12/2026, qua dòng lệnh Claude Code). Người soạn bài sinh một file nhật ký 1000 dòng (khoảng 10.900 chữ đếm theo khoảng trắng, 61 KB) toàn câu ghi chép lặp lại như &quot;Dòng 0001: Kho số 12 đã được kiểm tra xong.&quot; rồi thay đúng dòng giữa (dòng 500) bằng một dòng khác. Sau đó đưa cả file cho Claude và hỏi:</p>
-<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Dòng 0500: Lưu ý riêng: mã tủ locker của tổ kỹ thuật là 7421-KT.   (dòng được cài vào giữa file)</span></span>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Dòng 0500: Lưu ý riêng: mã tủ locker của tổ kỹ thuật là 7421-KT.   (dòng được cài vào giữa file)</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>Yêu cầu: Trên đây là một file nhật ký 1000 dòng. Mã tủ locker của tổ kỹ thuật là gì? Chỉ trả lời mã, kèm số dòng chứa nó.</span></span>
 <span class="line"><span></span></span>
@@ -138,7 +138,7 @@
 <h2 id="moi-chat-la-mot-trang-giay-trang-memory-va-projects" tabindex="-1">Mỗi chat là một trang giấy trắng: Memory và Projects</h2>
 <p>Nếu kéo dài mãi một chat dễ làm giảm chất lượng, vậy khi mở một chat mới thì sao? Về mặc định, mỗi cuộc trò chuyện mới bắt đầu như một &quot;trang giấy trắng&quot;.</p>
 <p>Ví dụ chạy thật (Claude Sonnet 5.5, ngày 13/12/2026, một cuộc trò chuyện mới, không bật Memory):</p>
-<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Yêu cầu: Hôm qua mình có kể với bạn tên con mèo nhà mình. Nhắc lại giúp mình tên nó là gì nhé.</span></span>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Yêu cầu: Hôm qua mình có kể với bạn tên con mèo nhà mình. Nhắc lại giúp mình tên nó là gì nhé.</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>Claude trả lời:</span></span>
 <span class="line"><span>Mình không nhớ được tên con mèo nhà bạn. Mỗi cuộc trò chuyện của mình bắt đầu độc lập và mình không xem được nội dung các cuộc trước, nên mình không có thông tin về cuộc nói chuyện hôm qua. Mình cũng không muốn đoán bừa một cái tên.</span></span>
@@ -172,7 +172,7 @@
 </aside>
 <p>Bây giờ tới phần thực hành của chính bạn. Ở bài tập đầu tiên, bạn hãy lấy một cuộc trò chuyện dài thật của mình, nhờ Claude viết một bản bàn giao theo khung mẫu dưới đây, rồi dán sang một chat mới. Làm xong, bạn tự chấm xem: Claude có làm tiếp đúng mạch công việc không, và bản bàn giao đó đã bỏ sót chi tiết quan trọng nào?</p>
 <p>Chọn một công việc bạn đang làm với Claude và đã qua khoảng 10 lượt trao đổi (hoặc bắt đầu một việc mới và cho nó trao đổi tới chừng đó). Khi chat đã dài, dán prompt này:</p>
-<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Chat này đã dài. Hãy viết một "bản bàn giao" để tôi dán vào một chat mới và làm tiếp, gồm:</span></span>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Chat này đã dài. Hãy viết một "bản bàn giao" để tôi dán vào một chat mới và làm tiếp, gồm:</span></span>
 <span class="line"><span>1. Mục tiêu của công việc (1 đến 2 câu).</span></span>
 <span class="line"><span>2. Những quyết định đã chốt (gạch đầu dòng).</span></span>
 <span class="line"><span>3. Những điều còn dang dở hoặc chưa chắc.</span></span>
@@ -180,12 +180,12 @@
 <span class="line"><span>5. Việc cần làm tiếp theo.</span></span>
 <span class="line"><span>Chỉ ghi những gì có trong cuộc trò chuyện này, không thêm thông tin mới. Mục nào thiếu thông tin thì ghi "chưa có".</span></span></code></pre>
 <p>Mở một chat mới, dán bản bàn giao rồi gõ:</p>
-<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Dựa trên bản bàn giao trên, hãy làm tiếp việc cần làm tiếp theo. Nếu có chỗ nào chưa rõ, hãy hỏi tôi trước khi làm.</span></span></code></pre>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Dựa trên bản bàn giao trên, hãy làm tiếp việc cần làm tiếp theo. Nếu có chỗ nào chưa rõ, hãy hỏi tôi trước khi làm.</span></span></code></pre>
 <p>Ở bài tập thứ hai, bạn hãy tự chạy thí nghiệm &quot;trang giấy trắng&quot; rồi so sánh kết quả khi đưa quy ước vào trong một Project. Nhớ lưu ý rằng kết quả bạn nhận được hôm nay có thể khác ví dụ trong bài tùy vào việc tài khoản của bạn có đang bật Memory hay không, nên bạn hãy ghi lại trạng thái cài đặt của mình lúc thử nhé.</p>
 <p>Thí nghiệm ngắn về &quot;trang giấy trắng&quot;. Trong một chat mới, gõ:</p>
-<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Quy ước làm việc của mình: mọi báo cáo phải có phần "Rủi ro" ở cuối và không quá 5 câu. Hãy nhắc lại quy ước này để mình biết bạn đã hiểu.</span></span></code></pre>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Quy ước làm việc của mình: mọi báo cáo phải có phần "Rủi ro" ở cuối và không quá 5 câu. Hãy nhắc lại quy ước này để mình biết bạn đã hiểu.</span></span></code></pre>
 <p>Sau đó mở một chat mới khác (không dùng Projects, và tắt Memory nếu bạn đang bật) rồi gõ:</p>
-<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Viết giúp mình một báo cáo ngắn về việc dời lịch họp tuần sau.</span></span></code></pre>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Viết giúp mình một báo cáo ngắn về việc dời lịch họp tuần sau.</span></span></code></pre>
 <p>Quan sát Claude có áp dụng quy ước ở chat đầu không. Rồi thử lại: đặt quy ước đó vào hướng dẫn của một Project, tạo chat mới trong Project và gõ lại yêu cầu thứ hai.</p>
 <p>Sau mỗi lần thử, bạn chỉ cần ghi kết quả gói gọn trong một dòng theo công thức: <strong>&quot;mình làm gì, Claude làm gì, mình rút ra gì&quot;</strong>. Không có một đáp án đúng duy nhất nào ở đây cả — điều giá trị nhất là bạn trực tiếp nhìn thấy cách Claude phản ứng trên chính dữ liệu và cài đặt của bạn.</p>
 <h2 id="kiem-tra-nhanh" tabindex="-1">Kiểm tra nhanh</h2>
@@ -201,11 +201,14 @@
 </ul>
 <details><summary>Đáp án</summary>
 <p>Đáp án đúng: Toàn bộ văn bản Claude có thể tham chiếu khi viết câu trả lời: hướng dẫn hệ thống, tài liệu, các lượt trước, tin nhắn mới và cả câu trả lời đang viết.</p>
-<ul>
-<li><strong>Đúng:</strong> Toàn bộ văn bản Claude có thể tham chiếu khi viết câu trả lời: hướng dẫn hệ thống, tài liệu, các lượt trước, tin nhắn mới và cả câu trả lời đang viết.. Đúng. Anthropic mô tả đây là &quot;bộ nhớ làm việc&quot; của model, và mọi thứ đưa vào yêu cầu đều tính vào giới hạn.</li>
-<li><strong>Chưa đúng:</strong> Chỉ tin nhắn mới nhất bạn vừa gửi.. Sai. Các lượt trước và tài liệu bạn đưa vào cũng nằm trong context window.</li>
-<li><strong>Chưa đúng:</strong> Mọi cuộc trò chuyện bạn từng có với Claude.. Sai. Các cuộc trò chuyện khác nằm ngoài context window, trừ khi tính năng như Memory đưa phần liên quan vào.</li>
-</ul>
+<dl class="quiz-answers">
+<dt>Toàn bộ văn bản Claude có thể tham chiếu khi viết câu trả lời: hướng dẫn hệ thống, tài liệu, các lượt trước, tin nhắn mới và cả câu trả lời đang viết.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Anthropic mô tả đây là &quot;bộ nhớ làm việc&quot; của model, và mọi thứ đưa vào yêu cầu đều tính vào giới hạn.</dd>
+<dt>Chỉ tin nhắn mới nhất bạn vừa gửi.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Các lượt trước và tài liệu bạn đưa vào cũng nằm trong context window.</dd>
+<dt>Mọi cuộc trò chuyện bạn từng có với Claude.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Các cuộc trò chuyện khác nằm ngoài context window, trừ khi tính năng như Memory đưa phần liên quan vào.</dd>
+</dl>
 </details>
 <div class="quiz-feedback" aria-live="polite"></div>
 </fieldset>
@@ -218,11 +221,14 @@
 </ul>
 <details><summary>Đáp án</summary>
 <p>Đáp án đúng: Khoảng 1 triệu token.</p>
-<ul>
-<li><strong>Đúng:</strong> Khoảng 1 triệu token.. Đúng. Con số này áp dụng cho Fable 5.2, Opus 5.5, Sonnet 5.5 và Haiku 5.5. Con số có thể thay đổi, nên hãy xem lại tài liệu.</li>
-<li><strong>Chưa đúng:</strong> Khoảng 4 nghìn token.. Sai. Đó là mức nhỏ hơn rất nhiều so với tài liệu hiện hành.</li>
-<li><strong>Chưa đúng:</strong> Không có giới hạn.. Sai. Context window luôn có giới hạn; vượt giới hạn thì tùy sản phẩm mà báo lỗi hoặc tự tóm tắt phần cũ.</li>
-</ul>
+<dl class="quiz-answers">
+<dt>Khoảng 1 triệu token.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Con số này áp dụng cho Fable 5.2, Opus 5.5, Sonnet 5.5 và Haiku 5.5. Con số có thể thay đổi, nên hãy xem lại tài liệu.</dd>
+<dt>Khoảng 4 nghìn token.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Đó là mức nhỏ hơn rất nhiều so với tài liệu hiện hành.</dd>
+<dt>Không có giới hạn.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Context window luôn có giới hạn; vượt giới hạn thì tùy sản phẩm mà báo lỗi hoặc tự tóm tắt phần cũ.</dd>
+</dl>
 </details>
 <div class="quiz-feedback" aria-live="polite"></div>
 </fieldset>
@@ -235,11 +241,14 @@
 </ul>
 <details><summary>Đáp án</summary>
 <p>Đáp án đúng: Nhờ Claude viết bản bàn giao tóm tắt, rồi mở chat mới, dán bản bàn giao và làm tiếp.</p>
-<ul>
-<li><strong>Đúng:</strong> Nhờ Claude viết bản bàn giao tóm tắt, rồi mở chat mới, dán bản bàn giao và làm tiếp.. Đúng. Đây là thói quen đề xuất dựa trên việc ngữ cảnh dài có thể làm giảm độ chính xác khi nhớ lại; hiệu quả cụ thể bạn tự kiểm tra bằng bài tập.</li>
-<li><strong>Chưa đúng:</strong> Nhắn thêm thật nhiều lần &quot;nhớ yêu cầu ban đầu nhé&quot; trong cùng chat.. Sai. Nhắc thêm làm ngữ cảnh dài thêm mà không giải quyết gốc vấn đề.</li>
-<li><strong>Chưa đúng:</strong> Kết luận model đã hỏng vĩnh viễn và đổi sang công cụ khác.. Sai. Đó là hiệu ứng của ngữ cảnh dài, không phải model hỏng; chat mới sẽ bắt đầu lại sạch sẽ.</li>
-</ul>
+<dl class="quiz-answers">
+<dt>Nhờ Claude viết bản bàn giao tóm tắt, rồi mở chat mới, dán bản bàn giao và làm tiếp.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Đây là thói quen đề xuất dựa trên việc ngữ cảnh dài có thể làm giảm độ chính xác khi nhớ lại; hiệu quả cụ thể bạn tự kiểm tra bằng bài tập.</dd>
+<dt>Nhắn thêm thật nhiều lần &quot;nhớ yêu cầu ban đầu nhé&quot; trong cùng chat.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Nhắc thêm làm ngữ cảnh dài thêm mà không giải quyết gốc vấn đề.</dd>
+<dt>Kết luận model đã hỏng vĩnh viễn và đổi sang công cụ khác.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Đó là hiệu ứng của ngữ cảnh dài, không phải model hỏng; chat mới sẽ bắt đầu lại sạch sẽ.</dd>
+</dl>
 </details>
 <div class="quiz-feedback" aria-live="polite"></div>
 </fieldset>
@@ -252,11 +261,14 @@
 </ul>
 <details><summary>Đáp án</summary>
 <p>Đáp án đúng: Tài liệu ở trước, câu hỏi ở sau.</p>
-<ul>
-<li><strong>Đúng:</strong> Tài liệu ở trước, câu hỏi ở sau.. Đúng. Anthropic khuyên đặt dữ liệu dài ở đầu và câu hỏi ở cuối, và ghi nhận cải thiện tới 30% trong các thử nghiệm của họ.</li>
-<li><strong>Chưa đúng:</strong> Câu hỏi ở trước, rồi dán tài liệu sau cùng.. Sai. Khuyến nghị ngược lại: câu hỏi đặt cuối.</li>
-<li><strong>Chưa đúng:</strong> Chia tài liệu thành nhiều mảnh nhỏ xen giữa các ghi chú vụn của bạn.. Sai. Không có khuyến nghị nào cho cách làm này, và nó làm ngữ cảnh lộn xộn hơn.</li>
-</ul>
+<dl class="quiz-answers">
+<dt>Tài liệu ở trước, câu hỏi ở sau.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Anthropic khuyên đặt dữ liệu dài ở đầu và câu hỏi ở cuối, và ghi nhận cải thiện tới 30% trong các thử nghiệm của họ.</dd>
+<dt>Câu hỏi ở trước, rồi dán tài liệu sau cùng.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Khuyến nghị ngược lại: câu hỏi đặt cuối.</dd>
+<dt>Chia tài liệu thành nhiều mảnh nhỏ xen giữa các ghi chú vụn của bạn.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Không có khuyến nghị nào cho cách làm này, và nó làm ngữ cảnh lộn xộn hơn.</dd>
+</dl>
 </details>
 <div class="quiz-feedback" aria-live="polite"></div>
 </fieldset>
@@ -269,11 +281,14 @@
 </ul>
 <details><summary>Đáp án</summary>
 <p>Đáp án đúng: Claude không có thông tin đó; nếu bạn không dán lại, nó phải hỏi hoặc đoán.</p>
-<ul>
-<li><strong>Đúng:</strong> Claude không có thông tin đó; nếu bạn không dán lại, nó phải hỏi hoặc đoán.. Đúng. Ví dụ chạy thật trong bài cho thấy Claude nói thẳng là không nhớ và không đoán bừa.</li>
-<li><strong>Chưa đúng:</strong> Claude nhớ mọi chat cũ của bạn một cách tự động.. Sai. Mỗi cuộc trò chuyện bắt đầu độc lập, trừ khi có tính năng như Memory hay Projects.</li>
-<li><strong>Chưa đúng:</strong> Claude chỉ quên khi chat đạt đủ 1 triệu token.. Sai. Việc quên giữa các chat không liên quan đến độ dài; nó do thông tin nằm ngoài context window.</li>
-</ul>
+<dl class="quiz-answers">
+<dt>Claude không có thông tin đó; nếu bạn không dán lại, nó phải hỏi hoặc đoán.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Ví dụ chạy thật trong bài cho thấy Claude nói thẳng là không nhớ và không đoán bừa.</dd>
+<dt>Claude nhớ mọi chat cũ của bạn một cách tự động.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Mỗi cuộc trò chuyện bắt đầu độc lập, trừ khi có tính năng như Memory hay Projects.</dd>
+<dt>Claude chỉ quên khi chat đạt đủ 1 triệu token.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Việc quên giữa các chat không liên quan đến độ dài; nó do thông tin nằm ngoài context window.</dd>
+</dl>
 </details>
 <div class="quiz-feedback" aria-live="polite"></div>
 </fieldset>
@@ -286,11 +301,14 @@
 </ul>
 <details><summary>Đáp án</summary>
 <p>Đáp án đúng: Các model thời đó thường dùng tốt thông tin ở đầu và cuối ngữ cảnh dài, và kém hơn đáng kể với thông tin ở giữa; model hiện hành có thể khác, nên hãy tự thử trên tài liệu của bạn.</p>
-<ul>
-<li><strong>Đúng:</strong> Các model thời đó thường dùng tốt thông tin ở đầu và cuối ngữ cảnh dài, và kém hơn đáng kể với thông tin ở giữa; model hiện hành có thể khác, nên hãy tự thử trên tài liệu của bạn.. Đúng. Đó là kết quả được nêu trong bài nghiên cứu; bài không đưa ra một con số phần trăm chung cho mọi model.</li>
-<li><strong>Chưa đúng:</strong> Mọi model luôn mất đúng 30% độ chính xác ở giữa tài liệu.. Sai. Không có con số chung như vậy trong nguồn đã kiểm tra.</li>
-<li><strong>Chưa đúng:</strong> Hiện tượng này chỉ xảy ra với con người, không liên quan đến AI.. Sai. Hiệu ứng vị trí ở người là chuyện khác; nghiên cứu này đo trực tiếp trên các model ngôn ngữ.</li>
-</ul>
+<dl class="quiz-answers">
+<dt>Các model thời đó thường dùng tốt thông tin ở đầu và cuối ngữ cảnh dài, và kém hơn đáng kể với thông tin ở giữa; model hiện hành có thể khác, nên hãy tự thử trên tài liệu của bạn.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Đó là kết quả được nêu trong bài nghiên cứu; bài không đưa ra một con số phần trăm chung cho mọi model.</dd>
+<dt>Mọi model luôn mất đúng 30% độ chính xác ở giữa tài liệu.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Không có con số chung như vậy trong nguồn đã kiểm tra.</dd>
+<dt>Hiện tượng này chỉ xảy ra với con người, không liên quan đến AI.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Hiệu ứng vị trí ở người là chuyện khác; nghiên cứu này đo trực tiếp trên các model ngôn ngữ.</dd>
+</dl>
 </details>
 <div class="quiz-feedback" aria-live="polite"></div>
 </fieldset>

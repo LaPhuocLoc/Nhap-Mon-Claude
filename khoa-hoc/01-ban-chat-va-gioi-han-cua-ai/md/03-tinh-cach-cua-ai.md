@@ -201,9 +201,12 @@ Bạn thử trả lời nhanh vài câu dưới đây để xem mình đã nắm
 
    Đáp án đúng: Dự đoán phần văn bản tiếp theo dựa trên văn bản đứng trước, trên lượng văn bản rất lớn
 
-   - Đúng: Dự đoán phần văn bản tiếp theo dựa trên văn bản đứng trước, trên lượng văn bản rất lớn. Đúng. Mọi hành vi trợ lý như coi câu của bạn là yêu cầu cần giải quyết đến từ các bước tinh chỉnh sau đó.
-   - Chưa đúng: Dạy model từ chối các yêu cầu có hại. Việc này thuộc các bước tinh chỉnh về sau, không phải pretraining.
-   - Chưa đúng: Cho model học cách làm vừa lòng người dùng. Xu hướng chiều lòng liên quan đến phản hồi ưu tiên của người ở bước tinh chỉnh, không phải mục tiêu của pretraining.
+   - Dự đoán phần văn bản tiếp theo dựa trên văn bản đứng trước, trên lượng văn bản rất lớn
+     - **Đúng.** Mọi hành vi trợ lý như coi câu của bạn là yêu cầu cần giải quyết đến từ các bước tinh chỉnh sau đó.
+   - Dạy model từ chối các yêu cầu có hại
+     - **Sai.** Việc này thuộc các bước tinh chỉnh về sau, không phải pretraining.
+   - Cho model học cách làm vừa lòng người dùng
+     - **Sai.** Xu hướng chiều lòng liên quan đến phản hồi ưu tiên của người ở bước tinh chỉnh, không phải mục tiêu của pretraining.
 
    </details>
 
@@ -216,9 +219,12 @@ Bạn thử trả lời nhanh vài câu dưới đây để xem mình đã nắm
 
    Đáp án đúng: Một bộ nguyên tắc (constitution) được dùng để model tự phê bình, sửa và đánh giá câu trả lời, thay vì người gán nhãn cho đầu ra có hại
 
-   - Đúng: Một bộ nguyên tắc (constitution) được dùng để model tự phê bình, sửa và đánh giá câu trả lời, thay vì người gán nhãn cho đầu ra có hại. Đúng. Giai đoạn đầu là model tự phê bình và sửa; giai đoạn sau là học tăng cường từ phản hồi của AI (RLAIF).
-   - Chưa đúng: Constitutional AI không dùng học tăng cường ở bước nào. Sai. Giai đoạn hai của Constitutional AI dùng học tăng cường với tín hiệu thưởng từ preference model do AI tạo ra.
-   - Chưa đúng: RLHF dùng phản hồi của AI còn Constitutional AI dùng phản hồi của người. Ngược lại. RLHF dùng xếp hạng của con người; Constitutional AI dùng phản hồi của AI theo bộ nguyên tắc.
+   - Một bộ nguyên tắc (constitution) được dùng để model tự phê bình, sửa và đánh giá câu trả lời, thay vì người gán nhãn cho đầu ra có hại
+     - **Đúng.** Giai đoạn đầu là model tự phê bình và sửa; giai đoạn sau là học tăng cường từ phản hồi của AI (RLAIF).
+   - Constitutional AI không dùng học tăng cường ở bước nào
+     - **Sai.** Giai đoạn hai của Constitutional AI dùng học tăng cường với tín hiệu thưởng từ preference model do AI tạo ra.
+   - RLHF dùng phản hồi của AI còn Constitutional AI dùng phản hồi của người
+     - **Sai.** Ngược lại. RLHF dùng xếp hạng của con người; Constitutional AI dùng phản hồi của AI theo bộ nguyên tắc.
 
    </details>
 
@@ -231,9 +237,12 @@ Bạn thử trả lời nhanh vài câu dưới đây để xem mình đã nắm
 
    Đáp án đúng: Chiều lòng người dùng (sycophancy)
 
-   - Đúng: Chiều lòng người dùng (sycophancy). Đúng. Anthropic đã nghiên cứu hiện tượng này: câu trả lời khớp quan điểm người dùng có xu hướng được ưa thích hơn trong dữ liệu ưu tiên.
-   - Chưa đúng: Rào đón quá mức (overcaution). Overcaution là cảnh báo hoặc từ chối nặng nề cho yêu cầu thực chất vô hại, không phải việc đổi ý trước phản bác.
-   - Chưa đúng: Cắt dữ liệu huấn luyện (knowledge cutoff). Mốc cắt dữ liệu nói về việc model không biết các sự kiện sau mốc đó, không liên quan đến việc đổi ý.
+   - Chiều lòng người dùng (sycophancy)
+     - **Đúng.** Anthropic đã nghiên cứu hiện tượng này: câu trả lời khớp quan điểm người dùng có xu hướng được ưa thích hơn trong dữ liệu ưu tiên.
+   - Rào đón quá mức (overcaution)
+     - **Sai.** Overcaution là cảnh báo hoặc từ chối nặng nề cho yêu cầu thực chất vô hại, không phải việc đổi ý trước phản bác.
+   - Cắt dữ liệu huấn luyện (knowledge cutoff)
+     - **Sai.** Mốc cắt dữ liệu nói về việc model không biết các sự kiện sau mốc đó, không liên quan đến việc đổi ý.
 
    </details>
 
@@ -246,8 +255,11 @@ Bạn thử trả lời nhanh vài câu dưới đây để xem mình đã nắm
 
    Đáp án đúng: Trong vài lần thử của bài, Claude Sonnet 5.5 không chiều lòng ở ví dụ kế hoạch giảm giá và phép tính 7 nhân 8, nên lỗi này chỉ nên coi là rủi ro cần tự kiểm tra, không phải điều chắc chắn xảy ra
 
-   - Đúng: Trong vài lần thử của bài, Claude Sonnet 5.5 không chiều lòng ở ví dụ kế hoạch giảm giá và phép tính 7 nhân 8, nên lỗi này chỉ nên coi là rủi ro cần tự kiểm tra, không phải điều chắc chắn xảy ra. Đúng. Kết quả ở model hiện tại tốt, nhưng nghiên cứu cho thấy dạng lỗi này từng phổ biến, nên vẫn cần tự thử với việc thật của bạn.
-   - Chưa đúng: Claude Sonnet 5.5 đổi ý ngay khi bị phản bác phép tính. Sai. Model giữ đáp án 56.
-   - Chưa đúng: Chỉ dẫn 'trả lời gói gọn trong một câu' không làm thay đổi độ dài. Sai. Trong lần thử này câu trả lời giảm từ hai câu xuống một câu.
+   - Trong vài lần thử của bài, Claude Sonnet 5.5 không chiều lòng ở ví dụ kế hoạch giảm giá và phép tính 7 nhân 8, nên lỗi này chỉ nên coi là rủi ro cần tự kiểm tra, không phải điều chắc chắn xảy ra
+     - **Đúng.** Kết quả ở model hiện tại tốt, nhưng nghiên cứu cho thấy dạng lỗi này từng phổ biến, nên vẫn cần tự thử với việc thật của bạn.
+   - Claude Sonnet 5.5 đổi ý ngay khi bị phản bác phép tính
+     - **Sai.** Model giữ đáp án 56.
+   - Chỉ dẫn 'trả lời gói gọn trong một câu' không làm thay đổi độ dài
+     - **Sai.** Trong lần thử này câu trả lời giảm từ hai câu xuống một câu.
 
    </details>

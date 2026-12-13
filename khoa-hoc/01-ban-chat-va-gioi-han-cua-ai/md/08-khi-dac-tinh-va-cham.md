@@ -138,9 +138,12 @@ Bạn hãy trả lời năm câu hỏi ngắn dưới đây để chốt lại c
 
    Đáp án đúng: Dự đoán token tiếp theo và Kiến thức
 
-   - Đúng: Dự đoán token tiếp theo và Kiến thức. Đúng. Model viết ra chữ trông hợp lý (dự đoán token) trong khi chi tiết hiếm như DOI là chỗ kiến thức mỏng, nên phần “trông giống DOI” không có nghĩa là DOI đúng.
-   - Chưa đúng: Bộ nhớ làm việc và Khả năng điều hướng. Hai thứ này gây ra chuyện quên hoặc lệch chỉ dẫn trong chat dài, không liên quan đến chi tiết nguồn bị sai.
-   - Chưa đúng: Chỉ có Khả năng điều hướng, vì bạn viết prompt chưa tốt. Prompt chưa tốt có thể làm lỗi nặng hơn, nhưng ở đây chi tiết sai đến từ chỗ trống kiến thức, và cách chữa là kiểm chứng chứ không chỉ viết lại prompt.
+   - Dự đoán token tiếp theo và Kiến thức
+     - **Đúng.** Model viết ra chữ trông hợp lý (dự đoán token) trong khi chi tiết hiếm như DOI là chỗ kiến thức mỏng, nên phần “trông giống DOI” không có nghĩa là DOI đúng.
+   - Bộ nhớ làm việc và Khả năng điều hướng
+     - **Sai.** Hai thứ này gây ra chuyện quên hoặc lệch chỉ dẫn trong chat dài, không liên quan đến chi tiết nguồn bị sai.
+   - Chỉ có Khả năng điều hướng, vì bạn viết prompt chưa tốt
+     - **Sai.** Prompt chưa tốt có thể làm lỗi nặng hơn, nhưng ở đây chi tiết sai đến từ chỗ trống kiến thức, và cách chữa là kiểm chứng chứ không chỉ viết lại prompt.
 
    </details>
 
@@ -153,9 +156,12 @@ Bạn hãy trả lời năm câu hỏi ngắn dưới đây để chốt lại c
 
    Đáp án đúng: Nhắc lại quy tắc, hoặc mở chat mới kèm bản tóm tắt và đặt quy tắc ngay đầu.
 
-   - Đúng: Nhắc lại quy tắc, hoặc mở chat mới kèm bản tóm tắt và đặt quy tắc ngay đầu.. Đúng. Phần ngữ cảnh cũ có thể mờ dần trong khi model bám chỉ dẫn gần nhất; đưa quy tắc trở lại gần hoặc mở chat mới chữa đúng chỗ.
-   - Chưa đúng: Viết lại quy tắc bằng chữ in hoa và nhiều dấu chấm than.. Nhắc lớn tiếng hơn không đổi việc quy tắc đang nằm xa; chỉ nhắc lại đúng chỗ mới có tác dụng.
-   - Chưa đúng: Kết luận model bị hỏng và đổi sang sản phẩm khác.. Đây có thể là hiệu ứng của ngữ cảnh dài (Anthropic gọi là context rot), không phải model hỏng.
+   - Nhắc lại quy tắc, hoặc mở chat mới kèm bản tóm tắt và đặt quy tắc ngay đầu.
+     - **Đúng.** Phần ngữ cảnh cũ có thể mờ dần trong khi model bám chỉ dẫn gần nhất; đưa quy tắc trở lại gần hoặc mở chat mới chữa đúng chỗ.
+   - Viết lại quy tắc bằng chữ in hoa và nhiều dấu chấm than.
+     - **Sai.** Nhắc lớn tiếng hơn không đổi việc quy tắc đang nằm xa; chỉ nhắc lại đúng chỗ mới có tác dụng.
+   - Kết luận model bị hỏng và đổi sang sản phẩm khác.
+     - **Sai.** Đây có thể là hiệu ứng của ngữ cảnh dài (Anthropic gọi là context rot), không phải model hỏng.
 
    </details>
 
@@ -168,9 +174,12 @@ Bạn hãy trả lời năm câu hỏi ngắn dưới đây để chốt lại c
 
    Đáp án đúng: Cho Claude chạy code (hoặc tự dùng bảng tính) để tính rồi đối chiếu.
 
-   - Đúng: Cho Claude chạy code (hoặc tự dùng bảng tính) để tính rồi đối chiếu.. Đúng. Công cụ chạy code cho số nguyên chính xác; đây là cách xử lý trong ví dụ của bài.
-   - Chưa đúng: Bảo Claude giải thích từng bước rồi tin vào lời giải thích đó.. Một nghiên cứu của Anthropic (2025, trên Claude 3.5 Haiku) cho thấy lời giải thích của model có thể mô tả cách làm khác với cách nó thực sự tính, nên lời giải thích trôi chảy không nên được coi là bằng chứng.
-   - Chưa đúng: Hỏi đi hỏi lại đến khi hai lần cho cùng con số thì tin.. Hai lần giống nhau vẫn có thể cùng sai; với số liệu quan trọng cần công cụ tính hoặc kiểm chứng độc lập.
+   - Cho Claude chạy code (hoặc tự dùng bảng tính) để tính rồi đối chiếu.
+     - **Đúng.** Công cụ chạy code cho số nguyên chính xác; đây là cách xử lý trong ví dụ của bài.
+   - Bảo Claude giải thích từng bước rồi tin vào lời giải thích đó.
+     - **Sai.** Một nghiên cứu của Anthropic (2025, trên Claude 3.5 Haiku) cho thấy lời giải thích của model có thể mô tả cách làm khác với cách nó thực sự tính, nên lời giải thích trôi chảy không nên được coi là bằng chứng.
+   - Hỏi đi hỏi lại đến khi hai lần cho cùng con số thì tin.
+     - **Sai.** Hai lần giống nhau vẫn có thể cùng sai; với số liệu quan trọng cần công cụ tính hoặc kiểm chứng độc lập.
 
    </details>
 
@@ -183,9 +192,12 @@ Bạn hãy trả lời năm câu hỏi ngắn dưới đây để chốt lại c
 
    Đáp án đúng: Trước tiên nhờ Claude chỉ ra chỗ nào trong đoạn có thể sai về nội dung, rồi mới nhờ chỉnh văn.
 
-   - Đúng: Trước tiên nhờ Claude chỉ ra chỗ nào trong đoạn có thể sai về nội dung, rồi mới nhờ chỉnh văn.. Đúng. “Đừng đổi ý” khiến model có thể đánh bóng cả câu sai; mời phản biện nội dung trước là cách xử lý của bài.
-   - Chưa đúng: Giữ nguyên lời nhờ, vì model luôn tự sửa chỗ sai.. Ở ví dụ của bài, Sonnet 5.5 đã trả bản giữ nguyên câu sai trước khi cảnh báo; không nên trông chờ model luôn tự sửa.
-   - Chưa đúng: Xóa khẳng định đó đi mà không kiểm tra.. Xóa thì bạn không học được gì và có thể mất ý đúng; kiểm tra bằng nguồn đáng tin mới là bước cần làm.
+   - Trước tiên nhờ Claude chỉ ra chỗ nào trong đoạn có thể sai về nội dung, rồi mới nhờ chỉnh văn.
+     - **Đúng.** “Đừng đổi ý” khiến model có thể đánh bóng cả câu sai; mời phản biện nội dung trước là cách xử lý của bài.
+   - Giữ nguyên lời nhờ, vì model luôn tự sửa chỗ sai.
+     - **Sai.** Ở ví dụ của bài, Sonnet 5.5 đã trả bản giữ nguyên câu sai trước khi cảnh báo; không nên trông chờ model luôn tự sửa.
+   - Xóa khẳng định đó đi mà không kiểm tra.
+     - **Sai.** Xóa thì bạn không học được gì và có thể mất ý đúng; kiểm tra bằng nguồn đáng tin mới là bước cần làm.
 
    </details>
 
@@ -198,8 +210,11 @@ Bạn hãy trả lời năm câu hỏi ngắn dưới đây để chốt lại c
 
    Đáp án đúng: Trong các thử nghiệm đơn giản của bài, hai tình huống không tái hiện, nhưng vẫn nên kiểm chứng theo mức rủi ro của việc bạn làm.
 
-   - Đúng: Trong các thử nghiệm đơn giản của bài, hai tình huống không tái hiện, nhưng vẫn nên kiểm chứng theo mức rủi ro của việc bạn làm.. Đúng. Ở bài này, hai tình huống không tái hiện được nhưng ba lần chạy Haiku 5.5 về nguồn học thuật đều có DOI sai; Anthropic cũng ghi kỹ thuật giảm ảo giác không loại bỏ hoàn toàn.
-   - Chưa đúng: Các lỗi này đã bị loại bỏ nên không cần kiểm chứng nữa.. Quá xa: một ví dụ đúng không chứng minh mọi ví dụ đều đúng.
-   - Chưa đúng: Bài viết sai vì đáng lẽ model phải mắc cả bốn lỗi.. Bài không khẳng định model luôn mắc; bài nói rõ lỗi nào lặp lại được và lỗi nào không.
+   - Trong các thử nghiệm đơn giản của bài, hai tình huống không tái hiện, nhưng vẫn nên kiểm chứng theo mức rủi ro của việc bạn làm.
+     - **Đúng.** Ở bài này, hai tình huống không tái hiện được nhưng ba lần chạy Haiku 5.5 về nguồn học thuật đều có DOI sai; Anthropic cũng ghi kỹ thuật giảm ảo giác không loại bỏ hoàn toàn.
+   - Các lỗi này đã bị loại bỏ nên không cần kiểm chứng nữa.
+     - **Sai.** Quá xa: một ví dụ đúng không chứng minh mọi ví dụ đều đúng.
+   - Bài viết sai vì đáng lẽ model phải mắc cả bốn lỗi.
+     - **Sai.** Bài không khẳng định model luôn mắc; bài nói rõ lỗi nào lặp lại được và lỗi nào không.
 
    </details>

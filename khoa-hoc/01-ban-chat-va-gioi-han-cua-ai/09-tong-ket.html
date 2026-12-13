@@ -21,7 +21,7 @@
 <div class="page page-with-sidebar">
 <main class="main" id="noi-dung">
 <h1>Tổng kết khóa: bốn đặc tính thành bốn thói quen</h1>
-<p class="meta">20 phút · Kiểm tra lần cuối 2026-12-13</p>
+<p class="meta">20 phút · Kiểm tra lần cuối <time datetime="2026-12-13">13/12/2026</time></p>
 <nav class="toc" aria-label="Mục lục">
 <p class="meta">Mục lục</p>
 <ol>
@@ -165,7 +165,7 @@
 <li>Chọn một thay đổi cụ thể nhất từ danh sách đó để làm cam kết thực hiện ngay trong tuần này, và viết cam kết đó ra giấy hoặc ghi chú cá nhân.</li>
 </ul>
 <p><strong>Thử ngay: lập bản “bốn câu hỏi” của riêng bạn.</strong> Mở một cuộc trò chuyện mới trên claude.ai và dán, thay phần trong ngoặc vuông:</p>
-<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Mình sẽ liệt kê 3 đến 5 việc mình hay nhờ AI: [liệt kê việc của bạn, ví dụ viết email, tóm tắt tài liệu, tra cứu quy định, lập bảng tính].</span></span>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Mình sẽ liệt kê 3 đến 5 việc mình hay nhờ AI: [liệt kê việc của bạn, ví dụ viết email, tóm tắt tài liệu, tra cứu quy định, lập bảng tính].</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>Mô hình ngôn ngữ có bốn đặc tính: dự đoán token tiếp theo (viết chữ nghe hợp lý), kiến thức (không đều, có mốc dừng), bộ nhớ làm việc (cửa sổ ngữ cảnh hữu hạn), khả năng điều hướng (bám chữ, không đọc được ý).</span></span>
 <span class="line"><span></span></span>
@@ -191,11 +191,14 @@
 </ul>
 <details><summary>Đáp án</summary>
 <p>Đáp án đúng: Đối chiếu từng điều, từng số hiệu với văn bản gốc trước khi dùng.</p>
-<ul>
-<li><strong>Đúng:</strong> Đối chiếu từng điều, từng số hiệu với văn bản gốc trước khi dùng.. Đúng. Dự đoán token cho ra chữ nghe hợp lý, và chi tiết hiếm như số điều là chỗ dễ lệch; ở bài trước, tiêu đề của Điều 12 Nghị định 13/2023/NĐ-CP đã bị gán nhầm.</li>
-<li><strong>Chưa đúng:</strong> Thêm vào prompt câu “hãy thật chính xác”.. Prompt chung chung không biến chỗ trống kiến thức thành kiến thức; cần nguồn thật hoặc kiểm chứng.</li>
-<li><strong>Chưa đúng:</strong> Bỏ qua nếu câu trả lời viết rất tự tin.. Giọng tự tin không phải bằng chứng đúng; model viết chắc cả khi sai.</li>
-</ul>
+<dl class="quiz-answers">
+<dt>Đối chiếu từng điều, từng số hiệu với văn bản gốc trước khi dùng.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Dự đoán token cho ra chữ nghe hợp lý, và chi tiết hiếm như số điều là chỗ dễ lệch; ở bài trước, tiêu đề của Điều 12 Nghị định 13/2023/NĐ-CP đã bị gán nhầm.</dd>
+<dt>Thêm vào prompt câu “hãy thật chính xác”.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Prompt chung chung không biến chỗ trống kiến thức thành kiến thức; cần nguồn thật hoặc kiểm chứng.</dd>
+<dt>Bỏ qua nếu câu trả lời viết rất tự tin.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Giọng tự tin không phải bằng chứng đúng; model viết chắc cả khi sai.</dd>
+</dl>
 </details>
 <div class="quiz-feedback" aria-live="polite"></div>
 </fieldset>
@@ -208,11 +211,14 @@
 </ul>
 <details><summary>Đáp án</summary>
 <p>Đáp án đúng: Nhờ Claude viết bản bàn giao, mở chat mới và đặt quy ước ngay đầu; quy ước dùng lâu thì đưa vào Project instructions.</p>
-<ul>
-<li><strong>Đúng:</strong> Nhờ Claude viết bản bàn giao, mở chat mới và đặt quy ước ngay đầu; quy ước dùng lâu thì đưa vào Project instructions.. Đúng. Đây là thói quen cho đặc tính bộ nhớ làm việc: đặt quy tắc ở nơi bền thay vì mong nó nằm mãi ở đầu chat dài.</li>
-<li><strong>Chưa đúng:</strong> Gõ lại quy ước bằng chữ in hoa.. Nhắc lớn hơn không đổi việc quy ước nằm xa; nhắc lại đúng chỗ hoặc dùng chat mới mới có tác dụng.</li>
-<li><strong>Chưa đúng:</strong> Cho rằng model đã hỏng.. Chat rất dài dễ làm chất lượng giảm; đây là chuyện của ngữ cảnh, không nhất thiết model hỏng.</li>
-</ul>
+<dl class="quiz-answers">
+<dt>Nhờ Claude viết bản bàn giao, mở chat mới và đặt quy ước ngay đầu; quy ước dùng lâu thì đưa vào Project instructions.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Đây là thói quen cho đặc tính bộ nhớ làm việc: đặt quy tắc ở nơi bền thay vì mong nó nằm mãi ở đầu chat dài.</dd>
+<dt>Gõ lại quy ước bằng chữ in hoa.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Nhắc lớn hơn không đổi việc quy ước nằm xa; nhắc lại đúng chỗ hoặc dùng chat mới mới có tác dụng.</dd>
+<dt>Cho rằng model đã hỏng.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Chat rất dài dễ làm chất lượng giảm; đây là chuyện của ngữ cảnh, không nhất thiết model hỏng.</dd>
+</dl>
 </details>
 <div class="quiz-feedback" aria-live="polite"></div>
 </fieldset>
@@ -225,11 +231,14 @@
 </ul>
 <details><summary>Đáp án</summary>
 <p>Đáp án đúng: Cơ chế bên dưới vẫn còn nên khung bốn đặc tính vẫn hữu ích; hãy tự thử ở rìa công việc của bạn để biết ranh giới mới nằm đâu.</p>
-<ul>
-<li><strong>Đúng:</strong> Cơ chế bên dưới vẫn còn nên khung bốn đặc tính vẫn hữu ích; hãy tự thử ở rìa công việc của bạn để biết ranh giới mới nằm đâu.. Đúng. Ví dụ cụ thể thay đổi theo model; thói quen kiểm chứng theo mức rủi ro vẫn giữ giá trị.</li>
-<li><strong>Chưa đúng:</strong> Lỗi đã hết, không cần kiểm chứng nữa.. Quá xa: ngay trong khóa này, ba lần chạy Haiku 5.5 về nguồn học thuật đều có DOI sai.</li>
-<li><strong>Chưa đúng:</strong> Khung đã lỗi thời nên bỏ.. Một vài ví dụ đổi không làm khung lỗi thời; khung giúp bạn đoán chỗ cần kiểm tra.</li>
-</ul>
+<dl class="quiz-answers">
+<dt>Cơ chế bên dưới vẫn còn nên khung bốn đặc tính vẫn hữu ích; hãy tự thử ở rìa công việc của bạn để biết ranh giới mới nằm đâu.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Ví dụ cụ thể thay đổi theo model; thói quen kiểm chứng theo mức rủi ro vẫn giữ giá trị.</dd>
+<dt>Lỗi đã hết, không cần kiểm chứng nữa.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Quá xa: ngay trong khóa này, ba lần chạy Haiku 5.5 về nguồn học thuật đều có DOI sai.</dd>
+<dt>Khung đã lỗi thời nên bỏ.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Một vài ví dụ đổi không làm khung lỗi thời; khung giúp bạn đoán chỗ cần kiểm tra.</dd>
+</dl>
 </details>
 <div class="quiz-feedback" aria-live="polite"></div>
 </fieldset>
@@ -242,11 +251,14 @@
 </ul>
 <details><summary>Đáp án</summary>
 <p>Đáp án đúng: Khóa này đứng trước và không cần khóa 2; khóa 2 là bước tiếp theo, dùng bốn đặc tính ở đây làm nền.</p>
-<ul>
-<li><strong>Đúng:</strong> Khóa này đứng trước và không cần khóa 2; khóa 2 là bước tiếp theo, dùng bốn đặc tính ở đây làm nền.. Đúng. Bộ khóa chọn một chiều học, nối tiếp theo lộ trình.</li>
-<li><strong>Chưa đúng:</strong> Phải học xong khóa 2 mới hiểu được khóa này.. Ngược lại: khóa này không đòi kiến thức nào từ khóa 2.</li>
-<li><strong>Chưa đúng:</strong> Khóa 2 thay thế khóa này nên có thể bỏ qua khóa này.. Hai khóa bổ sung cho nhau: một khóa nói về phía máy, một khóa nói về phía người.</li>
-</ul>
+<dl class="quiz-answers">
+<dt>Khóa này đứng trước và không cần khóa 2; khóa 2 là bước tiếp theo, dùng bốn đặc tính ở đây làm nền.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Bộ khóa chọn một chiều học, nối tiếp theo lộ trình.</dd>
+<dt>Phải học xong khóa 2 mới hiểu được khóa này.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Ngược lại: khóa này không đòi kiến thức nào từ khóa 2.</dd>
+<dt>Khóa 2 thay thế khóa này nên có thể bỏ qua khóa này.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Hai khóa bổ sung cho nhau: một khóa nói về phía máy, một khóa nói về phía người.</dd>
+</dl>
 </details>
 <div class="quiz-feedback" aria-live="polite"></div>
 </fieldset>

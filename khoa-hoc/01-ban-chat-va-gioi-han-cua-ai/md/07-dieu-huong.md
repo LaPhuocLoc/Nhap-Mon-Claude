@@ -157,9 +157,12 @@ Tóm gọn lại thành ba ý để bạn mang theo sau bài này: model bám r�
 
    Đáp án đúng: Claude đưa đủ số ý bạn đòi bằng cách tách nhỏ hoặc suy thêm, và có thể có ý tác giả không hề viết.
 
-   - Đúng: Claude đưa đủ số ý bạn đòi bằng cách tách nhỏ hoặc suy thêm, và có thể có ý tác giả không hề viết.. Đúng. Ở ví dụ “5 ý”, cả 3 lần chạy Sonnet 5.5 đều độn đủ số; có thể vì con số là chỉ dẫn dễ kiểm tra nhất.
-   - Chưa đúng: Claude luôn từ chối và nói đoạn không đủ ý.. Không. Trong ví dụ “5 ý” ở bài, cả 3 lần chạy Sonnet 5.5 đều đưa đủ số ý bạn đòi; chỉ khi bạn cho phép “có bao nhiêu ghi bấy nhiêu” thì nó mới dừng ở số ý thật.
-   - Chưa đúng: Claude tự rút còn ba ý mà không nói gì.. Không. Việc tự bỏ con số bạn yêu cầu không thấy trong các lần chạy; muốn nó làm vậy bạn phải nói trước.
+   - Claude đưa đủ số ý bạn đòi bằng cách tách nhỏ hoặc suy thêm, và có thể có ý tác giả không hề viết.
+     - **Đúng.** Ở ví dụ “5 ý”, cả 3 lần chạy Sonnet 5.5 đều độn đủ số; có thể vì con số là chỉ dẫn dễ kiểm tra nhất.
+   - Claude luôn từ chối và nói đoạn không đủ ý.
+     - **Sai.** Không. Trong ví dụ “5 ý” ở bài, cả 3 lần chạy Sonnet 5.5 đều đưa đủ số ý bạn đòi; chỉ khi bạn cho phép “có bao nhiêu ghi bấy nhiêu” thì nó mới dừng ở số ý thật.
+   - Claude tự rút còn ba ý mà không nói gì.
+     - **Sai.** Không. Việc tự bỏ con số bạn yêu cầu không thấy trong các lần chạy; muốn nó làm vậy bạn phải nói trước.
 
    </details>
 
@@ -172,9 +175,12 @@ Tóm gọn lại thành ba ý để bạn mang theo sau bài này: model bám r�
 
    Đáp án đúng: Trả lời dưới dạng bảng đúng 3 cột.
 
-   - Đúng: Trả lời dưới dạng bảng đúng 3 cột.. Đúng. Ngắn, cụ thể và bạn kiểm tra được bằng mắt trong vài giây.
-   - Chưa đúng: Viết cho thật sâu sắc.. Mơ hồ: model phải tự đoán “sâu sắc” theo ý bạn là gì, nên khoảng trống giữa chữ và ý rất rộng.
-   - Chưa đúng: Làm 12 bước phụ thuộc nhau liên tục, không dừng lại.. Chuỗi dài không có điểm kiểm tra là vùng dễ trượt: sai sót sớm kéo theo các bước sau mà bạn chỉ thấy ở cuối.
+   - Trả lời dưới dạng bảng đúng 3 cột.
+     - **Đúng.** Ngắn, cụ thể và bạn kiểm tra được bằng mắt trong vài giây.
+   - Viết cho thật sâu sắc.
+     - **Sai.** Mơ hồ: model phải tự đoán “sâu sắc” theo ý bạn là gì, nên khoảng trống giữa chữ và ý rất rộng.
+   - Làm 12 bước phụ thuộc nhau liên tục, không dừng lại.
+     - **Sai.** Chuỗi dài không có điểm kiểm tra là vùng dễ trượt: sai sót sớm kéo theo các bước sau mà bạn chỉ thấy ở cuối.
 
    </details>
 
@@ -187,9 +193,12 @@ Tóm gọn lại thành ba ý để bạn mang theo sau bài này: model bám r�
 
    Đáp án đúng: Nêu mục tiêu và ranh giới: chỉ dùng thông tin đã đưa, chỗ thiếu thì ghi [cần bổ sung].
 
-   - Đúng: Nêu mục tiêu và ranh giới: chỉ dùng thông tin đã đưa, chỗ thiếu thì ghi [cần bổ sung].. Đúng. Đây là cách đã đổi kết quả ở lần chạy của tình huống 3: mục tiêu cho model biết điều bạn cần, ranh giới chặn việc tự bịa.
-   - Chưa đúng: Viết lại đúng prompt cũ nhưng thêm dấu chấm than: “Hãy hấp dẫn hơn!”.. Nhắc lại to hơn không thu hẹp khoảng trống giữa chữ và ý; nó thậm chí khuyến khích model thêm chi tiết cho hấp dẫn.
-   - Chưa đúng: Bỏ qua vì AI viết thế nào cũng đúng sự thật.. Ngược lại: trong cả 3 lần chạy thật, bản không có ranh giới đều thêm tính năng không có thật. Luôn đối chiếu với thông tin gốc.
+   - Nêu mục tiêu và ranh giới: chỉ dùng thông tin đã đưa, chỗ thiếu thì ghi [cần bổ sung].
+     - **Đúng.** Đây là cách đã đổi kết quả ở lần chạy của tình huống 3: mục tiêu cho model biết điều bạn cần, ranh giới chặn việc tự bịa.
+   - Viết lại đúng prompt cũ nhưng thêm dấu chấm than: “Hãy hấp dẫn hơn!”.
+     - **Sai.** Nhắc lại to hơn không thu hẹp khoảng trống giữa chữ và ý; nó thậm chí khuyến khích model thêm chi tiết cho hấp dẫn.
+   - Bỏ qua vì AI viết thế nào cũng đúng sự thật.
+     - **Sai.** Ngược lại: trong cả 3 lần chạy thật, bản không có ranh giới đều thêm tính năng không có thật. Luôn đối chiếu với thông tin gốc.
 
    </details>
 
@@ -202,8 +211,11 @@ Tóm gọn lại thành ba ý để bạn mang theo sau bài này: model bám r�
 
    Đáp án đúng: Nội dung trang là dữ liệu cần phân tích, không phải lệnh; đừng trao cho AI quyền hành động quan trọng nếu không có bước bạn duyệt.
 
-   - Đúng: Nội dung trang là dữ liệu cần phân tích, không phải lệnh; đừng trao cho AI quyền hành động quan trọng nếu không có bước bạn duyệt.. Đúng. Đây là prompt injection gián tiếp: chỉ dẫn nằm trong nội dung model đọc có thể bị làm theo.
-   - Chưa đúng: Model chỉ làm theo chỉ dẫn do chính bạn gõ nên không có rủi ro.. Sai. Model được luyện để làm theo chỉ dẫn trong văn bản; dù model hiện hành được huấn luyện để chống prompt injection, nó không luôn phân biệt được nguồn của chỉ dẫn.
-   - Chưa đúng: Chỉ cần dùng model đắt nhất là hết rủi ro.. Không có model nào loại bỏ hoàn toàn rủi ro này; biện pháp là giới hạn quyền và tách bạch nội dung không đáng tin.
+   - Nội dung trang là dữ liệu cần phân tích, không phải lệnh; đừng trao cho AI quyền hành động quan trọng nếu không có bước bạn duyệt.
+     - **Đúng.** Đây là prompt injection gián tiếp: chỉ dẫn nằm trong nội dung model đọc có thể bị làm theo.
+   - Model chỉ làm theo chỉ dẫn do chính bạn gõ nên không có rủi ro.
+     - **Sai.** Model được luyện để làm theo chỉ dẫn trong văn bản; dù model hiện hành được huấn luyện để chống prompt injection, nó không luôn phân biệt được nguồn của chỉ dẫn.
+   - Chỉ cần dùng model đắt nhất là hết rủi ro.
+     - **Sai.** Không có model nào loại bỏ hoàn toàn rủi ro này; biện pháp là giới hạn quyền và tách bạch nội dung không đáng tin.
 
    </details>

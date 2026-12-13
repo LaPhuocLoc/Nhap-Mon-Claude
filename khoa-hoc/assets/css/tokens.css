@@ -5,7 +5,7 @@
  * mục đang chọn, viền focus. Callout và trạng thái quiz dùng bảng màu trạng thái riêng.
  *
  * Tương phản (WCAG 2.x) được kiểm trong tools/test/design.test.ts.
- * Mọi màu viết dạng #rrggbb để test đọc được.
+ * Màu gốc viết dạng #rrggbb để test đọc được; màu cú pháp code là bí danh var(--…) của màu gốc.
  */
 :root {
   color-scheme: light;
@@ -27,6 +27,21 @@
 
   /* Code */
   --code-bg: #f3eee4;
+  /* Màu cú pháp: shiki ghi color: var(--code-…) (theme css-variables trong tools/src/build/markdown.ts).
+     Chỉ dùng mực có sẵn, nên mọi màu đều >= 4.5:1 trên --code-bg. */
+  --code-foreground: var(--text);
+  --code-token-comment: var(--muted);
+  --code-token-keyword: var(--accent);
+  --code-token-string: var(--success);
+  --code-token-string-expression: var(--success);
+  --code-token-constant: var(--warning);
+  --code-token-function: var(--info);
+  --code-token-parameter: var(--verify);
+  --code-token-punctuation: var(--muted);
+  --code-token-link: var(--accent);
+  --code-token-inserted: var(--success);
+  --code-token-deleted: var(--danger);
+  --code-token-changed: var(--warning);
   --terminal-bg: #1e1c19;
   --terminal-text: #ede8dd;
   --terminal-muted: #a39c8f;

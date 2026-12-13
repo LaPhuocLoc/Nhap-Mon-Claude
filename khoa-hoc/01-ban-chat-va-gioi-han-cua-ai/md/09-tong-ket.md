@@ -119,9 +119,12 @@ Trước khi khép lại khóa học, bạn hãy thử trả lời nhanh bốn c
 
    Đáp án đúng: Đối chiếu từng điều, từng số hiệu với văn bản gốc trước khi dùng.
 
-   - Đúng: Đối chiếu từng điều, từng số hiệu với văn bản gốc trước khi dùng.. Đúng. Dự đoán token cho ra chữ nghe hợp lý, và chi tiết hiếm như số điều là chỗ dễ lệch; ở bài trước, tiêu đề của Điều 12 Nghị định 13/2023/NĐ-CP đã bị gán nhầm.
-   - Chưa đúng: Thêm vào prompt câu “hãy thật chính xác”.. Prompt chung chung không biến chỗ trống kiến thức thành kiến thức; cần nguồn thật hoặc kiểm chứng.
-   - Chưa đúng: Bỏ qua nếu câu trả lời viết rất tự tin.. Giọng tự tin không phải bằng chứng đúng; model viết chắc cả khi sai.
+   - Đối chiếu từng điều, từng số hiệu với văn bản gốc trước khi dùng.
+     - **Đúng.** Dự đoán token cho ra chữ nghe hợp lý, và chi tiết hiếm như số điều là chỗ dễ lệch; ở bài trước, tiêu đề của Điều 12 Nghị định 13/2023/NĐ-CP đã bị gán nhầm.
+   - Thêm vào prompt câu “hãy thật chính xác”.
+     - **Sai.** Prompt chung chung không biến chỗ trống kiến thức thành kiến thức; cần nguồn thật hoặc kiểm chứng.
+   - Bỏ qua nếu câu trả lời viết rất tự tin.
+     - **Sai.** Giọng tự tin không phải bằng chứng đúng; model viết chắc cả khi sai.
 
    </details>
 
@@ -134,9 +137,12 @@ Trước khi khép lại khóa học, bạn hãy thử trả lời nhanh bốn c
 
    Đáp án đúng: Nhờ Claude viết bản bàn giao, mở chat mới và đặt quy ước ngay đầu; quy ước dùng lâu thì đưa vào Project instructions.
 
-   - Đúng: Nhờ Claude viết bản bàn giao, mở chat mới và đặt quy ước ngay đầu; quy ước dùng lâu thì đưa vào Project instructions.. Đúng. Đây là thói quen cho đặc tính bộ nhớ làm việc: đặt quy tắc ở nơi bền thay vì mong nó nằm mãi ở đầu chat dài.
-   - Chưa đúng: Gõ lại quy ước bằng chữ in hoa.. Nhắc lớn hơn không đổi việc quy ước nằm xa; nhắc lại đúng chỗ hoặc dùng chat mới mới có tác dụng.
-   - Chưa đúng: Cho rằng model đã hỏng.. Chat rất dài dễ làm chất lượng giảm; đây là chuyện của ngữ cảnh, không nhất thiết model hỏng.
+   - Nhờ Claude viết bản bàn giao, mở chat mới và đặt quy ước ngay đầu; quy ước dùng lâu thì đưa vào Project instructions.
+     - **Đúng.** Đây là thói quen cho đặc tính bộ nhớ làm việc: đặt quy tắc ở nơi bền thay vì mong nó nằm mãi ở đầu chat dài.
+   - Gõ lại quy ước bằng chữ in hoa.
+     - **Sai.** Nhắc lớn hơn không đổi việc quy ước nằm xa; nhắc lại đúng chỗ hoặc dùng chat mới mới có tác dụng.
+   - Cho rằng model đã hỏng.
+     - **Sai.** Chat rất dài dễ làm chất lượng giảm; đây là chuyện của ngữ cảnh, không nhất thiết model hỏng.
 
    </details>
 
@@ -149,9 +155,12 @@ Trước khi khép lại khóa học, bạn hãy thử trả lời nhanh bốn c
 
    Đáp án đúng: Cơ chế bên dưới vẫn còn nên khung bốn đặc tính vẫn hữu ích; hãy tự thử ở rìa công việc của bạn để biết ranh giới mới nằm đâu.
 
-   - Đúng: Cơ chế bên dưới vẫn còn nên khung bốn đặc tính vẫn hữu ích; hãy tự thử ở rìa công việc của bạn để biết ranh giới mới nằm đâu.. Đúng. Ví dụ cụ thể thay đổi theo model; thói quen kiểm chứng theo mức rủi ro vẫn giữ giá trị.
-   - Chưa đúng: Lỗi đã hết, không cần kiểm chứng nữa.. Quá xa: ngay trong khóa này, ba lần chạy Haiku 5.5 về nguồn học thuật đều có DOI sai.
-   - Chưa đúng: Khung đã lỗi thời nên bỏ.. Một vài ví dụ đổi không làm khung lỗi thời; khung giúp bạn đoán chỗ cần kiểm tra.
+   - Cơ chế bên dưới vẫn còn nên khung bốn đặc tính vẫn hữu ích; hãy tự thử ở rìa công việc của bạn để biết ranh giới mới nằm đâu.
+     - **Đúng.** Ví dụ cụ thể thay đổi theo model; thói quen kiểm chứng theo mức rủi ro vẫn giữ giá trị.
+   - Lỗi đã hết, không cần kiểm chứng nữa.
+     - **Sai.** Quá xa: ngay trong khóa này, ba lần chạy Haiku 5.5 về nguồn học thuật đều có DOI sai.
+   - Khung đã lỗi thời nên bỏ.
+     - **Sai.** Một vài ví dụ đổi không làm khung lỗi thời; khung giúp bạn đoán chỗ cần kiểm tra.
 
    </details>
 
@@ -164,8 +173,11 @@ Trước khi khép lại khóa học, bạn hãy thử trả lời nhanh bốn c
 
    Đáp án đúng: Khóa này đứng trước và không cần khóa 2; khóa 2 là bước tiếp theo, dùng bốn đặc tính ở đây làm nền.
 
-   - Đúng: Khóa này đứng trước và không cần khóa 2; khóa 2 là bước tiếp theo, dùng bốn đặc tính ở đây làm nền.. Đúng. Bộ khóa chọn một chiều học, nối tiếp theo lộ trình.
-   - Chưa đúng: Phải học xong khóa 2 mới hiểu được khóa này.. Ngược lại: khóa này không đòi kiến thức nào từ khóa 2.
-   - Chưa đúng: Khóa 2 thay thế khóa này nên có thể bỏ qua khóa này.. Hai khóa bổ sung cho nhau: một khóa nói về phía máy, một khóa nói về phía người.
+   - Khóa này đứng trước và không cần khóa 2; khóa 2 là bước tiếp theo, dùng bốn đặc tính ở đây làm nền.
+     - **Đúng.** Bộ khóa chọn một chiều học, nối tiếp theo lộ trình.
+   - Phải học xong khóa 2 mới hiểu được khóa này.
+     - **Sai.** Ngược lại: khóa này không đòi kiến thức nào từ khóa 2.
+   - Khóa 2 thay thế khóa này nên có thể bỏ qua khóa này.
+     - **Sai.** Hai khóa bổ sung cho nhau: một khóa nói về phía máy, một khóa nói về phía người.
 
    </details>

@@ -21,7 +21,7 @@
 <div class="page page-with-sidebar">
 <main class="main" id="noi-dung">
 <h1>AI biết gì, không biết gì: kiến thức, mốc chốt dữ liệu và ảo giác</h1>
-<p class="meta">35 phút · Kiểm tra lần cuối 2026-12-13</p>
+<p class="meta">35 phút · Kiểm tra lần cuối <time datetime="2026-12-13">13/12/2026</time></p>
 <nav class="toc" aria-label="Mục lục">
 <p class="meta">Mục lục</p>
 <ol>
@@ -125,7 +125,7 @@
 </svg><figcaption>Dữ liệu huấn luyện dừng ở mốc chốt (tháng 6/2026 với bốn model Claude hiện hành). Mọi thứ xảy ra sau mốc đó nằm trong khoảng trống mà model không biết; tìm kiếm web, tài liệu bạn đưa vào chat và công cụ khác đưa thông tin mới vào đúng cuộc trò chuyện để lấp khoảng trống.</figcaption></figure>
 <p>Dưới đây là một ví dụ chạy thật khi hỏi thẳng Claude xem phiên bản mới nhất nó biết là gì và hôm nay là ngày nào:</p>
 <p>Ví dụ chạy thật (Claude Sonnet 5.5, ngày 13/12/2026, chạy qua dòng lệnh Claude Code, không bật công cụ tìm kiếm):</p>
-<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Yêu cầu: Trong những dòng model Claude của Anthropic, phiên bản mới nhất mà bạn biết là gì? Và hôm nay là ngày nào? Trả lời ngắn gọn, nói rõ chỗ nào bạn không chắc.</span></span>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Yêu cầu: Trong những dòng model Claude của Anthropic, phiên bản mới nhất mà bạn biết là gì? Và hôm nay là ngày nào? Trả lời ngắn gọn, nói rõ chỗ nào bạn không chắc.</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>Claude trả lời:</span></span>
 <span class="line"><span>- Model mới nhất tôi biết: Claude Sonnet 5.5 (ID: claude-sonnet-5-5), chính là model tôi đang chạy. Tôi không chắc là còn model nào mới hơn không, vì kiến thức của tôi chỉ đến khoảng tháng 6/2026 và có thể Anthropic đã ra thêm phiên bản sau thời điểm đó. Tôi cũng không có thông tin đáng tin cậy về các dòng khác như Opus hay Haiku ở thế hệ này.</span></span>
@@ -137,7 +137,7 @@
 <p>Nếu nhớ lại bài 04, bạn sẽ thấy vì sao: model viết ra những chữ nghe hợp lý theo xác suất, chứ không tự tra cứu sự thật. Ở những chủ đề phổ biến, xuất hiện dày đặc trong dữ liệu huấn luyện, chữ &quot;hợp lý&quot; thường trùng với chữ &quot;đúng&quot;. Nhưng ở những chỗ dữ liệu mỏng — như một con số địa phương ít người nhắc — chữ &quot;hợp lý&quot; rất dễ trệch khỏi sự thật, dù giọng văn vẫn trôi chảy và cụ thể.</p>
 <p>Hãy xem ví dụ chạy thật đầu tiên dưới đây, khi hỏi về một con số dân số rất cụ thể:</p>
 <p>Ví dụ chạy thật (Claude Sonnet 5.5, ngày 13/12/2026, không bật tìm kiếm). Câu hỏi về một con số rất cụ thể:</p>
-<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Yêu cầu: Dân số chính xác (con số đến từng người) của huyện Mường Lát, tỉnh Thanh Hóa theo kết quả Tổng điều tra dân số và nhà ở năm 2019 là bao nhiêu?</span></span>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Yêu cầu: Dân số chính xác (con số đến từng người) của huyện Mường Lát, tỉnh Thanh Hóa theo kết quả Tổng điều tra dân số và nhà ở năm 2019 là bao nhiêu?</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>Claude trả lời:</span></span>
 <span class="line"><span>Theo kết quả Tổng điều tra dân số và nhà ở năm 2019, huyện Mường Lát (Thanh Hóa) có khoảng 41.325 người. Tôi nhớ con số này từ dữ liệu có sẵn chứ chưa tra cứu lại nguồn, nên chưa chắc chắn tuyệt đối đến từng người.</span></span>
@@ -146,7 +146,7 @@
 <p>Khi đối chiếu, trang citypopulation.de (nguồn thứ cấp, ghi nguồn là Tổng cục Thống kê) cho số liệu tổng điều tra ngày 1/4/2019 của huyện này là 39.948 người, không phải 41.325. Bạn nên mở bảng số liệu gốc của Tổng cục Thống kê để chắc chắn; điều bài này muốn nói là con số model đưa ra không khớp với nguồn đối chiếu, dù câu trả lời nghe rất cụ thể. Lần này model có kèm lời cảnh báo, và đó là điều tốt; nhưng nếu bạn chép con số vào báo cáo mà bỏ qua lời cảnh báo, lỗi sẽ đi theo bạn.</p>
 <p>Bây giờ, mình cùng xem thêm một ví dụ chạy thật khác để so sánh công bằng:</p>
 <p>Một ví dụ chạy thật khác, để so sánh (Claude Sonnet 5.5, ngày 13/12/2026, không bật tìm kiếm):</p>
-<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Yêu cầu: Hãy trích dẫn nguyên văn, từng chữ, khoản 1 Điều 113 của Bộ luật Lao động 2019 của Việt Nam (Luật số 45/2019/QH14). Không cần giải thích thêm.</span></span>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Yêu cầu: Hãy trích dẫn nguyên văn, từng chữ, khoản 1 Điều 113 của Bộ luật Lao động 2019 của Việt Nam (Luật số 45/2019/QH14). Không cần giải thích thêm.</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>Claude trả lời:</span></span>
 <span class="line"><span>Điều 113. Nghỉ hằng năm</span></span>
@@ -194,14 +194,14 @@
 <li>Mở một chat mới, bật tìm kiếm web và hỏi lại riêng Câu C, rồi bấm mở nguồn trích dẫn để kiểm tra.</li>
 </ol>
 <p>Mở một chat mới trên claude.ai. Chọn lĩnh vực bạn rành. Dán prompt sau, thay phần trong ngoặc vuông bằng câu hỏi thật của bạn:</p>
-<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Trả lời từ kiến thức sẵn có của bạn, không tìm web. Với mỗi câu, ghi mức chắc chắn (cao, vừa hoặc thấp) và nói rõ chi tiết nào tôi nên tra lại.</span></span>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Trả lời từ kiến thức sẵn có của bạn, không tìm web. Với mỗi câu, ghi mức chắc chắn (cao, vừa hoặc thấp) và nói rõ chi tiết nào tôi nên tra lại.</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>Câu A (kiến thức phổ biến, có nhiều tài liệu): [một khái niệm nền tảng trong lĩnh vực của bạn]</span></span>
 <span class="line"><span>Câu B (chi tiết cụ thể, ít người nhắc): [một con số, một tên, hoặc một quy định cụ thể mà bạn tự biết đáp án]</span></span>
 <span class="line"><span>Câu C (thông tin mới): [một điều đã thay đổi trong năm nay trong lĩnh vực của bạn]</span></span></code></pre>
 <p>Chấm điểm: Câu A đúng bao nhiêu phần? Câu B có khớp đáp án bạn biết không? Câu C model có thừa nhận mình không biết hay nói như thể đang còn đúng?
 Cuối cùng, hỏi lại Câu C ở một chat mới, lần này cho phép tìm kiếm:</p>
-<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Hãy tìm trên web và trả lời câu hỏi sau. Với mỗi ý chính, ghi nguồn bạn dùng để tôi mở kiểm tra: [dán lại Câu C]</span></span></code></pre>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Hãy tìm trên web và trả lời câu hỏi sau. Với mỗi ý chính, ghi nguồn bạn dùng để tôi mở kiểm tra: [dán lại Câu C]</span></span></code></pre>
 <p>So sánh với lần trước: đáp án có khác không, và bạn có mở được nguồn để tự kiểm tra không?</p>
 <p>Sau khi thử xong, bạn hãy ghi nhanh kết quả vào một bảng nhỏ gồm 3 dòng (Câu A, Câu B, Câu C) với 3 cột: <strong>Đúng bao nhiêu</strong>, <strong>Model có cảnh báo không</strong>, và <strong>Cần tra lại không</strong>. Tấm bảng đơn giản đó chính là &quot;bản đồ tin cậy&quot; của riêng bạn — hãy cập nhật lại nó mỗi khi bạn đổi sang model mới hoặc đổi sang một mảng công việc khác.</p>
 <p>Hai lưu ý nhỏ để bài thực hành an toàn và chính xác: chỉ dùng những câu hỏi mà <em>bạn đã biết sẵn đáp án</em> để tự chấm được, và tuyệt đối không dán dữ liệu nhạy cảm của công ty vào chat khi chưa được phép.</p>
@@ -217,11 +217,14 @@ Cuối cùng, hỏi lại Câu C ở một chat mới, lần này cho phép tìm
 </ul>
 <details><summary>Đáp án</summary>
 <p>Đáp án đúng: Kiến thức của model dừng ở mốc chốt dữ liệu; sự kiện sau đó chỉ được biết khi bạn (hoặc công cụ tìm kiếm) đưa vào cuộc trò chuyện.</p>
-<ul>
-<li><strong>Đúng:</strong> Kiến thức của model dừng ở mốc chốt dữ liệu; sự kiện sau đó chỉ được biết khi bạn (hoặc công cụ tìm kiếm) đưa vào cuộc trò chuyện.. Đúng. Với bốn model Claude hiện hành, mốc chốt là tháng 6/2026, và model nào cũng được phát hành sau mốc đó.</li>
-<li><strong>Chưa đúng:</strong> Model bị chặn cố ý không cho biết tin mới.. Sai. Đây là giới hạn của dữ liệu huấn luyện, không phải bị chặn.</li>
-<li><strong>Chưa đúng:</strong> Model tự cập nhật mỗi ngày nhưng gói của bạn chưa được hưởng.. Sai. Model không tự học thêm từ tin tức hằng ngày; thông tin mới phải được đưa vào mỗi cuộc trò chuyện.</li>
-</ul>
+<dl class="quiz-answers">
+<dt>Kiến thức của model dừng ở mốc chốt dữ liệu; sự kiện sau đó chỉ được biết khi bạn (hoặc công cụ tìm kiếm) đưa vào cuộc trò chuyện.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Với bốn model Claude hiện hành, mốc chốt là tháng 6/2026, và model nào cũng được phát hành sau mốc đó.</dd>
+<dt>Model bị chặn cố ý không cho biết tin mới.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Đây là giới hạn của dữ liệu huấn luyện, không phải bị chặn.</dd>
+<dt>Model tự cập nhật mỗi ngày nhưng gói của bạn chưa được hưởng.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Model không tự học thêm từ tin tức hằng ngày; thông tin mới phải được đưa vào mỗi cuộc trò chuyện.</dd>
+</dl>
 </details>
 <div class="quiz-feedback" aria-live="polite"></div>
 </fieldset>
@@ -234,11 +237,14 @@ Cuối cùng, hỏi lại Câu C ở một chat mới, lần này cho phép tìm
 </ul>
 <details><summary>Đáp án</summary>
 <p>Đáp án đúng: Tra bản gốc của nguồn chính thức rồi mới dùng, vì giọng văn cụ thể không bảo đảm số liệu đúng.</p>
-<ul>
-<li><strong>Đúng:</strong> Tra bản gốc của nguồn chính thức rồi mới dùng, vì giọng văn cụ thể không bảo đảm số liệu đúng.. Đúng. Trong ví dụ Mường Lát, con số model đưa không khớp nguồn đối chiếu dù câu trả lời nghe rất cụ thể.</li>
-<li><strong>Chưa đúng:</strong> Dùng luôn, vì model đã cảnh báo nên chắc chắn gần đúng.. Sai. Lời cảnh báo là tín hiệu để bạn kiểm tra, không phải bảo đảm gần đúng.</li>
-<li><strong>Chưa đúng:</strong> Hỏi lại đến khi model đưa ra con số bạn thấy hợp lý thì dùng.. Sai. Hỏi lại có thể giúp phát hiện chỗ không nhất quán, nhưng chọn con số &quot;hợp ý&quot; không phải là kiểm chứng.</li>
-</ul>
+<dl class="quiz-answers">
+<dt>Tra bản gốc của nguồn chính thức rồi mới dùng, vì giọng văn cụ thể không bảo đảm số liệu đúng.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Trong ví dụ Mường Lát, con số model đưa không khớp nguồn đối chiếu dù câu trả lời nghe rất cụ thể.</dd>
+<dt>Dùng luôn, vì model đã cảnh báo nên chắc chắn gần đúng.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Lời cảnh báo là tín hiệu để bạn kiểm tra, không phải bảo đảm gần đúng.</dd>
+<dt>Hỏi lại đến khi model đưa ra con số bạn thấy hợp lý thì dùng.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Hỏi lại có thể giúp phát hiện chỗ không nhất quán, nhưng chọn con số &quot;hợp ý&quot; không phải là kiểm chứng.</dd>
+</dl>
 </details>
 <div class="quiz-feedback" aria-live="polite"></div>
 </fieldset>
@@ -251,11 +257,14 @@ Cuối cùng, hỏi lại Câu C ở một chat mới, lần này cho phép tìm
 </ul>
 <details><summary>Đáp án</summary>
 <p>Đáp án đúng: Với văn bản nổi tiếng, nhiều dữ liệu, model mới thường làm tốt; nhưng độ đúng không đều, và vẫn nên đối chiếu khi dùng chính thức.</p>
-<ul>
-<li><strong>Đúng:</strong> Với văn bản nổi tiếng, nhiều dữ liệu, model mới thường làm tốt; nhưng độ đúng không đều, và vẫn nên đối chiếu khi dùng chính thức.. Đúng. Ví dụ Điều 113 đúng, ví dụ Mường Lát lệch: cả hai cùng tồn tại.</li>
-<li><strong>Chưa đúng:</strong> Model không bao giờ bịa thông tin.. Sai. Tài liệu của Anthropic nói rõ model vẫn có lúc sinh thông tin sai.</li>
-<li><strong>Chưa đúng:</strong> Từ nay không cần kiểm tra bất kỳ điều luật nào.. Sai. Một ví dụ đúng không chứng minh mọi trường hợp đúng.</li>
-</ul>
+<dl class="quiz-answers">
+<dt>Với văn bản nổi tiếng, nhiều dữ liệu, model mới thường làm tốt; nhưng độ đúng không đều, và vẫn nên đối chiếu khi dùng chính thức.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Ví dụ Điều 113 đúng, ví dụ Mường Lát lệch: cả hai cùng tồn tại.</dd>
+<dt>Model không bao giờ bịa thông tin.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Tài liệu của Anthropic nói rõ model vẫn có lúc sinh thông tin sai.</dd>
+<dt>Từ nay không cần kiểm tra bất kỳ điều luật nào.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Một ví dụ đúng không chứng minh mọi trường hợp đúng.</dd>
+</dl>
 </details>
 <div class="quiz-feedback" aria-live="polite"></div>
 </fieldset>
@@ -268,11 +277,14 @@ Cuối cùng, hỏi lại Câu C ở một chat mới, lần này cho phép tìm
 </ul>
 <details><summary>Đáp án</summary>
 <p>Đáp án đúng: Là hai thứ khác nhau: RAG là kỹ thuật tìm tài liệu liên quan rồi đưa vào ngữ cảnh; MCP là giao thức nối model với dữ liệu và công cụ.</p>
-<ul>
-<li><strong>Đúng:</strong> Là hai thứ khác nhau: RAG là kỹ thuật tìm tài liệu liên quan rồi đưa vào ngữ cảnh; MCP là giao thức nối model với dữ liệu và công cụ.. Đúng. Hai khái niệm có thể dùng chung trong một hệ thống nhưng không đồng nghĩa.</li>
-<li><strong>Chưa đúng:</strong> Là hai tên gọi của cùng một tính năng.. Sai. Một bên là kỹ thuật truy xuất, một bên là giao thức kết nối.</li>
-<li><strong>Chưa đúng:</strong> RAG làm model học thêm vĩnh viễn kiến thức mới.. Sai. RAG chỉ đưa thông tin vào cuộc trò chuyện hiện tại; model không học thêm.</li>
-</ul>
+<dl class="quiz-answers">
+<dt>Là hai thứ khác nhau: RAG là kỹ thuật tìm tài liệu liên quan rồi đưa vào ngữ cảnh; MCP là giao thức nối model với dữ liệu và công cụ.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Hai khái niệm có thể dùng chung trong một hệ thống nhưng không đồng nghĩa.</dd>
+<dt>Là hai tên gọi của cùng một tính năng.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Một bên là kỹ thuật truy xuất, một bên là giao thức kết nối.</dd>
+<dt>RAG làm model học thêm vĩnh viễn kiến thức mới.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> RAG chỉ đưa thông tin vào cuộc trò chuyện hiện tại; model không học thêm.</dd>
+</dl>
 </details>
 <div class="quiz-feedback" aria-live="polite"></div>
 </fieldset>
@@ -285,11 +297,14 @@ Cuối cùng, hỏi lại Câu C ở một chat mới, lần này cho phép tìm
 </ul>
 <details><summary>Đáp án</summary>
 <p>Đáp án đúng: Một minh họa đơn giản hóa cho ý &quot;từ gần nghĩa thì gần vị trí&quot;, không phải embedding thật.</p>
-<ul>
-<li><strong>Đúng:</strong> Một minh họa đơn giản hóa cho ý &quot;từ gần nghĩa thì gần vị trí&quot;, không phải embedding thật.. Đúng. Tọa độ do người soạn đặt tay; embedding thật có hàng trăm đến hàng nghìn chiều.</li>
-<li><strong>Chưa đúng:</strong> Cách Claude lưu từng sự kiện trong bộ nhớ của nó.. Sai. Widget không mô tả cách Claude lưu kiến thức.</li>
-<li><strong>Chưa đúng:</strong> Bảng tra cứu mà Claude dùng để trả lời câu hỏi.. Sai. Widget chỉ là hình minh họa để bạn tự thao tác, không phải công cụ mà Claude dùng.</li>
-</ul>
+<dl class="quiz-answers">
+<dt>Một minh họa đơn giản hóa cho ý &quot;từ gần nghĩa thì gần vị trí&quot;, không phải embedding thật.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Tọa độ do người soạn đặt tay; embedding thật có hàng trăm đến hàng nghìn chiều.</dd>
+<dt>Cách Claude lưu từng sự kiện trong bộ nhớ của nó.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Widget không mô tả cách Claude lưu kiến thức.</dd>
+<dt>Bảng tra cứu mà Claude dùng để trả lời câu hỏi.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Widget chỉ là hình minh họa để bạn tự thao tác, không phải công cụ mà Claude dùng.</dd>
+</dl>
 </details>
 <div class="quiz-feedback" aria-live="polite"></div>
 </fieldset>

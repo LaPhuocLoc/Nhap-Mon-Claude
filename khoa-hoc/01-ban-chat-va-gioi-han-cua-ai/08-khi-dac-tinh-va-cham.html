@@ -21,7 +21,7 @@
 <div class="page page-with-sidebar">
 <main class="main" id="noi-dung">
 <h1>Khi các đặc tính va chạm: bốn tình huống lỗi và cách xử lý</h1>
-<p class="meta">40 phút · Kiểm tra lần cuối 2026-12-13</p>
+<p class="meta">40 phút · Kiểm tra lần cuối <time datetime="2026-12-13">13/12/2026</time></p>
 <nav class="toc" aria-label="Mục lục">
 <p class="meta">Mục lục</p>
 <ol>
@@ -120,13 +120,13 @@
 <p>Lý thuyết sẽ dễ nhớ hơn nhiều nếu bạn tự kiểm chứng trên chính công việc và thói quen dùng AI của mình. Bạn hãy làm hai bài tập nhỏ dưới đây.</p>
 <p>Ở bài tập đầu tiên, bạn hãy nhớ lại 2 đến 3 lần AI từng làm bạn hụt hẫng, kể lại cho Claude nghe và nhờ nó tự chẩn đoán xem cặp đặc tính nào đã va chạm. Sau khi đọc câu trả lời, đừng vội gật đầu ngay: hãy phản biện lại chẩn đoán đó, vì AI cũng có thể hùa theo chính cách bạn đặt vấn đề.</p>
 <p><strong>Thử ngay 1: chẩn đoán sự cố của chính bạn.</strong> Nhớ lại 2 hoặc 3 lần AI làm bạn hụt hẫng. Mở một cuộc trò chuyện mới trên claude.ai và dán, thay phần trong ngoặc vuông:</p>
-<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Mình sẽ kể một sự cố khi dùng AI. Bốn đặc tính của model ngôn ngữ là: dự đoán token tiếp theo, kiến thức, bộ nhớ làm việc, khả năng điều hướng. Dựa trên bốn đặc tính đó, những đặc tính nào nhiều khả năng đã tác động trong sự cố này, và vì sao? Sau đó nêu cách khắc phục trúng đích nhất.</span></span>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Mình sẽ kể một sự cố khi dùng AI. Bốn đặc tính của model ngôn ngữ là: dự đoán token tiếp theo, kiến thức, bộ nhớ làm việc, khả năng điều hướng. Dựa trên bốn đặc tính đó, những đặc tính nào nhiều khả năng đã tác động trong sự cố này, và vì sao? Sau đó nêu cách khắc phục trúng đích nhất.</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>Sự cố: mình đã yêu cầu [...], AI trả về [...], và điều làm mình hụt hẫng là [...].</span></span></code></pre>
 <p>Rồi tự phản biện: bạn có đồng ý với chẩn đoán không? Đừng ngại nói thẳng nếu thấy nó sai; AI rất dễ hùa theo cách bạn đặt vấn đề (chính là tình huống 4). Cuối cùng thử ngay cách khắc phục trên một việc tương tự.</p>
 <p>Ở bài tập thứ hai, bạn hãy tự mình đi &quot;săn&quot; chi tiết sai trên một chủ đề hẹp thuộc lĩnh vực bạn quan tâm, rồi thử thêm câu cho phép model nói &quot;không chắc&quot; để so sánh. Kết quả bạn nhận được chắc chắn sẽ khác kết quả trong bài, và chính sự khác biệt đó là điều bạn cần quan sát.</p>
 <p><strong>Thử ngay 2: săn chi tiết sai.</strong> Chọn một chủ đề hẹp trong lĩnh vực của bạn và hỏi:</p>
-<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Cho mình 3 bài báo khoa học (tên bài, tác giả, năm, tạp chí, DOI) về [chủ đề hẹp của bạn].</span></span></code></pre>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Cho mình 3 bài báo khoa học (tên bài, tác giả, năm, tạp chí, DOI) về [chủ đề hẹp của bạn].</span></span></code></pre>
 <p>Mở từng DOI tại doi.org (hoặc dán tiêu đề vào Google Scholar) và ghi: bài có tồn tại không, DOI có trỏ đúng bài không, năm và trang có khớp không. Rồi chạy lại với câu: “Chỉ nêu bài bạn chắc chắn tồn tại. Chi tiết nào không chắc, đặc biệt là DOI, thì ghi ‘không chắc’, đừng đoán.” và so sánh. Kết quả của bạn sẽ khác kết quả trong bài; chỗ khác đó là điều cần quan sát.</p>
 <p>Sau khi thử xong hai bài trên, bạn hãy ghi lại ngắn gọn cho riêng mình: trong công việc hằng ngày, những tác vụ nào của bạn dễ rơi vào cặp đặc tính nào, và bạn sẽ dùng cách xử lý gì cho từng tác vụ đó.</p>
 <h2 id="quy-trinh-ba-buoc-khi-ket-qua-khien-ban-nghi-ngo" tabindex="-1">Quy trình ba bước khi kết quả khiến bạn nghi ngờ</h2>
@@ -157,11 +157,14 @@
 </ul>
 <details><summary>Đáp án</summary>
 <p>Đáp án đúng: Dự đoán token tiếp theo và Kiến thức</p>
-<ul>
-<li><strong>Đúng:</strong> Dự đoán token tiếp theo và Kiến thức. Đúng. Model viết ra chữ trông hợp lý (dự đoán token) trong khi chi tiết hiếm như DOI là chỗ kiến thức mỏng, nên phần “trông giống DOI” không có nghĩa là DOI đúng.</li>
-<li><strong>Chưa đúng:</strong> Bộ nhớ làm việc và Khả năng điều hướng. Hai thứ này gây ra chuyện quên hoặc lệch chỉ dẫn trong chat dài, không liên quan đến chi tiết nguồn bị sai.</li>
-<li><strong>Chưa đúng:</strong> Chỉ có Khả năng điều hướng, vì bạn viết prompt chưa tốt. Prompt chưa tốt có thể làm lỗi nặng hơn, nhưng ở đây chi tiết sai đến từ chỗ trống kiến thức, và cách chữa là kiểm chứng chứ không chỉ viết lại prompt.</li>
-</ul>
+<dl class="quiz-answers">
+<dt>Dự đoán token tiếp theo và Kiến thức</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Model viết ra chữ trông hợp lý (dự đoán token) trong khi chi tiết hiếm như DOI là chỗ kiến thức mỏng, nên phần “trông giống DOI” không có nghĩa là DOI đúng.</dd>
+<dt>Bộ nhớ làm việc và Khả năng điều hướng</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Hai thứ này gây ra chuyện quên hoặc lệch chỉ dẫn trong chat dài, không liên quan đến chi tiết nguồn bị sai.</dd>
+<dt>Chỉ có Khả năng điều hướng, vì bạn viết prompt chưa tốt</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Prompt chưa tốt có thể làm lỗi nặng hơn, nhưng ở đây chi tiết sai đến từ chỗ trống kiến thức, và cách chữa là kiểm chứng chứ không chỉ viết lại prompt.</dd>
+</dl>
 </details>
 <div class="quiz-feedback" aria-live="polite"></div>
 </fieldset>
@@ -174,11 +177,14 @@
 </ul>
 <details><summary>Đáp án</summary>
 <p>Đáp án đúng: Nhắc lại quy tắc, hoặc mở chat mới kèm bản tóm tắt và đặt quy tắc ngay đầu.</p>
-<ul>
-<li><strong>Đúng:</strong> Nhắc lại quy tắc, hoặc mở chat mới kèm bản tóm tắt và đặt quy tắc ngay đầu.. Đúng. Phần ngữ cảnh cũ có thể mờ dần trong khi model bám chỉ dẫn gần nhất; đưa quy tắc trở lại gần hoặc mở chat mới chữa đúng chỗ.</li>
-<li><strong>Chưa đúng:</strong> Viết lại quy tắc bằng chữ in hoa và nhiều dấu chấm than.. Nhắc lớn tiếng hơn không đổi việc quy tắc đang nằm xa; chỉ nhắc lại đúng chỗ mới có tác dụng.</li>
-<li><strong>Chưa đúng:</strong> Kết luận model bị hỏng và đổi sang sản phẩm khác.. Đây có thể là hiệu ứng của ngữ cảnh dài (Anthropic gọi là context rot), không phải model hỏng.</li>
-</ul>
+<dl class="quiz-answers">
+<dt>Nhắc lại quy tắc, hoặc mở chat mới kèm bản tóm tắt và đặt quy tắc ngay đầu.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Phần ngữ cảnh cũ có thể mờ dần trong khi model bám chỉ dẫn gần nhất; đưa quy tắc trở lại gần hoặc mở chat mới chữa đúng chỗ.</dd>
+<dt>Viết lại quy tắc bằng chữ in hoa và nhiều dấu chấm than.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Nhắc lớn tiếng hơn không đổi việc quy tắc đang nằm xa; chỉ nhắc lại đúng chỗ mới có tác dụng.</dd>
+<dt>Kết luận model bị hỏng và đổi sang sản phẩm khác.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Đây có thể là hiệu ứng của ngữ cảnh dài (Anthropic gọi là context rot), không phải model hỏng.</dd>
+</dl>
 </details>
 <div class="quiz-feedback" aria-live="polite"></div>
 </fieldset>
@@ -191,11 +197,14 @@
 </ul>
 <details><summary>Đáp án</summary>
 <p>Đáp án đúng: Cho Claude chạy code (hoặc tự dùng bảng tính) để tính rồi đối chiếu.</p>
-<ul>
-<li><strong>Đúng:</strong> Cho Claude chạy code (hoặc tự dùng bảng tính) để tính rồi đối chiếu.. Đúng. Công cụ chạy code cho số nguyên chính xác; đây là cách xử lý trong ví dụ của bài.</li>
-<li><strong>Chưa đúng:</strong> Bảo Claude giải thích từng bước rồi tin vào lời giải thích đó.. Một nghiên cứu của Anthropic (2025, trên Claude 3.5 Haiku) cho thấy lời giải thích của model có thể mô tả cách làm khác với cách nó thực sự tính, nên lời giải thích trôi chảy không nên được coi là bằng chứng.</li>
-<li><strong>Chưa đúng:</strong> Hỏi đi hỏi lại đến khi hai lần cho cùng con số thì tin.. Hai lần giống nhau vẫn có thể cùng sai; với số liệu quan trọng cần công cụ tính hoặc kiểm chứng độc lập.</li>
-</ul>
+<dl class="quiz-answers">
+<dt>Cho Claude chạy code (hoặc tự dùng bảng tính) để tính rồi đối chiếu.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Công cụ chạy code cho số nguyên chính xác; đây là cách xử lý trong ví dụ của bài.</dd>
+<dt>Bảo Claude giải thích từng bước rồi tin vào lời giải thích đó.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Một nghiên cứu của Anthropic (2025, trên Claude 3.5 Haiku) cho thấy lời giải thích của model có thể mô tả cách làm khác với cách nó thực sự tính, nên lời giải thích trôi chảy không nên được coi là bằng chứng.</dd>
+<dt>Hỏi đi hỏi lại đến khi hai lần cho cùng con số thì tin.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Hai lần giống nhau vẫn có thể cùng sai; với số liệu quan trọng cần công cụ tính hoặc kiểm chứng độc lập.</dd>
+</dl>
 </details>
 <div class="quiz-feedback" aria-live="polite"></div>
 </fieldset>
@@ -208,11 +217,14 @@
 </ul>
 <details><summary>Đáp án</summary>
 <p>Đáp án đúng: Trước tiên nhờ Claude chỉ ra chỗ nào trong đoạn có thể sai về nội dung, rồi mới nhờ chỉnh văn.</p>
-<ul>
-<li><strong>Đúng:</strong> Trước tiên nhờ Claude chỉ ra chỗ nào trong đoạn có thể sai về nội dung, rồi mới nhờ chỉnh văn.. Đúng. “Đừng đổi ý” khiến model có thể đánh bóng cả câu sai; mời phản biện nội dung trước là cách xử lý của bài.</li>
-<li><strong>Chưa đúng:</strong> Giữ nguyên lời nhờ, vì model luôn tự sửa chỗ sai.. Ở ví dụ của bài, Sonnet 5.5 đã trả bản giữ nguyên câu sai trước khi cảnh báo; không nên trông chờ model luôn tự sửa.</li>
-<li><strong>Chưa đúng:</strong> Xóa khẳng định đó đi mà không kiểm tra.. Xóa thì bạn không học được gì và có thể mất ý đúng; kiểm tra bằng nguồn đáng tin mới là bước cần làm.</li>
-</ul>
+<dl class="quiz-answers">
+<dt>Trước tiên nhờ Claude chỉ ra chỗ nào trong đoạn có thể sai về nội dung, rồi mới nhờ chỉnh văn.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> “Đừng đổi ý” khiến model có thể đánh bóng cả câu sai; mời phản biện nội dung trước là cách xử lý của bài.</dd>
+<dt>Giữ nguyên lời nhờ, vì model luôn tự sửa chỗ sai.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Ở ví dụ của bài, Sonnet 5.5 đã trả bản giữ nguyên câu sai trước khi cảnh báo; không nên trông chờ model luôn tự sửa.</dd>
+<dt>Xóa khẳng định đó đi mà không kiểm tra.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Xóa thì bạn không học được gì và có thể mất ý đúng; kiểm tra bằng nguồn đáng tin mới là bước cần làm.</dd>
+</dl>
 </details>
 <div class="quiz-feedback" aria-live="polite"></div>
 </fieldset>
@@ -225,11 +237,14 @@
 </ul>
 <details><summary>Đáp án</summary>
 <p>Đáp án đúng: Trong các thử nghiệm đơn giản của bài, hai tình huống không tái hiện, nhưng vẫn nên kiểm chứng theo mức rủi ro của việc bạn làm.</p>
-<ul>
-<li><strong>Đúng:</strong> Trong các thử nghiệm đơn giản của bài, hai tình huống không tái hiện, nhưng vẫn nên kiểm chứng theo mức rủi ro của việc bạn làm.. Đúng. Ở bài này, hai tình huống không tái hiện được nhưng ba lần chạy Haiku 5.5 về nguồn học thuật đều có DOI sai; Anthropic cũng ghi kỹ thuật giảm ảo giác không loại bỏ hoàn toàn.</li>
-<li><strong>Chưa đúng:</strong> Các lỗi này đã bị loại bỏ nên không cần kiểm chứng nữa.. Quá xa: một ví dụ đúng không chứng minh mọi ví dụ đều đúng.</li>
-<li><strong>Chưa đúng:</strong> Bài viết sai vì đáng lẽ model phải mắc cả bốn lỗi.. Bài không khẳng định model luôn mắc; bài nói rõ lỗi nào lặp lại được và lỗi nào không.</li>
-</ul>
+<dl class="quiz-answers">
+<dt>Trong các thử nghiệm đơn giản của bài, hai tình huống không tái hiện, nhưng vẫn nên kiểm chứng theo mức rủi ro của việc bạn làm.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Ở bài này, hai tình huống không tái hiện được nhưng ba lần chạy Haiku 5.5 về nguồn học thuật đều có DOI sai; Anthropic cũng ghi kỹ thuật giảm ảo giác không loại bỏ hoàn toàn.</dd>
+<dt>Các lỗi này đã bị loại bỏ nên không cần kiểm chứng nữa.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Quá xa: một ví dụ đúng không chứng minh mọi ví dụ đều đúng.</dd>
+<dt>Bài viết sai vì đáng lẽ model phải mắc cả bốn lỗi.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Bài không khẳng định model luôn mắc; bài nói rõ lỗi nào lặp lại được và lỗi nào không.</dd>
+</dl>
 </details>
 <div class="quiz-feedback" aria-live="polite"></div>
 </fieldset>

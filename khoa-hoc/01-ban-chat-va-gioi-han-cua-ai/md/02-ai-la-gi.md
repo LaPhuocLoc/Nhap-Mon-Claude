@@ -181,9 +181,12 @@ Trước khi khép lại bài học này, bạn thử làm nhanh vài câu kiể
 
    Đáp án đúng: Chatbot viết giúp bạn một email xin nghỉ phép
 
-   - Đúng: Chatbot viết giúp bạn một email xin nghỉ phép. Đúng. Nó tạo ra văn bản mới thay vì chỉ gán nhãn cho thứ có sẵn.
-   - Chưa đúng: Bộ lọc thư rác quyết định thư nào là rác. Đây là bài toán phân loại: gán nhãn 'rác' hoặc 'không rác' cho thư có sẵn.
-   - Chưa đúng: Hệ thống sắp xếp thứ tự các video gợi ý. Đây là xếp hạng và dự đoán trên nội dung có sẵn, không tạo nội dung mới.
+   - Chatbot viết giúp bạn một email xin nghỉ phép
+     - **Đúng.** Nó tạo ra văn bản mới thay vì chỉ gán nhãn cho thứ có sẵn.
+   - Bộ lọc thư rác quyết định thư nào là rác
+     - **Sai.** Đây là bài toán phân loại: gán nhãn 'rác' hoặc 'không rác' cho thư có sẵn.
+   - Hệ thống sắp xếp thứ tự các video gợi ý
+     - **Sai.** Đây là xếp hạng và dự đoán trên nội dung có sẵn, không tạo nội dung mới.
 
    </details>
 
@@ -196,9 +199,12 @@ Trước khi khép lại bài học này, bạn thử làm nhanh vài câu kiể
 
    Đáp án đúng: Model là bộ não (ví dụ Claude Sonnet 5.5); sản phẩm là nơi bạn dùng model đó (claude.ai, Claude Code, API)
 
-   - Đúng: Model là bộ não (ví dụ Claude Sonnet 5.5); sản phẩm là nơi bạn dùng model đó (claude.ai, Claude Code, API). Đúng. Cùng một model có thể có mặt ở nhiều sản phẩm, và một sản phẩm có thể cho bạn đổi model.
-   - Chưa đúng: Claude Code và Claude Sonnet 5.5 là hai tên gọi của cùng một thứ. Sai. Claude Code là sản phẩm (công cụ lập trình agentic), Sonnet 5.5 là model chạy bên dưới hoặc được chọn trong đó.
-   - Chưa đúng: Mỗi sản phẩm chỉ chạy được đúng một model cố định. Sai. Ví dụ claude.ai có bộ chọn model, và API cho bạn chỉ định model trong từng yêu cầu.
+   - Model là bộ não (ví dụ Claude Sonnet 5.5); sản phẩm là nơi bạn dùng model đó (claude.ai, Claude Code, API)
+     - **Đúng.** Cùng một model có thể có mặt ở nhiều sản phẩm, và một sản phẩm có thể cho bạn đổi model.
+   - Claude Code và Claude Sonnet 5.5 là hai tên gọi của cùng một thứ
+     - **Sai.** Claude Code là sản phẩm (công cụ lập trình agentic), Sonnet 5.5 là model chạy bên dưới hoặc được chọn trong đó.
+   - Mỗi sản phẩm chỉ chạy được đúng một model cố định
+     - **Sai.** Ví dụ claude.ai có bộ chọn model, và API cho bạn chỉ định model trong từng yêu cầu.
 
    </details>
 
@@ -211,8 +217,11 @@ Trước khi khép lại bài học này, bạn thử làm nhanh vài câu kiể
 
    Đáp án đúng: Vì cùng khả năng viết tiếp văn bản trôi chảy vừa giúp nó viết hay, vừa khiến nó có thể viết trôi chảy cả điều sai
 
-   - Đúng: Vì cùng khả năng viết tiếp văn bản trôi chảy vừa giúp nó viết hay, vừa khiến nó có thể viết trôi chảy cả điều sai. Đúng. Đó là lý do bạn cần định vị việc của mình trên dải phổ năng lực - giới hạn thay vì tin hoặc nghi toàn bộ.
-   - Chưa đúng: Vì điểm mạnh do con người viết sẵn, còn điểm yếu do lỗi phần mềm. Sai. Cả hai đều xuất phát từ cách model được huấn luyện và cách nó sinh văn bản.
-   - Chưa đúng: Vì AI tạo sinh lúc đúng lúc sai một cách hoàn toàn ngẫu nhiên. Sai. Điểm mạnh và yếu phân bố theo những trục có thể đoán trước, đó là nội dung của cả khóa.
+   - Vì cùng khả năng viết tiếp văn bản trôi chảy vừa giúp nó viết hay, vừa khiến nó có thể viết trôi chảy cả điều sai
+     - **Đúng.** Đó là lý do bạn cần định vị việc của mình trên dải phổ năng lực - giới hạn thay vì tin hoặc nghi toàn bộ.
+   - Vì điểm mạnh do con người viết sẵn, còn điểm yếu do lỗi phần mềm
+     - **Sai.** Cả hai đều xuất phát từ cách model được huấn luyện và cách nó sinh văn bản.
+   - Vì AI tạo sinh lúc đúng lúc sai một cách hoàn toàn ngẫu nhiên
+     - **Sai.** Điểm mạnh và yếu phân bố theo những trục có thể đoán trước, đó là nội dung của cả khóa.
 
    </details>

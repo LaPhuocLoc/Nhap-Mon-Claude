@@ -193,9 +193,12 @@ Trước khi khép lại bài học, bạn làm nhanh vài câu hỏi ngắn dư
 
    Đáp án đúng: Toàn bộ văn bản Claude có thể tham chiếu khi viết câu trả lời: hướng dẫn hệ thống, tài liệu, các lượt trước, tin nhắn mới và cả câu trả lời đang viết.
 
-   - Đúng: Toàn bộ văn bản Claude có thể tham chiếu khi viết câu trả lời: hướng dẫn hệ thống, tài liệu, các lượt trước, tin nhắn mới và cả câu trả lời đang viết.. Đúng. Anthropic mô tả đây là "bộ nhớ làm việc" của model, và mọi thứ đưa vào yêu cầu đều tính vào giới hạn.
-   - Chưa đúng: Chỉ tin nhắn mới nhất bạn vừa gửi.. Sai. Các lượt trước và tài liệu bạn đưa vào cũng nằm trong context window.
-   - Chưa đúng: Mọi cuộc trò chuyện bạn từng có với Claude.. Sai. Các cuộc trò chuyện khác nằm ngoài context window, trừ khi tính năng như Memory đưa phần liên quan vào.
+   - Toàn bộ văn bản Claude có thể tham chiếu khi viết câu trả lời: hướng dẫn hệ thống, tài liệu, các lượt trước, tin nhắn mới và cả câu trả lời đang viết.
+     - **Đúng.** Anthropic mô tả đây là "bộ nhớ làm việc" của model, và mọi thứ đưa vào yêu cầu đều tính vào giới hạn.
+   - Chỉ tin nhắn mới nhất bạn vừa gửi.
+     - **Sai.** Các lượt trước và tài liệu bạn đưa vào cũng nằm trong context window.
+   - Mọi cuộc trò chuyện bạn từng có với Claude.
+     - **Sai.** Các cuộc trò chuyện khác nằm ngoài context window, trừ khi tính năng như Memory đưa phần liên quan vào.
 
    </details>
 
@@ -208,9 +211,12 @@ Trước khi khép lại bài học, bạn làm nhanh vài câu hỏi ngắn dư
 
    Đáp án đúng: Khoảng 1 triệu token.
 
-   - Đúng: Khoảng 1 triệu token.. Đúng. Con số này áp dụng cho Fable 5.2, Opus 5.5, Sonnet 5.5 và Haiku 5.5. Con số có thể thay đổi, nên hãy xem lại tài liệu.
-   - Chưa đúng: Khoảng 4 nghìn token.. Sai. Đó là mức nhỏ hơn rất nhiều so với tài liệu hiện hành.
-   - Chưa đúng: Không có giới hạn.. Sai. Context window luôn có giới hạn; vượt giới hạn thì tùy sản phẩm mà báo lỗi hoặc tự tóm tắt phần cũ.
+   - Khoảng 1 triệu token.
+     - **Đúng.** Con số này áp dụng cho Fable 5.2, Opus 5.5, Sonnet 5.5 và Haiku 5.5. Con số có thể thay đổi, nên hãy xem lại tài liệu.
+   - Khoảng 4 nghìn token.
+     - **Sai.** Đó là mức nhỏ hơn rất nhiều so với tài liệu hiện hành.
+   - Không có giới hạn.
+     - **Sai.** Context window luôn có giới hạn; vượt giới hạn thì tùy sản phẩm mà báo lỗi hoặc tự tóm tắt phần cũ.
 
    </details>
 
@@ -223,9 +229,12 @@ Trước khi khép lại bài học, bạn làm nhanh vài câu hỏi ngắn dư
 
    Đáp án đúng: Nhờ Claude viết bản bàn giao tóm tắt, rồi mở chat mới, dán bản bàn giao và làm tiếp.
 
-   - Đúng: Nhờ Claude viết bản bàn giao tóm tắt, rồi mở chat mới, dán bản bàn giao và làm tiếp.. Đúng. Đây là thói quen đề xuất dựa trên việc ngữ cảnh dài có thể làm giảm độ chính xác khi nhớ lại; hiệu quả cụ thể bạn tự kiểm tra bằng bài tập.
-   - Chưa đúng: Nhắn thêm thật nhiều lần "nhớ yêu cầu ban đầu nhé" trong cùng chat.. Sai. Nhắc thêm làm ngữ cảnh dài thêm mà không giải quyết gốc vấn đề.
-   - Chưa đúng: Kết luận model đã hỏng vĩnh viễn và đổi sang công cụ khác.. Sai. Đó là hiệu ứng của ngữ cảnh dài, không phải model hỏng; chat mới sẽ bắt đầu lại sạch sẽ.
+   - Nhờ Claude viết bản bàn giao tóm tắt, rồi mở chat mới, dán bản bàn giao và làm tiếp.
+     - **Đúng.** Đây là thói quen đề xuất dựa trên việc ngữ cảnh dài có thể làm giảm độ chính xác khi nhớ lại; hiệu quả cụ thể bạn tự kiểm tra bằng bài tập.
+   - Nhắn thêm thật nhiều lần "nhớ yêu cầu ban đầu nhé" trong cùng chat.
+     - **Sai.** Nhắc thêm làm ngữ cảnh dài thêm mà không giải quyết gốc vấn đề.
+   - Kết luận model đã hỏng vĩnh viễn và đổi sang công cụ khác.
+     - **Sai.** Đó là hiệu ứng của ngữ cảnh dài, không phải model hỏng; chat mới sẽ bắt đầu lại sạch sẽ.
 
    </details>
 
@@ -238,9 +247,12 @@ Trước khi khép lại bài học, bạn làm nhanh vài câu hỏi ngắn dư
 
    Đáp án đúng: Tài liệu ở trước, câu hỏi ở sau.
 
-   - Đúng: Tài liệu ở trước, câu hỏi ở sau.. Đúng. Anthropic khuyên đặt dữ liệu dài ở đầu và câu hỏi ở cuối, và ghi nhận cải thiện tới 30% trong các thử nghiệm của họ.
-   - Chưa đúng: Câu hỏi ở trước, rồi dán tài liệu sau cùng.. Sai. Khuyến nghị ngược lại: câu hỏi đặt cuối.
-   - Chưa đúng: Chia tài liệu thành nhiều mảnh nhỏ xen giữa các ghi chú vụn của bạn.. Sai. Không có khuyến nghị nào cho cách làm này, và nó làm ngữ cảnh lộn xộn hơn.
+   - Tài liệu ở trước, câu hỏi ở sau.
+     - **Đúng.** Anthropic khuyên đặt dữ liệu dài ở đầu và câu hỏi ở cuối, và ghi nhận cải thiện tới 30% trong các thử nghiệm của họ.
+   - Câu hỏi ở trước, rồi dán tài liệu sau cùng.
+     - **Sai.** Khuyến nghị ngược lại: câu hỏi đặt cuối.
+   - Chia tài liệu thành nhiều mảnh nhỏ xen giữa các ghi chú vụn của bạn.
+     - **Sai.** Không có khuyến nghị nào cho cách làm này, và nó làm ngữ cảnh lộn xộn hơn.
 
    </details>
 
@@ -253,9 +265,12 @@ Trước khi khép lại bài học, bạn làm nhanh vài câu hỏi ngắn dư
 
    Đáp án đúng: Claude không có thông tin đó; nếu bạn không dán lại, nó phải hỏi hoặc đoán.
 
-   - Đúng: Claude không có thông tin đó; nếu bạn không dán lại, nó phải hỏi hoặc đoán.. Đúng. Ví dụ chạy thật trong bài cho thấy Claude nói thẳng là không nhớ và không đoán bừa.
-   - Chưa đúng: Claude nhớ mọi chat cũ của bạn một cách tự động.. Sai. Mỗi cuộc trò chuyện bắt đầu độc lập, trừ khi có tính năng như Memory hay Projects.
-   - Chưa đúng: Claude chỉ quên khi chat đạt đủ 1 triệu token.. Sai. Việc quên giữa các chat không liên quan đến độ dài; nó do thông tin nằm ngoài context window.
+   - Claude không có thông tin đó; nếu bạn không dán lại, nó phải hỏi hoặc đoán.
+     - **Đúng.** Ví dụ chạy thật trong bài cho thấy Claude nói thẳng là không nhớ và không đoán bừa.
+   - Claude nhớ mọi chat cũ của bạn một cách tự động.
+     - **Sai.** Mỗi cuộc trò chuyện bắt đầu độc lập, trừ khi có tính năng như Memory hay Projects.
+   - Claude chỉ quên khi chat đạt đủ 1 triệu token.
+     - **Sai.** Việc quên giữa các chat không liên quan đến độ dài; nó do thông tin nằm ngoài context window.
 
    </details>
 
@@ -268,8 +283,11 @@ Trước khi khép lại bài học, bạn làm nhanh vài câu hỏi ngắn dư
 
    Đáp án đúng: Các model thời đó thường dùng tốt thông tin ở đầu và cuối ngữ cảnh dài, và kém hơn đáng kể với thông tin ở giữa; model hiện hành có thể khác, nên hãy tự thử trên tài liệu của bạn.
 
-   - Đúng: Các model thời đó thường dùng tốt thông tin ở đầu và cuối ngữ cảnh dài, và kém hơn đáng kể với thông tin ở giữa; model hiện hành có thể khác, nên hãy tự thử trên tài liệu của bạn.. Đúng. Đó là kết quả được nêu trong bài nghiên cứu; bài không đưa ra một con số phần trăm chung cho mọi model.
-   - Chưa đúng: Mọi model luôn mất đúng 30% độ chính xác ở giữa tài liệu.. Sai. Không có con số chung như vậy trong nguồn đã kiểm tra.
-   - Chưa đúng: Hiện tượng này chỉ xảy ra với con người, không liên quan đến AI.. Sai. Hiệu ứng vị trí ở người là chuyện khác; nghiên cứu này đo trực tiếp trên các model ngôn ngữ.
+   - Các model thời đó thường dùng tốt thông tin ở đầu và cuối ngữ cảnh dài, và kém hơn đáng kể với thông tin ở giữa; model hiện hành có thể khác, nên hãy tự thử trên tài liệu của bạn.
+     - **Đúng.** Đó là kết quả được nêu trong bài nghiên cứu; bài không đưa ra một con số phần trăm chung cho mọi model.
+   - Mọi model luôn mất đúng 30% độ chính xác ở giữa tài liệu.
+     - **Sai.** Không có con số chung như vậy trong nguồn đã kiểm tra.
+   - Hiện tượng này chỉ xảy ra với con người, không liên quan đến AI.
+     - **Sai.** Hiệu ứng vị trí ở người là chuyện khác; nghiên cứu này đo trực tiếp trên các model ngôn ngữ.
 
    </details>

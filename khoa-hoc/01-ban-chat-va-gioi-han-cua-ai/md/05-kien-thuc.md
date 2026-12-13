@@ -190,9 +190,12 @@ Hai lưu ý nhỏ để bài thực hành an toàn và chính xác: chỉ dùng 
 
    Đáp án đúng: Kiến thức của model dừng ở mốc chốt dữ liệu; sự kiện sau đó chỉ được biết khi bạn (hoặc công cụ tìm kiếm) đưa vào cuộc trò chuyện.
 
-   - Đúng: Kiến thức của model dừng ở mốc chốt dữ liệu; sự kiện sau đó chỉ được biết khi bạn (hoặc công cụ tìm kiếm) đưa vào cuộc trò chuyện.. Đúng. Với bốn model Claude hiện hành, mốc chốt là tháng 6/2026, và model nào cũng được phát hành sau mốc đó.
-   - Chưa đúng: Model bị chặn cố ý không cho biết tin mới.. Sai. Đây là giới hạn của dữ liệu huấn luyện, không phải bị chặn.
-   - Chưa đúng: Model tự cập nhật mỗi ngày nhưng gói của bạn chưa được hưởng.. Sai. Model không tự học thêm từ tin tức hằng ngày; thông tin mới phải được đưa vào mỗi cuộc trò chuyện.
+   - Kiến thức của model dừng ở mốc chốt dữ liệu; sự kiện sau đó chỉ được biết khi bạn (hoặc công cụ tìm kiếm) đưa vào cuộc trò chuyện.
+     - **Đúng.** Với bốn model Claude hiện hành, mốc chốt là tháng 6/2026, và model nào cũng được phát hành sau mốc đó.
+   - Model bị chặn cố ý không cho biết tin mới.
+     - **Sai.** Đây là giới hạn của dữ liệu huấn luyện, không phải bị chặn.
+   - Model tự cập nhật mỗi ngày nhưng gói của bạn chưa được hưởng.
+     - **Sai.** Model không tự học thêm từ tin tức hằng ngày; thông tin mới phải được đưa vào mỗi cuộc trò chuyện.
 
    </details>
 
@@ -205,9 +208,12 @@ Hai lưu ý nhỏ để bài thực hành an toàn và chính xác: chỉ dùng 
 
    Đáp án đúng: Tra bản gốc của nguồn chính thức rồi mới dùng, vì giọng văn cụ thể không bảo đảm số liệu đúng.
 
-   - Đúng: Tra bản gốc của nguồn chính thức rồi mới dùng, vì giọng văn cụ thể không bảo đảm số liệu đúng.. Đúng. Trong ví dụ Mường Lát, con số model đưa không khớp nguồn đối chiếu dù câu trả lời nghe rất cụ thể.
-   - Chưa đúng: Dùng luôn, vì model đã cảnh báo nên chắc chắn gần đúng.. Sai. Lời cảnh báo là tín hiệu để bạn kiểm tra, không phải bảo đảm gần đúng.
-   - Chưa đúng: Hỏi lại đến khi model đưa ra con số bạn thấy hợp lý thì dùng.. Sai. Hỏi lại có thể giúp phát hiện chỗ không nhất quán, nhưng chọn con số "hợp ý" không phải là kiểm chứng.
+   - Tra bản gốc của nguồn chính thức rồi mới dùng, vì giọng văn cụ thể không bảo đảm số liệu đúng.
+     - **Đúng.** Trong ví dụ Mường Lát, con số model đưa không khớp nguồn đối chiếu dù câu trả lời nghe rất cụ thể.
+   - Dùng luôn, vì model đã cảnh báo nên chắc chắn gần đúng.
+     - **Sai.** Lời cảnh báo là tín hiệu để bạn kiểm tra, không phải bảo đảm gần đúng.
+   - Hỏi lại đến khi model đưa ra con số bạn thấy hợp lý thì dùng.
+     - **Sai.** Hỏi lại có thể giúp phát hiện chỗ không nhất quán, nhưng chọn con số "hợp ý" không phải là kiểm chứng.
 
    </details>
 
@@ -220,9 +226,12 @@ Hai lưu ý nhỏ để bài thực hành an toàn và chính xác: chỉ dùng 
 
    Đáp án đúng: Với văn bản nổi tiếng, nhiều dữ liệu, model mới thường làm tốt; nhưng độ đúng không đều, và vẫn nên đối chiếu khi dùng chính thức.
 
-   - Đúng: Với văn bản nổi tiếng, nhiều dữ liệu, model mới thường làm tốt; nhưng độ đúng không đều, và vẫn nên đối chiếu khi dùng chính thức.. Đúng. Ví dụ Điều 113 đúng, ví dụ Mường Lát lệch: cả hai cùng tồn tại.
-   - Chưa đúng: Model không bao giờ bịa thông tin.. Sai. Tài liệu của Anthropic nói rõ model vẫn có lúc sinh thông tin sai.
-   - Chưa đúng: Từ nay không cần kiểm tra bất kỳ điều luật nào.. Sai. Một ví dụ đúng không chứng minh mọi trường hợp đúng.
+   - Với văn bản nổi tiếng, nhiều dữ liệu, model mới thường làm tốt; nhưng độ đúng không đều, và vẫn nên đối chiếu khi dùng chính thức.
+     - **Đúng.** Ví dụ Điều 113 đúng, ví dụ Mường Lát lệch: cả hai cùng tồn tại.
+   - Model không bao giờ bịa thông tin.
+     - **Sai.** Tài liệu của Anthropic nói rõ model vẫn có lúc sinh thông tin sai.
+   - Từ nay không cần kiểm tra bất kỳ điều luật nào.
+     - **Sai.** Một ví dụ đúng không chứng minh mọi trường hợp đúng.
 
    </details>
 
@@ -235,9 +244,12 @@ Hai lưu ý nhỏ để bài thực hành an toàn và chính xác: chỉ dùng 
 
    Đáp án đúng: Là hai thứ khác nhau: RAG là kỹ thuật tìm tài liệu liên quan rồi đưa vào ngữ cảnh; MCP là giao thức nối model với dữ liệu và công cụ.
 
-   - Đúng: Là hai thứ khác nhau: RAG là kỹ thuật tìm tài liệu liên quan rồi đưa vào ngữ cảnh; MCP là giao thức nối model với dữ liệu và công cụ.. Đúng. Hai khái niệm có thể dùng chung trong một hệ thống nhưng không đồng nghĩa.
-   - Chưa đúng: Là hai tên gọi của cùng một tính năng.. Sai. Một bên là kỹ thuật truy xuất, một bên là giao thức kết nối.
-   - Chưa đúng: RAG làm model học thêm vĩnh viễn kiến thức mới.. Sai. RAG chỉ đưa thông tin vào cuộc trò chuyện hiện tại; model không học thêm.
+   - Là hai thứ khác nhau: RAG là kỹ thuật tìm tài liệu liên quan rồi đưa vào ngữ cảnh; MCP là giao thức nối model với dữ liệu và công cụ.
+     - **Đúng.** Hai khái niệm có thể dùng chung trong một hệ thống nhưng không đồng nghĩa.
+   - Là hai tên gọi của cùng một tính năng.
+     - **Sai.** Một bên là kỹ thuật truy xuất, một bên là giao thức kết nối.
+   - RAG làm model học thêm vĩnh viễn kiến thức mới.
+     - **Sai.** RAG chỉ đưa thông tin vào cuộc trò chuyện hiện tại; model không học thêm.
 
    </details>
 
@@ -250,8 +262,11 @@ Hai lưu ý nhỏ để bài thực hành an toàn và chính xác: chỉ dùng 
 
    Đáp án đúng: Một minh họa đơn giản hóa cho ý "từ gần nghĩa thì gần vị trí", không phải embedding thật.
 
-   - Đúng: Một minh họa đơn giản hóa cho ý "từ gần nghĩa thì gần vị trí", không phải embedding thật.. Đúng. Tọa độ do người soạn đặt tay; embedding thật có hàng trăm đến hàng nghìn chiều.
-   - Chưa đúng: Cách Claude lưu từng sự kiện trong bộ nhớ của nó.. Sai. Widget không mô tả cách Claude lưu kiến thức.
-   - Chưa đúng: Bảng tra cứu mà Claude dùng để trả lời câu hỏi.. Sai. Widget chỉ là hình minh họa để bạn tự thao tác, không phải công cụ mà Claude dùng.
+   - Một minh họa đơn giản hóa cho ý "từ gần nghĩa thì gần vị trí", không phải embedding thật.
+     - **Đúng.** Tọa độ do người soạn đặt tay; embedding thật có hàng trăm đến hàng nghìn chiều.
+   - Cách Claude lưu từng sự kiện trong bộ nhớ của nó.
+     - **Sai.** Widget không mô tả cách Claude lưu kiến thức.
+   - Bảng tra cứu mà Claude dùng để trả lời câu hỏi.
+     - **Sai.** Widget chỉ là hình minh họa để bạn tự thao tác, không phải công cụ mà Claude dùng.
 
    </details>

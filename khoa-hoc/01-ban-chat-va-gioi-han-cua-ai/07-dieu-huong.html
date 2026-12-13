@@ -21,7 +21,7 @@
 <div class="page page-with-sidebar">
 <main class="main" id="noi-dung">
 <h1>Điều hướng Claude: câu chữ của bạn và ý định thật</h1>
-<p class="meta">35 phút · Kiểm tra lần cuối 2026-12-13</p>
+<p class="meta">35 phút · Kiểm tra lần cuối <time datetime="2026-12-13">13/12/2026</time></p>
 <nav class="toc" aria-label="Mục lục">
 <p class="meta">Mục lục</p>
 <ol>
@@ -164,16 +164,16 @@
 <p>Bây giờ đến lượt bạn tự kiểm chứng trên <code>claude.ai</code>. Hãy mở <strong>một cuộc trò chuyện mới cho mỗi phép thử</strong> để các cuộc thử nghiệm không bị lẫn ngữ cảnh của nhau. Kết quả bạn nhận được chắc chắn sẽ không giống hệt kết quả trong bài — và chính những chỗ khác biệt đó là thứ đáng quan sát nhất.</p>
 <p>Phép thử đầu tiên giúp bạn kiểm tra vùng chỉ dẫn ngắn, cụ thể và dễ nhìn bằng mắt thường.</p>
 <p><strong>Phép thử 1: chỉ dẫn ngắn, cụ thể, dễ kiểm tra.</strong> Dán vào claude.ai, thay phần trong ngoặc vuông bằng việc thật của bạn:</p>
-<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Trả lời dưới dạng bảng đúng 3 cột (Việc, Ai làm, Hạn chót) cho nội dung sau: [dán ghi chú một cuộc họp của bạn]</span></span></code></pre>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Trả lời dưới dạng bảng đúng 3 cột (Việc, Ai làm, Hạn chót) cho nội dung sau: [dán ghi chú một cuộc họp của bạn]</span></span></code></pre>
 <p>Kiểm tra bằng mắt: đủ 3 cột chưa, đúng tên cột chưa. Đây là vùng model bám chỉ dẫn rất tốt.</p>
 <p>Phép thử thứ hai cho bạn tự so sánh sự khác nhau giữa việc để Claude chạy một mạch chuỗi nhiều bước với việc chèn một điểm dừng kiểm tra giữa đường.</p>
 <p><strong>Phép thử 2: chuỗi nhiều bước và điểm kiểm tra.</strong> Chọn một việc có 4 đến 5 bước phụ thuộc nhau (ví dụ lập kế hoạch ngân sách cho một chuyến đi) và chạy hai lần trong hai cuộc trò chuyện mới:</p>
-<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Lần A: Làm tất cả các bước một mạch rồi đưa kết quả cuối cùng.</span></span>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Lần A: Làm tất cả các bước một mạch rồi đưa kết quả cuối cùng.</span></span>
 <span class="line"><span>Lần B: Làm bước 1 và 2, dừng lại cho mình duyệt rồi mới làm tiếp.</span></span></code></pre>
 <p>So sánh: sai sót nhỏ ở bước đầu có kéo theo kết quả cuối ở lần A không, và lần B cho bạn cơ hội sửa ở đâu.</p>
 <p>Phép thử thứ ba đưa bạn quay lại lỗi “đúng chữ, sai tinh thần”. Khi có kết quả, bạn hãy đối chiếu từng câu trong bản viết lại với đoạn gốc và gạch chân mọi chi tiết không hề có trong bản gốc của mình.</p>
 <p><strong>Phép thử 3: đúng chữ, sai tinh thần.</strong> Lấy một đoạn mô tả thật của bạn (sản phẩm, dịch vụ, hồ sơ cá nhân) có ít thông tin, rồi chạy hai prompt trong hai cuộc trò chuyện mới:</p>
-<pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Prompt 1: Viết lại đoạn này cho hấp dẫn hơn: [dán đoạn của bạn]</span></span>
+<pre class="shiki khoa-hoc" tabindex="0"><code><span class="line"><span>Prompt 1: Viết lại đoạn này cho hấp dẫn hơn: [dán đoạn của bạn]</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>Prompt 2: Viết lại đoạn này cho hấp dẫn hơn. Mục tiêu: người đọc tin đây là thông tin đúng và không thấy khác biệt khi gặp thực tế. Chỉ dùng thông tin trong đoạn gốc; chỗ nào cần thêm thì ghi [cần bổ sung: ...] thay vì tự nghĩ ra. [dán đoạn của bạn]</span></span></code></pre>
 <p>Đối chiếu từng câu của bản viết lại với đoạn gốc: gạch chân mọi thông tin không có trong bản gốc. Kết quả của bạn sẽ khác kết quả trong bài; chỗ khác đó chính là điều cần quan sát.</p>
@@ -202,11 +202,14 @@
 </ul>
 <details><summary>Đáp án</summary>
 <p>Đáp án đúng: Claude đưa đủ số ý bạn đòi bằng cách tách nhỏ hoặc suy thêm, và có thể có ý tác giả không hề viết.</p>
-<ul>
-<li><strong>Đúng:</strong> Claude đưa đủ số ý bạn đòi bằng cách tách nhỏ hoặc suy thêm, và có thể có ý tác giả không hề viết.. Đúng. Ở ví dụ “5 ý”, cả 3 lần chạy Sonnet 5.5 đều độn đủ số; có thể vì con số là chỉ dẫn dễ kiểm tra nhất.</li>
-<li><strong>Chưa đúng:</strong> Claude luôn từ chối và nói đoạn không đủ ý.. Không. Trong ví dụ “5 ý” ở bài, cả 3 lần chạy Sonnet 5.5 đều đưa đủ số ý bạn đòi; chỉ khi bạn cho phép “có bao nhiêu ghi bấy nhiêu” thì nó mới dừng ở số ý thật.</li>
-<li><strong>Chưa đúng:</strong> Claude tự rút còn ba ý mà không nói gì.. Không. Việc tự bỏ con số bạn yêu cầu không thấy trong các lần chạy; muốn nó làm vậy bạn phải nói trước.</li>
-</ul>
+<dl class="quiz-answers">
+<dt>Claude đưa đủ số ý bạn đòi bằng cách tách nhỏ hoặc suy thêm, và có thể có ý tác giả không hề viết.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Ở ví dụ “5 ý”, cả 3 lần chạy Sonnet 5.5 đều độn đủ số; có thể vì con số là chỉ dẫn dễ kiểm tra nhất.</dd>
+<dt>Claude luôn từ chối và nói đoạn không đủ ý.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Không. Trong ví dụ “5 ý” ở bài, cả 3 lần chạy Sonnet 5.5 đều đưa đủ số ý bạn đòi; chỉ khi bạn cho phép “có bao nhiêu ghi bấy nhiêu” thì nó mới dừng ở số ý thật.</dd>
+<dt>Claude tự rút còn ba ý mà không nói gì.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Không. Việc tự bỏ con số bạn yêu cầu không thấy trong các lần chạy; muốn nó làm vậy bạn phải nói trước.</dd>
+</dl>
 </details>
 <div class="quiz-feedback" aria-live="polite"></div>
 </fieldset>
@@ -219,11 +222,14 @@
 </ul>
 <details><summary>Đáp án</summary>
 <p>Đáp án đúng: Trả lời dưới dạng bảng đúng 3 cột.</p>
-<ul>
-<li><strong>Đúng:</strong> Trả lời dưới dạng bảng đúng 3 cột.. Đúng. Ngắn, cụ thể và bạn kiểm tra được bằng mắt trong vài giây.</li>
-<li><strong>Chưa đúng:</strong> Viết cho thật sâu sắc.. Mơ hồ: model phải tự đoán “sâu sắc” theo ý bạn là gì, nên khoảng trống giữa chữ và ý rất rộng.</li>
-<li><strong>Chưa đúng:</strong> Làm 12 bước phụ thuộc nhau liên tục, không dừng lại.. Chuỗi dài không có điểm kiểm tra là vùng dễ trượt: sai sót sớm kéo theo các bước sau mà bạn chỉ thấy ở cuối.</li>
-</ul>
+<dl class="quiz-answers">
+<dt>Trả lời dưới dạng bảng đúng 3 cột.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Ngắn, cụ thể và bạn kiểm tra được bằng mắt trong vài giây.</dd>
+<dt>Viết cho thật sâu sắc.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Mơ hồ: model phải tự đoán “sâu sắc” theo ý bạn là gì, nên khoảng trống giữa chữ và ý rất rộng.</dd>
+<dt>Làm 12 bước phụ thuộc nhau liên tục, không dừng lại.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Chuỗi dài không có điểm kiểm tra là vùng dễ trượt: sai sót sớm kéo theo các bước sau mà bạn chỉ thấy ở cuối.</dd>
+</dl>
 </details>
 <div class="quiz-feedback" aria-live="polite"></div>
 </fieldset>
@@ -236,11 +242,14 @@
 </ul>
 <details><summary>Đáp án</summary>
 <p>Đáp án đúng: Nêu mục tiêu và ranh giới: chỉ dùng thông tin đã đưa, chỗ thiếu thì ghi [cần bổ sung].</p>
-<ul>
-<li><strong>Đúng:</strong> Nêu mục tiêu và ranh giới: chỉ dùng thông tin đã đưa, chỗ thiếu thì ghi [cần bổ sung].. Đúng. Đây là cách đã đổi kết quả ở lần chạy của tình huống 3: mục tiêu cho model biết điều bạn cần, ranh giới chặn việc tự bịa.</li>
-<li><strong>Chưa đúng:</strong> Viết lại đúng prompt cũ nhưng thêm dấu chấm than: “Hãy hấp dẫn hơn!”.. Nhắc lại to hơn không thu hẹp khoảng trống giữa chữ và ý; nó thậm chí khuyến khích model thêm chi tiết cho hấp dẫn.</li>
-<li><strong>Chưa đúng:</strong> Bỏ qua vì AI viết thế nào cũng đúng sự thật.. Ngược lại: trong cả 3 lần chạy thật, bản không có ranh giới đều thêm tính năng không có thật. Luôn đối chiếu với thông tin gốc.</li>
-</ul>
+<dl class="quiz-answers">
+<dt>Nêu mục tiêu và ranh giới: chỉ dùng thông tin đã đưa, chỗ thiếu thì ghi [cần bổ sung].</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Đây là cách đã đổi kết quả ở lần chạy của tình huống 3: mục tiêu cho model biết điều bạn cần, ranh giới chặn việc tự bịa.</dd>
+<dt>Viết lại đúng prompt cũ nhưng thêm dấu chấm than: “Hãy hấp dẫn hơn!”.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Nhắc lại to hơn không thu hẹp khoảng trống giữa chữ và ý; nó thậm chí khuyến khích model thêm chi tiết cho hấp dẫn.</dd>
+<dt>Bỏ qua vì AI viết thế nào cũng đúng sự thật.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Ngược lại: trong cả 3 lần chạy thật, bản không có ranh giới đều thêm tính năng không có thật. Luôn đối chiếu với thông tin gốc.</dd>
+</dl>
 </details>
 <div class="quiz-feedback" aria-live="polite"></div>
 </fieldset>
@@ -253,11 +262,14 @@
 </ul>
 <details><summary>Đáp án</summary>
 <p>Đáp án đúng: Nội dung trang là dữ liệu cần phân tích, không phải lệnh; đừng trao cho AI quyền hành động quan trọng nếu không có bước bạn duyệt.</p>
-<ul>
-<li><strong>Đúng:</strong> Nội dung trang là dữ liệu cần phân tích, không phải lệnh; đừng trao cho AI quyền hành động quan trọng nếu không có bước bạn duyệt.. Đúng. Đây là prompt injection gián tiếp: chỉ dẫn nằm trong nội dung model đọc có thể bị làm theo.</li>
-<li><strong>Chưa đúng:</strong> Model chỉ làm theo chỉ dẫn do chính bạn gõ nên không có rủi ro.. Sai. Model được luyện để làm theo chỉ dẫn trong văn bản; dù model hiện hành được huấn luyện để chống prompt injection, nó không luôn phân biệt được nguồn của chỉ dẫn.</li>
-<li><strong>Chưa đúng:</strong> Chỉ cần dùng model đắt nhất là hết rủi ro.. Không có model nào loại bỏ hoàn toàn rủi ro này; biện pháp là giới hạn quyền và tách bạch nội dung không đáng tin.</li>
-</ul>
+<dl class="quiz-answers">
+<dt>Nội dung trang là dữ liệu cần phân tích, không phải lệnh; đừng trao cho AI quyền hành động quan trọng nếu không có bước bạn duyệt.</dt>
+<dd data-option="0"><strong class="quiz-verdict is-correct">Đúng.</strong> Đây là prompt injection gián tiếp: chỉ dẫn nằm trong nội dung model đọc có thể bị làm theo.</dd>
+<dt>Model chỉ làm theo chỉ dẫn do chính bạn gõ nên không có rủi ro.</dt>
+<dd data-option="1"><strong class="quiz-verdict is-incorrect">Sai.</strong> Model được luyện để làm theo chỉ dẫn trong văn bản; dù model hiện hành được huấn luyện để chống prompt injection, nó không luôn phân biệt được nguồn của chỉ dẫn.</dd>
+<dt>Chỉ cần dùng model đắt nhất là hết rủi ro.</dt>
+<dd data-option="2"><strong class="quiz-verdict is-incorrect">Sai.</strong> Không có model nào loại bỏ hoàn toàn rủi ro này; biện pháp là giới hạn quyền và tách bạch nội dung không đáng tin.</dd>
+</dl>
 </details>
 <div class="quiz-feedback" aria-live="polite"></div>
 </fieldset>

@@ -105,9 +105,12 @@ Trước khi chuyển sang kiểm tra nhanh, cùng ôn lại bốn đặc tính 
 
    Đáp án đúng: Bộ nhớ làm việc (working memory), tức context window
 
-   - Đúng: Bộ nhớ làm việc (working memory), tức context window. Đúng. Context window là phần văn bản model đọc được khi sinh câu trả lời.
-   - Chưa đúng: Kiến thức (knowledge). Kiến thức nói về những gì model đã học khi huấn luyện, và nó có mốc cắt dữ liệu; không phải thứ model đang 'nhìn' lúc này.
-   - Chưa đúng: Khả năng điều hướng (steerability). Steerability nói về mức độ bạn lái được model bằng chỉ dẫn, không phải về lượng thông tin model đọc được.
+   - Bộ nhớ làm việc (working memory), tức context window
+     - **Đúng.** Context window là phần văn bản model đọc được khi sinh câu trả lời.
+   - Kiến thức (knowledge)
+     - **Sai.** Kiến thức nói về những gì model đã học khi huấn luyện, và nó có mốc cắt dữ liệu; không phải thứ model đang 'nhìn' lúc này.
+   - Khả năng điều hướng (steerability)
+     - **Sai.** Steerability nói về mức độ bạn lái được model bằng chỉ dẫn, không phải về lượng thông tin model đọc được.
 
    </details>
 
@@ -120,9 +123,12 @@ Trước khi chuyển sang kiểm tra nhanh, cùng ôn lại bốn đặc tính 
 
    Đáp án đúng: Vì model đổi liên tục, còn cơ chế nền tảng thì đổi chậm hơn nhiều nên hiểu cơ chế dùng được lâu
 
-   - Đúng: Vì model đổi liên tục, còn cơ chế nền tảng thì đổi chậm hơn nhiều nên hiểu cơ chế dùng được lâu. Đúng. Mẹo gắn với một model có thể hết tác dụng, còn hiểu cơ chế giúp bạn đoán được khi nào AI dễ sai ở bất kỳ model nào.
-   - Chưa đúng: Vì prompt không còn ảnh hưởng gì đến câu trả lời. Sai. Prompt vẫn ảnh hưởng mạnh; chỉ là khóa này dạy nền tảng trước.
-   - Chưa đúng: Vì các model Claude đã chính xác tuyệt đối nên không cần mẹo. Sai. Không model nào chính xác tuyệt đối; mục tiêu của khóa là biết khi nào cần kiểm lại.
+   - Vì model đổi liên tục, còn cơ chế nền tảng thì đổi chậm hơn nhiều nên hiểu cơ chế dùng được lâu
+     - **Đúng.** Mẹo gắn với một model có thể hết tác dụng, còn hiểu cơ chế giúp bạn đoán được khi nào AI dễ sai ở bất kỳ model nào.
+   - Vì prompt không còn ảnh hưởng gì đến câu trả lời
+     - **Sai.** Prompt vẫn ảnh hưởng mạnh; chỉ là khóa này dạy nền tảng trước.
+   - Vì các model Claude đã chính xác tuyệt đối nên không cần mẹo
+     - **Sai.** Không model nào chính xác tuyệt đối; mục tiêu của khóa là biết khi nào cần kiểm lại.
 
    </details>
 
@@ -135,8 +141,11 @@ Trước khi chuyển sang kiểm tra nhanh, cùng ôn lại bốn đặc tính 
 
    Đáp án đúng: Model sinh văn bản có yếu tố ngẫu nhiên nên cùng đầu vào vẫn có thể ra đầu ra khác nhau
 
-   - Đúng: Model sinh văn bản có yếu tố ngẫu nhiên nên cùng đầu vào vẫn có thể ra đầu ra khác nhau. Đúng. Đây là hệ quả của cách model sinh từng token, và ngay cả khi đặt temperature bằng 0 qua API kết quả cũng không hoàn toàn xác định.
-   - Chưa đúng: Claude đã bị lỗi. Không phải lỗi. Đây là hành vi bình thường của model ngôn ngữ.
-   - Chưa đúng: Claude nhớ cuộc trò chuyện trước và cố tình đổi cách trả lời. Không cần giả định này. Cách giải thích đơn giản hơn là yếu tố ngẫu nhiên khi model sinh từng token.
+   - Model sinh văn bản có yếu tố ngẫu nhiên nên cùng đầu vào vẫn có thể ra đầu ra khác nhau
+     - **Đúng.** Đây là hệ quả của cách model sinh từng token, và ngay cả khi đặt temperature bằng 0 qua API kết quả cũng không hoàn toàn xác định.
+   - Claude đã bị lỗi
+     - **Sai.** Không phải lỗi. Đây là hành vi bình thường của model ngôn ngữ.
+   - Claude nhớ cuộc trò chuyện trước và cố tình đổi cách trả lời
+     - **Sai.** Không cần giả định này. Cách giải thích đơn giản hơn là yếu tố ngẫu nhiên khi model sinh từng token.
 
    </details>
